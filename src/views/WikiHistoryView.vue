@@ -48,7 +48,7 @@
     <WikiBreadcrumbs></WikiBreadcrumbs>
     <header id="wiki_head">
       <h1 class="orn-title page-title">Une chronologie</h1>
-      <p class="page-subtitle">de sang, de pactes et de révolte</p>
+      <p class="page-subtitle">écrite par ceux qui ont survécu</p>
       <p class="page-intro">Découvrez l'histoire de Dungeon of Asun, de la création du monde à nos jours</p>
     </header>
     <section id="wiki_filters">

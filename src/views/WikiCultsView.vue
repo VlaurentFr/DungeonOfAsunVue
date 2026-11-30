@@ -50,8 +50,8 @@
   <article id="wiki_container" class="wiki-list cols-3">
     <WikiBreadcrumbs></WikiBreadcrumbs>
     <header id="wiki_head">
-      <h1 class="orn-title page-title">Des Cultes et religions</h1>
-      <p class="page-subtitle">de sang, de pactes et de révolte</p>
+      <h1 class="orn-title page-title">Des cultes et religions</h1>
+      <p class="page-subtitle">on prie beaucoup ici, et pas toujours les bons</p>
       <p class="page-intro">Découvrez les cultes et religions de Dungeon of Asun</p>
     </header>
     <section id="wiki_articles">

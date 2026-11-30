@@ -61,7 +61,7 @@
     <div class="card card-container card-low mb-6">
       <div class="stack-y">
         <span class="label text-primary">Outil MJ</span>
-        <h3>Récompenses &amp; XP</h3>
+        <h3>Récompenses et XP</h3>
         <ul class="stack-y text-xs">
           <li
             v-for="(r, i) in R.regles"

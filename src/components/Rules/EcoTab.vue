@@ -2,7 +2,7 @@
   <section class="tab-pane">
     <div class="card card-low">
       <div class="mb-6">
-        <h3 class="title-lg">L'Emprise de Neien : Les 4 Stades de Corruption</h3>
+        <h3 class="title-lg">L'emprise de Neien : les 4 stades de la Corruption</h3>
         <p class="text-sm">
           Chaque immersion prolongée dans les failles d'Asun ronge la chair et l'esprit.
         </p>
@@ -62,7 +62,7 @@
       <!-- Économie -->
       <div class="card card-container card-low">
         <div class="stack-y">
-          <span class="label text-secondary">Monnaie &amp; Richesse</span>
+          <span class="label text-secondary">Ce qui tinte dans la bourse</span>
           <h3>Éclats de Cristal (EC)</h3>
           <p>
             L'or a perdu toute valeur dans les profondeurs d'Asun. Seuls les
@@ -87,7 +87,7 @@
       <!-- Usure -->
       <div class="card card-container card-low">
         <div class="stack-y">
-          <span class="label">Entretien du Matériel</span>
+          <span class="label">Prendre soin de son barda</span>
           <h3>Points de Qualité (PQ)</h3>
           <p>
             Chaque arme et armure possède une réserve de Points de Qualité (généralement 3 à 5 PQ).

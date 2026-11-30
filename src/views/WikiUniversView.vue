@@ -51,7 +51,7 @@
     </header>
     <section id="wiki_articles">
       <h2 class="orn-title section-title">Origines</h2>
-      <p class="wip">En cours d'écriture.</p>
+      <p class="wip">En cours d'écriture. Les scribes y travaillent.</p>
     </section>
     <section id="wiki_articles">
       <h2 class="orn-title section-title">Divinité</h2>

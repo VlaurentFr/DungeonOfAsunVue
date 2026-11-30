@@ -71,7 +71,7 @@
             v-if="searchQuery && !comp__ARTICLES.length"
             class="empty"
           >
-            Aucun article trouvé pour « {{ searchQuery }} ».
+            Rien dans les archives pour « {{ searchQuery }} ». Essayez un autre mot.
           </p>
           <p class="hint">
             <kbd>↑</kbd> <kbd>↓</kbd> pour parcourir · <kbd>Entrée</kbd> pour ouvrir ·

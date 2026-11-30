@@ -71,7 +71,7 @@
 
   onBeforeUnmount(() => {
     if (errorDetect.value) {
-      toast.error('Article non trouvé', {
+      toast.error("Cet article s'est perdu dans les archives.", {
         theme: 'dark'
       })
     }

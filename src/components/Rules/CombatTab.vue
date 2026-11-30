@@ -1,11 +1,11 @@
 <template>
   <section class="tab-pane">
     <div class="grid-2 align-start">
-      <!-- Déroulement du Tour -->
+      <!-- Le déroulement d'un round -->
       <div class="card card-container card-low">
         <div class="stack-y">
-          <span class="label text-primary">Tactique de Round</span>
-          <h3>Déroulement du Tour</h3>
+          <span class="label text-primary">Chacun son tour</span>
+          <h3>Le déroulement d'un round</h3>
           <ul class="stack-y text-sm">
             <li class="sub-box">
               <strong class="block">1. Initiative</strong>
@@ -21,8 +21,7 @@
             <li class="sub-box">
               <strong class="block">3. Réaction Automatique</strong>
               <span
-                >L'esquive est automatique, elle est calculé sur votre DEX pour réduire le seuil de
-                réussite de l'assailant.</span
+                >L'esquive est automatique : votre DEX réduit le seuil de réussite de l'assaillant.</span
               >
             </li>
           </ul>
@@ -32,12 +31,10 @@
       <!-- Seuil d'Esquive -->
       <div class="card card-container card-low">
         <div class="stack-y">
-          <span class="label text-secondary">Défense Passive</span>
-          <h3>Seuils d'Esquive &amp; Malus</h3>
+          <span class="label text-secondary">L'art de ne pas être là</span>
+          <h3>Esquive et armure</h3>
           <p class="text-sm">
-            Absorption (PR) : L'armure réduit les dégâts fixes contre tout type de dégâts. Une attaque qui touche inflige toujours au moins 1 dégât, quelle que soit la PR. La PR efficace est plafonnée selon le rang du personnage : 3 + palier (E à C : 3, B : 4, A : 5, S : 6, M : 7, H : 8) ; l'excédent n'a aucun effet. Les créatures n'ont pas de PR : leur solidité est dans leurs PV. La parade
-            lorsque l’on possède un bouclier est "automatique". Le bouclier augmentant la PR du
-            porteur.
+            Absorption (PR) : L'armure réduit les dégâts fixes contre tout type de dégâts. Une attaque qui touche inflige toujours au moins 1 dégât, quelle que soit la PR. La PR efficace est plafonnée selon le rang du personnage : 3 + palier (E à C : 3, B : 4, A : 5, S : 6, M : 7, H : 8) ; l'excédent n'a aucun effet. Les créatures n'ont pas de PR : leur solidité est dans leurs PV. Avec un bouclier, la parade est automatique : le bouclier augmente la PR de son porteur.
           </p>
           <p class="text-sm">
             Un score élevé de DEX rend le personnage insaisissable en imposant un malus direct aux
@@ -69,17 +66,15 @@
 
     <!-- Soins, Agonie & Blessures : pleine largeur, deux colonnes -->
     <div class="card card-container card-low mt-6">
-      <span class="label text-error">Léthale Réalité</span>
+      <span class="label text-error">Ça va laisser des traces</span>
       <div class="grid-2 align-start mt-3">
         <div class="stack-y">
           <h3>Soins</h3>
           <p class="text-sm">
-            Lorsque vous êtes soigné par un sort, une potion ou tout autres moyens, vous récupérer
-            ce montant de point de vie à ceux actuel sans jamais dépassé votre maximum l'excédent
-            est juste perdu. Un soin sur une créature morte n'a aucun effet.
+            Un soin (sort, potion ou autre) rend ce nombre de PV, sans jamais dépasser votre maximum : l'excédent est perdu. Soigner un mort ne sert à rien. Ça a été essayé.
           </p>
 
-          <h3>Tomber à 0 PV : L'Agonie</h3>
+          <h3>À 0 PV : l'Agonie</h3>
           <p class="text-sm">
             À 0 PV, le personnage est <strong class="text-error">Mourant</strong> au sol. Il subit
             l'état d'Agonie :
@@ -94,13 +89,13 @@
               si Coup Critique).
             </div>
             <div class="sub-box text-error font-bold text-center">
-              À 6 Points de Blessure = Mort Définitive
+              6 Blessures : mort définitive. Pas de deuxième chance.
             </div>
           </div>
 
         </div>
         <div class="stack-y">
-          <h3>Blessures &amp; Paliers</h3>
+          <h3>Blessures et paliers</h3>
           <p class="text-sm">
             Les Blessures ne viennent plus seulement de l'Agonie. Un personnage gagne
             <strong class="text-error">+1 Blessure</strong> quand il subit :
@@ -143,15 +138,15 @@
         </div>
       </div>
       <p class="text-xs text-outline mt-3">
-        Récupération : 1 blessure soignée par repos complet en lieu fortifié sécurisé.
+        Récupération : 1 Blessure guérie par repos complet, en lieu sûr et fortifié.
       </p>
     </div>
 
     <!-- Table des Maîtrises -->
     <div class="card card-low mt-8">
       <div class="mb-4">
-        <span class="label text-primary">Arbre Martiale</span>
-        <h3 class="title-lg">Table de Progression des Maîtrises d'Armes</h3>
+        <span class="label text-primary">Progression martiale</span>
+        <h3 class="title-lg">Les maîtrises d'armes, rang par rang</h3>
         <p class="text-sm">
           Les PX forment un pot individuel que le joueur dépense immédiatement dans les maîtrises de son choix. Ce tableau donne le rang d'une maîtrise selon l'XP qu'on y place (dé de dégâts, bonus de touche, manœuvres). Le Rang du personnage, qui fixe les PV, le plafond de PR, les bonus d'attribut, les dons et le budget de rencontre, suit l'XP totale de toutes ses maîtrises.
         </p>

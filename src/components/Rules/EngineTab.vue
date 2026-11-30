@@ -5,9 +5,9 @@
       <div class="card card-container card-low">
         <div class="card-body">
           <div class="card-header-sm">
-            <span class="label text-primary">Mécanique Maîtresse</span>
+            <span class="label text-primary">Le cœur du système</span>
           </div>
-          <h3>Le Jet Roll-Under (d20)</h3>
+          <h3>Le jet roll-under (d20)</h3>
           <p>
             Pour réussir une action, lancez un d20. Le résultat doit être
             <strong>inférieur ou égal</strong> au score de l'Attribut testé, augmenté du
@@ -18,7 +18,7 @@
           </div>
         </div>
         <div class="card-footer-box">
-          <span class="label">Formule Tactique</span>
+          <span class="label">En pratique</span>
           <p class="text-sm">
             Un score élevé et une bonne maîtrise d'arme augmentent mathématiquement la fenêtre de
             succès.
@@ -30,9 +30,9 @@
       <div class="card card-container card-low">
         <div class="card-body">
           <div class="card-header-sm">
-            <span class="label text-secondary">Dénouements Extrêmes</span>
+            <span class="label text-secondary">Quand le dé s'emballe</span>
           </div>
-          <h3>1 &amp; 20 Naturels</h3>
+          <h3>Le 1 et le 20 naturels</h3>
           <div class="stack-y">
             <div class="sub-box">
               <span class="text-primary font-bold block">1 Naturel : Critique Héroïque</span>
@@ -56,9 +56,9 @@
       <div class="card card-container card-low">
         <div class="card-body">
           <div class="card-header-sm text-primary">
-            <span class="label">Modulateurs Situationnels</span>
+            <span class="label">Coups de pouce, coups du sort</span>
           </div>
-          <h3>Avantages &amp; Désavantages</h3>
+          <h3>Avantage et désavantage</h3>
           <p>
             Les circumstances tactiques, le terrain ou les dons altèrent le lancer en jetant
             <strong>deux dés de 20</strong> :
@@ -80,11 +80,11 @@
       </div>
     </div>
 
-    <!-- Les 4 Attributs Fondamentaux -->
+    <!-- Les 4 attributs -->
     <div class="card card-low mt-8">
       <div class="mb-6">
-        <span class="label text-primary">Piliers de l'Aventurier</span>
-        <h3 class="title-lg">Les 4 Attributs Fondamentaux</h3>
+        <span class="label text-primary">Ce que vous avez dans le ventre</span>
+        <h3 class="title-lg">Les 4 attributs</h3>
         <p>
           Chaque être explorant le gouffre d'Asun est défini par quatre piliers intérieurs,
           étalonnés de 1 à 10 lors de la création.
@@ -151,7 +151,7 @@
 
       <!-- Tableau des Bonus de Maîtrise -->
       <div class="card card-container mt-8">
-        <h4 class="title-md mb-3">Bonus de Touche conféré par le Rang de Maîtrise d'Arme</h4>
+        <h4 class="title-md mb-3">Bonus de touche selon le rang de maîtrise</h4>
         <div class="grid-5-sm">
           <div class="sub-box text-center">
             <span class="stat-value text-outline">Rang E</span>

@@ -31,8 +31,8 @@
   <article id="wiki_container" class="wiki-list">
     <WikiBreadcrumbs></WikiBreadcrumbs>
     <header id="wiki_head">
-      <h1 class="orn-title page-title">Des Peuples</h1>
-      <p class="page-subtitle">de sang, de pactes et de révolte</p>
+      <h1 class="orn-title page-title">Des peuples</h1>
+      <p class="page-subtitle">onze façons de survivre à Asun</p>
       <p class="page-intro">Découvrez les peuples de Dungeon of Asun</p>
     </header>
     <section id="wiki_articles">

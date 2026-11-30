@@ -2,7 +2,7 @@
   <section class="tab-pane">
     <!-- Armes Blanches -->
     <div class="card card-low">
-      <h3 class="title-md mb-4">Arsenal : Armes de Contact &amp; Distance</h3>
+      <h3 class="title-md mb-4">Armes de contact et de distance</h3>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -95,10 +95,10 @@
           </tbody>
         </table>
       </div>
-      <h3 class="title-md mb-3">Focalisateurs Arcaniques</h3>
+      <h3 class="title-md mb-3">Focalisateurs arcaniques</h3>
       <div class="stack-y">
         <div class="sub-box">
-          <strong class="text-primary text-sm block">Fétiche de Sang (35 EC)</strong
+          <strong class="text-primary text-sm block">Fétiche de Sang (120 EC)</strong
           ><span class="text-sm"
             >Sacrifice : Perdez 2 PV pour transformer un échec en réussite (1x par combat).</span
           >
@@ -118,15 +118,15 @@
           >
         </div>
         <div class="sub-box">
-          <strong class="text-primary text-sm block">Sceptre de fer (450 EC)</strong
+          <strong class="text-primary text-sm block">Sceptre de fer (100 EC)</strong
           ><span class="text-sm">Canalisation : -1 au coût en Énergie (1x par Combat).</span>
         </div>
         <div class="sub-box">
-          <strong class="text-primary text-sm block">Grimoire de cuir (500 EC)</strong
+          <strong class="text-primary text-sm block">Grimoire de cuir (150 EC)</strong
           ><span class="text-sm">Mémoire : Relancez un jet d'INT raté (1x par jour). </span>
         </div>
         <div class="sub-box">
-          <strong class="text-primary text-sm block">Grimoire Scellé d'Asun (1200 EC)</strong
+          <strong class="text-primary text-sm block">Grimoire Scellé d'Asun (400 EC)</strong
           ><span class="text-sm"
             >Savoir : 1x par repos long, permet de doubler (relancer immédiatement) un sort
             lancé.</span
@@ -137,7 +137,10 @@
 
     <!-- Armures -->
     <div class="card card-low mt-8">
-      <h3 class="title-md mb-4">Protections &amp; Boucliers</h3>
+      <h3 class="title-md mb-4">Armures et boucliers</h3>
+      <p class="text-xs text-outline mb-4">
+        PR efficace maximale selon votre rang du personnage : E à C 3 · B 4 · A 5 · S 6 · M 7 · H 8. Au-delà, la PR de l'équipement est sans effet.
+      </p>
       <div class="grid-4">
         <div class="card card-container">
           <div class="flex-between mb-2">
@@ -172,7 +175,7 @@
             <h4 class="title-md">Plates de Fer</h4>
             <span class="text-primary font-bold text-xs">PR 7</span>
           </div>
-          <div class="text-xs text-outline">Malus DEX : -2 | Prix : 400 EC</div>
+          <div class="text-xs text-outline">Malus DEX : -2 | Prix : 250 EC</div>
         </div>
         <div class="card card-container">
           <div class="flex-between mb-2">
@@ -236,7 +239,7 @@
         </div>
       </div>
       <div class="card card-container card-low">
-        <h3 class="title-md mb-3">Consommables Cruciaux (WIP)</h3>
+        <h3 class="title-md mb-3">Consommables (en cours d'écriture)</h3>
         <div class="stack-y">
           <div class="sub-box flex-between">
             <div>
@@ -250,7 +253,7 @@
               <strong class="text-sm block">Potion de Soin Dilué</strong
               ><span class="text-xs">Restaure 1d6 + 6 PV en action d'urgence.</span>
             </div>
-            <span class="text-xs font-bold">30 EC</span>
+            <span class="text-xs font-bold">25 EC</span>
           </div>
           <!-- <div class="sub-box flex-between">
             <div>
@@ -268,34 +271,42 @@
           </div> -->
           <div class="sub-box flex-between">
             <div>
-              <strong class="text-sm block">Élixir d'Héros</strong
+              <strong class="text-sm block">Élixir des Héros</strong
               ><span class="text-xs">Régénère 1d6 + 3 Points d'Énergie (PE).</span>
             </div>
-            <span class="text-xs font-bold">40 EC</span>
+            <span class="text-xs font-bold">25 EC</span>
           </div>
           <!-- <div class="sub-box flex-between">
             <div>
-              <strong class="text-sm block">Tonique d'Héros</strong
+              <strong class="text-sm block">Tonique des Héros</strong
               ><span class="text-xs">Régénère 2d6 + 6 Points d'Énergie (PE).</span>
             </div>
-            <span class="text-xs font-bold">40 EC</span>
+            <span class="text-xs font-bold">50 EC</span>
           </div>
           <div class="sub-box flex-between">
             <div>
-              <strong class="text-sm block">Ambroisie d'Héros</strong
+              <strong class="text-sm block">Ambroisie des Héros</strong
               ><span class="text-xs">Régénère 4d6 + 12 Points d'Énergie (PE).</span>
             </div>
-            <span class="text-xs font-bold">40 EC</span>
+            <span class="text-xs font-bold">100 EC</span>
           </div> -->
           <div class="sub-box flex-between">
             <div>
               <strong class="text-error text-sm block">Feu Grégeois d'Asun</strong
               ><span class="text-xs">Inflige 2d6 dégâts de zone et brûle pendant 2 tours.</span>
             </div>
-            <span class="text-xs font-bold">25 EC</span>
+            <span class="text-xs font-bold">50 EC</span>
           </div>
         </div>
-        <p class="text-xs text-outline">Cf: WIKI pour liste complète</p>
+        <p class="text-xs text-outline">
+          Cf:
+          <RouterLink
+            to="/wiki-object"
+            class="text-secondary font-bold"
+            >WIKI</RouterLink
+          >
+          pour liste complète
+        </p>
       </div>
     </div>
   </section>

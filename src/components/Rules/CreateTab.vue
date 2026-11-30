@@ -86,7 +86,7 @@
           <div class="sub-box mt-3">
             <strong class="text-xs block">Trait : Alcoolisme &amp; Robustesse</strong>
             <p class="text-sm">
-              Avantage aux jets de constitution contre le poison, toxines et alcool fort.
+              Avantage aux jets de FOR (endurance) contre le poison, toxines et alcool fort.
             </p>
           </div>
         </div>
@@ -169,7 +169,7 @@
       </div>
       <div class="grid-3">
         <div class="card card-container">
-          <span class="label text-primary block mb-1">Règles de Répartition</span>
+          <span class="label text-primary block mb-1">Comment répartir</span>
           <ul class="stack-y text-sm">
             <li>
               • Répartissez exactement <strong>25 points</strong> entre les 4 caractéristiques.
@@ -182,17 +182,17 @@
           </ul>
         </div>
         <div class="card card-container">
-          <span class="label text-secondary block mb-1">Plafonds Légaux</span>
+          <span class="label text-secondary block mb-1">Les plafonds</span>
           <ul class="stack-y text-sm">
             <li>• Plafond brut absolu : <strong>12</strong> (sans modificateur magique).</li>
             <li>• Plafond absolu tout bonus confondu : <strong>16</strong>.</li>
           </ul>
         </div>
         <div class="card card-container">
-          <span class="label block mb-1">Gains en Progression</span>
+          <span class="label block mb-1">En prenant du galon</span>
           <p class="text-sm">
             Vous gagnez <strong class="text-primary">+1 point d'Attribut libre</strong> à chaque
-            passage aux Rangs de Maîtrise d'arme majeurs : <strong>B, S et H</strong>.
+            passage du <strong>Rang du personnage</strong> aux rangs <strong>B, S et H</strong> (le rang du personnage suit l'XP totale de toutes ses maîtrises).
           </p>
         </div>
       </div>
@@ -205,10 +205,7 @@
         <div>
           <h3>Étape 3 : L'Acier (Sélection des Maîtrises)</h3>
           <p class="text-sm">
-            À la création, le personnage choisit :
-            <strong class="text-primary">2 maîtrises au Rang D</strong> et
-            <strong class="text-primary">1 maîtrise au Rang C</strong>. Les autres démarrent au Rang
-            E.
+            À la création, le personnage dispose de <strong class="text-primary">20 000 XP à répartir</strong> entre ses maîtrises, et doit tout dépenser : 8 000 XP donnent le Rang D, 20 000 XP le Rang C. Le personnage démarre au <strong class="text-primary">Rang C</strong> et aucune maîtrise ne peut dépasser le Rang C au départ. Une maîtrise sans XP est au Rang E.
           </p>
         </div>
       </div>
@@ -250,7 +247,7 @@
               >
             </div>
             <p class="text-sm">
-              On prend en compte le <strong>Rang de maîtrise le plus élevé</strong> du personnage :
+              On prend en compte le <strong>Rang du personnage</strong> (XP totale de toutes ses maîtrises) :
             </p>
             <div class="grid-5-sm text-center text-xs">
               <div class="sub-box"><strong>B</strong><br />+20 PV</div>
@@ -284,15 +281,15 @@
           <h3>Étape 5 : La Vie (12 Dons &amp; 8 Handicaps)</h3>
           <p class="text-sm">
             Personnalisez votre aventurier avec 1 Don initial. Choisir un Handicap permet d'octroyer
-            un Don supplémentaire. Au rang A et M vous pouvez obtenir 1 Don supplémentaire sans
+            un Don supplémentaire. Aux rangs A et M du personnage vous pouvez obtenir 1 Don supplémentaire sans
             Handicap
           </p>
         </div>
       </div>
       <!-- Dons -->
       <div class="mb-8">
-        <h4 class="title-md text-primary mb-4">Les Dons Majeurs</h4>
-        <div class="grid-3">
+        <h4 class="title-md text-primary mb-4">Les dons majeurs</h4>
+        <div class="grid-3 mb-6">
           <div class="card card-container">
             <strong class="text-sm block">Robustesse Épique</strong
             ><span class="text-xs">+10 PV Max permanents.<br />(Requis: Aucun)</span>
@@ -388,7 +385,7 @@
       </div>
       <!-- Handicaps -->
       <div>
-        <h4 class="title-md text-error mb-4">Les Handicaps Sombres</h4>
+        <h4 class="title-md text-error mb-4">Les handicaps (ça arrive)</h4>
         <div class="grid-4">
           <div class="card card-container">
             <strong class="text-sm block">Chétif</strong

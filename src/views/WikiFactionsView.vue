@@ -50,8 +50,8 @@
   <article id="wiki_container" class="wiki-list cols-3">
     <WikiBreadcrumbs></WikiBreadcrumbs>
     <header id="wiki_head">
-      <h1 class="orn-title page-title">Une Géopolitique</h1>
-      <p class="page-subtitle">de sang, de pactes et de révolte</p>
+      <h1 class="orn-title page-title">Une géopolitique</h1>
+      <p class="page-subtitle">qui tient debout par habitude et par peur</p>
       <p class="page-intro">Découvrez les factions de Dungeon of Asun</p>
     </header>
     <section id="wiki_filters">
