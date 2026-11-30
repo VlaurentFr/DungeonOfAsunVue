@@ -1,219 +1,213 @@
 <script lang="ts" setup>
-  import { ref } from 'vue'
-  import { useRoute } from 'vue-router'
   import ARTICLES from '@/data/articles_index.json'
-  import WikiSearch from '@/components/WikiSearch.vue'
-  import { hasNavbar } from '@/composables/useNavbar'
+  import SPELLS from '@/data/rules/spellsAndAbilities.json'
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
 
-  const route = useRoute()
+  const compte = (...types: string[]) => ARTICLES.filter((a) => types.includes(a.type)).length
+
+  // bientot : page pas encore créée (lien grisé)
+  const CATEGORIES = [
+    { titre: 'Univers', to: '/wiki-univers', icon: 'fas fa-globe-europe', nb: compte('univers', 'divinites'), texte: "Découvrez l'univers de Dungeon of Asun, sa cosmologie et ses divinités." },
+    { titre: 'Histoire', to: '/wiki-histoire', icon: 'fas fa-book', nb: compte('histoire'), texte: "Découvrez l'histoire de Dungeon of Asun, de la création du monde à nos jours." },
+    { titre: 'Géographie', to: '/wiki-geographie', icon: 'fas fa-map-marked-alt', bientot: true, texte: 'Découvrez la géographie de Dungeon of Asun, ses continents et ses régions.' },
+    { titre: 'Peuples', to: '/wiki-peuples', icon: 'fas fa-users', nb: compte('peuple'), texte: 'Découvrez les peuples de Dungeon of Asun, leurs cultures et leurs sociétés.' },
+    { titre: 'Factions', to: '/wiki-factions', icon: 'fas fa-user-shield', nb: compte('faction'), texte: 'Découvrez les factions de Dungeon of Asun, leurs objectifs et leurs relations.' },
+    { titre: 'Cultes et religions', to: '/wiki-cults', icon: 'fas fa-praying-hands', nb: compte('cult'), texte: 'Découvrez les cultes et religions de Dungeon of Asun, leurs croyances et leurs pratiques.' },
+    { titre: 'Personnages', to: '/wiki-personnages', icon: 'fas fa-user', bientot: true, texte: 'Découvrez les personnages de Dungeon of Asun, leurs histoires et leurs caractéristiques.' },
+    { titre: 'Créatures', to: '/wiki-monstre', icon: 'fas fa-skull', nb: compte('monstre'), texte: 'Découvrez les monstres et créatures de Dungeon of Asun, leurs habitats et leurs comportements.' },
+    { titre: 'Sorts et compétences', to: '/regles?tab=tab-abilities', icon: 'fas fa-burn', nb: SPELLS.length, texte: 'Découvrez les sorts et compétences de Dungeon of Asun, leurs effets et leurs utilisations.' },
+    { titre: 'Objets', to: '/wiki-object', icon: 'fas fa-boxes', texte: 'Découvrez les objets de Dungeon of Asun, leurs propriétés et leurs utilisations.' }
+  ]
 </script>
 
 <template>
   <WikiAsideMenu></WikiAsideMenu>
   <article id="wiki_container">
-    <section id="wiki_head">
-      <h4>Le monde d'Asun</h4>
-      <h5>Un pacte de sang, une ombre inconnue et un dieu banni</h5>
-      <p>
+    <header class="wiki-head">
+      <h1 class="orn-title">Le monde d'Asun</h1>
+      <p class="subtitle">Un pacte de sang, une ombre inconnue et un dieu banni</p>
+      <p class="intro">
         Les dieux d'Asun protègent le monde au prix du sacrifice humain. Mais Neien, le dieu de la
         lumière, a refusé ce pacte et prépare une résistance silencieuse parmi les peuples.
       </p>
-    </section>
-    <section id="wiki_categories">
-      <div>
-        <h4>CATEGORIES</h4>
-      </div>
-      <div>
-        <ul>
-          <li>
-            <RouterLink to="/wiki-univers">
-              <i class="fas fa-globe-europe"></i>
-              <div>
-                <h5>Univers</h5>
-                <p>Découvrez l'univers de Dungeon of Asun, sa cosmologie et ces divinités</p>
-              </div>
-            </RouterLink>
-          </li>
-          <li>
-            <RouterLink to="/wiki-histoire">
-              <i class="fas fa-book"></i>
-              <div>
-                <h5>Histoire</h5>
-                <p>Découvrez l'histoire de Dungeon of Asun, de la création du monde à nos jours</p>
-              </div>
-            </RouterLink>
-          </li>
-          <li>
-            <RouterLink to="/wiki-geographie">
-              <i class="fas fa-map-marked-alt"></i>
-              <div>
-                <h5>Geographie</h5>
-                <p>Découvrez la géographie de Dungeon of Asun, ses continents et ses régions</p>
-              </div>
-            </RouterLink>
-          </li>
-          <li>
-            <RouterLink to="/wiki-peuples">
-              <i class="fas fa-users"></i>
-              <div>
-                <h5>Peuples</h5>
-                <p>Découvrez les peuples de Dungeon of Asun, leurs cultures et leurs sociétés</p>
-              </div>
-            </RouterLink>
-          </li>
-          <li>
-            <RouterLink to="/wiki-factions">
-              <i class="fas fa-user-shield"></i>
-              <div>
-                <h5>Factions</h5>
-                <p>Découvrez les factions de Dungeon of Asun, leurs objectifs et leurs relations</p>
-              </div>
-            </RouterLink>
-          </li>
-          <li>
-            <RouterLink to="/wiki-cultes">
-              <i class="fas fa-praying-hands"></i>
-              <div>
-                <h5>Cultes et religions</h5>
-                <p>
-                  Découvrez les cultes et religions de Dungeon of Asun, leurs croyances et leurs
-                  pratiques
-                </p>
-              </div>
-            </RouterLink>
-          </li>
-          <li>
-            <RouterLink to="/wiki-personnages">
-              <i class="fas fa-user"></i>
-              <div>
-                <h5>Personnages</h5>
-                <p>
-                  Découvrez les personnages de Dungeon of Asun, leurs histoires et leurs
-                  caractéristiques
-                </p>
-              </div>
-            </RouterLink>
-          </li>
-          <li>
-            <RouterLink to="/wiki-monstres">
-              <i class="fas fa-skull"></i>
-              <div>
-                <h5>Créatures</h5>
-                <p>
-                  Découvrez les monstres et créatures de Dungeon of Asun, leurs habitats et leurs
-                  comportements
-                </p>
-              </div>
-            </RouterLink>
-          </li>
-        </ul>
-      </div>
+    </header>
+
+    <section aria-labelledby="wiki-categories">
+      <h2
+        id="wiki-categories"
+        class="orn-title section-title"
+      >
+        Catégories
+      </h2>
+      <ul class="categories">
+        <li
+          v-for="cat in CATEGORIES"
+          :key="cat.titre"
+        >
+          <div
+            v-if="cat.bientot"
+            class="cat-card bientot"
+            aria-disabled="true"
+          >
+            <i
+              :class="cat.icon"
+              aria-hidden="true"
+            ></i>
+            <div class="cat-body">
+              <h3>{{ cat.titre }} <span class="bientot-badge">Bientôt</span></h3>
+              <p>{{ cat.texte }}</p>
+            </div>
+          </div>
+          <RouterLink
+            v-else
+            :to="cat.to"
+            class="cat-card"
+          >
+            <i
+              :class="cat.icon"
+              aria-hidden="true"
+            ></i>
+            <div class="cat-body">
+              <h3>
+                {{ cat.titre }}
+                <span
+                  v-if="cat.nb != null"
+                  class="count"
+                  >{{ cat.nb }}</span
+                >
+              </h3>
+              <p>{{ cat.texte }}</p>
+            </div>
+            <span
+              class="go"
+              aria-hidden="true"
+              >→</span
+            >
+          </RouterLink>
+        </li>
+      </ul>
     </section>
   </article>
 </template>
 
 <style lang="css" scoped>
-  #wiki_head {
-    margin-bottom: 32px;
-  }
-
-  #wiki_container #wiki_head h4 {
-    font-size: 2.2rem;
-    font-weight: bold;
-    color: white;
-    font-family: var(--font-display);
-  }
-
-  #wiki_container #wiki_head h5 {
-    font-size: 1rem;
-    font-weight: bold;
-    color: white;
-    font-family: var(--font-ui);
-  }
-
   article {
     margin-left: 250px;
-    padding: 32px 0px;
-  }
-
-  #wiki_categories {
+    padding: var(--spacing-8) 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--spacing-8);
   }
 
-  #wiki_container {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  .wiki-head h1 {
+    margin: 0;
+    font-size: var(--font-size-4xl);
+  }
+  .subtitle {
+    margin: var(--spacing-3) 0 var(--spacing-2);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    color: var(--text-accent);
+  }
+  .intro {
+    margin: 0;
+    color: var(--text-secondary);
   }
 
-  #wiki_container h4 {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    color: var(--secondaryColor);
+  .section-title {
+    margin: 0 0 var(--spacing-4);
+    font-size: var(--font-size-xl);
   }
 
-  #wiki_categories ul {
-    list-style: none;
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-3);
+    margin: 0;
     padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 16px;
+    list-style: none;
   }
 
-  #wiki_categories ul li {
-    width: calc(50% - 10.666px);
-    transition: all 0.3s;
-  }
-
-  #wiki_categories ul li a {
-    text-decoration: none;
-    color: inherit;
+  .cat-card {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 16px;
-    padding: 16px 86px 16px 16px;
+    gap: var(--spacing-4);
     height: 100%;
-    transform: skewX(16deg);
-    border: 1px solid #11151d;
-    border-radius: 4px;
-    background: #1e2022;
+    padding: var(--spacing-4);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  a.cat-card:hover {
+    background: var(--card-bg-hover);
+    border-color: var(--card-border-hover);
+    color: var(--text-secondary);
   }
 
-  #wiki_categories ul li a svg {
-    background-color: rgba(201, 47, 24, 0.14);
-    border-radius: 50%;
-    padding: 16px;
-    width: 48px;
-    height: 48px;
-    font-size: 4px;
-    transform: skewX(-16deg);
-    color: var(--red-text);
+  .cat-card > svg,
+  .cat-card > i {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 12px;
+    border: 1px solid var(--color-secondary-active);
+    border-radius: var(--radius-full);
+    color: var(--color-secondary);
+  }
+  .cat-card.bientot > svg,
+  .cat-card.bientot > i {
+    border-color: var(--border-default);
+    color: var(--text-disabled);
   }
 
-  #wiki_categories ul li a:hover {
-    /* border: 1px solid var(--secondaryColor); */
-    background: linear-gradient(-100deg, rgba(201, 47, 24, 0.42) 0%, rgba(201, 47, 24, 0.12) 100%);
-  }
-
-  #wiki_categories ul li h5 {
-    margin: 0 0 0 8px;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: var(--red-text);
-    transform: skewX(-16deg);
-  }
-
-  #wiki_categories ul li p {
-    margin: 0;
-    font-size: 0.8rem;
-    color: #737880;
+  .cat-body {
     flex: 1;
-    transform: skewX(-16deg);
+    min-width: 0;
+  }
+  .cat-body h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin: 0 0 var(--spacing-1);
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+  }
+  .bientot .cat-body h3 {
+    color: var(--text-disabled);
+  }
+  .cat-body p {
+    margin: 0;
+    font-size: var(--font-size-sm);
+  }
+
+  .count {
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    background: var(--bg-surface-container-high);
+    border-radius: var(--radius-sm);
+    padding: 0 var(--spacing-1);
+  }
+
+  .go {
+    flex: none;
+    color: var(--text-link);
+    transition: transform var(--transition-fast);
+  }
+  a.cat-card:hover .go {
+    color: var(--text-link-hover);
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 768px) {
+    .categories {
+      grid-template-columns: 1fr;
+    }
+    .wiki-head h1 {
+      font-size: var(--font-size-3xl);
+    }
   }
 </style>

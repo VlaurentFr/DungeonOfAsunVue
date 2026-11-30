@@ -364,6 +364,9 @@
 /* Élément pas encore disponible */
 .bientot { color: var(--text-disabled) !important; cursor: not-allowed; }
 .bientot-badge {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: normal;
   font-size: var(--font-size-xs);
   font-style: italic;
   color: var(--text-subtle);
