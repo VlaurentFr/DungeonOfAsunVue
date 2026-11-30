@@ -123,22 +123,12 @@
             · {{ ARTICLE.citation_author }}</span
           >
         </p>
-      </div>
-      <div class="beast-actions">
-        <div
-          v-if="ARTICLE.menace"
-          class="stamp"
-        >
-          <span>Menace</span>
-          <b>{{ ARTICLE.menace }}</b>
-          <span v-if="famille">{{ famille }}</span>
-          <span class="num">Spécimen n° {{ specimen }}</span>
-        </div>
+        <!-- Action liée à la fiche : sous le titre, avec un libellé explicite -->
         <button
           type="button"
-          class="bookmark"
+          class="save"
+          :class="{ saved: estMarque }"
           :aria-pressed="estMarque"
-          :aria-label="estMarque ? 'Retirer des signets' : 'Ajouter aux signets'"
           @click="
             estMarque
               ? unmarkArticle(ARTICLE_BASE.type, ARTICLE_BASE.id)
@@ -155,7 +145,17 @@
             aria-hidden="true"
             ><i class="far fa-bookmark"></i
           ></span>
+          {{ estMarque ? 'Sauvegardée' : 'Sauvegarder' }}
         </button>
+      </div>
+      <div
+        v-if="ARTICLE.menace"
+        class="stamp"
+      >
+        <span>Menace</span>
+        <b>{{ ARTICLE.menace }}</b>
+        <span v-if="famille">{{ famille }}</span>
+        <span class="num">Spécimen n° {{ specimen }}</span>
       </div>
     </header>
 
@@ -314,10 +314,29 @@
     font-style: italic;
   }
 
-  .beast-actions {
-    display: flex;
-    align-items: flex-start;
+  /* Bouton Sauvegarder : discret, libellé + icône, état actif cuivré */
+  .save {
+    display: inline-flex;
+    align-items: center;
     gap: var(--spacing-2);
+    min-height: 44px;
+    margin-top: var(--spacing-4);
+    padding: 0 var(--spacing-4);
+    background: transparent;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+  }
+  .save:hover {
+    background: var(--state-hover-overlay);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+  .save.saved {
+    border-color: var(--color-secondary-active);
+    color: var(--text-link);
   }
   /* Étiquette de bocal / tampon */
   .stamp {
@@ -468,8 +487,8 @@
     .beast-top {
       grid-template-columns: 1fr;
     }
-    .beast-actions {
-      justify-content: space-between;
+    .stamp {
+      justify-self: start;
     }
     .statblock {
       grid-template-columns: repeat(2, 1fr);
