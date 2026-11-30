@@ -684,6 +684,17 @@ button {
 
 
 /* ==========================================================
+   09b. EXTENSIONS PROJET
+   Tokens sémantiques ajoutés pour le site.
+   ========================================================== */
+
+:root {
+  /* Texte cramoisi lisible sur fond sombre (accents, en-têtes de tableau) */
+  --text-accent: var(--palette-crimson-400);
+}
+
+
+/* ==========================================================
    10. ALIAS LEGACY
    alias legacy — à supprimer en fin de chantier
    Anciennes variables encore utilisées par le code,
