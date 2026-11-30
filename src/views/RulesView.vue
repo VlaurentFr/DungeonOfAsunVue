@@ -1,14 +1,29 @@
 <script setup>
   import AbilitiesTab from '@/components/Rules/AbilitiesTab.vue'
+  import MonsterBuilderTab from '@/components/Rules/MonsterBuilderTab.vue'
+  import SitrepTab from '@/components/Rules/SitrepTab.vue'
+  import PressureTab from '@/components/Rules/PressureTab.vue'
+  import RewardsTab from '@/components/Rules/RewardsTab.vue'
   import CombatTab from '@/components/Rules/CombatTab.vue'
   import CreateTab from '@/components/Rules/CreateTab.vue'
   import EcoTab from '@/components/Rules/EcoTab.vue'
   import EngineTab from '@/components/Rules/EngineTab.vue'
   import GearTab from '@/components/Rules/GearTab.vue'
-  import { ref, computed } from 'vue'
+
+  import { useRoute } from 'vue-router'
+  import { ref, computed, onMounted } from 'vue'
 
   // --- États des Onglets ---
   const activeTab = ref('tab-engine')
+
+  const route = useRoute()
+
+  onMounted(() => {
+    const tabParam = route.query.tab
+    if (tabParam) {
+      activeTab.value = tabParam
+    }
+  })
 
   function switchTab(tabId) {
     activeTab.value = tabId
@@ -31,10 +46,10 @@
 
   const calcDodge = computed(() => {
     const d = Number(inputDex.value)
-    if (d >= 14) return -4
-    if (d >= 12) return -3
-    if (d >= 10) return -2
-    if (d >= 7) return -1
+    if (d >= 12) return -4
+    if (d >= 10) return -3
+    if (d >= 8) return -2
+    if (d >= 5) return -1
     return 0
   })
 
@@ -58,11 +73,13 @@
   }
 
   const woundStatusText = computed(() => {
-    if (activeWounds.value === 0) return 'État actuel : En pleine santé ou blessures légères.'
-    if (activeWounds.value < 4)
-      return `État actuel : ${activeWounds.value} blessure(s) grave(s). Pénalité de mouvement.`
-    if (activeWounds.value < 6)
-      return `État critique : ${activeWounds.value} blessures ! Jet de mort requis à chaque action.`
+    const w = activeWounds.value
+    if (w === 0) return 'Indemne : aucun malus.'
+    if (w <= 2) return `Palier I — Égratigné (${w}) : -1 au seuil de tous les jets.`
+    if (w <= 4)
+      return `Palier II — Bien abîmé (${w}) : -2 aux seuils, déplacement réduit de moitié.`
+    if (w === 5)
+      return "Palier III — Plus très frais (5) : -3 aux seuils, jet de FOR à chaque action principale (échec = action perdue)."
     return 'MORT DÉFINITIVE DU PERSONNAGE (6 Blessures atteintes).'
   })
 
@@ -156,6 +173,30 @@
         <p>VI. Sorts &amp; Compétences</p>
       </button>
       <button
+        :class="['tab-btn', activeTab === 'tab-monsters' ? 'active' : '']"
+        @click="switchTab('tab-monsters')"
+      >
+        <p>VII. Créer un Monstre (MJ)</p>
+      </button>
+      <button
+        :class="['tab-btn', activeTab === 'tab-sitreps' ? 'active' : '']"
+        @click="switchTab('tab-sitreps')"
+      >
+        <p>VIII. Situations de combat (MJ)</p>
+      </button>
+      <button
+        :class="['tab-btn', activeTab === 'tab-pressure' ? 'active' : '']"
+        @click="switchTab('tab-pressure')"
+      >
+        <p>IX. La Pression (optionnel)</p>
+      </button>
+      <button
+        :class="['tab-btn', activeTab === 'tab-rewards' ? 'active' : '']"
+        @click="switchTab('tab-rewards')"
+      >
+        <p>X. Récompenses &amp; XP (MJ)</p>
+      </button>
+      <button
         :class="['tab-btn', activeTab === 'tab-sheet' ? 'active' : '']"
         @click="switchTab('tab-sheet')"
       >
@@ -180,12 +221,333 @@
 
     <AbilitiesTab v-show="activeTab === 'tab-abilities'"></AbilitiesTab>
 
+    <!-- TAB 7 : CRÉER UN MONSTRE (MJ) -->
+    <MonsterBuilderTab v-show="activeTab === 'tab-monsters'"></MonsterBuilderTab>
+
+    <!-- TAB 8 : SITUATIONS DE COMBAT (MJ) -->
+    <SitrepTab v-show="activeTab === 'tab-sitreps'"></SitrepTab>
+
+    <!-- TAB 9 : LA PRESSION (OPTIONNEL) -->
+    <PressureTab v-show="activeTab === 'tab-pressure'"></PressureTab>
+
+    <!-- TAB 10 : RÉCOMPENSES & XP (MJ) -->
+    <RewardsTab v-show="activeTab === 'tab-rewards'"></RewardsTab>
+
     <!-- TAB 6 : FICHE RÉCAP & MÉMENTO -->
     <section
       v-show="activeTab === 'tab-sheet'"
       class="tab-pane"
     >
-      <div class="card card-low">
+      <div>
+        <div class="grid-2 mb-6">
+          <div class="card card-container">
+            <div class="stack-y">
+              <span class="title-md">Points de Vie (PV)</span>
+              <div class="code-box">
+                <code class="text-primary font-bold"
+                  >PV = [FOR + DEX] + 10 + (20 × Rangs &gt; C)</code
+                >
+              </div>
+              <p class="text-sm">
+                On prend en compte le <strong>Rang du personnage</strong> (XP totale de toutes ses maîtrises) :
+              </p>
+              <div class="grid-5-sm text-center text-xs">
+                <div class="sub-box"><strong>B</strong><br />+20 PV</div>
+                <div class="sub-box"><strong>A</strong><br />+40 PV</div>
+                <div class="sub-box"><strong>S</strong><br />+60 PV</div>
+                <div class="sub-box"><strong>M</strong><br />+80 PV</div>
+                <div class="sub-box text-primary"><strong>H</strong><br />+100 PV</div>
+              </div>
+            </div>
+          </div>
+          <div class="card card-container">
+            <div class="stack-y">
+              <span class="title-md">Points d'Énergie (PE)</span>
+              <div class="code-box">
+                <code class="text-secondary font-bold">PE = [INT + SAG] × 2</code>
+              </div>
+              <p class="text-sm">
+                Les PE alimentent les sorts magiques, les techniques de combat martiales et les
+                manœuvres extraordinaires. Sans PE, le personnage est épuisé et ne peut plus
+                incanter.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="card card-container card-low mb-6">
+          <h4 class="title-md text-error mb-2">Tableau de Progression des Maîtrises</h4>
+          <p class="text-sm">
+            Récapitulatif des bonus selon le rang. L'XP forme un pot que le joueur dépense immédiatement dans ses maîtrises : le rang d'une maîtrise donne le dé et la touche ; le Rang du personnage (XP totale) donne les PV, le plafond de PR, l'attribut, les dons et le budget.
+          </p>
+
+          <div class="table-wrapper">
+            <table class="rules-table data-table">
+              <thead>
+                <tr>
+                  <th>Rang</th>
+                  <th>XP Cumul.</th>
+                  <th>Dé Bonus</th>
+                  <th>Bonus Touche</th>
+                  <th>Total PV</th>
+                  <th>Dons</th>
+                  <th>Attr. Bonus</th>
+                  <th>Pts Comp./Mag.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="rank-pill rank-e">E</span></td>
+                  <td>0</td>
+                  <td>Aucun</td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td><span class="rank-pill rank-d">D</span></td>
+                  <td>8 000</td>
+                  <td>1D4</td>
+                  <td>1 (+1)</td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td><span class="rank-pill rank-c">C</span></td>
+                  <td>20 000</td>
+                  <td>1D6</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>1 (+1)</td>
+                  <td>0</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td><span class="rank-pill rank-b">B</span></td>
+                  <td>40 000</td>
+                  <td>1D8</td>
+                  <td>2 (+1)</td>
+                  <td>20 (+20)</td>
+                  <td>1</td>
+                  <td>1 (+1)</td>
+                  <td>2 (+1)</td>
+                </tr>
+                <tr>
+                  <td><span class="rank-pill rank-a">A</span></td>
+                  <td>62 000</td>
+                  <td>1D10</td>
+                  <td>2</td>
+                  <td>40 (+20)</td>
+                  <td>2 (+1)</td>
+                  <td>1</td>
+                  <td>3 (+1)</td>
+                </tr>
+                <tr>
+                  <td><span class="rank-pill rank-s">S</span></td>
+                  <td>82 000</td>
+                  <td>1D12</td>
+                  <td>3 (+1)</td>
+                  <td>60 (+20)</td>
+                  <td>2</td>
+                  <td>2 (+1)</td>
+                  <td>4 (+1)</td>
+                </tr>
+                <tr>
+                  <td><span class="rank-pill rank-m">M</span></td>
+                  <td>100 000</td>
+                  <td>1D20</td>
+                  <td>3</td>
+                  <td>80 (+20)</td>
+                  <td>3 (+1)</td>
+                  <td>2</td>
+                  <td>6 (+2)</td>
+                </tr>
+                <tr>
+                  <td><span class="rank-pill rank-h">H</span></td>
+                  <td>130 000</td>
+                  <td>2D12</td>
+                  <td>4 (+1)</td>
+                  <td>100 (+20)</td>
+                  <td>3</td>
+                  <td>3 (+1)</td>
+                  <td>7 (+1)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2 mb-6">
+        <div class="card card-container card-low">
+          <div class="stack-y">
+            <span class="label text-secondary">Défense Passive</span>
+            <h3>Seuils d'Esquive &amp; Malus</h3>
+            <p class="text-sm">
+              Absorption (PR) : L'armure réduit les dégâts fixes contre tout type de dégâts. Une attaque qui touche inflige toujours au moins 1 dégât, quelle que soit la PR. La PR efficace est plafonnée selon le rang du personnage : 3 + palier (E à C : 3, B : 4, A : 5, S : 6, M : 7, H : 8) ; l'excédent n'a aucun effet. Les créatures n'ont pas de PR : leur solidité est dans leurs PV. La
+              parade lorsque l’on possède un bouclier est "automatique". Le bouclier augmentant la
+              PR du porteur.
+            </p>
+            <p class="text-sm">
+              Un score élevé de DEX rend le personnage insaisissable en imposant un malus direct aux
+              attaques adverses :
+            </p>
+            <div class="stack-y text-xs">
+              <div class="sub-box flex-between">
+                <span>DEX 1 à 4</span><strong>Malus infligé : 0</strong>
+              </div>
+              <div class="sub-box flex-between">
+                <span>DEX 5 à 7</span><strong class="text-primary">Malus attaquant : -1</strong>
+              </div>
+              <div class="sub-box flex-between">
+                <span>DEX 8 à 9</span><strong class="text-primary">Malus attaquant : -2</strong>
+              </div>
+              <div class="sub-box flex-between">
+                <span>DEX 10 à 11</span
+                ><strong class="text-secondary font-bold">Malus attaquant : -3</strong>
+              </div>
+              <div class="sub-box flex-between">
+                <span>DEX 12+</span
+                ><strong class="text-secondary font-bold">Malus attaquant : -4</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-container card-low">
+          <div class="stack-y">
+            <span class="label text-error">Léthale Réalité</span>
+            <h3>Soins</h3>
+            <p class="text-sm">
+              Lorsque vous êtes soigné par un sort, une potion ou tout autres moyens, vous récupérer
+              ce montant de point de vie à ceux actuel sans jamais dépassé votre maximum l'excédent
+              est juste perdu. Un soin sur une créature morte n'a aucun effet.
+            </p>
+
+            <h3>Tomber à 0 PV : L'Agonie</h3>
+            <p class="text-sm">
+              À 0 PV, le personnage est <strong class="text-error">Mourant</strong> au sol. Il subit
+              l'état d'Agonie :
+            </p>
+            <div class="stack-y text-xs">
+              <div class="sub-box">
+                • Vouloir agir ou ramper exige un <strong>jet de FOR</strong> (échec = +1
+                Blessure).
+              </div>
+              <div class="sub-box">
+                • Subir une attaque en agonie = <strong class="text-error">+2 Blessures</strong> (+3
+                si Coup Critique).
+              </div>
+              <div class="sub-box text-error font-bold text-center">
+                À 6 Points de Blessure = Mort Définitive
+              </div>
+            </div>
+
+            <h3>Blessures &amp; Paliers</h3>
+            <p class="text-sm">
+              Les Blessures ne viennent plus seulement de l'Agonie. Un personnage gagne
+              <strong class="text-error">+1 Blessure</strong> quand il subit :
+            </p>
+            <div class="stack-y text-xs">
+              <div class="sub-box">
+                • <strong>Un Coup Critique</strong> (1 naturel de l'attaquant).
+              </div>
+              <div class="sub-box">
+                • <strong>Un Coup Grave</strong> : une seule attaque qui lui retire au moins la
+                <strong>moitié de ses PV Max</strong> (après PR).
+              </div>
+              <div class="sub-box">
+                Une même attaque ne donne qu'une seule Blessure à ce titre. En Agonie, seules les Blessures
+                d'Agonie ci-dessus s'appliquent.
+              </div>
+            </div>
+            <p class="text-sm">
+              Chaque palier atteint retire des points au <strong>seuil</strong> de tous vos jets d'attaque, de
+              sort et d'attribut (y compris le jet de FOR de l'Agonie). L'esquive passive n'est pas modifiée.
+            </p>
+            <div class="stack-y text-xs">
+              <div class="sub-box flex-between">
+                <span>1 à 2 Blessures — Palier I : Égratigné</span>
+                <strong class="text-primary">-1 aux seuils</strong>
+              </div>
+              <div class="sub-box flex-between">
+                <span>3 à 4 Blessures — Palier II : Bien abîmé</span>
+                <strong class="text-secondary font-bold">-2 aux seuils, déplacement ÷ 2</strong>
+              </div>
+              <div class="sub-box flex-between">
+                <span>5 Blessures — Palier III : Plus très frais</span>
+                <strong class="text-error font-bold">-3 aux seuils</strong>
+              </div>
+              <div class="sub-box">
+                Au Palier III, chaque Action Principale exige d'abord un <strong>jet de FOR</strong> : en cas
+                d'échec, l'action est perdue.
+              </div>
+            </div>
+          </div>
+          <span class="text-xs text-outline mt-3"
+            >Récupération : 1 blessure soignée par repos complet en lieu fortifié sécurisé.</span
+          >
+        </div>
+      </div>
+      <div class="card card-low mb-6">
+        <div class="mb-6">
+          <h3 class="title-lg">L'Emprise de Neien : Les 4 Stades de Corruption</h3>
+          <p class="text-sm">
+            Chaque immersion prolongée dans les failles d'Asun ronge la chair et l'esprit.
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="card card-container">
+            <div class="flex-between mb-2">
+              <span class="stat-value text-sm">0 – 5 pts</span>
+              <span class="badge-sm">PUR</span>
+            </div>
+            <h4 class="title-md mb-2">Aura Intacte</h4>
+            <p class="text-sm">
+              L'esprit est limpide. Aucun signe d'altération visible. Le repos permet la
+              récupération normale de tous les PV et PE.
+            </p>
+          </div>
+          <div class="card card-container">
+            <div class="flex-between mb-2">
+              <span class="stat-value text-secondary text-sm">6 – 15 pts</span>
+              <span class="badge-sm secondary">ENTACHÉ</span>
+            </div>
+            <h4 class="title-md text-secondary mb-2">Marques Noires</h4>
+            <p class="text-sm">
+              Veines noircies, cauchemars récurrents, frissons. Désavantage sur les jets de
+              résistance mentale contre les créatures du néant.
+            </p>
+          </div>
+          <div class="card card-container">
+            <div class="flex-between mb-2">
+              <span class="stat-value text-error text-sm">16 – 19 pts</span>
+              <span class="badge-sm error">SOMBRE</span>
+            </div>
+            <h4 class="title-md text-error mb-2">Agonie Psychique</h4>
+            <p class="text-sm">
+              <strong class="text-error"
+                >Impossibilité absolue de soigner ses PV lors des repos.</strong
+              >
+              Voix lancinantes, paranoïa aiguë, mutation physique partielle.
+            </p>
+          </div>
+          <div class="card card-container">
+            <div class="flex-between mb-2">
+              <span class="stat-value text-primary font-bold text-sm">20+ pts</span>
+              <span class="badge-sm primary font-bold">PERDU</span>
+            </div>
+            <h4 class="title-md text-primary mb-2">Damnation</h4>
+            <p class="text-sm">
+              Perte totale de contrôle. L'aventurier se transforme immédiatement en
+              <strong class="text-primary">PNJ monstrueux</strong> hostile au groupe sous contrôle
+              du MJ.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="card card-low">
         <div class="flex-between mb-6">
           <div>
             <span class="label text-primary">Outil de Table</span>
@@ -204,7 +566,6 @@
         </div>
 
         <div class="grid-calc">
-          <!-- Inputs (Left Column) -->
           <div class="card card-container stack-y">
             <h4 class="title-md mb-2">Attributs &amp; Maîtrise</h4>
 
@@ -265,7 +626,7 @@
             </div>
 
             <div class="pt-2">
-              <label class="block text-xs font-semibold mb-1">Rang de Maîtrise Maximal</label>
+              <label class="block text-xs font-semibold mb-1">Rang du personnage (XP totale)</label>
               <select
                 v-model="selectRank"
                 class="select-input"
@@ -281,7 +642,6 @@
             </div>
           </div>
 
-          <!-- Results (Right Column) -->
           <div class="stack-y card-container">
             <div class="grid-3">
               <div class="card card-container text-center">
@@ -307,10 +667,9 @@
               </div>
             </div>
 
-            <!-- Blessures -->
             <div class="card card-container stack-y">
               <div class="flex-between">
-                <span class="title-md text-error">Compteur de Blessures d'Agonie</span>
+                <span class="title-md text-error">Compteur de Blessures</span>
                 <span class="text-xs text-outline">Mort à 6</span>
               </div>
               <div class="grid-6">
@@ -326,7 +685,6 @@
               <span class="text-xs block">{{ woundStatusText }}</span>
             </div>
 
-            <!-- Corruption -->
             <div class="card card-container stack-y">
               <div class="flex-between">
                 <span class="title-md">Jauge de Corruption en direct</span>
@@ -346,8 +704,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Mémo Rapide -->
         <div class="card card-lowest mt-8 p-4">
           <span class="label text-outline block uppercase mb-2"
             >Aide-Mémoire d'Urgence du MJ &amp; Joueurs</span
@@ -355,11 +711,11 @@
           <div class="grid-3 text-xs">
             <div>
               <strong class="block mb-1">Résolution d'Attaque :</strong>
-              Lancez d20 ≤ [FOR ou DEX + Maîtrise - Malus Esquive de la Cible].
+              Lancez d20 ≤ [FOR ou DEX + Maîtrise - Malus Esquive de la Cible - Malus de Palier de Blessures].
             </div>
             <div>
               <strong class="block mb-1">Dégâts Reçus :</strong>
-              [Dégâts de l'Arme + Bonus Rang] - [Protection PR de l'Armure].
+              [Dégâts de l'Arme + Bonus Rang] - [Protection PR de l'Armure, plafonnée selon votre rang], minimum 1 dégât si l'attaque touche. Les créatures n'ont pas de PR.
             </div>
             <div>
               <strong class="block mb-1">Régénération :</strong>
@@ -367,7 +723,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
     </section>
   </div>
 </template>
@@ -375,25 +731,6 @@
 <style lang="scss" scoped>
   /* --- Design System / Variables CSS du Thème (Material Dark) --- */
   .rules-view-container {
-    --bg-surface: #121416;
-    --surface-container-lowest: #0c0e10;
-    --surface-container-low: #1a1c1e;
-    --surface-container: #1e2022;
-    --surface-container-high: #282a2c;
-    --surface-container-highest: #333537;
-
-    --primary: #cf2c1d;
-    --primary-container: #cf2c1d;
-    --on-primary: #690100;
-
-    --secondary: #cf2c1d;
-    --secondary-container: #b72301;
-
-    --text-main: #e2e2e5;
-    --text-variant: white;
-    --text-outline: rgb(243, 238, 222);
-    --error: #cf2c1d;
-
     color: var(--text-main);
     font-family: 'Inter', sans-serif;
     width: 100%;
@@ -553,7 +890,7 @@
       transition: background-color 0.2s;
     }
     .btn-primary {
-      background-color: var(--primary-container);
+      background-color: rgba(183, 35, 1, 0.4);
       color: white;
     }
     .btn-primary:hover {
@@ -590,6 +927,7 @@
       cursor: pointer;
       transition: all 0.2s;
       transform: skewX(16deg);
+      border-radius: 4px;
     }
     .tab-btn p {
       transform: skewX(-16deg);
@@ -787,10 +1125,11 @@
       padding: 0.75rem;
       text-transform: uppercase;
       font-size: 0.75rem;
+      border: 1px solid var(--surface-container-low);
     }
     .data-table td {
       padding: 0.75rem;
-      border-bottom: 1px solid var(--surface-container-low);
+      border: 1px solid var(--surface-container-low);
     }
     .data-table tr:nth-child(even) {
       background-color: var(--surface-container-high);
@@ -846,5 +1185,90 @@
       background-color: var(--primary-container);
       color: white;
     }
+  }
+
+  /* AIDE / TABLEAU DES RÈGLES */
+  .help-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .help-container h3 {
+    font-size: 0.95rem;
+    margin: 0;
+    color: #f3f4f6;
+  }
+  .help-subtitle {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    margin: 0 0 8px 0;
+  }
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .rules-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.68rem;
+    text-align: center;
+  }
+  .rules-table th {
+    background: var(--surface-container);
+    color: var(--primary);
+    padding: 6px 4px;
+    // border: 1px solid #374151;
+    white-space: nowrap;
+  }
+  // .rules-table td {
+  //   background: var(--surface-container);
+  //   color: #d1d5db;
+  //   padding: 6px 4px;
+  //   border: 1px solid #374151;
+  //   white-space: nowrap;
+  // }
+  .rules-table tr:hover td {
+    background: var(--surface-container-highest);
+  }
+
+  .rank-pill {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.7rem;
+  }
+  .rank-e {
+    background: #374151;
+    color: #e5e7eb;
+  }
+  .rank-d {
+    background: #1e3a8a;
+    color: #93c5fd;
+  }
+  .rank-c {
+    background: #065f46;
+    color: #a7f3d0;
+  }
+  .rank-b {
+    background: #78350f;
+    color: #fde68a;
+  }
+  .rank-a {
+    background: #7c2d12;
+    color: #fed7aa;
+  }
+  .rank-s {
+    background: #831843;
+    color: #fbcfe8;
+  }
+  .rank-m {
+    background: #581c87;
+    color: #e9d5ff;
+  }
+  .rank-h {
+    background: #311042;
+    color: #f472b6;
+    border: 1px solid #ec4899;
   }
 </style>

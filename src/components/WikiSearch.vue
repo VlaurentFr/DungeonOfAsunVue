@@ -196,7 +196,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 0px 20px;
-    height: var(--heigtSearchBar);
+    height: var(--search-bar-height);
     color: var(--textColorWhite);
     width: 100%;
     transition: all 0.3s;

@@ -7,14 +7,13 @@
 
   <article id="wiki_container">
     <WikiBreadcrumbs></WikiBreadcrumbs>
-    <details
-      class="accordion-item"
-      open
-    >
+    <details class="accordion-item">
       <summary class="accordion-item__summary">
         <span class="accordion-item__summary-title">
           <p>Consommables</p>
         </span>
+        <span class="row-line"></span>
+        <i class="fas fa-chevron-down"></i>
       </summary>
       <div class="accordion-item__content">
         <div class="table-responsive">
@@ -31,7 +30,7 @@
               <tr>
                 <td class="font-semibold">Sels de Purge</td>
                 <td>Réduit la jauge de Corruption de 1d4 points.</td>
-                <td class="text-outline">100 EC</td>
+                <td class="text-outline">120 EC</td>
                 <td class="text-outline">Très rare</td>
               </tr>
               <tr>
@@ -53,32 +52,32 @@
                 <td class="text-outline">Rare</td>
               </tr>
               <tr>
-                <td class="font-semibold">Potion de soin Majeur</td>
+                <td class="font-semibold">Potion de soin Vital</td>
                 <td>Soigne 4d6+24 PV.</td>
                 <td class="text-outline">100 EC</td>
                 <td class="text-outline">Très rare</td>
               </tr>
               <tr>
-                <td class="font-semibold">Elixir des Héros</td>
-                <td>Soigne 1d6+3 PdE.</td>
+                <td class="font-semibold">Élixir des Héros</td>
+                <td>Soigne 1d6+3 PE.</td>
                 <td class="text-outline">25 EC</td>
                 <td class="text-outline">Rare</td>
               </tr>
               <tr>
                 <td class="font-semibold">Tonique des Héros</td>
-                <td>Soigne 2d6+6 PdE.</td>
+                <td>Soigne 2d6+6 PE.</td>
                 <td class="text-outline">50 EC</td>
                 <td class="text-outline">Rare</td>
               </tr>
               <tr>
                 <td class="font-semibold">Ambroisie des Héros</td>
-                <td>Soigne 4d6+12 PdE.</td>
+                <td>Soigne 4d6+12 PE.</td>
                 <td class="text-outline">100 EC</td>
                 <td class="text-outline">Très rare</td>
               </tr>
               <tr>
                 <td class="font-semibold">Feu grégeois</td>
-                <td>Liquide collant enflammer (1d4 / tours, dégâts de feu).</td>
+                <td>Liquide collant enflammé : 2d6 dégâts de feu de zone, puis brûle pendant 2 tours.</td>
                 <td class="text-outline">50 EC</td>
                 <td class="text-outline">Rare</td>
               </tr>
@@ -149,21 +148,27 @@
                 <td class="text-outline">Très Rare</td>
               </tr>
               <tr>
+                <td class="font-semibold">Livre de sort (lvl 4)</td>
+                <td>Permet d'apprendre un sort de niveau 4 (nécessite les autres avant).</td>
+                <td class="text-outline">3500 EC</td>
+                <td class="text-outline">Très Rare</td>
+              </tr>
+              <tr>
                 <td class="font-semibold">Parchemin de sort (lvl 1)</td>
                 <td>Permet de lancer un sort de niveau 1 (consommable).</td>
-                <td class="text-outline">375 EC</td>
+                <td class="text-outline">50 EC</td>
                 <td class="text-outline">Rare</td>
               </tr>
               <tr>
                 <td class="font-semibold">Parchemin de sort (lvl 2)</td>
                 <td>Permet de lancer un sort de niveau 2 (consommable).</td>
-                <td class="text-outline">500 EC</td>
+                <td class="text-outline">90 EC</td>
                 <td class="text-outline">Rare</td>
               </tr>
               <tr>
                 <td class="font-semibold">Parchemin de sort (lvl 3)</td>
                 <td>Permet de lancer un sort de niveau 3 (consommable).</td>
-                <td class="text-outline">875 EC</td>
+                <td class="text-outline">175 EC</td>
                 <td class="text-outline">Rare</td>
               </tr>
             </tbody>
@@ -171,14 +176,13 @@
         </div>
       </div>
     </details>
-    <details
-      class="accordion-item"
-      open
-    >
+    <details class="accordion-item">
       <summary class="accordion-item__summary">
         <span class="accordion-item__summary-title">
           <p>Arsenal d'armes</p>
         </span>
+        <span class="row-line"></span>
+        <i class="fas fa-chevron-down"></i>
       </summary>
       <div class="accordion-item__content">
         <div class="table-responsive">
@@ -275,14 +279,13 @@
         </div>
       </div>
     </details>
-    <details
-      class="accordion-item"
-      open
-    >
+    <details class="accordion-item">
       <summary class="accordion-item__summary">
         <span class="accordion-item__summary-title">
           <p>Arsenal d'équipement</p>
         </span>
+        <span class="row-line"></span>
+        <i class="fas fa-chevron-down"></i>
       </summary>
       <div class="accordion-item__content">
         <div class="table-responsive">
@@ -324,7 +327,7 @@
                 <td class="font-semibold">Plates de Fer</td>
                 <td class="text-primary font-bold">PR 7</td>
                 <td>-2</td>
-                <td class="text-outline">400 EC</td>
+                <td class="text-outline">250 EC</td>
               </tr>
               <tr>
                 <td class="font-semibold">Bouclier léger</td>
@@ -347,6 +350,13 @@
 </template>
 
 <style scoped>
+  .row-line {
+    background-color: white;
+    height: 1px;
+    width: 100%;
+    margin: 0px 16px;
+  }
+
   article {
     margin-left: 250px;
   }
@@ -377,32 +387,19 @@
   }
   .accordion-item__summary:hover {
     color: var(--red-text);
-    transition: color 300ms ease-in-out;
+    transition: all 300ms ease-in-out;
+  }
+  .accordion-item__summary:hover .row-line {
+    background-color: var(--red-text);
+  }
+  .accordion-item__summary-title {
+    width: stretch;
   }
 </style>
 
 <style lang="scss" scoped>
   /* --- Design System / Variables CSS du Thème (Material Dark) --- */
   article {
-    --bg-surface: #121416;
-    --surface-container-lowest: #0c0e10;
-    --surface-container-low: #1a1c1e;
-    --surface-container: #1e2022;
-    --surface-container-high: #282a2c;
-    --surface-container-highest: #333537;
-
-    --primary: #cf2c1d;
-    --primary-container: #cf2c1d;
-    --on-primary: #690100;
-
-    --secondary: #cf2c1d;
-    --secondary-container: #b72301;
-
-    --text-main: #e2e2e5;
-    --text-variant: white;
-    --text-outline: rgb(243, 238, 222);
-    --error: #cf2c1d;
-
     color: var(--text-main);
     font-family: 'Inter', sans-serif;
     width: 100%;

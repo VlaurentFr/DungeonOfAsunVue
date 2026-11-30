@@ -484,31 +484,6 @@
    CSS CUSTOM PROPERTIES (Thème Dungeon of Asun)
    ========================================================================== */
   .abilities-layout {
-    --bg-base: #0a0c10;
-    --bg-surface: #12151c;
-
-    --border-ash: #272c38;
-
-    --text-main: #e1e2eb;
-    --text-variant: #e0bfb9;
-    --text-muted: #9ca3af;
-    --text-parchment: #dfd5be;
-
-    --primary: #ffb4a8;
-    --primary-container: #c84433;
-    --on-primary-container: #fff;
-
-    --on-secondary: #251a00;
-
-    --tertiary: #cfc6af;
-    --crimson: #ff6b6b;
-    --crimson-glow: #e03131;
-
-    --font-headline: 'Playfair Display', 'Cinzel', serif;
-    --font-cinzel: 'Cinzel', serif;
-    --font-body: 'Inter', sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
     background-color: var(--bg-base);
     color: var(--text-main);
     font-family: var(--font-body);
@@ -520,7 +495,7 @@
    UTILITY CLASSES
    ========================================================================== */
   .text-primary {
-    color: var(--primary);
+    color: var(--crimson) !important;
   }
   .text-secondary {
     color: var(--secondaryColor);
@@ -870,12 +845,13 @@
     letter-spacing: 0.05em;
     background-color: var(--surface-container);
     border: 1px solid var(--border-ash);
-    color: var(--text-variant);
+    color: var(--text-main);
     cursor: pointer;
     transition: all 0.2s;
+    border-radius: 4px;
   }
   .pill-btn:hover {
-    background-color: var(----surface-container-highestt);
+    background-color: var(--surface-container-highest);
     color: var(--text-parchment);
   }
   .pill-btn.active {
@@ -892,6 +868,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    border-radius: 12px;
   }
   @media (min-width: 768px) {
     .filter-bar {
@@ -910,6 +887,7 @@
     padding: 8px 12px;
     font-size: 12px;
     outline: none;
+    border-radius: 4px;
   }
   .search-input:focus {
     border-color: var(--secondaryColor);
@@ -939,12 +917,12 @@
     color: var(--text-muted);
     font-family: var(--font-mono);
     cursor: pointer;
+    border-radius: 4px;
   }
   .tier-btn:hover {
     color: var(--text-parchment);
   }
   .tier-btn.active {
-    background-color: var(--surface-container-highest);
     border-color: var(--secondaryColor);
     color: var(--secondaryColor);
     font-weight: 500;
@@ -1047,6 +1025,8 @@
     flex-direction: column;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-ash);
+    border-radius: 12px;
+    overflow: hidden;
   }
 
   .voie-column-header {
@@ -1069,7 +1049,6 @@
   .voie-column-title {
     font-family: var(--font-headline);
     font-size: 16px;
-    color: var(--text-parchment);
     font-weight: 700;
     margin: 0;
   }
@@ -1125,10 +1104,11 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    border-radius: 4px;
   }
   .ability-card:hover {
     background-color: var(--surface-container-low);
-    border-color: var(--text-muted);
+    border-color: var(--secondaryColor);
   }
 
   .ability-card.learned {
@@ -1169,9 +1149,6 @@
   .ability-card.learned .card-title {
     color: var(--secondaryColor);
   }
-  .ability-card:hover .card-title {
-    color: var(--secondaryColor);
-  }
 
   .card-subcat {
     font-size: 9px;
@@ -1191,9 +1168,10 @@
     color: var(--text-muted);
     min-width: fit-content;
     margin-right: 4px;
+    border-radius: 4px;
   }
   .card-tier.tier-apex {
-    border-color: var(--primary);
+    border-color: var(--crimson);
     color: var(--crimson);
     font-weight: 700;
   }
@@ -1212,7 +1190,6 @@
   .card-desc {
     font-size: 11px;
     line-height: 1.5;
-    color: var(--text-variant);
     margin: 0 0 8px 0;
     padding-left: 10px;
     display: -webkit-box;
@@ -1329,6 +1306,7 @@
     padding: 12px;
     background-color: var(--surface-container-lowest);
     border: 1px solid var(--border-ash);
+    border-radius: 4px;
   }
   @media (min-width: 640px) {
     .specs-matrix {
@@ -1367,7 +1345,6 @@
   .desc-text {
     font-size: 14px;
     line-height: 1.6;
-    color: var(--text-variant);
     margin: 0;
   }
 
@@ -1469,6 +1446,7 @@
     border: none;
     cursor: pointer;
     transition: background-color 0.2s;
+    border-radius: 4px;
   }
   .btn-learn:hover {
     background-color: var(--secondaryColor);
@@ -1479,6 +1457,6 @@
     border: 1px solid rgba(255, 107, 107, 0.4);
   }
   .btn-learn.learned:hover {
-    background-color: var(----surface-container-highestt);
+    background-color: var(--surface-container-highest);
   }
 </style>
