@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le champignon hilare est un champignon d'allure joviale, qui libère des spores provoquant un fou rire irrépressible. Ce qui fait rire fait ensuite suffoquer.",
-    "On le prend souvent pour une plaisanterie jusqu'à ce que la victime ne puisse plus se défendre."
+    "Le rigolignon est un champignon au chapeau rond et au teint de bonne humeur. Quand on s’approche, il libère des spores qui déclenchent un fou rire impossible à retenir. C’est d’abord très drôle.",
+    "Puis on rit trop fort pour respirer. Beaucoup de voyageurs l’ont pris pour une plaisanterie ; leurs compagnons, eux, ont arrêté de rire avant eux."
   ],
   "link_articles": [
     48,
@@ -61,7 +61,7 @@
         {
           "headline": "Où",
           "title": "Habitat",
-          "content": "Sous-bois humides, caves, souches pourries et vieux jardins ombragés.",
+          "content": "Sous-bois humides, caves, souches pourries et vieux jardins où plus personne ne vient.",
           "color": "#e8553d"
         },
         {
@@ -73,7 +73,7 @@
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Rires dans l'obscurité, cercles de champignons colorés, animaux qui tournent en rond, feuilles couvertes de poudre.",
+          "content": "Des rires dans l’obscurité, des cercles de champignons trop colorés, des animaux qui tournent en rond, des feuilles poudrées.",
           "color": "#6f9fd8"
         }
       ]
@@ -115,13 +115,13 @@
         {
           "headline": "Attaque",
           "title": "Coup de chapeau",
-          "content": "Un coup mou qui inflige 1d4 dégâts de poison.",
+          "content": "Un coup mou, presque affectueux, qui inflige 1d4 dégâts de poison.",
           "color": "#e8553d"
         },
         {
           "headline": "Réaction",
-          "title": "Éclatement",
-          "content": "À sa mort, le champignon libère un dernier nuage de spores.",
+          "title": "Dernier éclat de rire",
+          "content": "À sa mort, il libère un dernier nuage de spores. Il part comme il a vécu : hilare.",
           "color": "#c2660a"
         },
         {
@@ -142,7 +142,7 @@
           "color": "#5fb37c",
           "kind": "Ingrédient",
           "rate": "Fréquent",
-          "content": "Un chapeau rond que l'on dit bon contre la mélancolie, à petites doses.",
+          "content": "Un chapeau rond qu’on dit bon contre la mélancolie, à toute petite dose. À grosse dose, on ne s’en plaint plus.",
           "link_article": null
         },
         {
@@ -151,7 +151,7 @@
           "color": "#6f9fd8",
           "kind": "Consommable",
           "rate": "Occasionnel",
-          "content": "Une poudre fine qui provoque rires et vertiges.",
+          "content": "Une poudre fine qui provoque rires et vertiges. Interdite dans la plupart des fêtes, présente dans toutes.",
           "link_article": null
         },
         {
@@ -160,7 +160,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon l'endroit",
-          "content": "Un anneau de champignons que certains disent bénéfique.",
+          "content": "Un anneau de champignons que certains disent bénéfique. Ceux qui ont dormi dedans en parlent encore, en riant.",
           "link_article": null
         }
       ]
@@ -169,12 +169,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Couvrez-vous le visage et tuez-le de loin : l'éclatement final est le plus dangereux."
+      "content": "Couvrez-vous le visage et tuez-le de loin : son dernier éclat de rire est le plus dangereux."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Certains apothicaires élèvent des champignons hilares pour soigner les mélancolies. Le dosage est plus délicat qu'on ne le croit."
+      "content": "Certains apothicaires élèvent des rigolignons pour soigner la mélancolie. Le dosage est délicat : trop peu, rien ne se passe ; trop, le patient guérit de tout, définitivement."
     }
   ]
 }

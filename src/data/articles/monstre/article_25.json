@@ -1,5 +1,5 @@
 {
-  "citation": "Un sanglier n'a qu'une idée. Ne soyez pas dessus.",
+  "citation": "Un bourrasson n'a qu'une idée. Ne soyez pas dessus.",
   "citation_author": "Dicton de chasseurs",
   "tags": [
     "Bête",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le sanglier est un animal robuste et têtu, au corps trapu et aux défenses redoutables. Il fonce sur ce qui le menace et s'acharne même blessé.",
-    "Isolé ou en harde, il est la terreur des paysans et des chasseurs imprudents."
+    "Le bourrasson est une boule de muscles poilue, montée sur quatre pattes trop courtes et deux défenses trop longues. Il n'a pas de mauvaises intentions : il n'a qu'une intention, et elle fonce droit devant.",
+    "Seul ou en harde, il fait la terreur des potagers, des clôtures et des chasseurs trop sûrs d'eux. On raconte qu'il ne s'arrête que lorsqu'il ne reste plus rien debout."
   ],
   "link_articles": [],
   "sections": [
@@ -58,19 +58,19 @@
         {
           "headline": "Où",
           "title": "Habitat",
-          "content": "Forêts, sous-bois et marais.",
+          "content": "Forêts, sous-bois et marais, avec une nette préférence pour les champs de quelqu'un d'autre.",
           "color": "#e8553d"
         },
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il charge à pleine vitesse, puis frappe de ses défenses. Même mourant, il continue parfois à se battre.",
+          "content": "Il charge à pleine vitesse, puis frappe de ses défenses. Même mourant, il continue parfois à se battre, par principe.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Terre retournée, empreintes profondes, boue sur les troncs, défrichages en bordure de bois.",
+          "content": "Terre retournée, empreintes profondes, boue jusqu’à hauteur de genou sur les troncs, clôtures en morceaux.",
           "color": "#6f9fd8"
         }
       ]
@@ -82,7 +82,7 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "Les pièges et les fosses : il fonce droit devant lui.",
+          "content": "Les pièges et les fosses : il fonce tout droit et ne regarde jamais où il met les sabots.",
           "color": "#c2660a"
         },
         {
@@ -112,13 +112,13 @@
         {
           "headline": "Passive",
           "title": "Acharnement",
-          "content": "Une fois par combat, le sanglier reste à 1 PV au lieu de tomber.",
+          "content": "Une fois par combat, il reste à 1 PV au lieu de tomber. Il n'a pas compris qu'il était censé mourir.",
           "color": "#6f9fd8"
         },
         {
           "headline": "Attaque",
           "title": "Défenses",
-          "content": "Un coup de défenses violent.",
+          "content": "Un coup de défenses violent, porté de bas en haut.",
           "color": "#e8553d"
         },
         {
@@ -134,30 +134,30 @@
       "type": "loot",
       "content": [
         {
-          "title": "Défense de sanglier",
+          "title": "Défense de bourrasson",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Trophée",
           "rate": "Fréquent",
-          "content": "Une défense courbe et solide.",
+          "content": "Une défense courbe et solide. Les forgerons s'en servent de manche, les sorciers d'autre chose.",
           "link_article": null
         },
         {
-          "title": "Viande de sanglier",
+          "title": "Viande de bourrasson",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Une viande savoureuse, très appréciée des tavernes.",
+          "content": "Une viande savoureuse, très appréciée des tavernes. Elle a le goût de la victoire, et un peu de la boue.",
           "link_article": null
         },
         {
-          "title": "Peau de sanglier",
+          "title": "Peau de bourrasson",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Un cuir épais et rugueux.",
+          "content": "Un cuir épais et rugueux, qui garde l'odeur de la bête pendant des semaines.",
           "link_article": null
         }
       ]
@@ -166,12 +166,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Plantez une pique ou creusez une fosse : un sanglier qui charge ne sait pas changer de cap."
+      "content": "Plantez une pique ou creusez une fosse : un bourrasson qui charge ne sait pas changer de cap. Ni d’avis."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un sanglier géant est parfois le signe d'une contamination magique dans la forêt."
+      "content": "Un bourrasson énorme, aux yeux voilés de noir, est le signe que la Corruption a atteint la forêt. Il ne charge plus ce qui le menace : il charge ce qui respire."
     }
   ]
 }

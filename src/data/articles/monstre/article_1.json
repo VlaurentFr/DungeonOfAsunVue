@@ -1,12 +1,12 @@
 {
-  "citation": "Un gobelin seul est une nuisance. Dix gobelins sont une embuscade.",
-  "citation_author": "Dicton de chasseurs",
+  "citation": "Il m'a pris ma botte gauche. Le lendemain, il est revenu chercher la droite. Je dormais encore dedans.",
+  "citation_author": "Plainte déposée au poste de garde",
   "tags": [
     "Humanoïde",
     "Grottes et ruines",
     "Menace 2"
   ],
-  "surname": "Le Pillard des ruines",
+  "surname": "Le Chapardeur en bande",
   "image": "Gobelin.webp",
   "menace": 2,
   "role": "Cogneur",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le gobelin est une petite créature humanoïde à la peau verdâtre, aux oreilles pointues et au regard vif. Chétif pris isolément, il compense sa faiblesse par la ruse, le nombre et un sens aigu de l'opportunisme.",
-    "Il ne construit presque rien. Il s'installe dans les grottes, les ruines et les campements abandonnés, qu'il remplit de butin volé et de pièges rudimentaires."
+    "Le gobelutin est un petit humanoïde vert, aux oreilles en pointe et au sourire trop large pour sa tête. Seul, il chaparde, se trompe de chemin et s'excuse en mentant. En bande, il devient une embuscade qui ricane.",
+    "Il ne construit presque rien : il occupe les grottes, les ruines et les campements abandonnés, qu'il remplit de bric-à-brac volé et de pièges approximatifs. Approximatifs, mais nombreux."
   ],
   "link_articles": [],
   "sections": [
@@ -58,19 +58,19 @@
         {
           "headline": "Où",
           "title": "Habitat",
-          "content": "Grottes humides, ruines oubliées, sous-bois épais. Les bandes préfèrent les lieux faciles à défendre et proches d'une route à piller.",
+          "content": "Grottes humides, ruines oubliées, sous-bois épais. Toujours près d'une route : on ne vole pas ce qui ne passe pas.",
           "color": "#e8553d"
         },
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Les gobelins évitent le combat frontal. Ils harcèlent, tendent des embuscades et fuient dès que le rapport de force tourne contre eux.",
+          "content": "Il évite le combat loyal, qu'il juge surfait. Il harcèle, tend des embuscades et détale dès que le vent tourne.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Cordes tendues entre les arbres, objets volés abandonnés, feux de camp mal éteints et marques peintes sur les rochers.",
+          "content": "Cordes tendues entre les arbres, bottes dépareillées au bord du chemin, feux mal éteints et dessins peu flatteurs sur les rochers.",
           "color": "#6f9fd8"
         }
       ]
@@ -82,13 +82,13 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "Lumière vive et attaques de zone : une bande groupée se disperse vite.",
+          "content": "La lumière vive et les attaques de zone : une bande serrée se disperse en piaillant.",
           "color": "#c2660a"
         },
         {
           "headline": "Résistances",
           "title": "",
-          "content": "Aucune résistance notable.",
+          "content": "Aucune résistance notable (sauf à la honte).",
           "color": "#6f9fd8"
         },
         {
@@ -106,19 +106,19 @@
         {
           "headline": "Attaque",
           "title": "Lame rouillée",
-          "content": "Frappe rapide au corps à corps. Les blessures infligées s'infectent facilement si elles ne sont pas soignées.",
+          "content": "Frappe rapide au corps à corps. Les plaies s'infectent facilement si on ne les soigne pas. La lame n'a jamais été lavée. Jamais.",
           "color": "#e8553d"
         },
         {
           "headline": "Passive",
           "title": "Vision nocturne",
-          "content": "Le gobelin voit sans difficulté dans l'obscurité et choisit presque toujours le moment de l'affrontement.",
+          "content": "Il voit sans peine dans le noir et choisit presque toujours l'heure de la bagarre. Souvent celle où vous dormez.",
           "color": "#6f9fd8"
         },
         {
           "headline": "Réaction",
           "title": "Débandade",
-          "content": "Quand le chef de bande tombe, les autres gobelins tentent de fuir en emportant ce qu'ils peuvent.",
+          "content": "Quand le chef tombe, les autres tentent de fuir en emportant tout ce qui n'est pas cloué. Et parfois ce qui l'est.",
           "color": "#c2660a"
         },
         {
@@ -134,21 +134,21 @@
       "type": "loot",
       "content": [
         {
-          "title": "Dague ébréchée",
+          "title": "Surin ébréché",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Arme",
           "rate": "Fréquent",
-          "content": "Une lame de mauvaise facture, utilisable en dernier recours.",
+          "content": "Une lame de mauvaise facture. Utilisable en dernier recours, ou comme ouvre-boîte.",
           "link_article": null
         },
         {
-          "title": "Oreille de gobelin",
+          "title": "Oreille de gobelutin",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Trophée",
           "rate": "Systématique",
-          "content": "Preuve d'élimination souvent réclamée pour toucher une prime.",
+          "content": "Preuve d’élimination réclamée pour toucher la prime. Les plus malins en gardent une de rechange.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#6f9fd8",
           "kind": "Consommable",
           "rate": "Occasionnel",
-          "content": "Un breuvage de fabrication douteuse, dont l'effet reste à vérifier.",
+          "content": "Un breuvage maison dont l'effet reste à découvrir. Le dernier qui l'a goûté n'a pas laissé d'avis.",
           "link_article": null
         }
       ]
@@ -166,12 +166,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Ne les poursuivez jamais dans leur tanière sans lumière. Attirez-les à découvert : privés de leurs pièges, ils se débandent rapidement."
+      "content": "Ne les suivez jamais dans leur tanière sans lumière. Attirez-les à découvert : privés de leurs pièges, ils se débandent en jurant que ce n'était pas eux."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Une bande importante est presque toujours dirigée par un individu plus malin que les autres, qui sait où trouver les caravanes les plus riches."
+      "content": "Une grosse bande est presque toujours menée par un gobelutin plus malin que les autres. Il connaît le passage des caravanes les plus riches, et il ne l'a pas appris tout seul : quelqu'un, en ville, lui vend les horaires."
     }
   ]
 }
