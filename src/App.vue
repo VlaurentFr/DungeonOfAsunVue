@@ -9,13 +9,17 @@
   const intro = ref(false)
   let premiereNavigation = true
 
-  watch(route, (newValue) => {
-    if (premiereNavigation) {
-      intro.value = newValue.name === 'accueil'
-      premiereNavigation = false
+  // Sur le chemin seulement : changer d'onglet (?tab=) ne doit pas remonter la page
+  watch(
+    () => route.path,
+    () => {
+      if (premiereNavigation) {
+        intro.value = route.name === 'accueil'
+        premiereNavigation = false
+      }
+      window.scrollTo(0, 0)
     }
-    window.scrollTo(0, 0)
-  })
+  )
 
   const allerAuContenu = () => document.getElementById('container')?.focus()
 

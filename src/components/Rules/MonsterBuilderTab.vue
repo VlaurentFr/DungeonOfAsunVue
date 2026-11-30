@@ -172,6 +172,7 @@
       <div class="card card-container card-low">
         <div class="stack-y">
           <span class="label text-secondary">Base par Menace</span>
+          <div class="table-responsive">
           <table class="data-table text-xs">
             <thead>
               <tr>
@@ -193,6 +194,7 @@
               </tr>
             </tbody>
           </table>
+</div>
         </div>
       </div>
 

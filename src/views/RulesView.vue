@@ -10,23 +10,53 @@
   import EngineTab from '@/components/Rules/EngineTab.vue'
   import GearTab from '@/components/Rules/GearTab.vue'
 
-  import { useRoute } from 'vue-router'
-  import { ref, computed, onMounted } from 'vue'
+  import { useRoute, useRouter } from 'vue-router'
+  import { ref, computed, watch } from 'vue'
 
-  // --- États des Onglets ---
-  const activeTab = ref('tab-engine')
+  // --- Onglets : trois groupes, libellé complet et court (mobile / barre) ---
+  const GROUPES = [
+    {
+      nom: 'Joueurs',
+      onglets: [
+        { id: 'tab-engine', court: 'I. Moteur', long: 'I. Moteur de jeu et attributs' },
+        { id: 'tab-creation', court: 'II. Création', long: 'II. Création (étapes 1 à 6)' },
+        { id: 'tab-combat', court: 'III. Combat', long: 'III. Combat, dégâts et survie' },
+        { id: 'tab-corruption', court: 'IV. Corruption', long: 'IV. Corruption et économie' },
+        { id: 'tab-gear', court: 'V. Arsenal', long: 'V. Arsenal et consommables' },
+        { id: 'tab-abilities', court: 'VI. Sorts', long: 'VI. Sorts et compétences' }
+      ]
+    },
+    {
+      nom: 'MJ',
+      onglets: [
+        { id: 'tab-monsters', court: 'VII. Monstres', long: 'VII. Créer un monstre' },
+        { id: 'tab-sitreps', court: 'VIII. Situations', long: 'VIII. Situations de combat' },
+        { id: 'tab-pressure', court: 'IX. Pression', long: 'IX. La Pression (optionnel)' },
+        { id: 'tab-rewards', court: 'X. Récompenses', long: 'X. Récompenses et XP' }
+      ]
+    },
+    {
+      nom: 'Mémo',
+      onglets: [{ id: 'tab-sheet', court: 'Fiche récap', long: 'Fiche récap et mémento' }]
+    }
+  ]
+  const IDS = GROUPES.flatMap((g) => g.onglets.map((o) => o.id))
 
   const route = useRoute()
+  const router = useRouter()
+  const activeTab = ref('tab-engine')
 
-  onMounted(() => {
-    const tabParam = route.query.tab
-    if (tabParam) {
-      activeTab.value = tabParam
-    }
-  })
+  // ?tab= dans l adresse : lien partageable, bouton Retour, lien « Sorts » du wiki
+  watch(
+    () => route.query.tab,
+    (tab) => {
+      activeTab.value = IDS.includes(tab) ? tab : 'tab-engine'
+    },
+    { immediate: true }
+  )
 
   function switchTab(tabId) {
-    activeTab.value = tabId
+    if (tabId !== activeTab.value) router.push({ query: { ...route.query, tab: tabId } })
   }
 
   // --- Calculateur Dynamique ---
@@ -112,7 +142,7 @@
 
         <div class="hero-main">
           <div class="hero-titles">
-            <h2>Système de Jeu v2.0 — Codex des Règles &amp; Gestion de Personnage</h2>
+            <h1 class="orn-title">Système de Jeu v2.0 — Codex des Règles &amp; Gestion de Personnage</h1>
             <p>
               Le moteur D20, la création d'aventurier, le combat tactique, la corruption de Neien et
               l'aide-mémoire en jeu pour aventuriers et Maîtres de Donjon.
@@ -131,78 +161,57 @@
       </div>
     </header>
 
-    <!-- Navigation par Onglets Horizontaux Discrets -->
+    <!-- Onglets groupés ; menu déroulant sous 768 px -->
     <nav
-      class="tab-nav"
-      aria-label="Sections du Manuel de Règles"
+      class="tabbar"
+      aria-label="Chapitres des règles"
     >
-      <button
-        :class="['tab-btn', activeTab === 'tab-engine' ? 'active' : '']"
-        @click="switchTab('tab-engine')"
+      <div
+        v-for="groupe in GROUPES"
+        :key="groupe.nom"
+        class="tabgroup"
       >
-        <p>I. Moteur de Jeu &amp; Attributs</p>
-      </button>
-      <button
-        :class="['tab-btn', activeTab === 'tab-creation' ? 'active' : '']"
-        @click="switchTab('tab-creation')"
-      >
-        <p>II. Création (Étapes 1 à 6)</p>
-      </button>
-      <button
-        :class="['tab-btn', activeTab === 'tab-combat' ? 'active' : '']"
-        @click="switchTab('tab-combat')"
-      >
-        <p>III. Combat, Dégâts &amp; Survie</p>
-      </button>
-      <button
-        :class="['tab-btn', activeTab === 'tab-corruption' ? 'active' : '']"
-        @click="switchTab('tab-corruption')"
-      >
-        <p>IV. Corruption &amp; Économie</p>
-      </button>
-      <button
-        :class="['tab-btn', activeTab === 'tab-gear' ? 'active' : '']"
-        @click="switchTab('tab-gear')"
-      >
-        <p>V. Arsenal &amp; Consommables</p>
-      </button>
-      <button
-        :class="['tab-btn', activeTab === 'tab-abilities' ? 'active' : '']"
-        @click="switchTab('tab-abilities')"
-      >
-        <p>VI. Sorts &amp; Compétences</p>
-      </button>
-      <button
-        :class="['tab-btn', activeTab === 'tab-monsters' ? 'active' : '']"
-        @click="switchTab('tab-monsters')"
-      >
-        <p>VII. Créer un Monstre (MJ)</p>
-      </button>
-      <button
-        :class="['tab-btn', activeTab === 'tab-sitreps' ? 'active' : '']"
-        @click="switchTab('tab-sitreps')"
-      >
-        <p>VIII. Situations de combat (MJ)</p>
-      </button>
-      <button
-        :class="['tab-btn', activeTab === 'tab-pressure' ? 'active' : '']"
-        @click="switchTab('tab-pressure')"
-      >
-        <p>IX. La Pression (optionnel)</p>
-      </button>
-      <button
-        :class="['tab-btn', activeTab === 'tab-rewards' ? 'active' : '']"
-        @click="switchTab('tab-rewards')"
-      >
-        <p>X. Récompenses &amp; XP (MJ)</p>
-      </button>
-      <button
-        :class="['tab-btn', activeTab === 'tab-sheet' ? 'active' : '']"
-        @click="switchTab('tab-sheet')"
-      >
-        <p>Fiche Récap &amp; Mémento</p>
-      </button>
+        <span class="tabgroup-name">{{ groupe.nom }}</span>
+        <div class="tabgroup-tabs">
+          <button
+            v-for="onglet in groupe.onglets"
+            :key="onglet.id"
+            type="button"
+            class="tab"
+            :aria-current="activeTab === onglet.id ? 'page' : undefined"
+            :title="onglet.long"
+            @click="switchTab(onglet.id)"
+          >
+            {{ onglet.court }}
+          </button>
+        </div>
+      </div>
     </nav>
+    <label
+      class="sr-only"
+      for="tab-select"
+      >Chapitre des règles</label
+    >
+    <select
+      id="tab-select"
+      class="tabselect"
+      :value="activeTab"
+      @change="switchTab($event.target.value)"
+    >
+      <optgroup
+        v-for="groupe in GROUPES"
+        :key="groupe.nom"
+        :label="groupe.nom"
+      >
+        <option
+          v-for="onglet in groupe.onglets"
+          :key="onglet.id"
+          :value="onglet.id"
+        >
+          {{ onglet.long }}
+        </option>
+      </optgroup>
+    </select>
 
     <!-- TAB 1 : MOTEUR DE JEU & ATTRIBUTS -->
     <EngineTab v-show="activeTab === 'tab-engine'"></EngineTab>
@@ -731,9 +740,9 @@
 <style lang="scss" scoped>
   /* --- Design System / Variables CSS du Thème (Material Dark) --- */
   .rules-view-container {
-    color: var(--text-main);
-    font-family: 'Inter', sans-serif;
     width: 100%;
+    padding-bottom: var(--spacing-16);
+    color: var(--text-primary);
   }
 
 
@@ -741,17 +750,17 @@
   .help-container {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--spacing-2);
   }
   .help-container h3 {
-    font-size: 0.95rem;
     margin: 0;
-    color: #f3f4f6;
+    font-size: 0.95rem;
+    color: var(--text-primary);
   }
   .help-subtitle {
-    font-size: 0.75rem;
-    color: #9ca3af;
-    margin: 0 0 8px 0;
+    margin: 0 0 var(--spacing-2);
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
   }
   .table-wrapper {
     width: 100%;
@@ -760,65 +769,35 @@
   .rules-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.68rem;
+    font-size: var(--font-size-xs);
     text-align: center;
   }
   .rules-table th {
-    background: var(--surface-container);
-    color: var(--primary);
-    padding: 6px 4px;
-    // border: 1px solid #374151;
+    padding: var(--spacing-2) var(--spacing-1);
+    background: var(--table-header-bg);
+    color: var(--text-accent);
     white-space: nowrap;
   }
-  // .rules-table td {
-  //   background: var(--surface-container);
-  //   color: #d1d5db;
-  //   padding: 6px 4px;
-  //   border: 1px solid #374151;
-  //   white-space: nowrap;
-  // }
   .rules-table tr:hover td {
-    background: var(--surface-container-highest);
+    background: var(--table-row-hover);
   }
 
+  /* Rangs : progression du neutre au cramoisi */
   .rank-pill {
     display: inline-block;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-weight: bold;
-    font-size: 0.7rem;
+    min-width: 24px;
+    padding: 2px var(--spacing-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
   }
-  .rank-e {
-    background: #374151;
-    color: #e5e7eb;
-  }
-  .rank-d {
-    background: #1e3a8a;
-    color: #93c5fd;
-  }
-  .rank-c {
-    background: #065f46;
-    color: #a7f3d0;
-  }
-  .rank-b {
-    background: #78350f;
-    color: #fde68a;
-  }
-  .rank-a {
-    background: #7c2d12;
-    color: #fed7aa;
-  }
-  .rank-s {
-    background: #831843;
-    color: #fbcfe8;
-  }
-  .rank-m {
-    background: #581c87;
-    color: #e9d5ff;
-  }
-  .rank-h {
-    background: #311042;
-    color: #f472b6;
-    border: 1px solid #ec4899;
-  }
+  .rank-e { background: var(--bg-surface-container-highest); color: var(--text-secondary); }
+  .rank-d { background: var(--badge-info-bg); color: var(--badge-info-text); }
+  .rank-c { background: var(--badge-success-bg); color: var(--badge-success-text); }
+  .rank-b { background: var(--badge-warning-bg); color: var(--badge-warning-text); }
+  .rank-a { background: var(--badge-secondary-bg); color: var(--badge-secondary-text); }
+  .rank-s { background: var(--badge-primary-bg); color: var(--badge-primary-text); }
+  .rank-m { background: var(--badge-danger-bg); color: var(--badge-danger-text); border-color: var(--color-primary-active); }
+  .rank-h { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--text-accent); }
 </style>

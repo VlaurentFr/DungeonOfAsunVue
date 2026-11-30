@@ -528,8 +528,8 @@
     left: 0;
     right: 0;
     height: 64px;
-    background-color: rgba(18, 21, 28, 0.95);
-    border-bottom: 1px solid rgba(39, 44, 56, 0.8);
+    background-color: var(--bg-header-scroll);
+    border-bottom: 1px solid var(--border-subtle);
     z-index: 40;
     backdrop-filter: blur(12px);
     display: flex;
@@ -725,10 +725,27 @@
     font-size: 13px;
     background: transparent;
     border: none;
-    border-left: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
     color: var(--text-variant);
     cursor: pointer;
     transition: all 0.2s;
+  }
+
+  /* Marqueur losange (plein quand actif), comme les onglets */
+  .nav-btn::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border: 1px solid transparent;
+    transform: rotate(45deg);
+  }
+  .nav-btn.active::before {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
   }
 
   .nav-btn:hover {
@@ -738,7 +755,7 @@
   .nav-btn.active {
     color: var(--text-parchment);
     background-color: var(--surface-container);
-    border-left-color: var(--primary);
+    font-weight: var(--font-weight-semibold);
     font-weight: 500;
   }
 
@@ -862,7 +879,7 @@
   .filter-bar {
     margin-top: 24px;
     padding-top: 16px;
-    border-top: 1px solid rgba(39, 44, 56, 0.6);
+    border-top: 1px solid var(--border-subtle);
     background-color: var(--surface-container-low);
     padding: 12px 16px;
     display: flex;
@@ -1114,7 +1131,7 @@
   .ability-card.learned {
     background-color: var(--surface-container);
     border-color: var(--secondaryColor);
-    box-shadow: inset 0 0 10px rgba(236, 193, 90, 0.1);
+    box-shadow: var(--shadow-inset);
   }
 
   .card-header {
@@ -1200,7 +1217,7 @@
 
   .card-footer {
     padding-top: 8px;
-    border-top: 1px solid rgba(39, 44, 56, 0.5);
+    border-top: 1px solid var(--border-subtle);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1224,7 +1241,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.8);
+    background-color: var(--bg-overlay);
     z-index: 50;
     display: flex;
     align-items: center;
@@ -1239,7 +1256,7 @@
     max-width: 672px;
     max-height: 90vh;
     overflow-y: auto;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-xl);
   }
 
   .modal-header {
@@ -1351,7 +1368,8 @@
   .conversion-note {
     padding: 12px;
     background-color: var(--bg-base);
-    border-left: 2px solid var(--secondaryColor);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
     font-size: 12px;
     color: var(--text-variant);
     line-height: 1.5;
@@ -1454,7 +1472,7 @@
   .btn-learn.learned {
     background-color: var(--surface-container-high);
     color: var(--crimson);
-    border: 1px solid rgba(255, 107, 107, 0.4);
+    border: 1px solid var(--color-primary-active);
   }
   .btn-learn.learned:hover {
     background-color: var(--surface-container-highest);
