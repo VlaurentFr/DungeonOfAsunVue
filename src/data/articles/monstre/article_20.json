@@ -1,0 +1,177 @@
+{
+  "citation": "Si vous entendez son cri, mettez vos affaires en ordre.",
+  "citation_author": "Proverbe d'anciens",
+  "tags": [
+    "Mort-vivant",
+    "Landes et manoirs en ruine",
+    "Menace 4"
+  ],
+  "surname": "Le Cri qui annonce la mort",
+  "image": "Banshee.webp",
+  "menace": 4,
+  "role": "Embrouilleur",
+  "template": "Ordinaire",
+  "pv": 109,
+  "attributs": {
+    "for": 0,
+    "agi": 6,
+    "int": 6,
+    "cha": 8
+  },
+  "attaque": {
+    "bonus": 7,
+    "degats": "2d6+3"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Mort-vivants"
+    },
+    {
+      "label": "Habitat",
+      "value": "Landes brumeuses, ruines de manoirs, rives de lacs, lieux de deuil"
+    },
+    {
+      "label": "Taille",
+      "value": "Moyenne"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire"
+    },
+    {
+      "label": "Activité",
+      "value": "Crépusculaire et nocturne"
+    }
+  ],
+  "presentation": [
+    "La banshee est l'esprit d'une femme morte dans la douleur ou la tristesse, dont le cri annonce un trépas. Elle ne cherche pas toujours à tuer, mais sa présence glace le sang.",
+    "Son hurlement peut être mortel pour quiconque l'entend de trop près."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Landes brumeuses, ruines de manoirs, rives de lacs et lieux de deuil.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Elle hante un lieu lié à sa douleur. Elle gémit, observe et frappe quand on la provoque.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Cris au crépuscule, brume anormale, froid soudain, animaux qui fuient la région.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "La lumière sacrée et les armes bénies.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Le froid, la foudre, le tonnerre, les armes ordinaires.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Le poison, la peur et la paralysie.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Forme intangible",
+          "content": "La banshee traverse murs et matériaux solides.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Toucher corrupteur",
+          "content": "Un contact glacial qui inflige des dégâts de froid et affaiblit la victime.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Hurlement",
+          "content": "Une fois par combat, la banshee pousse un cri mortel pour tous ceux qui l'entendent de près.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Collant",
+          "content": "La cible touchée fait un jet de FOR : en cas d'échec, elle subit un désavantage jusqu'à la fin de son prochain tour.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Larme de banshee",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Une larme glacée, précieuse pour certains rituels.",
+          "link_article": null
+        },
+        {
+          "title": "Mèche de cheveux pâles",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Trophée",
+          "rate": "Fréquent",
+          "content": "Une mèche qui reste froide au toucher.",
+          "link_article": null
+        },
+        {
+          "title": "Voile spectral",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Relique",
+          "rate": "Rare",
+          "content": "Un tissu léger comme la brume, qui absorbe les sons.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Éloignez-vous avant qu'elle ne hurle : son cri est mortel à courte distance."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "On dit que la banshee n'attaque que lorsqu'elle sent un danger imminent pour ceux qu'elle pleure."
+    }
+  ]
+}

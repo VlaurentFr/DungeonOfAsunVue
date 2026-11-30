@@ -1,0 +1,180 @@
+{
+  "citation": "On riait. Puis on a arrêté de pouvoir s'arrêter.",
+  "citation_author": "Témoignage d'un survivant",
+  "tags": [
+    "Plante",
+    "Sous-bois humides et caves",
+    "Menace 2"
+  ],
+  "surname": "Le Rieur des sous-bois",
+  "image": "Champignon_hilare.webp",
+  "menace": 2,
+  "role": "Embrouilleur",
+  "template": "Ordinaire",
+  "pv": 38,
+  "attributs": {
+    "for": 4,
+    "agi": 6,
+    "int": 1,
+    "cha": 6
+  },
+  "attaque": {
+    "bonus": 4,
+    "degats": "1d6+1 (poison)"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Plantes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Sous-bois humides, caves, vieilles souches"
+    },
+    {
+      "label": "Taille",
+      "value": "Petite"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En cercle, parfois en bosquet"
+    },
+    {
+      "label": "Activité",
+      "value": "Nocturne"
+    }
+  ],
+  "presentation": [
+    "Le champignon hilare est un champignon d'allure joviale, qui libère des spores provoquant un fou rire irrépressible. Ce qui fait rire fait ensuite suffoquer.",
+    "On le prend souvent pour une plaisanterie jusqu'à ce que la victime ne puisse plus se défendre."
+  ],
+  "link_articles": [
+    48,
+    52
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Sous-bois humides, caves, souches pourries et vieux jardins ombragés.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il reste immobile et libère ses spores quand on s'approche. Il n'attaque que si on le touche ou si on le menace.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Rires dans l'obscurité, cercles de champignons colorés, animaux qui tournent en rond, feuilles couvertes de poudre.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Le vent et la distance : ses spores se dispersent vite.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Spores rieuses",
+          "content": "Les créatures proches peuvent être prises d'un fou rire qui les empêche d'agir efficacement.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Coup de chapeau",
+          "content": "Un coup mou qui inflige 1d4 dégâts de poison.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Éclatement",
+          "content": "À sa mort, le champignon libère un dernier nuage de spores.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Collant",
+          "content": "La cible touchée fait un jet de FOR : en cas d'échec, elle subit un désavantage jusqu'à la fin de son prochain tour.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Chapeau hilare",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Ingrédient",
+          "rate": "Fréquent",
+          "content": "Un chapeau rond que l'on dit bon contre la mélancolie, à petites doses.",
+          "link_article": null
+        },
+        {
+          "title": "Poudre de spores",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Consommable",
+          "rate": "Occasionnel",
+          "content": "Une poudre fine qui provoque rires et vertiges.",
+          "link_article": null
+        },
+        {
+          "title": "Cercle de fée",
+          "rarity": "Variable",
+          "color": "#5fb37c",
+          "kind": "Objets divers",
+          "rate": "Selon l'endroit",
+          "content": "Un anneau de champignons que certains disent bénéfique.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Couvrez-vous le visage et tuez-le de loin : l'éclatement final est le plus dangereux."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Certains apothicaires élèvent des champignons hilares pour soigner les mélancolies. Le dosage est plus délicat qu'on ne le croit."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "citation": "Rouge, sucrée et brûlante.",
+  "citation_author": "Dicton d'aventuriers débutants",
+  "tags": [
+    "Gelée",
+    "Prairies sèches et lisières",
+    "Menace 1"
+  ],
+  "surname": "La Brûlante",
+  "image": "Gelee_fraise.webp",
+  "menace": 1,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 17,
+  "attributs": {
+    "for": 4,
+    "agi": 6,
+    "int": 0,
+    "cha": 0
+  },
+  "attaque": {
+    "bonus": 4,
+    "degats": "1d8+2 (feu)"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Gelées"
+    },
+    {
+      "label": "Habitat",
+      "value": "Prairies sèches, lisières de forêt, ruines ensoleillées"
+    },
+    {
+      "label": "Taille",
+      "value": "Petite"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire ou en petit groupe"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "La gelée fraise est une créature gélatineuse rouge, à l'odeur de fruit mûr. Elle attaque en crachant de petites boules de flammes.",
+    "Elle se plaît dans les endroits chauds, où elle se déplace d'un rebond à l'autre."
+  ],
+  "link_articles": [
+    35,
+    36,
+    38,
+    39
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Prairies sèches, lisières de forêt et ruines ensoleillées.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Elle rebondit vers l'intrus et crache ses flammes pour se protéger.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Herbes roussies, traînées rouges, odeur sucrée brûlée, insectes calcinés.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "L'eau et le froid : ils l'éteignent.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Le feu.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Attaque",
+          "title": "Crachat de feu",
+          "content": "Une petite boule de flammes qui inflige 1d6 dégâts de feu.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Division",
+          "content": "Quand elle subit des dégâts, la gelée peut se diviser en deux gelées plus petites.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Passive",
+          "title": "Corps gélatineux",
+          "content": "La gelée traverse les passages étroits et ne subit presque aucun dégât des chutes.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 1 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Gelée fraise",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Un amas sucré et chaud, apprécié des confiseurs.",
+          "link_article": null
+        },
+        {
+          "title": "Fraise caramélisée",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Un fruit confit par la chaleur de la gelée.",
+          "link_article": null
+        },
+        {
+          "title": "Résidu brûlant",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une substance chaude, utilisée comme allume-feu.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Gardez de l'eau à portée : elle éteint la gelée fraise."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Les enfants imprudents utilisent parfois les gelées fraise comme torches. C'est rarement une bonne idée."
+    }
+  ]
+}

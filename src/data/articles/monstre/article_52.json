@@ -1,0 +1,186 @@
+{
+  "citation": "Elle avait l'air si innocente. C'est ce qu'elle voulait.",
+  "citation_author": "Journal d'un jardinier",
+  "tags": [
+    "Plante",
+    "Champs et jardins",
+    "Menace 1"
+  ],
+  "surname": "Le Jardin qui mord",
+  "image": "Plante_vicieuse.webp",
+  "menace": 1,
+  "role": "Embrouilleur",
+  "template": "Ordinaire",
+  "pv": 19,
+  "attributs": {
+    "for": 5,
+    "agi": 6,
+    "int": 1,
+    "cha": 1
+  },
+  "attaque": {
+    "bonus": 3,
+    "degats": "1d6"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Plantes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Champs, jardins, bords de chemins"
+    },
+    {
+      "label": "Taille",
+      "value": "Petite"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire, enracinée"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "La plante vicieuse regroupe toutes les fleurs et herbes devenues carnivores : tournesols gloutons, pissenlits sournois, roses maudites. Elles ont toutes l'air parfaitement ordinaires.",
+    "Chacune attaque à sa manière, mais toutes comptent sur la même chose : qu'un passant s'arrête pour la cueillir."
+  ],
+  "link_articles": [
+    48,
+    53
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Champs, jardins et bords de chemins, parfois au milieu d'un bouquet de fleurs ordinaires.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Elle reste immobile et attend qu'on s'approche. Elle frappe dès que sa proie se penche, puis retourne à sa pose de fleur innocente.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Une fleur isolée trop belle, insectes disparus, herbes rases autour, ossements de petits animaux.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Le feu et la distance : elle ne bouge pas.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Embuscade florale",
+          "content": "Immobile, la plante ressemble à une fleur ordinaire et surprend ceux qui s'en approchent.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tournesol glouton : gueule de pétales",
+          "content": "Une morsure large qui inflige 1d6+1 dégâts.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Pissenlit sournois : nuage de graines",
+          "content": "Un nuage de graines qui aveugle brièvement la cible.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Rose maudite : épines",
+          "content": "Des épines venimeuses qui infligent un poison léger.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Collant",
+          "content": "La cible touchée fait un jet de FOR : en cas d'échec, elle subit un désavantage jusqu'à la fin de son prochain tour.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Pétale vicieux",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Ingrédient",
+          "rate": "Fréquent",
+          "content": "Un pétale qui pique encore longtemps après la mort de la plante.",
+          "link_article": null
+        },
+        {
+          "title": "Graine mordante",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Une graine qui pousse en quelques jours si on la plante dans l'ombre.",
+          "link_article": null
+        },
+        {
+          "title": "Bouquet piégé",
+          "rarity": "Variable",
+          "color": "#5fb37c",
+          "kind": "Objets divers",
+          "rate": "Selon l'endroit",
+          "content": "Un bouquet offert à un ennemi : à manier avec précaution.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Ne cueillez jamais une fleur isolée sans la tester d'abord à distance."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Une plante vicieuse a parfois été plantée exprès par quelqu'un qui voulait protéger un sentier ou piéger un voisin."
+    }
+  ]
+}

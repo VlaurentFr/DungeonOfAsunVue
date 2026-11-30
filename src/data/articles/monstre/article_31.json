@@ -1,0 +1,177 @@
+{
+  "citation": "Il n'a rien à craindre. C'est ce qui le rend dangereux.",
+  "citation_author": "Dicton des terres froides",
+  "tags": [
+    "Bête",
+    "Banquises et côtes glacées",
+    "Menace 3"
+  ],
+  "surname": "Le Roi des glaces",
+  "image": "Ours_polaire.webp",
+  "menace": 3,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 69,
+  "attributs": {
+    "for": 10,
+    "agi": 6,
+    "int": 1,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 6,
+    "degats": "2d8+3"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Banquises, côtes glacées, montagnes enneigées"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "L'ours polaire est un grand prédateur des régions glaciales, plus massif et plus agressif que ses cousins des forêts. Il chasse pour survivre et ne laisse rien au hasard.",
+    "Sa fourrure épaisse le protège du froid le plus mordant."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Banquises, côtes glacées et montagnes enneigées.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il traque sa proie sur de longues distances et frappe de ses griffes. Il ne recule pas facilement.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Traces énormes, cadavres de phoques, empreintes de griffes sur la glace.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "La chaleur : il s'épuise s'il est forcé de courir longtemps.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Le froid.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Odorat aiguisé",
+          "content": "L'ours repère une proie à l'odeur à très grande distance.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Passive",
+          "title": "Fourrure isolante",
+          "content": "Sa fourrure le protège du froid le plus mordant.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Multi-attaque",
+          "content": "Une morsure (1d8+5) et un coup de griffes (2d6+5) dans le même tour.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 3 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Peau d'ours polaire",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Matériau",
+          "rate": "Occasionnel",
+          "content": "Une fourrure blanche et épaisse, très prisée.",
+          "link_article": null
+        },
+        {
+          "title": "Griffe givrée",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Trophée",
+          "rate": "Fréquent",
+          "content": "Une griffe longue, qui reste froide.",
+          "link_article": null
+        },
+        {
+          "title": "Graisse isolante",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Une graisse nourrissante et protectrice.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Ne le défiez pas sur la glace. Attirez-le sur un terrain où il glisse."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Un ours polaire qui s'aventure loin de la glace est souvent chassé par la faim ou par un danger."
+    }
+  ]
+}

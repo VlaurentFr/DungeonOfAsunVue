@@ -1,0 +1,171 @@
+{
+  "citation": "Un orc ne demande pas la paix. Il demande ce que vous avez.",
+  "citation_author": "Proverbe de frontaliers",
+  "tags": [
+    "Humanoïde",
+    "Badlands",
+    "Menace 2"
+  ],
+  "surname": "Le Guerrier des clans",
+  "image": "Orc.webp",
+  "menace": 2,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 34,
+  "attributs": {
+    "for": 8,
+    "agi": 6,
+    "int": 3,
+    "cha": 5
+  },
+  "attaque": {
+    "bonus": 5,
+    "degats": "2d6+1"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Humanoïdes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Badlands, camps fortifiés"
+    },
+    {
+      "label": "Taille",
+      "value": "Moyenne"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En clan"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne et nocturne"
+    }
+  ],
+  "presentation": [
+    "L'orc est un humanoïde robuste et belliqueux, organisé en clans guidés par la force. Il admire le courage et le bruit des armes.",
+    "Tous les orcs ne sont pas des pillards, mais beaucoup vivent de la guerre et de la razzia."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Montagnes, collines rocheuses, camps de guerre fortifiés.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il fonce sur l'ennemi pour l'écraser au corps à corps. Il respecte les adversaires qui tiennent debout et méprise ceux qui fuient.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Fumées de camp, totems de clans, défrichements brutaux, chants de guerre.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Son agressivité : il se précipite parfois sans se protéger.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Charge agressive",
+          "content": "L'orc peut se déplacer jusqu'à sa vitesse vers un ennemi avant de frapper.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Grande hache",
+          "content": "Un coup brutal qui profite de toute sa force.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 2 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Grande hache orque",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Arme",
+          "rate": "Fréquent",
+          "content": "Une arme lourde, mal équilibrée mais dévastatrice.",
+          "link_article": null
+        },
+        {
+          "title": "Armure de peaux",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Armure",
+          "rate": "Fréquent",
+          "content": "Une protection grossière faite de cuirs cousus.",
+          "link_article": null
+        },
+        {
+          "title": "Totem de clan",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Trophée",
+          "rate": "Occasionnel",
+          "content": "Un symbole sculpté qui identifie le clan de son porteur.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Tenez une position défensive : un orc qui charge à découvert s'épuise vite."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Les orcs ne forment pas un peuple unique. Chaque clan a ses coutumes, ses alliés et ses rancunes."
+    }
+  ]
+}

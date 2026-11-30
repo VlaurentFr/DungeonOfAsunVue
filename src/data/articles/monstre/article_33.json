@@ -1,0 +1,177 @@
+{
+  "citation": "Un drake ne vole pas. Il court, et il cogne.",
+  "citation_author": "Dicton de chasseurs",
+  "tags": [
+    "Dragonoïde",
+    "Plaines rocailleuses et collines",
+    "Menace 3"
+  ],
+  "surname": "Le Dragon de terre",
+  "image": "Drake.webp",
+  "menace": 3,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 69,
+  "attributs": {
+    "for": 8,
+    "agi": 6,
+    "int": 3,
+    "cha": 4
+  },
+  "attaque": {
+    "bonus": 6,
+    "degats": "2d8+3"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Dragonoïdes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Plaines rocailleuses, collines, déserts, ruines à l'écart"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "Le drake est un reptile cuirassé qui ressemble à un jeune dragon sans ailes. Il arpente les plaines et les collines en solitaire.",
+    "Il n'a ni l'intelligence ni la puissance d'un vrai dragon, mais son souffle brûlant en fait un adversaire à ne pas sous-estimer."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Plaines rocailleuses, collines, déserts et ruines à l'écart.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il charge de front, protège son territoire et crache son souffle sur ceux qui s'approchent trop.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Roche calcinée, empreintes de griffes, carcasses brûlées, odeur de soufre.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Son absence de vol : il ne peut pas fuir par les airs.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Le feu.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Cuirasse d'écailles",
+          "content": "Ses écailles épaisses le protègent de la plupart des coups.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Morsure",
+          "content": "Une morsure puissante, portée après une charge.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Souffle bref",
+          "content": "Une fois par combat, un cône de flammes de 4,5 m infligeant 4d6 dégâts de feu.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 3 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Écaille de drake",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une écaille épaisse, utilisée pour des boucliers.",
+          "link_article": null
+        },
+        {
+          "title": "Griffe de drake",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Trophée",
+          "rate": "Occasionnel",
+          "content": "Une griffe recourbée et solide.",
+          "link_article": null
+        },
+        {
+          "title": "Cendre de drake",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Une poudre ardente, utile pour allumer un feu.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Éloignez-vous : son souffle est court, mais sa charge est brutale."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Un drake est parfois le fruit d'un croisement ou d'une malédiction. Certains érudits y voient un dragon dégénéré."
+    }
+  ]
+}

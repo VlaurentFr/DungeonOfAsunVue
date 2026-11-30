@@ -1,0 +1,177 @@
+{
+  "citation": "On entend leur rire avant de voir leurs dents.",
+  "citation_author": "Dicton de caravaniers",
+  "tags": [
+    "Humanoïde",
+    "Plaines et savanes",
+    "Menace 2"
+  ],
+  "surname": "L'Affamé",
+  "image": "Gnoll.webp",
+  "menace": 2,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 34,
+  "attributs": {
+    "for": 7,
+    "agi": 6,
+    "int": 3,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 5,
+    "degats": "2d6+1"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Humanoïdes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Plaines, savanes, steppes, ruines isolées"
+    },
+    {
+      "label": "Taille",
+      "value": "Moyenne"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En bande"
+    },
+    {
+      "label": "Activité",
+      "value": "Active surtout au crépuscule"
+    }
+  ],
+  "presentation": [
+    "Le gnoll est un humanoïde à tête de hyène, cruel et toujours affamé. Il vit en bande et pille voyageurs, villages isolés et caravanes.",
+    "Pour beaucoup de gnolls, la chasse est autant un rite qu'un besoin."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Plaines, savanes, steppes et ruines isolées.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il attaque en bande, traque les blessés et s'acharne sur les proies affaiblies.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Rires lointains, ossements rongés, campements nomades abandonnés, empreintes de bande.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Sa faim : un festin facile peut détourner toute la bande.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Frénésie",
+          "content": "Après avoir abattu un adversaire, le gnoll peut aussitôt se jeter sur un autre.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Morsure",
+          "content": "Une morsure féroce, portée en plus de l'arme.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Lance",
+          "content": "Un coup de lance précis, appuyé par la meute.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 2 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Lance de gnoll",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Arme",
+          "rate": "Fréquent",
+          "content": "Une lance grossière mais efficace.",
+          "link_article": null
+        },
+        {
+          "title": "Peau de hyène",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Un cuir rêche et tacheté.",
+          "link_article": null
+        },
+        {
+          "title": "Collier d'os",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Trophée",
+          "rate": "Occasionnel",
+          "content": "Un ornement macabre qui rappelle les victimes de la bande.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Ne laissez jamais un blessé derrière vous : les gnolls le repèrent et le traquent."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Une bande de gnolls obéit parfois à un chef charismatique ou à une puissance qui la guide vers ses proies."
+    }
+  ]
+}

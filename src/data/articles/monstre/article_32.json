@@ -1,0 +1,177 @@
+{
+  "citation": "Il n'a pas de souffle. Il a un dard.",
+  "citation_author": "Dicton de chasseurs de dragons",
+  "tags": [
+    "Dragonoïde",
+    "Montagnes et falaises",
+    "Menace 4"
+  ],
+  "surname": "Le Dragon sans souffle",
+  "image": "Wyvern.webp",
+  "menace": 4,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 97,
+  "attributs": {
+    "for": 9,
+    "agi": 6,
+    "int": 2,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 8,
+    "degats": "3d10+3"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Dragonoïdes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Montagnes, falaises, vallées isolées, ruines surélevées"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "La wyvern est une créature reptilienne ailée, proche cousine des dragons mais dépourvue de souffle. Elle compense par un dard venimeux et une grande agilité en vol.",
+    "Elle est souvent chassée pour ses ailes et son venin, plus faciles à obtenir que ceux d'un vrai dragon."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Montagnes, falaises, vallées isolées et ruines surélevées.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Elle guette depuis le ciel, pique sur sa proie et la blesse de son dard avant de la saisir.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Ombres au-dessus des falaises, bétail déchiré, nids faits de ronces et d'os.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Le sol : elle est vulnérable quand elle est forcée d'atterrir.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Le poison.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Vol",
+          "content": "La wyvern frappe depuis les airs et se retire hors de portée.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Multi-attaque",
+          "content": "Une morsure (2d6+4), un coup de griffes (2d8+4) et un coup de dard.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Dard venimeux",
+          "content": "Un coup de dard (2d6+4) accompagné d'un poison puissant (7d6).",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 4 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Aile de wyvern",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Matériau",
+          "rate": "Occasionnel",
+          "content": "Une membrane solide, très recherchée pour fabriquer des voiles ou des armures légères.",
+          "link_article": null
+        },
+        {
+          "title": "Venin de wyvern",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Un venin puissant, prisé des alchimistes.",
+          "link_article": null
+        },
+        {
+          "title": "Écaille de wyvern",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une écaille robuste, plus légère que celle d'un dragon.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Forcez-la à atterrir : un filet ou une arbalète lourde l'empêchent de fuir en vol."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Les wyverns sont parfois élevées par ceux qui veulent un dragon sans en payer le prix."
+    }
+  ]
+}

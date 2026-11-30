@@ -1,0 +1,177 @@
+{
+  "citation": "Un sanglier n'a qu'une idée. Ne soyez pas dessus.",
+  "citation_author": "Dicton de chasseurs",
+  "tags": [
+    "Bête",
+    "Forêts et marais",
+    "Menace 1"
+  ],
+  "surname": "Le Charge-têtue",
+  "image": "Sanglier.webp",
+  "menace": 1,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 17,
+  "attributs": {
+    "for": 6,
+    "agi": 6,
+    "int": 1,
+    "cha": 2
+  },
+  "attaque": {
+    "bonus": 4,
+    "degats": "1d8+2"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Forêts, sous-bois, marais"
+    },
+    {
+      "label": "Taille",
+      "value": "Moyenne"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire ou en harde"
+    },
+    {
+      "label": "Activité",
+      "value": "Crépusculaire"
+    }
+  ],
+  "presentation": [
+    "Le sanglier est un animal robuste et têtu, au corps trapu et aux défenses redoutables. Il fonce sur ce qui le menace et s'acharne même blessé.",
+    "Isolé ou en harde, il est la terreur des paysans et des chasseurs imprudents."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Forêts, sous-bois et marais.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il charge à pleine vitesse, puis frappe de ses défenses. Même mourant, il continue parfois à se battre.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Terre retournée, empreintes profondes, boue sur les troncs, défrichages en bordure de bois.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Les pièges et les fosses : il fonce droit devant lui.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Charge",
+          "content": "S'il parcourt une distance suffisante avant de frapper, ses dégâts augmentent.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Passive",
+          "title": "Acharnement",
+          "content": "Une fois par combat, le sanglier reste à 1 PV au lieu de tomber.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Défenses",
+          "content": "Un coup de défenses violent.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 1 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Défense de sanglier",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Trophée",
+          "rate": "Fréquent",
+          "content": "Une défense courbe et solide.",
+          "link_article": null
+        },
+        {
+          "title": "Viande de sanglier",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Une viande savoureuse, très appréciée des tavernes.",
+          "link_article": null
+        },
+        {
+          "title": "Peau de sanglier",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Un cuir épais et rugueux.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Plantez une pique ou creusez une fosse : un sanglier qui charge ne sait pas changer de cap."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Un sanglier géant est parfois le signe d'une contamination magique dans la forêt."
+    }
+  ]
+}

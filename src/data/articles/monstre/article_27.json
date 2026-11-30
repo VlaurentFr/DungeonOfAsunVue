@@ -1,0 +1,171 @@
+{
+  "citation": "Un serpent ne court pas. Il attend.",
+  "citation_author": "Proverbe de marais",
+  "tags": [
+    "Bête",
+    "Marais et jungles",
+    "Menace 3"
+  ],
+  "surname": "L'Étrangleur silencieux",
+  "image": "Serpent_geant.webp",
+  "menace": 3,
+  "role": "Embrouilleur",
+  "template": "Ordinaire",
+  "pv": 77,
+  "attributs": {
+    "for": 9,
+    "agi": 6,
+    "int": 0,
+    "cha": 1
+  },
+  "attaque": {
+    "bonus": 5,
+    "degats": "1d8+2"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Marais, jungles, cavernes humides"
+    },
+    {
+      "label": "Taille",
+      "value": "Très grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire"
+    },
+    {
+      "label": "Activité",
+      "value": "Surtout nocturne"
+    }
+  ],
+  "presentation": [
+    "Le serpent géant est un prédateur discret qui enserre ses proies avant de les étouffer. Sa taille lui permet d'avaler un adulte.",
+    "Il évite l'effort inutile et choisit toujours le moment propice."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Marais, jungles et cavernes humides.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il se dissimule, puis surgit pour enserrer sa proie. Il fuit si on lui résiste trop longtemps.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Mues immenses, empreintes lisses dans la vase, silence inhabituel, animaux disparus.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Le froid : il devient lent et engourdi.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Attaque",
+          "title": "Morsure",
+          "content": "Une morsure puissante qui sert à saisir la proie.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Constriction",
+          "content": "Le serpent enserre sa proie (2d8+4) et l'immobilise jusqu'à ce qu'elle se libère.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Collant",
+          "content": "La cible touchée fait un jet de FOR : en cas d'échec, elle subit un désavantage jusqu'à la fin de son prochain tour.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Peau de serpent géant",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Un cuir souple et solide.",
+          "link_article": null
+        },
+        {
+          "title": "Écaille irisée",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Matériau",
+          "rate": "Occasionnel",
+          "content": "Une écaille aux reflets changeants, prisée des artisans.",
+          "link_article": null
+        },
+        {
+          "title": "Œufs de serpent",
+          "rarity": "Variable",
+          "color": "#5fb37c",
+          "kind": "Objets divers",
+          "rate": "Selon la saison",
+          "content": "Une couvée qui peut valoir une petite fortune.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Libérez les victimes avant qu'il ne les étouffe : il est moins dangereux quand on le tient à distance."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Les serpents géants se rassemblent parfois autour d'une source de chaleur magique."
+    }
+  ]
+}

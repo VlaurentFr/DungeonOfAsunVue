@@ -1,0 +1,193 @@
+{
+  "citation": "Il n'a pas encore son trésor. C'est ce qui le rend dangereux.",
+  "citation_author": "Dicton de chasseurs",
+  "tags": [
+    "Dragon",
+    "Montagnes volcaniques",
+    "Menace 4"
+  ],
+  "surname": "L'Orgueil naissant",
+  "image": "Jeune_dragon_rouge.webp",
+  "menace": 4,
+  "role": "Cogneur",
+  "template": "Costaud",
+  "pv": 145,
+  "attributs": {
+    "for": 10,
+    "agi": 6,
+    "int": 7,
+    "cha": 9
+  },
+  "attaque": {
+    "bonus": 9,
+    "degats": "3d10+3 (feu)"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Dragons"
+    },
+    {
+      "label": "Habitat",
+      "value": "Montagnes volcaniques, cavernes ardentes"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire, gardien de son trésor"
+    },
+    {
+      "label": "Activité",
+      "value": "Vigilant, surtout quand on approche de son or"
+    }
+  ],
+  "presentation": [
+    "Le jeune dragon rouge est un prédateur qui n'a pas encore atteint sa pleine puissance. Il est déjà assez grand pour terroriser une région entière.",
+    "Il cherche à établir son territoire et à constituer son premier véritable trésor, quitte à s'attaquer à plus fort que lui."
+  ],
+  "link_articles": [
+    4,
+    6,
+    7
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Montagnes volcaniques, cavernes ardentes, territoires disputés où il cherche à s'imposer.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Orgueilleux et territorial, il attaque pour se faire un nom autant que pour piller. Il n'hésite pas à poursuivre ceux qui lui échappent.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Villages pillés, bétail disparu, colonnes de fumée au loin, forêts brûlées en lisière de montagne.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Son orgueil et sa cupidité : il se laisse attirer par un trésor ou provoquer.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Le feu.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Écailles de feu",
+          "content": "Le jeune dragon ne subit aucun dégât de feu.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Multi-attaque",
+          "content": "Une morsure (1d10+6 perforant + 1d6 feu) et deux coups de griffes (2d6+6 chacun) dans le même tour.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Souffle de feu",
+          "content": "Un cône de flammes de 9 m infligeant 16d6 dégâts de feu. Une fois utilisé, le dragon doit attendre avant de pouvoir recommencer.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Passive",
+          "title": "Vol",
+          "content": "Le jeune dragon peut voler pour fuir, poursuivre ou frapper depuis les airs.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 4 dégâts supplémentaires.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Passive",
+          "title": "Double portion",
+          "content": "Une fois par round, après son tour, cette créature gagne une action principale supplémentaire (sans déplacement).",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Écaille ardente",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une écaille encore chaude au toucher, recherchée pour les armures résistantes au feu.",
+          "link_article": null
+        },
+        {
+          "title": "Dent de dragon",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Matériau",
+          "rate": "Occasionnel",
+          "content": "Une dent solide, utilisable pour l'artisanat ou comme trophée.",
+          "link_article": null
+        },
+        {
+          "title": "Trésor du repaire",
+          "rarity": "Variable",
+          "color": "#5fb37c",
+          "kind": "Objets divers",
+          "rate": "Selon le territoire",
+          "content": "Les richesses que le dragon a pillées jusqu'ici.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Ne restez pas groupés : son souffle atteint tous ceux qui se trouvent dans le cône."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Un jeune dragon cherche encore sa place. Il peut s'attaquer à plus puissant que lui par pure vanité."
+    }
+  ]
+}

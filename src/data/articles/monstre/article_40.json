@@ -1,0 +1,189 @@
+{
+  "citation": "Ils ont été conçus pour obéir. C'est la seule chose qu'ils n'ont pas apprise.",
+  "citation_author": "Rumeur des galeries",
+  "tags": [
+    "Bête",
+    "Souterrains d'Asun",
+    "Menace 2"
+  ],
+  "surname": "Le Cobaye rebelle",
+  "image": "Rakthar.webp",
+  "menace": 2,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 34,
+  "attributs": {
+    "for": 5,
+    "agi": 6,
+    "int": 5,
+    "cha": 4
+  },
+  "attaque": {
+    "bonus": 5,
+    "degats": "2d6+1"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Souterrains d'Asun : galeries, tunnels, anciens laboratoires"
+    },
+    {
+      "label": "Taille",
+      "value": "Moyenne (voûtée)"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En communautés souterraines"
+    },
+    {
+      "label": "Activité",
+      "value": "Sans cycle de jour : la vie sous terre"
+    }
+  ],
+  "presentation": [
+    "Les Rakthar sont des créatures mi-rat, mi-humanoïdes, créées dans les laboratoires des gnomes chercheurs de Tirwar, qui voulaient une main-d'œuvre et des cobayes peu coûteux.",
+    "Ils ont fini par se rebeller. Aujourd'hui, ils vivent sous les terres d'Asun, comme leurs anciens créateurs."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Les souterrains d'Asun : galeries, tunnels et anciens laboratoires. Ils vivent sous terre, à la manière des gnomes.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Ils connaissent les galeries mieux que quiconque. Ils préfèrent les embuscades et les attaques en nombre, et se replient dans les tunnels si le combat tourne mal.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Galeries rongées, odeur de ménagerie, nids de chiffons, restes de laboratoire (cages brisées, flacons vides).",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "La lumière vive et les grands espaces : à découvert, ils perdent l'avantage de leurs galeries.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Tactique de meute",
+          "content": "Le Rakthar attaque plus facilement quand un allié se tient près de sa cible.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Passive",
+          "title": "Vision dans l'obscurité",
+          "content": "Il se déplace sans difficulté dans les galeries sans lumière.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Passive",
+          "title": "Corps de laboratoire",
+          "content": "Issu de l'expérimentation, le Rakthar supporte mieux les poisons et les maladies que la plupart des humanoïdes.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Griffes et dents",
+          "content": "Une attaque rapide, souvent portée à plusieurs sur la même cible.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Repli dans les tunnels",
+          "content": "Un Rakthar en difficulté tente de s'enfuir dans la galerie la plus proche.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 2 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Griffe de Rakthar",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Trophée",
+          "rate": "Fréquent",
+          "content": "Une griffe courte et solide, souvent présentée comme preuve d'élimination.",
+          "link_article": null
+        },
+        {
+          "title": "Outils de sapeur",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Objets divers",
+          "rate": "Fréquent",
+          "content": "Pioches, cordes et pointes de fer, utilisées pour creuser les galeries.",
+          "link_article": null
+        },
+        {
+          "title": "Fiole de laboratoire",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Consommable",
+          "rate": "Occasionnel",
+          "content": "Un reste d'expérience des gnomes de Tirwar, dont l'effet reste à vérifier.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Combattez à découvert : dans leurs galeries étroites, ils attaquent en nombre et se replient aussitôt."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Les Rakthar connaissent des secrets sur les expériences des gnomes de Tirwar. Un survivant peut devenir un informateur précieux."
+    }
+  ]
+}

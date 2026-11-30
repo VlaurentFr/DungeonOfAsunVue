@@ -1,0 +1,186 @@
+{
+  "citation": "Dans la neige, vous ne les voyez que quand c'est trop tard.",
+  "citation_author": "Dicton des terres froides",
+  "tags": [
+    "Bête",
+    "Terres glacées",
+    "Menace 3"
+  ],
+  "surname": "Le Spectre blanc",
+  "image": "Loup_des_neiges.webp",
+  "menace": 3,
+  "role": "Cogneur",
+  "template": "Vieux Routier",
+  "pv": 86,
+  "attributs": {
+    "for": 9,
+    "agi": 6,
+    "int": 3,
+    "cha": 4
+  },
+  "attaque": {
+    "bonus": 7,
+    "degats": "2d8+3"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Toundras, montagnes enneigées, terres glacées comme les Magters ou Barkovie"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En meute"
+    },
+    {
+      "label": "Activité",
+      "value": "Surtout nocturne"
+    }
+  ],
+  "presentation": [
+    "Le loup des neiges est un grand prédateur blanc des régions glaciales. Il chasse en meute et crache un souffle de froid mortel.",
+    "Il est parfaitement camouflé dans la neige et attaque par surprise."
+  ],
+  "link_articles": [
+    22,
+    23
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Toundras, montagnes enneigées et régions glaciales comme les Magters ou les terres de Barkovie.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il guette dans la neige avant de bondir. La meute encercle et épuise ses proies.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Pistes effacées, froid inhabituel, carcasses gelées, hurlements étouffés.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Le feu : il s'épuise rapidement dans la chaleur.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Le froid.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Camouflage dans la neige",
+          "content": "Dans un paysage enneigé, le loup est presque invisible.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Passive",
+          "title": "Odorat aiguisé",
+          "content": "Il suit une piste à l'odeur sur de grandes distances.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Morsure",
+          "content": "Une morsure violente qui peut renverser sa cible.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Souffle glacial",
+          "content": "Une fois par combat, un cône de froid de 4,5 m infligeant 4d8 dégâts de froid.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 3 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Peau blanche",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une peau épaisse, difficile à teindre.",
+          "link_article": null
+        },
+        {
+          "title": "Croc givré",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Matériau",
+          "rate": "Occasionnel",
+          "content": "Un croc qui reste froid au toucher.",
+          "link_article": null
+        },
+        {
+          "title": "Fourrure de loup des neiges",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Matériau",
+          "rate": "Occasionnel",
+          "content": "Une fourrure dense, idéale pour résister au grand froid.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Ne combattez jamais dans la neige profonde : c'est son terrain."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Dans certaines régions, le loup des neiges est vénéré comme un envoyé de l'hiver."
+    }
+  ]
+}

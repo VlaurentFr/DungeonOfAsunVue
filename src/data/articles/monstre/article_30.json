@@ -1,0 +1,183 @@
+{
+  "citation": "Quand le sol tremble, ce n'est pas un tremblement de terre.",
+  "citation_author": "Dicton de chasseurs de l'hiver",
+  "tags": [
+    "Bête",
+    "Toundras et steppes glacées",
+    "Menace 4"
+  ],
+  "surname": "Le Titan de glace",
+  "image": "Mammouth.webp",
+  "menace": 4,
+  "role": "Gros Dur",
+  "template": "Costaud",
+  "pv": 236,
+  "attributs": {
+    "for": 10,
+    "agi": 3,
+    "int": 1,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 7,
+    "degats": "2d8+3"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Toundras, steppes glacées, vallées enneigées"
+    },
+    {
+      "label": "Taille",
+      "value": "Gigantesque"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En troupeau"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "Le mammouth est un énorme herbivore à la fourrure épaisse, qui parcourt les terres glacées en troupeau. Placide d'ordinaire, il devient terrifiant quand on menace ses petits.",
+    "Sa charge peut renverser une maison."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Toundras, steppes glacées et vallées enneigées.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il marche en troupeau et évite les conflits. Mais s'il se sent menacé, il charge sans retenue.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Traces énormes, arbres arrachés, bouses gelées, barrissements lointains.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Sa lenteur : il met du temps à changer de direction.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Charge écrasante",
+          "content": "S'il parcourt une distance suffisante avant de frapper, il renverse sa cible.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Coup de défenses",
+          "content": "Un coup de défenses qui peut soulever un adversaire.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Piétinement",
+          "content": "Il écrase les adversaires à terre sous ses pattes (4d10+7).",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Je m'en occupe",
+          "content": "Une fois par tour, quand un allié à moins de 3 m est ciblé par une attaque, la créature peut subir l'attaque à sa place.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Passive",
+          "title": "Double portion",
+          "content": "Une fois par round, après son tour, cette créature gagne une action principale supplémentaire (sans déplacement).",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Défense de mammouth",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une défense longue et courbe, très recherchée.",
+          "link_article": null
+        },
+        {
+          "title": "Peau épaisse",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Matériau",
+          "rate": "Occasionnel",
+          "content": "Un cuir très épais, résistant au froid.",
+          "link_article": null
+        },
+        {
+          "title": "Viande de mammouth",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Une viande abondante, qui nourrit un camp entier.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Contournez le troupeau et ne vous placez jamais entre une mère et son petit."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Les défenses de mammouth sont si prisées que des chasseurs organisent des expéditions meurtrières."
+    }
+  ]
+}

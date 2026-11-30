@@ -1,0 +1,179 @@
+{
+  "citation": "Un mouflard ne recule pas. Il n'a jamais appris comment.",
+  "citation_author": "Dicton de bergers",
+  "tags": [
+    "Bête",
+    "Prés et collines",
+    "Menace 1"
+  ],
+  "surname": "Le Bélier têtu",
+  "image": "Mouflard.webp",
+  "menace": 1,
+  "role": "Gros Dur",
+  "template": "Ordinaire",
+  "pv": 27,
+  "attributs": {
+    "for": 6,
+    "agi": 3,
+    "int": 1,
+    "cha": 2
+  },
+  "attaque": {
+    "bonus": 2,
+    "degats": "1d6"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Prés, collines, bergeries abandonnées"
+    },
+    {
+      "label": "Taille",
+      "value": "Moyenne"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En troupeau, parfois sous un roi"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "Le mouflard est un mouton cornu et carnassier, au regard borné et aux cornes redoutables. Il charge sans réfléchir et sans jamais se demander pourquoi.",
+    "Un troupeau compte parfois un roi mouflard, plus gros et plus couronné de laine que les autres, qui soigne ses voisins."
+  ],
+  "link_articles": [
+    51
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Prés, collines et bergeries abandonnées, souvent à l'écart des villages.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il charge tête baissée, recule d'un pas pour mieux recommencer et tient tête à n'importe quel adversaire. Même à un seul contre dix.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Laine accrochée aux ronces, empreintes de sabots fendus, enclos défoncés, bêlements indignés.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Sa bêtise : il tombe dans les pièges les plus grossiers.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Tête dure",
+          "content": "Le mouflard ignore une partie des dégâts qu'il subit à la tête.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Coup de corne",
+          "content": "Une charge frontale qui inflige 1d6+2 dégâts et peut renverser sa cible.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Passive",
+          "title": "Roi du troupeau",
+          "content": "Un roi mouflard peut soigner un ou deux mouflards proches à chaque tour.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Je m'en occupe",
+          "content": "Une fois par tour, quand un allié à moins de 3 m est ciblé par une attaque, la créature peut subir l'attaque à sa place.",
+          "color": "#c2660a"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Laine de mouflard",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une laine épaisse, dont tout le monde prétend qu'elle gratte moins qu'elle ne le fait.",
+          "link_article": null
+        },
+        {
+          "title": "Corne de mouflard",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Trophée",
+          "rate": "Fréquent",
+          "content": "Une corne torsadée, souvent exhibée sur les cheminées.",
+          "link_article": null
+        },
+        {
+          "title": "Gigot de mouflard",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Un repas de héros pour qui sait le cuire longtemps.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Ne le fixez pas dans les yeux : il prendra cela pour un défi."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "On dit que les recrues de la Lance Noire apprennent leurs premiers coups d'épée sur des mouflards. La rumeur affirme que certaines n'ont jamais eu la meilleure part."
+    }
+  ]
+}

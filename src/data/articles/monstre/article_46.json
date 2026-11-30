@@ -1,0 +1,201 @@
+{
+  "citation": "Quand elle change de couleur, c'est qu'elle a déjà choisi sa proie.",
+  "citation_author": "Dicton de cueilleurs",
+  "tags": [
+    "Blop",
+    "Clairières et vergers anciens",
+    "Menace 4"
+  ],
+  "surname": "La Souveraine des quatre sèves",
+  "image": "Blop_royal_multicolore.webp",
+  "menace": 4,
+  "role": "Dorloteur",
+  "template": "Gros Bonnet",
+  "pv": 290,
+  "attributs": {
+    "for": 8,
+    "agi": 4,
+    "int": 3,
+    "cha": 7
+  },
+  "attaque": {
+    "bonus": 7,
+    "degats": "2d6+2 (élément du moment)"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Blops"
+    },
+    {
+      "label": "Habitat",
+      "value": "Clairières profondes, vieux vergers, bosquets entourés de Blops"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Entourée de sa cour de Blops"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "Le Blop royal multicolore est une créature gélatineuse de grande taille, couronnée de pétales de toutes les couleurs. Elle commande aux Blops de tous les éléments.",
+    "À chaque instant, elle prend la teinte d'un seul élément. Celui-ci change sans cesse, ce qui la rend aussi imprévisible que redoutable."
+  ],
+  "link_articles": [
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Clairières profondes, vieux vergers et bosquets que protège une cour de Blops.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Elle reste au centre de sa cour et laisse les Blops et leurs Biblops combattre pour elle. Elle n'intervient que lorsque les intrus approchent du cœur du bosquet.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Cercle de Blops immobiles, pétales multicolores au sol, fruits luisants, odeur sucrée.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "L'élément opposé à sa teinte du moment : elle est vulnérable quand on le devine.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Couronne multicolore",
+          "content": "À chaque tour, la Souveraine prend la teinte d'un élément. Elle résiste à cet élément et craint l'élément opposé.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Éclat multicolore",
+          "content": "Un jet de sève qui inflige 2d8+3 dégâts de l'élément de sa teinte du moment.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Invocation",
+          "title": "Essaim de bourgeons",
+          "content": "Elle fait pousser 1d4 Biblops de l'élément de sa teinte du moment.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Cour royale",
+          "content": "Quand elle est blessée, les Blops proches se rassemblent pour la défendre.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Action",
+          "title": "Bisou magique",
+          "content": "Rend 12 PV à un allié à moins de 9 m.",
+          "color": "#34D399"
+        },
+        {
+          "headline": "Passive",
+          "title": "Double portion",
+          "content": "Une fois par round, après son tour, cette créature gagne une action principale supplémentaire (sans déplacement).",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Passive",
+          "title": "Il se fâche",
+          "content": "Quand ses PV passent sous la moitié du maximum, elle gagne une capacité de phase 2 (à définir par le MJ) et +1 à son bonus d'attaque jusqu'à la fin du combat.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Fleur royale multicolore",
+          "rarity": "Très rare",
+          "color": "#e8553d",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Une fleur aux pétales changeants, précieuse pour des préparations rares.",
+          "link_article": null
+        },
+        {
+          "title": "Sève multicolore",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Une sève dont la couleur change selon la lumière, très prisée des alchimistes.",
+          "link_article": null
+        },
+        {
+          "title": "Couronne de pétales",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Trophée",
+          "rate": "Occasionnel",
+          "content": "Un diadème de pétales solidifiés, toujours un peu chaud.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Observez sa couleur : frappez avec l'élément opposé et ses défenses tombent."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Une Souveraine peut vivre de longues années. Sa cour s'agrandit à chaque saison, jusqu'à saturer le bosquet."
+    }
+  ]
+}

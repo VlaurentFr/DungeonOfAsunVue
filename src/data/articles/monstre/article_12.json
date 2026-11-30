@@ -1,0 +1,171 @@
+{
+  "citation": "Il ne veut pas votre trésor. Il veut votre déjeuner.",
+  "citation_author": "Dicton de chasseurs",
+  "tags": [
+    "Humanoïde",
+    "Cavernes et collines",
+    "Menace 3"
+  ],
+  "surname": "Le Géant famélique",
+  "image": "Ogre.webp",
+  "menace": 3,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 69,
+  "attributs": {
+    "for": 9,
+    "agi": 6,
+    "int": 2,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 6,
+    "degats": "2d8+3"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Humanoïdes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Cavernes, collines, forêts à l'écart des routes"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Isolé ou en petit groupe"
+    },
+    {
+      "label": "Activité",
+      "value": "Surtout nocturne"
+    }
+  ],
+  "presentation": [
+    "L'ogre est un géant lourdaud et goinfre, à la force considérable et à l'intelligence réduite. Il vit pour manger et pour dormir.",
+    "Isolé ou en petit groupe, il est dangereux surtout pour les voyageurs et les villages à la lisière des forêts."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Cavernes, collines, forêts et ruines à l'écart des routes.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il frappe d'abord et réfléchit rarement ensuite. Il se laisse facilement tromper par la ruse ou la nourriture.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Arbres arrachés, ossements dispersés, traces de pas immenses, grognements nocturnes.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Sa bêtise : il tombe dans des pièges grossiers.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Force brute",
+          "content": "L'ogre brise portes, branches et boucliers sans effort.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Massue",
+          "content": "Un coup de massue assommant, qui peut envoyer sa cible au sol.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 3 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Massue d'ogre",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Arme",
+          "rate": "Fréquent",
+          "content": "Un tronc grossièrement taillé, lourd et efficace.",
+          "link_article": null
+        },
+        {
+          "title": "Peau épaisse",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Matériau",
+          "rate": "Occasionnel",
+          "content": "Un cuir épais et rugueux, utilisable pour des armures.",
+          "link_article": null
+        },
+        {
+          "title": "Sacs de provisions volées",
+          "rarity": "Variable",
+          "color": "#5fb37c",
+          "kind": "Objets divers",
+          "rate": "Selon les victimes",
+          "content": "Le garde-manger de l'ogre, souvent pillé aux voyageurs.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Ne l'affrontez pas de face. Un piège ou un appât bien placé fait souvent mieux."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Certains ogres servent un maître plus rusé qui les utilise comme muscle."
+    }
+  ]
+}

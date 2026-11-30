@@ -1,0 +1,189 @@
+{
+  "citation": "On dirait un tronc. Jusqu'à ce qu'il vous regarde.",
+  "citation_author": "Dicton de bûcherons",
+  "tags": [
+    "Blop",
+    "Forêts de noyers et vieux vergers",
+    "Menace 2"
+  ],
+  "surname": "Le Gardien de l'écorce",
+  "image": "Blop_noix.webp",
+  "menace": 2,
+  "role": "Gros Dur",
+  "template": "Ordinaire",
+  "pv": 55,
+  "attributs": {
+    "for": 7,
+    "agi": 3,
+    "int": 1,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 3,
+    "degats": "1d6+1 (terre)"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Blops"
+    },
+    {
+      "label": "Habitat",
+      "value": "Forêts de noyers, clairières et vieux vergers."
+    },
+    {
+      "label": "Taille",
+      "value": "Moyenne"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En famille, avec ses Biblops"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne, surtout au crépuscule"
+    }
+  ],
+  "presentation": [
+    "Le Blop noix est une créature gélatineuse brun sombre, surmontée d'une coque dure comme de l'écorce. Il vit dans les sous-bois et les vergers sauvages, où il se nourrit de fruits tombés et de sève.",
+    "Il est lié à l'élément terre, et sa sève en garde les propriétés. Il ne vit presque jamais seul : il bourgeonne de petits Biblops pour défendre son territoire."
+  ],
+  "link_articles": [
+    41,
+    42,
+    44,
+    45,
+    46
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Forêts de noyers, clairières et vieux vergers.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il se tient près des arbres et frappe lourdement ceux qui s'approchent de son territoire. Lent, il compte sur la protection de ses Biblops.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Coques brisées, terre retournée, écorces griffées, traces lourdes et rondes.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "L'air et le vent : sa coque se fend sous les rafales.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "La terre et les coups contondants.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Coque dure",
+          "content": "Le Blop noix encaisse presque sans dommage la terre et les coups contondants, mais il se déplace lentement.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Coup d'écorce",
+          "content": "Un coup lourd qui inflige 1d8+1 dégâts de terre et peut étourdir la cible.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Invocation",
+          "title": "Bourgeonnement",
+          "content": "Le Blop fait pousser un Biblop terre à ses côtés. Il ne peut pas en entretenir plus de deux à la fois.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Passive",
+          "title": "Sève partagée",
+          "content": "Un Blop proche peut absorber à la place de son allié les dégâts d'un élément auquel il résiste.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Je m'en occupe",
+          "content": "Une fois par tour, quand un allié à moins de 3 m est ciblé par une attaque, la créature peut subir l'attaque à sa place.",
+          "color": "#c2660a"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Bout de Blop noix",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Un morceau de chair gélatineuse encore tiède, utilisé en cuisine ou en alchimie.",
+          "link_article": null
+        },
+        {
+          "title": "Fleur de Blop noix",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Une fleur brune et rugueuse, utilisée dans les préparations de robustesse.",
+          "link_article": null
+        },
+        {
+          "title": "Graisse gélatineuse",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Une graisse souple et collante, utilisée pour conserver ou lier des préparations.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Éliminez-le avant que ses Biblops ne s'accumulent : chaque tour qui passe lui donne un bourgeon de plus."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Une grappe de Blops d'éléments différents cache souvent un Blop royal, qui les protège et les commande."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "citation": "Elle n'a pas de dents. Mais elle sait se faire collante.",
+  "citation_author": "Dicton d'aventuriers débutants",
+  "tags": [
+    "Gelée",
+    "Plaines et rives",
+    "Menace 1"
+  ],
+  "surname": "La Rebondissante",
+  "image": "Gelee_bleue.webp",
+  "menace": 1,
+  "role": "Gros Dur",
+  "template": "Ordinaire",
+  "pv": 27,
+  "attributs": {
+    "for": 4,
+    "agi": 3,
+    "int": 0,
+    "cha": 0
+  },
+  "attaque": {
+    "bonus": 2,
+    "degats": "1d6 (eau)"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Gelées"
+    },
+    {
+      "label": "Habitat",
+      "value": "Plaines, rives, prairies humides"
+    },
+    {
+      "label": "Taille",
+      "value": "Petite"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire ou en petit groupe"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "La gelée bleue est une créature gélatineuse à la saveur de myrtille, qui rebondit joyeusement à la recherche de nourriture. Elle attaque en projetant des jets d'eau.",
+    "Peu dangereuse seule, elle est un classique des premiers contrats des aventuriers."
+  ],
+  "link_articles": [
+    36,
+    37,
+    38,
+    39
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Plaines, rives et prairies humides.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Elle rebondit vers les intrus pour les asperger. Elle se divise parfois si on la frappe trop fort.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Traînées bleues, flaques sucrées, herbes humides, insectes englués.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "La foudre : l'électricité la fait tressauter et lui fait perdre le contrôle.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "L'eau.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Attaque",
+          "title": "Jet d'eau",
+          "content": "Un jet d'eau puissant qui inflige 1d6 dégâts et peut repousser la cible.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Division",
+          "content": "Quand elle subit des dégâts, la gelée peut se diviser en deux gelées plus petites.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Passive",
+          "title": "Corps gélatineux",
+          "content": "La gelée traverse les passages étroits et ne subit presque aucun dégât des chutes.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Je m'en occupe",
+          "content": "Une fois par tour, quand un allié à moins de 3 m est ciblé par une attaque, la créature peut subir l'attaque à sa place.",
+          "color": "#c2660a"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Gelée bleue",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Un amas sucré, utilisé en cuisine ou en alchimie.",
+          "link_article": null
+        },
+        {
+          "title": "Myrtille givrée",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Un petit fruit froid, utilisé pour les sirops.",
+          "link_article": null
+        },
+        {
+          "title": "Résidu humide",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une substance collante, utilisée comme colle de fortune.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Évitez de la frapper trop fort : elle se divise."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Les gelées colorées sont attirées par la nourriture sucrée. Les alchimistes les utilisent comme appât."
+    }
+  ]
+}

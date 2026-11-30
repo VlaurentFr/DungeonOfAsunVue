@@ -1,0 +1,177 @@
+{
+  "citation": "Il ne dort pas. Il n'a plus de raison de se fatiguer.",
+  "citation_author": "Notes d'un érudit",
+  "tags": [
+    "Mort-vivant",
+    "Cryptes et cimetières",
+    "Menace 1"
+  ],
+  "surname": "L'Ossature obéissante",
+  "image": "Squelette.webp",
+  "menace": 1,
+  "role": "Cogneur",
+  "template": "Menu Fretin",
+  "pv": 8,
+  "attributs": {
+    "for": 5,
+    "agi": 6,
+    "int": 3,
+    "cha": 2
+  },
+  "attaque": {
+    "bonus": 4,
+    "degats": "1d8+2"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Mort-vivants"
+    },
+    {
+      "label": "Habitat",
+      "value": "Cryptes, cimetières, ruines, champs de bataille anciens"
+    },
+    {
+      "label": "Taille",
+      "value": "Moyenne"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire ou en troupe"
+    },
+    {
+      "label": "Activité",
+      "value": "Constante"
+    }
+  ],
+  "presentation": [
+    "Le squelette est un cadavre réduit à ses os et animé par une magie funeste. Il obéit à celui qui l'a relevé, sans conscience ni hésitation.",
+    "Pour les fidèles de Fauscht, chaque squelette est un mort empêché de trouver son repos."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Cryptes, cimetières, ruines et champs de bataille anciens.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il suit les ordres reçus, combat sans peur et ne fuit jamais. Sans maître, il reste souvent immobile jusqu'à ce qu'on l'approche.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Os dispersés, cercueils ouverts, terre retournée, silence anormal dans un cimetière.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Les coups contondants : un marteau brise ses os plus facilement qu'une lame.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Le poison, la fatigue et la peur.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Corps sans vie",
+          "content": "Le squelette n'a besoin ni de manger, ni de respirer, ni de dormir.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Passive",
+          "title": "Ossature fragile",
+          "content": "Il subit davantage de dégâts des armes contondantes.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Épée courte",
+          "content": "Un coup mécanique et précis.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 1 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Épée courte rouillée",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Arme",
+          "rate": "Fréquent",
+          "content": "Une lame ancienne, mal entretenue.",
+          "link_article": null
+        },
+        {
+          "title": "Os ouvragés",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Des os longs et solides, utilisés en artisanat funéraire.",
+          "link_article": null
+        },
+        {
+          "title": "Pièces funéraires",
+          "rarity": "Variable",
+          "color": "#5fb37c",
+          "kind": "Objets divers",
+          "rate": "Selon la tombe",
+          "content": "Des offrandes oubliées, parfois encore précieuses.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Utilisez des armes contondantes : massues et marteaux brisent les os."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Un squelette qui se relève n'est jamais un hasard : cherchez le nécromancien ou le rituel qui l'anime."
+    }
+  ]
+}

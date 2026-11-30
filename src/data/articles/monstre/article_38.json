@@ -1,0 +1,182 @@
+{
+  "citation": "Jaune, acide et pas si gentille.",
+  "citation_author": "Dicton d'aventuriers débutants",
+  "tags": [
+    "Gelée",
+    "Vergers et ruines de fermes",
+    "Menace 1"
+  ],
+  "surname": "L'Acide",
+  "image": "Gelee_citron.webp",
+  "menace": 1,
+  "role": "Cracheur",
+  "template": "Ordinaire",
+  "pv": 15,
+  "attributs": {
+    "for": 4,
+    "agi": 5,
+    "int": 0,
+    "cha": 0
+  },
+  "attaque": {
+    "bonus": 3,
+    "degats": "1d6+2 (acide)"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Gelées"
+    },
+    {
+      "label": "Habitat",
+      "value": "Vergers, prairies, ruines de fermes"
+    },
+    {
+      "label": "Taille",
+      "value": "Petite"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire ou en petit groupe"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "La gelée citron est une créature gélatineuse jaune, à l'odeur acide. Elle attaque en projetant des giclées corrosives.",
+    "Elle aime ronger le métal et les vieux outils laissés à l'abandon."
+  ],
+  "link_articles": [
+    35,
+    36,
+    37,
+    39
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Vergers, prairies et ruines de fermes.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Elle rebondit vers l'intrus et l'asperge d'acide. Elle cherche aussi à ronger le métal.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Herbes brûlées, objets rongés, traînées jaunes, odeur d'agrume.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "L'eau abondante : elle dilue son acide.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "L'acide.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Attaque",
+          "title": "Giclée acide",
+          "content": "Une giclée d'acide qui inflige 1d6 dégâts d'acide et peut corroder une arme ou une armure.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Division",
+          "content": "Quand elle subit des dégâts, la gelée peut se diviser en deux gelées plus petites.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Passive",
+          "title": "Corps gélatineux",
+          "content": "La gelée traverse les passages étroits et ne subit presque aucun dégât des chutes.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Crachat longue portée",
+          "content": "Attaque à 18 m. Si un ennemi se trouve au corps à corps avec elle, son attaque à distance est faite avec désavantage.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Gelée citron",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Un amas acide, utilisé comme nettoyant.",
+          "link_article": null
+        },
+        {
+          "title": "Zeste acide",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Un zeste corrosif, utile en alchimie.",
+          "link_article": null
+        },
+        {
+          "title": "Résidu corrosif",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une substance qui ronge lentement le métal.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Protégez vos armes : l'acide les ronge."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "L'acide de la gelée citron est parfois récupéré pour nettoyer les armes rouillées."
+    }
+  ]
+}

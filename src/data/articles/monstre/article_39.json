@@ -1,0 +1,188 @@
+{
+  "citation": "Quand elle porte sa couronne, les autres lui obéissent.",
+  "citation_author": "Dicton d'aventuriers",
+  "tags": [
+    "Gelée",
+    "Clairières et plaines",
+    "Menace 3"
+  ],
+  "surname": "La Souveraine des gelées",
+  "image": "Gelee_royale.webp",
+  "menace": 3,
+  "role": "Dorloteur",
+  "template": "Vieux Routier",
+  "pv": 86,
+  "attributs": {
+    "for": 6,
+    "agi": 4,
+    "int": 2,
+    "cha": 4
+  },
+  "attaque": {
+    "bonus": 6,
+    "degats": "1d6+2 (élément)"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Gelées"
+    },
+    {
+      "label": "Habitat",
+      "value": "Plaines, forêts claires, clairières où les gelées abondent"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Entourée de gelées"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "La gelée royale est une gelée de grande taille, couronnée d'un halo coloré qui change selon son humeur. Elle commande aux autres gelées et utilise leurs saveurs.",
+    "Elle apparaît quand plusieurs gelées se rassemblent pour protéger un territoire."
+  ],
+  "link_articles": [
+    35,
+    36,
+    37,
+    38
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Plaines, forêts claires et clairières où les gelées abondent.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Elle reste au centre d'un groupe et envoie ses subalternes avant de frapper elle-même. Elle appelle à l'aide quand elle est en danger.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Traînées multicolores, gelées en cercle, odeur sucrée, couronne de liquide coloré.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "La foudre et les coups répétés : elle perd sa cohésion.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Couronne gélatineuse",
+          "content": "Son halo coloré renforce les gelées proches et les rend plus agressives.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Éclat élémentaire",
+          "content": "Un jet d'une saveur au choix : eau, froid, feu ou acide (2d6+2).",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Appel",
+          "content": "Quand elle est blessée, la gelée royale appelle à elle des gelées plus petites.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Division",
+          "content": "Quand elle subit des dégâts, elle peut se diviser en gelées plus petites.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Action",
+          "title": "Bisou magique",
+          "content": "Rend 9 PV à un allié à moins de 9 m.",
+          "color": "#34D399"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Gelée royale",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Un amas précieux et savoureux, très recherché.",
+          "link_article": null
+        },
+        {
+          "title": "Couronne de gelée",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Trophée",
+          "rate": "Occasionnel",
+          "content": "Un halo solidifié aux reflets changeants.",
+          "link_article": null
+        },
+        {
+          "title": "Résidu multicolore",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une substance à la fois sucrée, froide, brûlante et acide.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Éliminez d'abord les petites gelées : la royale appelle sinon d'autres renforts."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Si on la laisse vivre, la gelée royale rassemble des dizaines de gelées et finit par envahir une région entière."
+    }
+  ]
+}

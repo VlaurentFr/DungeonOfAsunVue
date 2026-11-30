@@ -1,0 +1,171 @@
+{
+  "citation": "On ne dérange pas un ours qui dort. Encore moins s'il a des petits.",
+  "citation_author": "Dicton de montagnards",
+  "tags": [
+    "Bête",
+    "Grottes et montagnes",
+    "Menace 2"
+  ],
+  "surname": "Le Gardien de la grotte",
+  "image": "Ours_des_cavernes.webp",
+  "menace": 2,
+  "role": "Gros Dur",
+  "template": "Ordinaire",
+  "pv": 55,
+  "attributs": {
+    "for": 9,
+    "agi": 3,
+    "int": 1,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 3,
+    "degats": "1d6+1"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Grottes, forêts denses, montagnes, vallées isolées"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire"
+    },
+    {
+      "label": "Activité",
+      "value": "Surtout crépusculaire"
+    }
+  ],
+  "presentation": [
+    "L'ours des cavernes est un grand prédateur massif qui hiberne dans des grottes. Il est puissant, territorial et très dangereux quand il protège sa tanière.",
+    "Il ne cherche pas la bagarre, mais il ne recule devant personne."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Grottes, forêts denses, montagnes et vallées isolées.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il défend son territoire avec violence. Il charge d'abord, puis frappe de ses griffes.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Griffures sur les arbres, traces de pas, tanières, restes de proies.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Le bruit et la fumée : un feu bien alimenté le tient à distance.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Odorat aiguisé",
+          "content": "L'ours repère nourriture et intrus à très grande distance.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Multi-attaque",
+          "content": "Une morsure (1d8+4) et un coup de griffes (2d6+4) dans le même tour.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Je m'en occupe",
+          "content": "Une fois par tour, quand un allié à moins de 3 m est ciblé par une attaque, la créature peut subir l'attaque à sa place.",
+          "color": "#c2660a"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Peau d'ours",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Une fourrure épaisse et chaude.",
+          "link_article": null
+        },
+        {
+          "title": "Griffe d'ours",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Trophée",
+          "rate": "Fréquent",
+          "content": "Une griffe longue et solide.",
+          "link_article": null
+        },
+        {
+          "title": "Graisse d'ours",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Une graisse nourrissante, aussi utilisée en onguent.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Reculez sans courir si vous croisez un ours : il charge ce qui fuit."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Un ours inhabituellement agressif a souvent été blessé, dérangé ou affamé par une cause extérieure."
+    }
+  ]
+}

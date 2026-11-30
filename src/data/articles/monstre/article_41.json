@@ -1,0 +1,189 @@
+{
+  "citation": "Il rougit quand il a peur. Il rougit aussi quand il a faim.",
+  "citation_author": "Dicton de cueilleurs",
+  "tags": [
+    "Blop",
+    "Vergers sauvages et lisières",
+    "Menace 2"
+  ],
+  "surname": "Le Brasillant",
+  "image": "Blop_cerise.webp",
+  "menace": 2,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 34,
+  "attributs": {
+    "for": 6,
+    "agi": 6,
+    "int": 1,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 5,
+    "degats": "2d6+1 (feu)"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Blops"
+    },
+    {
+      "label": "Habitat",
+      "value": "Vergers sauvages, lisières de forêt et clairières ensoleillées."
+    },
+    {
+      "label": "Taille",
+      "value": "Moyenne"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En famille, avec ses Biblops"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne, surtout au crépuscule"
+    }
+  ],
+  "presentation": [
+    "Le Blop cerise est une créature gélatineuse rouge sombre, surmontée d'un petit fruit luisant. Il vit dans les sous-bois et les vergers sauvages, où il se nourrit de fruits tombés et de sève.",
+    "Il est lié à l'élément feu, et sa sève en garde les propriétés. Il ne vit presque jamais seul : il bourgeonne de petits Biblops pour défendre son territoire."
+  ],
+  "link_articles": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Vergers sauvages, lisières de forêt et clairières ensoleillées.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il guette depuis les buissons, bondit pour asperger les voyageurs de sève brûlante et bourgeonne dès qu'il se sent menacé. Il se replie vers les autres Blops.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Fruits roussis, traînées rouges sur l'écorce, odeur de fruit cuit, branches noircies.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "L'eau et le froid : sa sève s'éteint.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Le feu.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Sève brûlante",
+          "content": "Le Blop cerise ne subit presque aucun dégât de feu, et sa sève peut enflammer les matières sèches proches.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Coup de sève",
+          "content": "Un jet de sève brûlante qui inflige 1d8+1 dégâts de feu.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Invocation",
+          "title": "Bourgeonnement",
+          "content": "Le Blop fait pousser un Biblop feu à ses côtés. Il ne peut pas en entretenir plus de deux à la fois.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Passive",
+          "title": "Sève partagée",
+          "content": "Un Blop proche peut absorber à la place de son allié les dégâts d'un élément auquel il résiste.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 2 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Bout de Blop cerise",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Un morceau de chair gélatineuse encore tiède, utilisé en cuisine ou en alchimie.",
+          "link_article": null
+        },
+        {
+          "title": "Fleur de Blop cerise",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Une fleur rouge et tiède, utilisée dans les préparations qui donnent de la chaleur.",
+          "link_article": null
+        },
+        {
+          "title": "Graisse gélatineuse",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Une graisse souple et collante, utilisée pour conserver ou lier des préparations.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Éliminez-le avant que ses Biblops ne s'accumulent : chaque tour qui passe lui donne un bourgeon de plus."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Une grappe de Blops d'éléments différents cache souvent un Blop royal, qui les protège et les commande."
+    }
+  ]
+}

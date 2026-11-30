@@ -1,0 +1,171 @@
+{
+  "citation": "Ce n'est pas un tronc. Ne marchez pas dessus.",
+  "citation_author": "Dicton de bateliers",
+  "tags": [
+    "Bête",
+    "Rivières et marais",
+    "Menace 1"
+  ],
+  "surname": "Le Tronc qui mord",
+  "image": "Crocodile.webp",
+  "menace": 1,
+  "role": "Gros Dur",
+  "template": "Ordinaire",
+  "pv": 27,
+  "attributs": {
+    "for": 7,
+    "agi": 3,
+    "int": 1,
+    "cha": 2
+  },
+  "attaque": {
+    "bonus": 2,
+    "degats": "1d6"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Rivières, marais, lacs, estuaires"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire"
+    },
+    {
+      "label": "Activité",
+      "value": "Crépusculaire"
+    }
+  ],
+  "presentation": [
+    "Le crocodile est un prédateur discret des eaux douces, capable d'attendre des heures sans bouger. Sa morsure est puissante et ne lâche pas.",
+    "Il attaque les imprudents qui s'approchent des berges."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Rivières, marais, lacs et estuaires.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il guette sous la surface, saisit sa proie puis la noie.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Empreintes sur les berges, troncs trop immobiles, silence des oiseaux, ossements flottants.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Sa lenteur hors de l'eau : il peut être semé facilement.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Retenue du souffle",
+          "content": "Le crocodile peut rester immergé très longtemps sans bouger.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Morsure",
+          "content": "Une morsure qui saisit la proie et la maintient sous l'eau.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Je m'en occupe",
+          "content": "Une fois par tour, quand un allié à moins de 3 m est ciblé par une attaque, la créature peut subir l'attaque à sa place.",
+          "color": "#c2660a"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Peau de crocodile",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Un cuir solide, prisé des maroquiniers.",
+          "link_article": null
+        },
+        {
+          "title": "Dent de crocodile",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Trophée",
+          "rate": "Fréquent",
+          "content": "Une dent conique et acérée.",
+          "link_article": null
+        },
+        {
+          "title": "Viande de crocodile",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Une viande maigre et ferme.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Restez loin des berges et ne traversez jamais à gué sans éclaireur."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Un crocodile unique peut devenir le totem d'un village riverain."
+    }
+  ]
+}

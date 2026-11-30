@@ -1,0 +1,185 @@
+{
+  "citation": "On n'entre pas. On ne sort pas. C'est le contrat.",
+  "citation_author": "Inscription sur un seuil",
+  "tags": [
+    "Construction",
+    "Ruines et sanctuaires",
+    "Menace 3"
+  ],
+  "surname": "Le Veilleur qui ne dort pas",
+  "image": "Gardien_de_pierre.webp",
+  "menace": 3,
+  "role": "Gros Dur",
+  "template": "Ordinaire",
+  "pv": 112,
+  "attributs": {
+    "for": 8,
+    "agi": 3,
+    "int": 1,
+    "cha": 0
+  },
+  "attaque": {
+    "bonus": 4,
+    "degats": "1d6+4"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Constructions"
+    },
+    {
+      "label": "Habitat",
+      "value": "Ruines, sanctuaires, couloirs scellés, abords de reliques"
+    },
+    {
+      "label": "Taille",
+      "value": "Grande"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Immobile, lié à un lieu"
+    },
+    {
+      "label": "Activité",
+      "value": "Constante"
+    }
+  ],
+  "presentation": [
+    "Le gardien de pierre est une sentinelle de roche taillée, éveillée pour garder un lieu, un objet ou un secret. Il ne cherche pas à tuer : il empêche de passer.",
+    "Beaucoup de ces gardiens veillent depuis si longtemps que plus personne ne sait ce qu'ils protègent, ni qui leur a donné cet ordre."
+  ],
+  "link_articles": [
+    47
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Ruines, sanctuaires, couloirs scellés et abords des reliques anciennes.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il reste immobile jusqu'à ce qu'on franchisse sa limite. Il frappe alors avec lenteur et précision, puis reprend sa place.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Statues trop nettes dans une ruine, poussière absente, inscriptions de garde, traces de chocs sur les murs.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Les chocs puissants et répétés, et l'éloignement : il refuse de quitter son poste.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Les armes ordinaires.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Le poison, la fatigue et la peur.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Passive",
+          "title": "Corps de pierre",
+          "content": "Il résiste aux armes ordinaires et ne ressent ni la fatigue ni la douleur.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Passive",
+          "title": "Lié à son poste",
+          "content": "Le gardien ne s'éloigne jamais de plus de quelques pas de l'endroit qu'il protège.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Poing de pierre",
+          "content": "Un coup lent mais écrasant qui inflige 2d8+3 dégâts.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Reconstitution",
+          "content": "Tant que ses morceaux restent proches, le gardien se reforme peu à peu après avoir été brisé.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Je m'en occupe",
+          "content": "Une fois par tour, quand un allié à moins de 3 m est ciblé par une attaque, la créature peut subir l'attaque à sa place.",
+          "color": "#c2660a"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Éclat de pierre taillée",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Un fragment lisse, parfois gravé de runes de garde.",
+          "link_article": null
+        },
+        {
+          "title": "Rune de garde",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Objets divers",
+          "rate": "Occasionnel",
+          "content": "Une rune qui fixait l'ordre donné au gardien.",
+          "link_article": null
+        },
+        {
+          "title": "Gemme du cœur",
+          "rarity": "Rare",
+          "color": "#c2660a",
+          "kind": "Matériau",
+          "rate": "Occasionnel",
+          "content": "Une pierre précieuse cachée au centre du gardien.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Reculez : un gardien ne vous poursuivra pas au-delà de sa limite."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Certains gardiens veillent sur des reliques que l'on dit liées à Neien. Leurs inscriptions pourraient trahir qui les a créés."
+    }
+  ]
+}
