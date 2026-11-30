@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le Blop noix est une créature gélatineuse brun sombre, surmontée d'une coque dure comme de l'écorce. Il vit dans les sous-bois et les vergers sauvages, où il se nourrit de fruits tombés et de sève.",
-    "Il est lié à l'élément terre, et sa sève en garde les propriétés. Il ne vit presque jamais seul : il bourgeonne de petits Biblops pour défendre son territoire."
+    "Le Blopnoix est une boule de gelée brune, coiffée d’une coque dure comme de l’écorce. Il vit au pied des noyers, lent, têtu et parfaitement convaincu d’être un arbre.",
+    "Il est lié à l’élément terre, et il encaisse les coups comme un vieux tronc. Il bourgeonne de petits Biblops pour défendre son territoire."
   ],
   "link_articles": [
     41,
@@ -70,7 +70,7 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il se tient près des arbres et frappe lourdement ceux qui s'approchent de son territoire. Lent, il compte sur la protection de ses Biblops.",
+          "content": "Il se tient près des arbres et frappe lourdement ceux qui s’approchent. Lent, il compte sur la protection de ses Biblops.",
           "color": "#c2660a"
         },
         {
@@ -112,7 +112,7 @@
         {
           "headline": "Passive",
           "title": "Coque dure",
-          "content": "Le Blop noix encaisse presque sans dommage la terre et les coups contondants, mais il se déplace lentement.",
+          "content": "Le Blopnoix encaisse presque sans dommage la terre et les coups contondants, mais il se déplace lentement.",
           "color": "#6f9fd8"
         },
         {
@@ -146,21 +146,21 @@
       "type": "loot",
       "content": [
         {
-          "title": "Bout de Blop noix",
+          "title": "Bout de Blopnoix",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Un morceau de chair gélatineuse encore tiède, utilisé en cuisine ou en alchimie.",
+          "content": "Un morceau de gelée encore tiède, utilisé en cuisine ou en alchimie.",
           "link_article": null
         },
         {
-          "title": "Fleur de Blop noix",
+          "title": "Fleur de Blopnoix",
           "rarity": "Rare",
           "color": "#c2660a",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Une fleur brune et rugueuse, utilisée dans les préparations de robustesse.",
+          "content": "Une fleur brune et rugueuse, pour les préparations de robustesse.",
           "link_article": null
         },
         {
@@ -178,12 +178,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Éliminez-le avant que ses Biblops ne s'accumulent : chaque tour qui passe lui donne un bourgeon de plus."
+      "content": "Éliminez-le avant que ses Biblops ne s’accumulent : chaque tour qui passe lui donne un bourgeon de plus."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Une grappe de Blops d'éléments différents cache souvent un Blop royal, qui les protège et les commande."
+      "content": "Une grappe de Blops d’éléments différents cache presque toujours une Blopicolore, qui les protège et les commande. Si les Blops ont l’air de monter la garde, c’est qu’ils montent la garde."
     }
   ]
 }

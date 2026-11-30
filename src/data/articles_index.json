@@ -565,14 +565,14 @@
   {
     "id": 19,
     "type": "monstre",
-    "title": "Revenant",
+    "title": "Revenchard",
     "description": "Le revenant est un mort qui se relève pour accomplir une vengeance. Il conserve sa mémoire et son esprit, mais son seul but est de retrouver celui qui l'a trahi.",
     "image": "Revenant.webp"
   },
   {
     "id": 20,
     "type": "monstre",
-    "title": "Banshee",
+    "title": "Hurlequine",
     "description": "La banshee est l'esprit d'une femme morte dans la douleur ou la tristesse, dont le cri annonce un trépas. Elle ne cherche pas toujours à tuer, mais sa présence glace le sang.",
     "image": "Banshee.webp"
   },
@@ -593,7 +593,7 @@
   {
     "id": 23,
     "type": "monstre",
-    "title": "Loup géant",
+    "title": "Groslouf",
     "description": "Le loup géant est une version massive du loup commun, plus lourde et plus puissante. Il mène souvent une meute ou sert de monture à de petits humanoïdes.",
     "image": "Loup_geant.webp"
   },
@@ -635,7 +635,7 @@
   {
     "id": 29,
     "type": "monstre",
-    "title": "Loup des neiges",
+    "title": "Frimaloup",
     "description": "Le loup des neiges est un grand prédateur blanc des régions glaciales. Il chasse en meute et crache un souffle de froid mortel.",
     "image": "Loup_des_neiges.webp"
   },
@@ -643,14 +643,14 @@
     "id": 30,
     "type": "monstre",
     "title": "Mamouflard",
-    "description": "Le mammouth est un énorme herbivore à la fourrure épaisse, qui parcourt les terres glacées en troupeau. Placide d'ordinaire, il devient terrifiant quand on menace ses petits.",
+    "description": "Le mamouflard est une montagne de poils qui marche. Placide, lent et plutôt gentil, il passe ses journées à brouter la toundra en troupeau et à barrir pour rien.",
     "image": "Mammouth.webp"
   },
   {
     "id": 31,
     "type": "monstre",
     "title": "Ourskimo",
-    "description": "L'ours polaire est un grand prédateur des régions glaciales, plus massif et plus agressif que ses cousins des forêts. Il chasse pour survivre et ne laisse rien au hasard.",
+    "description": "L'ourskimo est un ours blanc énorme, emmitouflé dans une fourrure si épaisse qu'on le dirait habillé pour l'hiver toute l'année. Il a l'air doux. Il ne l'est pas.",
     "image": "Ours_polaire.webp"
   },
   {
@@ -670,7 +670,7 @@
   {
     "id": 34,
     "type": "monstre",
-    "title": "Cocatrix",
+    "title": "Cocotrix",
     "description": "Le cocatrix est une petite créature mi-coq, mi-reptile, dont la morsure peut transformer la chair en pierre. Il est aussi dangereux que repoussant.",
     "image": "Cocatrix.webp"
   },
@@ -678,34 +678,34 @@
     "id": 35,
     "type": "monstre",
     "title": "Myrtillette",
-    "description": "La gelée bleue est une créature gélatineuse à la saveur de myrtille, qui rebondit joyeusement à la recherche de nourriture. Elle attaque en projetant des jets d'eau.",
+    "description": "La myrtillette est une petite gelée bleue qui sent la myrtille et rebondit partout en faisant « ploc ». Elle asperge les intrus de jets d’eau, puis rebondit un peu plus loin, très contente d’elle.",
     "image": "Gelee_bleue.webp"
   },
   {
     "id": 36,
     "type": "monstre",
     "title": "Mentholée",
-    "description": "La gelée menthe est une créature gélatineuse verte et fraîche, qui laisse une odeur de menthe derrière elle. Elle attaque en projetant des bouffées d'air glacé.",
+    "description": "La mentholée est une gelée verte qui sent la menthe fraîche et laisse un petit nuage glacé derrière elle. Elle souffle des bouffées d’air froid sur ceux qui la dérangent.",
     "image": "Gelee_menthe.webp"
   },
   {
     "id": 37,
     "type": "monstre",
     "title": "Fraisouille",
-    "description": "La gelée fraise est une créature gélatineuse rouge, à l'odeur de fruit mûr. Elle attaque en crachant de petites boules de flammes.",
+    "description": "La fraisouille est une gelée rouge à l’odeur de fruit mûr, qui crache de petites boules de flammes en faisant des bulles. Elle est mignonne. Elle met aussi le feu aux granges.",
     "image": "Gelee_fraise.webp"
   },
   {
     "id": 38,
     "type": "monstre",
     "title": "Citronouille",
-    "description": "La gelée citron est une créature gélatineuse jaune, à l'odeur acide. Elle attaque en projetant des giclées corrosives.",
+    "description": "La citronouille est une gelée jaune qui sent l’agrume et pique les yeux. Elle asperge les intrus de giclées acides et ronge le métal avec un plaisir évident.",
     "image": "gelee_citron.webp"
   },
   {
     "id": 39,
     "type": "monstre",
-    "title": "Gelée royale",
+    "title": "Gélajesté",
     "description": "La gelée royale est une gelée de grande taille, couronnée d'un halo coloré qui change selon son humeur. Elle commande aux autres gelées et utilise leurs saveurs.",
     "image": "Gelee_royale.webp"
   },
@@ -720,28 +720,28 @@
     "id": 41,
     "type": "monstre",
     "title": "Blopcerise",
-    "description": "Le Blop cerise est une créature gélatineuse rouge sombre, surmontée d'un petit fruit luisant. Il vit dans les sous-bois et les vergers sauvages, où il se nourrit de fruits tombés et de sève.",
+    "description": "Le Blopcerise est une boule de gelée rouge sombre, surmontée d’une petite cerise luisante. Il vit dans les sous-bois et les vergers sauvages, se nourrit de fruits tombés et rougit pour un rien.",
     "image": "Blop_cerise.webp"
   },
   {
     "id": 42,
     "type": "monstre",
     "title": "Bloprune",
-    "description": "Le Blop prune est une créature gélatineuse violet sombre, surmontée d'un fruit lourd et couvert de buée. Il vit dans les sous-bois et les vergers sauvages, où il se nourrit de fruits tombés et de sève.",
+    "description": "Le Bloprune est une boule de gelée violette, surmontée d’une prune lourde et couverte de buée. Il vit près des mares et des sous-bois humides, où il se fond dans les flaques.",
     "image": "Blop_prune.webp"
   },
   {
     "id": 43,
     "type": "monstre",
     "title": "Blopnoix",
-    "description": "Le Blop noix est une créature gélatineuse brun sombre, surmontée d'une coque dure comme de l'écorce. Il vit dans les sous-bois et les vergers sauvages, où il se nourrit de fruits tombés et de sève.",
+    "description": "Le Blopnoix est une boule de gelée brune, coiffée d’une coque dure comme de l’écorce. Il vit au pied des noyers, lent, têtu et parfaitement convaincu d’être un arbre.",
     "image": "Blop_noix.webp"
   },
   {
     "id": 44,
     "type": "monstre",
     "title": "Blopomme",
-    "description": "Le Blop pomme est une créature gélatineuse vert pâle, surmontée d'une pomme claire et légère. Il vit dans les sous-bois et les vergers sauvages, où il se nourrit de fruits tombés et de sève.",
+    "description": "Le Blopomme est une boule de gelée vert pâle, surmontée d’une pomme claire et légère. Il rebondit si haut qu’on le croirait fâché avec le sol.",
     "image": "Blop_pomme.webp"
   },
   {
@@ -755,20 +755,20 @@
     "id": 46,
     "type": "monstre",
     "title": "Blopicolore",
-    "description": "Le Blop royal multicolore est une créature gélatineuse de grande taille, couronnée de pétales de toutes les couleurs. Elle commande aux Blops de tous les éléments.",
+    "description": "La Blopicolore est une énorme gelée couronnée de pétales de toutes les couleurs. Elle règne sur les Blops de tous les éléments, qui l’adorent, la nourrissent et meurent pour elle sans se poser de questions.",
     "image": "Blop_royal_multicolore.webp"
   },
   {
     "id": 47,
     "type": "monstre",
-    "title": "Légionnaire d'os",
+    "title": "Ossoldat",
     "description": "Le légionnaire d'os est un squelette discipliné, revêtu des restes de son armure et animé pour servir dans une armée. Contrairement à un squelette ordinaire, il se bat en formation et obéit à des ordres précis.",
     "image": "Legionnaire_dos.webp"
   },
   {
     "id": 48,
     "type": "monstre",
-    "title": "Ancien des bois",
+    "title": "Barbesouche",
     "description": "L'Ancien des bois est un arbre ancien que la forêt a éveillé, nourri de tout ce qui est tombé à son pied. Il semble immobile jusqu'à ce qu'on s'approche trop de ses racines.",
     "image": "Ancien_des_bois.webp"
   },
@@ -797,7 +797,7 @@
     "id": 52,
     "type": "monstre",
     "title": "Pétardelle",
-    "description": "La plante vicieuse regroupe toutes les fleurs et herbes devenues carnivores : tournesols gloutons, pissenlits sournois, roses maudites. Elles ont toutes l'air parfaitement ordinaires.",
+    "description": "La pétardelle désigne toutes les fleurs devenues carnivores : tournesols gloutons, pissenlits sournois, roses maudites. Elles ont l’air parfaitement ordinaires, et elles en sont très fières.",
     "image": "Plante_vicieuse.webp"
   },
   {

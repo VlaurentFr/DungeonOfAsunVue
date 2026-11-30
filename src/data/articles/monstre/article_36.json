@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "La gelée menthe est une créature gélatineuse verte et fraîche, qui laisse une odeur de menthe derrière elle. Elle attaque en projetant des bouffées d'air glacé.",
-    "Elle se plaît dans les herbes hautes, où elle est difficile à repérer."
+    "La mentholée est une gelée verte qui sent la menthe fraîche et laisse un petit nuage glacé derrière elle. Elle souffle des bouffées d’air froid sur ceux qui la dérangent.",
+    "Elle se cache dans les herbes hautes, où on la remarque surtout en marchant dedans."
   ],
   "link_articles": [
     35,
@@ -69,13 +69,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Elle rebondit vers les intrus et souffle un vent frais pour se protéger.",
+          "content": "Elle rebondit vers les intrus et souffle un vent glacé pour les tenir à distance.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Odeur de menthe, traces vertes, rosée gelée, herbe aplatie.",
+          "content": "Odeur de menthe, traces vertes, rosée gelée en plein été, herbe aplatie.",
           "color": "#6f9fd8"
         }
       ]
@@ -139,12 +139,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Gelée menthe",
+          "title": "Gelée de mentholée",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Un amas frais et sucré, prisé comme remède et friandise.",
+          "content": "Un amas frais et sucré, prisé comme remède et comme friandise.",
           "link_article": null
         },
         {
@@ -162,7 +162,7 @@
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Une substance froide qui conserve les aliments.",
+          "content": "Une substance froide qui conserve les aliments pendant des jours.",
           "link_article": null
         }
       ]
@@ -171,12 +171,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Utilisez la chaleur ou le feu : la gelée menthe fond plus vite."
+      "content": "Utilisez la chaleur ou le feu : la mentholée fond plus vite."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Les herboristes cueillent parfois la gelée menthe pour ses vertus médicinales."
+      "content": "Les herboristes cueillent parfois la mentholée pour ses vertus médicinales. Elle soigne la fièvre, et rafraîchit aussi les fièvres que personne ne devrait avoir en hiver."
     }
   ]
 }

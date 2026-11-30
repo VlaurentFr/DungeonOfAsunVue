@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le Blop pomme est une créature gélatineuse vert pâle, surmontée d'une pomme claire et légère. Il vit dans les sous-bois et les vergers sauvages, où il se nourrit de fruits tombés et de sève.",
-    "Il est lié à l'élément air, et sa sève en garde les propriétés. Il ne vit presque jamais seul : il bourgeonne de petits Biblops pour défendre son territoire."
+    "Le Blopomme est une boule de gelée vert pâle, surmontée d’une pomme claire et légère. Il rebondit si haut qu’on le croirait fâché avec le sol.",
+    "Il est lié à l’élément air, et il préfère souffler ses adversaires au loin plutôt que de les affronter. Il bourgeonne de petits Biblops pour défendre son territoire."
   ],
   "link_articles": [
     41,
@@ -112,7 +112,7 @@
         {
           "headline": "Passive",
           "title": "Corps léger",
-          "content": "Le Blop pomme ne subit presque aucun dégât d'air, ne craint pas les chutes et rebondit hors de portée des coups.",
+          "content": "Le Blopomme ne subit presque aucun dégât d’air, ne craint pas les chutes et rebondit hors de portée des coups.",
           "color": "#6f9fd8"
         },
         {
@@ -146,21 +146,21 @@
       "type": "loot",
       "content": [
         {
-          "title": "Bout de Blop pomme",
+          "title": "Bout de Blopomme",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Un morceau de chair gélatineuse encore tiède, utilisé en cuisine ou en alchimie.",
+          "content": "Un morceau de gelée encore tiède, utilisé en cuisine ou en alchimie.",
           "link_article": null
         },
         {
-          "title": "Fleur de Blop pomme",
+          "title": "Fleur de Blopomme",
           "rarity": "Rare",
           "color": "#c2660a",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Une fleur claire et légère, utilisée dans les préparations qui donnent de la vivacité.",
+          "content": "Une fleur claire et légère, pour les préparations qui donnent de la vivacité.",
           "link_article": null
         },
         {
@@ -178,12 +178,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Éliminez-le avant que ses Biblops ne s'accumulent : chaque tour qui passe lui donne un bourgeon de plus."
+      "content": "Éliminez-le avant que ses Biblops ne s’accumulent : chaque tour qui passe lui donne un bourgeon de plus."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Une grappe de Blops d'éléments différents cache souvent un Blop royal, qui les protège et les commande."
+      "content": "Une grappe de Blops d’éléments différents cache presque toujours une Blopicolore, qui les protège et les commande. Si les Blops ont l’air de monter la garde, c’est qu’ils montent la garde."
     }
   ]
 }

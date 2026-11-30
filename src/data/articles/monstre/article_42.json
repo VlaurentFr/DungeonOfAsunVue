@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le Blop prune est une créature gélatineuse violet sombre, surmontée d'un fruit lourd et couvert de buée. Il vit dans les sous-bois et les vergers sauvages, où il se nourrit de fruits tombés et de sève.",
-    "Il est lié à l'élément eau, et sa sève en garde les propriétés. Il ne vit presque jamais seul : il bourgeonne de petits Biblops pour défendre son territoire."
+    "Le Bloprune est une boule de gelée violette, surmontée d’une prune lourde et couverte de buée. Il vit près des mares et des sous-bois humides, où il se fond dans les flaques.",
+    "Il est lié à l’élément eau, et il prend soin des siens avec une tendresse un peu étouffante. Il bourgeonne de petits Biblops pour défendre son territoire."
   ],
   "link_articles": [
     41,
@@ -112,7 +112,7 @@
         {
           "headline": "Passive",
           "title": "Sève aqueuse",
-          "content": "Le Blop prune ne subit presque aucun dégât d'eau, et il éteint les petits feux autour de lui.",
+          "content": "Le Bloprune ne subit presque aucun dégât d’eau, et il éteint les petits feux autour de lui.",
           "color": "#6f9fd8"
         },
         {
@@ -146,21 +146,21 @@
       "type": "loot",
       "content": [
         {
-          "title": "Bout de Blop prune",
+          "title": "Bout de Bloprune",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Un morceau de chair gélatineuse encore tiède, utilisé en cuisine ou en alchimie.",
+          "content": "Un morceau de gelée encore tiède, utilisé en cuisine ou en alchimie.",
           "link_article": null
         },
         {
-          "title": "Fleur de Blop prune",
+          "title": "Fleur de Bloprune",
           "rarity": "Rare",
           "color": "#c2660a",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Une fleur humide et froide, utilisée dans les préparations de fraîcheur.",
+          "content": "Une fleur humide et froide, pour les préparations de fraîcheur.",
           "link_article": null
         },
         {
@@ -178,12 +178,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Éliminez-le avant que ses Biblops ne s'accumulent : chaque tour qui passe lui donne un bourgeon de plus."
+      "content": "Éliminez-le avant que ses Biblops ne s’accumulent : chaque tour qui passe lui donne un bourgeon de plus."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Une grappe de Blops d'éléments différents cache souvent un Blop royal, qui les protège et les commande."
+      "content": "Une grappe de Blops d’éléments différents cache presque toujours une Blopicolore, qui les protège et les commande. Si les Blops ont l’air de monter la garde, c’est qu’ils montent la garde."
     }
   ]
 }

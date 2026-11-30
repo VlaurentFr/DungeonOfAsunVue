@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le Blop royal multicolore est une créature gélatineuse de grande taille, couronnée de pétales de toutes les couleurs. Elle commande aux Blops de tous les éléments.",
-    "À chaque instant, elle prend la teinte d'un seul élément. Celui-ci change sans cesse, ce qui la rend aussi imprévisible que redoutable."
+    "La Blopicolore est une énorme gelée couronnée de pétales de toutes les couleurs. Elle règne sur les Blops de tous les éléments, qui l’adorent, la nourrissent et meurent pour elle sans se poser de questions.",
+    "À chaque instant, elle prend la teinte d’un seul élément, et cette teinte change sans cesse. C’est très joli. C’est aussi ce qui la rend imprévisible."
   ],
   "link_articles": [
     41,
@@ -70,7 +70,7 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Elle reste au centre de sa cour et laisse les Blops et leurs Biblops combattre pour elle. Elle n'intervient que lorsque les intrus approchent du cœur du bosquet.",
+          "content": "Elle reste au centre de sa cour et laisse les Blops et leurs Biblops combattre pour elle. Elle n’intervient que lorsque les intrus approchent du cœur du bosquet.",
           "color": "#c2660a"
         },
         {
@@ -112,7 +112,7 @@
         {
           "headline": "Passive",
           "title": "Couronne multicolore",
-          "content": "À chaque tour, la Souveraine prend la teinte d'un élément. Elle résiste à cet élément et craint l'élément opposé.",
+          "content": "À chaque tour, la Blopicolore prend la teinte d’un élément. Elle résiste à cet élément et craint l’élément opposé.",
           "color": "#6f9fd8"
         },
         {
@@ -163,7 +163,7 @@
           "color": "#e8553d",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Une fleur aux pétales changeants, précieuse pour des préparations rares.",
+          "content": "Une fleur aux pétales changeants, précieuse pour les préparations rares.",
           "link_article": null
         },
         {
@@ -181,7 +181,7 @@
           "color": "#c2660a",
           "kind": "Trophée",
           "rate": "Occasionnel",
-          "content": "Un diadème de pétales solidifiés, toujours un peu chaud.",
+          "content": "Un diadème de pétales solidifiés, toujours un peu chaud. Il change de couleur quand on ment.",
           "link_article": null
         }
       ]
@@ -190,12 +190,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Observez sa couleur : frappez avec l'élément opposé et ses défenses tombent."
+      "content": "Observez sa couleur : frappez avec l’élément opposé et ses défenses tombent."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Une Souveraine peut vivre de longues années. Sa cour s'agrandit à chaque saison, jusqu'à saturer le bosquet."
+      "content": "Une Blopicolore peut vivre très longtemps. Sa cour s’agrandit à chaque saison, jusqu’à étouffer le bosquet, puis le suivant. Certains villages n’ont pas été abandonnés : ils ont été mangés lentement."
     }
   ]
 }

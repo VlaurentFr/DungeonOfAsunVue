@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "L'ours polaire est un grand prédateur des régions glaciales, plus massif et plus agressif que ses cousins des forêts. Il chasse pour survivre et ne laisse rien au hasard.",
-    "Sa fourrure épaisse le protège du froid le plus mordant."
+    "L'ourskimo est un ours blanc énorme, emmitouflé dans une fourrure si épaisse qu'on le dirait habillé pour l'hiver toute l'année. Il a l'air doux. Il ne l'est pas.",
+    "Il traque sa proie sur des lieues de banquise sans se presser. Il n’a rien à craindre, et il le sait."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il traque sa proie sur de longues distances et frappe de ses griffes. Il ne recule pas facilement.",
+          "content": "Il traque sa proie sur de longues distances et frappe de ses griffes. Il ne recule pas facilement, et jamais deux fois.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Traces énormes, cadavres de phoques, empreintes de griffes sur la glace.",
+          "content": "Traces énormes, carcasses de phoques, griffures profondes dans la glace.",
           "color": "#6f9fd8"
         }
       ]
@@ -82,7 +82,7 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "La chaleur : il s'épuise s'il est forcé de courir longtemps.",
+          "content": "La chaleur : il s'épuise s'il doit courir longtemps.",
           "color": "#c2660a"
         },
         {
@@ -106,7 +106,7 @@
         {
           "headline": "Passive",
           "title": "Odorat aiguisé",
-          "content": "L'ours repère une proie à l'odeur à très grande distance.",
+          "content": "L'ourskimo repère une proie à l'odeur à très grande distance. Y compris sous la neige.",
           "color": "#6f9fd8"
         },
         {
@@ -134,12 +134,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Peau d'ours polaire",
+          "title": "Fourrure d'ourskimo",
           "rarity": "Rare",
           "color": "#c2660a",
           "kind": "Matériau",
           "rate": "Occasionnel",
-          "content": "Une fourrure blanche et épaisse, très prisée.",
+          "content": "Une fourrure blanche et épaisse, très prisée. Celui qui la porte ne revient jamais avec froid.",
           "link_article": null
         },
         {
@@ -148,7 +148,7 @@
           "color": "#6f9fd8",
           "kind": "Trophée",
           "rate": "Fréquent",
-          "content": "Une griffe longue, qui reste froide.",
+          "content": "Une griffe longue, qui reste froide même au coin du feu.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Une graisse nourrissante et protectrice.",
+          "content": "Une graisse nourrissante et protectrice. Elle sent fort, mais on s’y fait.",
           "link_article": null
         }
       ]
@@ -171,7 +171,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un ours polaire qui s'aventure loin de la glace est souvent chassé par la faim ou par un danger."
+      "content": "Un ourskimo qui s'aventure loin de la banquise a été chassé par la faim, ou par quelque chose qui lui fait peur. La seconde hypothèse est la plus inquiétante."
     }
   ]
 }

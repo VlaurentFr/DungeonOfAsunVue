@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "La gelée fraise est une créature gélatineuse rouge, à l'odeur de fruit mûr. Elle attaque en crachant de petites boules de flammes.",
-    "Elle se plaît dans les endroits chauds, où elle se déplace d'un rebond à l'autre."
+    "La fraisouille est une gelée rouge à l’odeur de fruit mûr, qui crache de petites boules de flammes en faisant des bulles. Elle est mignonne. Elle met aussi le feu aux granges.",
+    "Elle aime les endroits chauds et se déplace d’un rebond à l’autre, en roussissant tout ce qu’elle touche."
   ],
   "link_articles": [
     35,
@@ -69,13 +69,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Elle rebondit vers l'intrus et crache ses flammes pour se protéger.",
+          "content": "Elle rebondit vers l’intrus et crache ses flammes pour se protéger.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Herbes roussies, traînées rouges, odeur sucrée brûlée, insectes calcinés.",
+          "content": "Herbes roussies, traînées rouges, odeur de sucre brûlé, insectes calcinés.",
           "color": "#6f9fd8"
         }
       ]
@@ -139,7 +139,7 @@
       "type": "loot",
       "content": [
         {
-          "title": "Gelée fraise",
+          "title": "Gelée de fraisouille",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Consommable",
@@ -153,7 +153,7 @@
           "color": "#5fb37c",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Un fruit confit par la chaleur de la gelée.",
+          "content": "Un fruit confit par la chaleur de la gelée. Délicieux, une fois refroidi.",
           "link_article": null
         },
         {
@@ -171,12 +171,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Gardez de l'eau à portée : elle éteint la gelée fraise."
+      "content": "Gardez de l’eau à portée : elle éteint la fraisouille."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Les enfants imprudents utilisent parfois les gelées fraise comme torches. C'est rarement une bonne idée."
+      "content": "Les enfants imprudents se servent parfois des fraisouilles comme torches. C’est rarement une bonne idée, et c’est comme ça qu’a brûlé le moulin de Tirwar."
     }
   ]
 }

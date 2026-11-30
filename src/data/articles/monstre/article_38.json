@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "La gelée citron est une créature gélatineuse jaune, à l'odeur acide. Elle attaque en projetant des giclées corrosives.",
-    "Elle aime ronger le métal et les vieux outils laissés à l'abandon."
+    "La citronouille est une gelée jaune qui sent l’agrume et pique les yeux. Elle asperge les intrus de giclées acides et ronge le métal avec un plaisir évident.",
+    "Elle adore les vieux outils, les clous rouillés et les boucles de ceinture. Elle n’est pas difficile."
   ],
   "link_articles": [
     35,
@@ -69,13 +69,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Elle rebondit vers l'intrus et l'asperge d'acide. Elle cherche aussi à ronger le métal.",
+          "content": "Elle rebondit vers l’intrus et l’asperge d’acide. Entre deux combats, elle grignote tout le métal qu’elle trouve.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Herbes brûlées, objets rongés, traînées jaunes, odeur d'agrume.",
+          "content": "Herbes brûlées, objets rongés, traînées jaunes et forte odeur d’agrume.",
           "color": "#6f9fd8"
         }
       ]
@@ -139,12 +139,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Gelée citron",
+          "title": "Gelée de citronouille",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Un amas acide, utilisé comme nettoyant.",
+          "content": "Un amas acide, utilisé comme nettoyant. Pas sur la peau.",
           "link_article": null
         },
         {
@@ -162,7 +162,7 @@
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Une substance qui ronge lentement le métal.",
+          "content": "Une substance qui ronge lentement le métal, même dans un flacon. Surtout dans un flacon.",
           "link_article": null
         }
       ]
@@ -171,12 +171,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Protégez vos armes : l'acide les ronge."
+      "content": "Protégez vos armes : l’acide les ronge."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "L'acide de la gelée citron est parfois récupéré pour nettoyer les armes rouillées."
+      "content": "L'acide de citronouille sert à nettoyer les armes rouillées. Les faussaires s'en servent aussi pour effacer les poinçons."
     }
   ]
 }

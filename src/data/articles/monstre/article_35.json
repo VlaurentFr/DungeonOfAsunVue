@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "La gelée bleue est une créature gélatineuse à la saveur de myrtille, qui rebondit joyeusement à la recherche de nourriture. Elle attaque en projetant des jets d'eau.",
-    "Peu dangereuse seule, elle est un classique des premiers contrats des aventuriers."
+    "La myrtillette est une petite gelée bleue qui sent la myrtille et rebondit partout en faisant « ploc ». Elle asperge les intrus de jets d’eau, puis rebondit un peu plus loin, très contente d’elle.",
+    "Peu dangereuse seule, elle est un classique des premiers contrats d’aventuriers. Elle est aussi la cause de beaucoup de premiers échecs."
   ],
   "link_articles": [
     36,
@@ -69,13 +69,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Elle rebondit vers les intrus pour les asperger. Elle se divise parfois si on la frappe trop fort.",
+          "content": "Elle rebondit vers les intrus pour les asperger. Si on la frappe trop fort, elle se divise, et il y en a deux.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Traînées bleues, flaques sucrées, herbes humides, insectes englués.",
+          "content": "Traînées bleues, flaques sucrées, herbe humide et insectes englués.",
           "color": "#6f9fd8"
         }
       ]
@@ -139,12 +139,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Gelée bleue",
+          "title": "Gelée de myrtillette",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Un amas sucré, utilisé en cuisine ou en alchimie.",
+          "content": "Un amas sucré, utilisé en cuisine ou en alchimie. Il tremble encore un peu.",
           "link_article": null
         },
         {
@@ -153,7 +153,7 @@
           "color": "#5fb37c",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Un petit fruit froid, utilisé pour les sirops.",
+          "content": "Un petit fruit froid, idéal pour les sirops.",
           "link_article": null
         },
         {
@@ -162,7 +162,7 @@
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Une substance collante, utilisée comme colle de fortune.",
+          "content": "Une substance collante, qui fait une colle de fortune très honorable.",
           "link_article": null
         }
       ]
@@ -171,12 +171,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Évitez de la frapper trop fort : elle se divise."
+      "content": "Évitez de la frapper trop fort : elle se divise. Et ses petites sont plus rapides."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Les gelées colorées sont attirées par la nourriture sucrée. Les alchimistes les utilisent comme appât."
+      "content": "Les gelées colorées sont attirées par tout ce qui est sucré. Les alchimistes s’en servent comme appât, et certains ont fini par oublier ce qu’ils voulaient attirer avec."
     }
   ]
 }

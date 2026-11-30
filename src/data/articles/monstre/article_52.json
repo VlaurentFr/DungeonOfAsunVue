@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "La plante vicieuse regroupe toutes les fleurs et herbes devenues carnivores : tournesols gloutons, pissenlits sournois, roses maudites. Elles ont toutes l'air parfaitement ordinaires.",
-    "Chacune attaque à sa manière, mais toutes comptent sur la même chose : qu'un passant s'arrête pour la cueillir."
+    "La pétardelle désigne toutes les fleurs devenues carnivores : tournesols gloutons, pissenlits sournois, roses maudites. Elles ont l’air parfaitement ordinaires, et elles en sont très fières.",
+    "Chacune attaque à sa manière, mais toutes comptent sur la même chose : qu’un passant s’arrête pour la cueillir."
   ],
   "link_articles": [
     48,
@@ -67,13 +67,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Elle reste immobile et attend qu'on s'approche. Elle frappe dès que sa proie se penche, puis retourne à sa pose de fleur innocente.",
+          "content": "Elle reste immobile et attend qu’on s’approche. Elle frappe dès que sa proie se penche, puis reprend sa pose de fleur innocente.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Une fleur isolée trop belle, insectes disparus, herbes rases autour, ossements de petits animaux.",
+          "content": "Une fleur isolée un peu trop belle, plus aucun insecte, herbe rase tout autour, petits ossements.",
           "color": "#6f9fd8"
         }
       ]
@@ -109,7 +109,7 @@
         {
           "headline": "Passive",
           "title": "Embuscade florale",
-          "content": "Immobile, la plante ressemble à une fleur ordinaire et surprend ceux qui s'en approchent.",
+          "content": "Immobile, la pétardelle ressemble à une fleur ordinaire et surprend ceux qui s’en approchent.",
           "color": "#6f9fd8"
         },
         {
@@ -157,7 +157,7 @@
           "color": "#6f9fd8",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Une graine qui pousse en quelques jours si on la plante dans l'ombre.",
+          "content": "Une graine qui pousse en quelques jours si on la plante à l’ombre. Ne la plantez pas à l’ombre.",
           "link_article": null
         },
         {
@@ -166,7 +166,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon l'endroit",
-          "content": "Un bouquet offert à un ennemi : à manier avec précaution.",
+          "content": "Un bouquet à offrir à un ennemi. À manier avec des gants, et avec un sourire.",
           "link_article": null
         }
       ]
@@ -175,12 +175,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Ne cueillez jamais une fleur isolée sans la tester d'abord à distance."
+      "content": "Ne cueillez jamais une fleur isolée sans la tester d’abord à distance."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Une plante vicieuse a parfois été plantée exprès par quelqu'un qui voulait protéger un sentier ou piéger un voisin."
+      "content": "Une pétardelle a parfois été plantée exprès : pour garder un sentier, pour se débarrasser d’un voisin, ou pour nourrir quelque chose qui dort sous le jardin."
     }
   ]
 }

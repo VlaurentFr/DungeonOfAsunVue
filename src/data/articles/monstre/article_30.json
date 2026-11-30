@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le mammouth est un énorme herbivore à la fourrure épaisse, qui parcourt les terres glacées en troupeau. Placide d'ordinaire, il devient terrifiant quand on menace ses petits.",
-    "Sa charge peut renverser une maison."
+    "Le mamouflard est une montagne de poils qui marche. Placide, lent et plutôt gentil, il passe ses journées à brouter la toundra en troupeau et à barrir pour rien.",
+    "Il devient terrifiant quand on menace ses petits. Sa charge peut renverser une maison, et il ne vérifie pas toujours s'il y a quelqu'un dedans."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il marche en troupeau et évite les conflits. Mais s'il se sent menacé, il charge sans retenue.",
+          "content": "Il marche en troupeau et évite les conflits. Mais s'il se sent menacé, il charge sans retenue, et tout le troupeau suit.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Traces énormes, arbres arrachés, bouses gelées, barrissements lointains.",
+          "content": "Traces énormes, arbres arrachés, bouses gelées de la taille d’un tonneau, barrissements lointains.",
           "color": "#6f9fd8"
         }
       ]
@@ -82,7 +82,7 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "Sa lenteur : il met du temps à changer de direction.",
+          "content": "Sa lenteur : il met du temps à changer de direction. Beaucoup de temps.",
           "color": "#c2660a"
         },
         {
@@ -118,7 +118,7 @@
         {
           "headline": "Attaque",
           "title": "Piétinement",
-          "content": "Il écrase les adversaires à terre sous ses pattes (4d10+7).",
+          "content": "Il écrase les adversaires à terre sous ses pattes (4d10+7). Il ne fait pas exprès, mais il ne s’arrête pas non plus.",
           "color": "#e8553d"
         },
         {
@@ -140,12 +140,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Défense de mammouth",
+          "title": "Défense de mamouflard",
           "rarity": "Rare",
           "color": "#c2660a",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Une défense longue et courbe, très recherchée.",
+          "content": "Une défense longue et courbe, très recherchée. Trop, peut-être.",
           "link_article": null
         },
         {
@@ -154,16 +154,16 @@
           "color": "#6f9fd8",
           "kind": "Matériau",
           "rate": "Occasionnel",
-          "content": "Un cuir très épais, résistant au froid.",
+          "content": "Un cuir très épais, résistant au froid. Il faut quatre personnes pour le porter.",
           "link_article": null
         },
         {
-          "title": "Viande de mammouth",
+          "title": "Viande de mamouflard",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Une viande abondante, qui nourrit un camp entier.",
+          "content": "Une viande abondante, qui nourrit un camp entier pendant une semaine.",
           "link_article": null
         }
       ]
@@ -172,12 +172,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Contournez le troupeau et ne vous placez jamais entre une mère et son petit."
+      "content": "Contournez le troupeau et ne vous placez jamais entre une mère et son petit. Jamais."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Les défenses de mammouth sont si prisées que des chasseurs organisent des expéditions meurtrières."
+      "content": "Les défenses de mamouflard valent si cher que des chasseurs organisent des expéditions entières. Les troupeaux ont appris à reconnaître l'odeur des hommes, et ils ne fuient plus."
     }
   ]
 }
