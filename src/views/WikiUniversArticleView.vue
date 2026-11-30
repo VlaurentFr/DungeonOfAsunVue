@@ -7,6 +7,7 @@
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import WikiSections from '@/components/WikiSections.vue'
+  import WikiSaveButton from '@/components/WikiSaveButton.vue'
   import { useViewArticle } from '@/composables/useViewArticle'
   import { getImageUrl } from '@/composables/useImages'
   import { useShowSecret } from '@/composables/useShowSecret'
@@ -112,6 +113,10 @@
           {{ ARTICLE.citation_author }}
         </p>
       </blockquote>
+      <WikiSaveButton
+        :article-type="ARTICLE_BASE.type"
+        :article-id="ARTICLE_BASE.id"
+      ></WikiSaveButton>
     </header>
 
     <section class="presentation">
@@ -125,34 +130,6 @@
         />
         <div class="fiche-head">
           <h2>{{ ARTICLE.surname }}</h2>
-          <button
-            v-if="
-              markedArticle.findIndex(
-                    (art: any) => ARTICLE_BASE.type === art.type && ARTICLE_BASE.id === art.id
-                  ) === -1
-            "
-            type="button"
-            class="bookmark"
-            aria-label="Ajouter aux signets"
-            @click="markArticle(ARTICLE_BASE.type, ARTICLE_BASE.id)"
-          >
-            <i
-              class="far fa-bookmark"
-              aria-hidden="true"
-            ></i>
-          </button>
-          <button
-            v-else
-            type="button"
-            class="bookmark"
-            aria-label="Retirer des signets"
-            @click="unmarkArticle(ARTICLE_BASE.type, ARTICLE_BASE.id)"
-          >
-            <i
-              class="fas fa-bookmark"
-              aria-hidden="true"
-            ></i>
-          </button>
         </div>
         <dl class="fiche-infos">
           <div

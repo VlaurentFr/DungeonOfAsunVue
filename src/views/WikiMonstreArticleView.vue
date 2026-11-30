@@ -6,16 +6,15 @@
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import WikiSections from '@/components/WikiSections.vue'
+  import WikiSaveButton from '@/components/WikiSaveButton.vue'
   import { useViewArticle } from '@/composables/useViewArticle'
   import { getImageUrl } from '@/composables/useImages'
-  import { useMarkArticle } from '@/composables/useMarkArticle'
   import { malusJoueur } from '@/composables/useMonsterBuilder.js'
 
   const ARTICLE_TYPE = 'monstre'
 
   const route = useRoute()
   const router = useRouter()
-  const { markedArticle, markArticle, unmarkArticle } = useMarkArticle()
 
   const ARTICLE = ref<any>(null)
   const ARTICLE_BASE = ref<any>(null)
@@ -31,11 +30,6 @@
   const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`)
   const specimen = computed(() => String(ARTICLE_BASE.value?.id ?? '').padStart(3, '0'))
   const famille = computed(() => ARTICLE.value?.tags?.[0])
-  const estMarque = computed(() =>
-    markedArticle.value.some(
-      (art: any) => ARTICLE_BASE.value?.type === art.type && ARTICLE_BASE.value?.id === art.id
-    )
-  )
 
   // Malus du joueur pour toucher, selon la DEX du monstre (même barème que le créateur)
   const malus = computed(() => {
@@ -123,30 +117,10 @@
             · {{ ARTICLE.citation_author }}</span
           >
         </p>
-        <!-- Action liée à la fiche : sous le titre, avec un libellé explicite -->
-        <button
-          type="button"
-          class="save"
-          :class="{ saved: estMarque }"
-          :aria-pressed="estMarque"
-          @click="
-            estMarque
-              ? unmarkArticle(ARTICLE_BASE.type, ARTICLE_BASE.id)
-              : markArticle(ARTICLE_BASE.type, ARTICLE_BASE.id)
-          "
-        >
-          <span
-            v-show="estMarque"
-            aria-hidden="true"
-            ><i class="fas fa-bookmark"></i
-          ></span>
-          <span
-            v-show="!estMarque"
-            aria-hidden="true"
-            ><i class="far fa-bookmark"></i
-          ></span>
-          {{ estMarque ? 'Sauvegardée' : 'Sauvegarder' }}
-        </button>
+        <WikiSaveButton
+          :article-type="ARTICLE_BASE.type"
+          :article-id="ARTICLE_BASE.id"
+        ></WikiSaveButton>
       </div>
       <div
         v-if="ARTICLE.menace"
@@ -314,30 +288,6 @@
     font-style: italic;
   }
 
-  /* Bouton Sauvegarder : discret, libellé + icône, état actif cuivré */
-  .save {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-2);
-    min-height: 44px;
-    margin-top: var(--spacing-4);
-    padding: 0 var(--spacing-4);
-    background: transparent;
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
-    color: var(--text-secondary);
-    font-size: var(--font-size-sm);
-    cursor: pointer;
-  }
-  .save:hover {
-    background: var(--state-hover-overlay);
-    border-color: var(--border-strong);
-    color: var(--text-primary);
-  }
-  .save.saved {
-    border-color: var(--color-secondary-active);
-    color: var(--text-link);
-  }
   /* Étiquette de bocal / tampon */
   .stamp {
     display: flex;

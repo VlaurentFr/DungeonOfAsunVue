@@ -8,6 +8,7 @@
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import WikiSections from '@/components/WikiSections.vue'
+  import WikiSaveButton from '@/components/WikiSaveButton.vue'
   import { useViewArticle } from '@/composables/useViewArticle'
   import { getImageUrl } from '@/composables/useImages'
   import { useShowSecret } from '@/composables/useShowSecret'
@@ -113,6 +114,10 @@
           {{ ARTICLE.citation_author }}
         </p>
       </blockquote>
+      <WikiSaveButton
+        :article-type="ARTICLE_BASE.type"
+        :article-id="ARTICLE_BASE.id"
+      ></WikiSaveButton>
     </header>
 
     <section class="presentation">
