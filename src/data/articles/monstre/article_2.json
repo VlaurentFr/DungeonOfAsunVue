@@ -1,5 +1,5 @@
 {
-  "citation": "Si un coffre vous paraît trop beau pour être vrai, c'est qu'il l'est.",
+  "citation": "Si un coffre vous sourit, ne lui rendez pas son sourire.",
   "citation_author": "Proverbe d'aventuriers",
   "tags": [
     "Aberration",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le mimic est une créature capable de prendre l'apparence d'un objet ordinaire, le plus souvent un coffre. Immobile, il est presque impossible à distinguer de l'original, jusqu'au moment où quelqu'un le touche.",
-    "Il ne poursuit pas ses proies. Il attend qu'elles viennent à lui, attirées par l'idée d'un trésor facile, puis les emprisonne avant de les dévorer."
+    "Le coffrignard ressemble à un coffre. Il en a la serrure, les ferrures et l'air innocent. Il en a surtout le couvercle, qui se referme beaucoup plus vite qu'un couvercle ne devrait.",
+    "Il ne poursuit jamais personne : il attend. Tôt ou tard, quelqu'un pense avoir trouvé un trésor facile. Le coffrignard pense exactement la même chose."
   ],
   "link_articles": [],
   "sections": [
@@ -58,19 +58,19 @@
         {
           "headline": "Où",
           "title": "Habitat",
-          "content": "Les lieux où l'on s'attend à trouver un trésor : salles gardées, caveaux, ruines pillées. Plus l'endroit est riche en légendes, plus un mimic a de chances de s'y cacher.",
+          "content": "Partout où l'on s'attend à trouver un trésor : salles gardées, caveaux, ruines pillées. Plus un endroit a de légendes, plus il a de chances d'abriter un coffrignard.",
           "color": "#e8553d"
         },
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Le mimic reste figé aussi longtemps qu'il le faut. Il ne frappe qu'une fois sa proie collée à lui, puis la maintient jusqu'à l'épuisement.",
+          "content": "Il reste figé aussi longtemps qu'il le faut : des jours, des années. Il ne frappe qu'une fois sa proie collée à lui, puis la garde jusqu'à l'épuisement.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Un coffre trop propre au milieu de la poussière, des ossements à proximité, un sol humide autour de l'objet ou une odeur âcre de colle.",
+          "content": "Un coffre trop propre au milieu de la poussière, des ossements tout autour, un sol humide et une odeur âcre de colle.",
           "color": "#6f9fd8"
         }
       ]
@@ -106,19 +106,19 @@
         {
           "headline": "Passive",
           "title": "Imitation",
-          "content": "Tant qu'il ne bouge pas, le mimic est impossible à distinguer d'un objet ordinaire sans l'examiner de près ou l'approcher avec méfiance.",
+          "content": "Tant qu'il ne bouge pas, le coffrignard est impossible à distinguer d'un objet ordinaire sans l'examiner de près ou l'approcher avec méfiance. Il a beaucoup d'entraînement.",
           "color": "#6f9fd8"
         },
         {
           "headline": "Attaque",
           "title": "Pseudopode collant",
-          "content": "Un membre de chair jaillit de l'objet et frappe sa cible. Si elle est touchée, elle reste collée au mimic.",
+          "content": "Un membre de chair jaillit de l'objet et frappe sa cible. Si elle est touchée, elle reste collée au coffrignard.",
           "color": "#e8553d"
         },
         {
           "headline": "Réaction",
           "title": "Adhésion",
-          "content": "Toute créature ou arme qui touche le mimic risque de rester prise dans sa substance, ce qui rend la fuite et le combat plus difficiles.",
+          "content": "Toute créature ou arme qui touche le coffrignard risque de rester prise dans sa substance, ce qui rend la fuite et le combat plus difficiles.",
           "color": "#c2660a"
         },
         {
@@ -134,12 +134,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Colle de mimic",
+          "title": "Colle de coffrignard",
           "rarity": "Peu commun",
           "color": "#6f9fd8",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Une substance extrêmement collante, recherchée pour piéger ou assembler.",
+          "content": "Une substance extrêmement collante, recherchée pour piéger ou assembler. Elle ne part jamais tout à fait des mains.",
           "link_article": null
         },
         {
@@ -148,7 +148,7 @@
           "color": "#c2660a",
           "kind": "Matériau",
           "rate": "Occasionnel",
-          "content": "Une portion de la fausse enveloppe du mimic, étonnamment résistante.",
+          "content": "Un morceau de la fausse enveloppe, étonnamment résistant. Il bouge encore un peu, parfois.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon les victimes",
-          "content": "Le mimic garde en lui ce que ses précédentes proies portaient sur elles.",
+          "content": "Ce que ses précédentes proies portaient sur elles. Les proies, elles, ne sont plus réclamables.",
           "link_article": null
         }
       ]
@@ -166,12 +166,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Avant d'ouvrir un coffre suspect, jetez-lui un caillou ou touchez-le avec une perche. Un vrai coffre ne réagit pas."
+      "content": "Avant d'ouvrir un coffre suspect, lancez-lui un caillou ou tapotez-le avec une perche. Un vrai coffre ne réagit pas. Un vrai coffre ne bave pas non plus."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Certains mimics ne se limitent pas aux coffres. On raconte que des portes, des livres ou des statues ont déjà dévoré des voyageurs trop curieux."
+      "content": "Les coffrignards ne se limitent pas aux coffres. Des portes, des livres et des statues ont déjà dévoré des voyageurs trop curieux. Le dernier en date était une chaise."
     }
   ]
 }

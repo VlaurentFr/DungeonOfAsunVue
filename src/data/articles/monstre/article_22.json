@@ -1,12 +1,12 @@
 {
-  "citation": "Un loup hurle pour appeler. Les autres répondent.",
+  "citation": "Un loupignol hurle pour appeler. Les autres répondent. Ensuite, ils mordent les chevilles.",
   "citation_author": "Dicton de chasseurs",
   "tags": [
     "Bête",
     "Forêts et plaines",
     "Menace 1"
   ],
-  "surname": "Le Rôdeur des forêts",
+  "surname": "Le Petit Rôdeur",
   "image": "Loup.webp",
   "menace": 1,
   "role": "Cogneur",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le loup est un prédateur gris, rusé et social, qui chasse en meute. Il évite l'homme en temps normal, mais devient dangereux quand il a faim.",
-    "Sa force vient du groupe : isolé, il fuit presque toujours."
+    "Le loupignol est un petit loup gris, court sur pattes, au derrière rond et aux oreilles trop grandes. On le trouve adorable jusqu'au moment où ils sont quinze.",
+    "Il chasse en meute et vise bas : les chevilles, les mollets, les jarrets. Isolé, il fuit presque toujours. En meute, il ne fuit jamais."
   ],
   "link_articles": [
     23,
@@ -67,13 +67,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il encercle ses proies et attaque à plusieurs. Il cherche d'abord à les épuiser avant de frapper.",
+          "content": "Il encercle ses proies et attaque à plusieurs. Il les épuise d’abord, puis tout le monde mord en même temps.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Hurlements nocturnes, empreintes en cercle, carcasses de gibier, griffures sur les troncs.",
+          "content": "Hurlements aigus la nuit, petites empreintes en cercle, carcasses de gibier, et chasseurs aux chevilles bandées.",
           "color": "#6f9fd8"
         }
       ]
@@ -109,7 +109,7 @@
         {
           "headline": "Passive",
           "title": "Tactique de meute",
-          "content": "Le loup attaque plus facilement quand un allié se tient près de sa cible.",
+          "content": "Le loupignol attaque plus facilement quand un allié se tient près de sa cible.",
           "color": "#6f9fd8"
         },
         {
@@ -121,7 +121,7 @@
         {
           "headline": "Attaque",
           "title": "Morsure",
-          "content": "Une morsure qui peut renverser sa cible.",
+          "content": "Une morsure basse qui peut renverser sa cible.",
           "color": "#e8553d"
         },
         {
@@ -137,30 +137,30 @@
       "type": "loot",
       "content": [
         {
-          "title": "Peau de loup",
+          "title": "Pelage de loupignol",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Une fourrure épaisse, utile pour les manteaux.",
+          "content": "Une petite fourrure épaisse, idéale pour des gants. Il en faut beaucoup pour un manteau.",
           "link_article": null
         },
         {
-          "title": "Croc de loup",
+          "title": "Croc de loupignol",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Trophée",
           "rate": "Fréquent",
-          "content": "Un croc solide, souvent porté en pendentif.",
+          "content": "Un petit croc solide, souvent porté en pendentif.",
           "link_article": null
         },
         {
-          "title": "Viande de loup",
+          "title": "Viande de loupignol",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Une viande dure mais nourrissante.",
+          "content": "Une viande dure mais nourrissante. Personne n'ose la servir aux enfants.",
           "link_article": null
         }
       ]
@@ -169,12 +169,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Adossez-vous à un mur ou un arbre pour empêcher l'encerclement."
+      "content": "Adossez-vous à un mur ou à un arbre pour empêcher l'encerclement, et protégez vos chevilles."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Une meute inhabituellement audacieuse indique souvent qu'un danger plus grand l'a chassée de son territoire."
+      "content": "Une meute inhabituellement audacieuse a souvent été chassée de son territoire par quelque chose de plus grand. Et un loupignol ne fuit que ce qui est vraiment pire que lui."
     }
   ]
 }

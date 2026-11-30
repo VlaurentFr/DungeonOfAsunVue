@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "L'ogre est un géant lourdaud et goinfre, à la force considérable et à l'intelligence réduite. Il vit pour manger et pour dormir.",
-    "Isolé ou en petit groupe, il est dangereux surtout pour les voyageurs et les villages à la lisière des forêts."
+    "L'ogrignoteur est un géant lourdaud, goinfre et d'une force considérable. Il vit pour manger, dort pour digérer et se réveille pour manger encore. Entre les deux, il ne pense pas beaucoup.",
+    "Il est surtout dangereux pour les voyageurs et les villages en lisière de forêt. Il n'est pas méchant : il a simplement faim, tout le temps, et il n'est pas très regardant sur le menu."
   ],
   "link_articles": [],
   "sections": [
@@ -58,19 +58,19 @@
         {
           "headline": "Où",
           "title": "Habitat",
-          "content": "Cavernes, collines, forêts et ruines à l'écart des routes.",
+          "content": "Cavernes, collines, forêts et ruines à l'écart des routes, mais jamais trop loin d'une ferme.",
           "color": "#e8553d"
         },
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il frappe d'abord et réfléchit rarement ensuite. Il se laisse facilement tromper par la ruse ou la nourriture.",
+          "content": "Il frappe d'abord et réfléchit rarement ensuite. On l'attire facilement avec de la nourriture, ou avec quelqu'un qui en a l'air.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Arbres arrachés, ossements dispersés, traces de pas immenses, grognements nocturnes.",
+          "content": "Arbres arrachés, ossements rongés avec application, traces de pas immenses, ronflements à faire trembler une grotte.",
           "color": "#6f9fd8"
         }
       ]
@@ -82,7 +82,7 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "Sa bêtise : il tombe dans des pièges grossiers.",
+          "content": "Sa bêtise : il tombe dans les pièges grossiers, surtout s'il y a un jambon dedans.",
           "color": "#c2660a"
         },
         {
@@ -106,7 +106,7 @@
         {
           "headline": "Passive",
           "title": "Force brute",
-          "content": "L'ogre brise portes, branches et boucliers sans effort.",
+          "content": "L'ogrignoteur brise portes, branches et boucliers sans effort.",
           "color": "#6f9fd8"
         },
         {
@@ -128,12 +128,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Massue d'ogre",
+          "title": "Massue d'ogrignoteur",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Arme",
           "rate": "Fréquent",
-          "content": "Un tronc grossièrement taillé, lourd et efficace.",
+          "content": "Un tronc grossièrement taillé, lourd et efficace. Il porte des marques de dents.",
           "link_article": null
         },
         {
@@ -142,7 +142,7 @@
           "color": "#6f9fd8",
           "kind": "Matériau",
           "rate": "Occasionnel",
-          "content": "Un cuir épais et rugueux, utilisable pour des armures.",
+          "content": "Un cuir épais et rugueux, utilisable pour des armures. Il sent le ragoût.",
           "link_article": null
         },
         {
@@ -151,7 +151,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon les victimes",
-          "content": "Le garde-manger de l'ogre, souvent pillé aux voyageurs.",
+          "content": "Le garde-manger de l'ogrignoteur. Vérifiez ce que vous mangez.",
           "link_article": null
         }
       ]
@@ -160,12 +160,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Ne l'affrontez pas de face. Un piège ou un appât bien placé fait souvent mieux."
+      "content": "Ne l’affrontez pas de face. Un piège ou un appât bien placé fait souvent mieux. Un bon jambon fait des miracles."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Certains ogres servent un maître plus rusé qui les utilise comme muscle."
+      "content": "Certains ogrignoteurs servent un maître plus rusé, qui les nourrit pour qu’ils restent dociles. Il ne dit jamais avec quoi."
     }
   ]
 }

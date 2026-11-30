@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le zombie est un cadavre animé par une magie nécromantique. Lent, vorace et résistant, il avance sans se soucier des blessures.",
-    "Il n'a plus de volonté propre : il obéit à celui qui l'a relevé ou attaque simplement les vivants proches."
+    "Le zombidon est un cadavre ranimé par la nécromancie : lent, vorace et têtu. Il avance sans se soucier des coups, des obstacles ni de la bienséance, et perd parfois un morceau en route.",
+    "Il n'a plus de volonté propre : il obéit à celui qui l'a relevé, ou se contente de marcher vers le vivant le plus proche. Il finit toujours par arriver."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il avance en ligne droite vers le vivant le plus proche. Il ne contourne pas les obstacles et ne recule jamais.",
+          "content": "Il avance en ligne droite vers le vivant le plus proche. Il ne contourne pas les obstacles, ne recule jamais et ne comprend pas les portes.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Odeur de pourriture, tombes ouvertes, empreintes traînantes, gémissements.",
+          "content": "Odeur de pourriture, tombes ouvertes, empreintes traînantes et gémissements qui ne demandent rien de précis.",
           "color": "#6f9fd8"
         }
       ]
@@ -112,7 +112,7 @@
         {
           "headline": "Attaque",
           "title": "Coup",
-          "content": "Un coup lourd, porté sans technique.",
+          "content": "Un coup lourd, porté sans technique ni rancune.",
           "color": "#e8553d"
         },
         {
@@ -133,7 +133,7 @@
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Des vêtements pourris, bons à brûler.",
+          "content": "Des vêtements pourris, bons à brûler. Brûlez-les.",
           "link_article": null
         },
         {
@@ -142,7 +142,7 @@
           "color": "#5fb37c",
           "kind": "Ingrédient",
           "rate": "Fréquent",
-          "content": "Une poudre grise utilisée dans certains rituels.",
+          "content": "Une poudre grise utilisée dans certains rituels. Presque jamais les bons.",
           "link_article": null
         },
         {
@@ -151,7 +151,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Occasionnel",
-          "content": "Un bijou que le mort portait encore.",
+          "content": "Un bijou que le mort portait encore. Quelqu’un, quelque part, le reconnaîtrait.",
           "link_article": null
         }
       ]
@@ -160,12 +160,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Brûlez le corps après le combat : sinon, il peut se relever."
+      "content": "Brûlez le corps après le combat : sinon, il se relève. Toujours au mauvais moment."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un zombie isolé est souvent un signe : cherchez le nécromancien ou la source de la contamination."
+      "content": "Un zombidon isolé est un symptôme, pas une maladie : cherchez le nécromancien ou la source de la contamination avant qu'il n'y en ait cent."
     }
   ]
 }

@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le squelette est un cadavre réduit à ses os et animé par une magie funeste. Il obéit à celui qui l'a relevé, sans conscience ni hésitation.",
-    "Pour les fidèles de Fauscht, chaque squelette est un mort empêché de trouver son repos."
+    "L'osquelette est un mort réduit à ses os et remis debout par une magie funeste. Il claque des dents en marchant, se démonte quand il tombe et obéit sans discuter à celui qui l'a relevé.",
+    "Pour les fidèles de Fauscht, chaque osquelette est un mort empêché de trouver son repos. Pour les autres, c'est surtout quelqu'un qui ne sent plus rien et qui tient une épée."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il suit les ordres reçus, combat sans peur et ne fuit jamais. Sans maître, il reste souvent immobile jusqu'à ce qu'on l'approche.",
+          "content": "Il suit les ordres reçus, combat sans peur et ne fuit jamais. Sans maître, il reste immobile, parfois des siècles, jusqu'à ce qu'on passe trop près.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Os dispersés, cercueils ouverts, terre retournée, silence anormal dans un cimetière.",
+          "content": "Os dispersés, cercueils ouverts, terre retournée, et ce silence anormal qu’aucun oiseau ne vient troubler.",
           "color": "#6f9fd8"
         }
       ]
@@ -106,7 +106,7 @@
         {
           "headline": "Passive",
           "title": "Corps sans vie",
-          "content": "Le squelette n'a besoin ni de manger, ni de respirer, ni de dormir.",
+          "content": "L'osquelette n'a besoin ni de manger, ni de respirer, ni de dormir. Il ne s'ennuie pas non plus.",
           "color": "#6f9fd8"
         },
         {
@@ -118,7 +118,7 @@
         {
           "headline": "Attaque",
           "title": "Épée courte",
-          "content": "Un coup mécanique et précis.",
+          "content": "Un coup mécanique et précis, répété exactement comme de son vivant.",
           "color": "#e8553d"
         },
         {
@@ -139,7 +139,7 @@
           "color": "#5fb37c",
           "kind": "Arme",
           "rate": "Fréquent",
-          "content": "Une lame ancienne, mal entretenue.",
+          "content": "Une lame ancienne, mal entretenue. Son ancien propriétaire ne s'en plaindra pas.",
           "link_article": null
         },
         {
@@ -148,7 +148,7 @@
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Des os longs et solides, utilisés en artisanat funéraire.",
+          "content": "Des os longs et solides, utilisés en artisanat funéraire. Ne demandez pas à qui ils étaient.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon la tombe",
-          "content": "Des offrandes oubliées, parfois encore précieuses.",
+          "content": "Des offrandes oubliées, parfois encore précieuses. Les morts n'en ont plus l'usage, en principe.",
           "link_article": null
         }
       ]
@@ -166,12 +166,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Utilisez des armes contondantes : massues et marteaux brisent les os."
+      "content": "Utilisez des armes contondantes : un marteau vaut mieux que trois épées."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un squelette qui se relève n'est jamais un hasard : cherchez le nécromancien ou le rituel qui l'anime."
+      "content": "Un osquelette qui se relève n'est jamais un hasard : cherchez le nécromancien ou le rituel qui l'anime. Et comptez les tombes vides, pas les osquelettes."
     }
   ]
 }

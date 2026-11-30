@@ -1,5 +1,5 @@
 {
-  "citation": "Si vous entendez un chant, n'avancez pas.",
+  "citation": "Si vous entendez un chant, n'avancez pas. Si le chant est faux, courez.",
   "citation_author": "Avertissement de marins",
   "tags": [
     "Humanoïde",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "La harpie est une créature mi-femme, mi-oiseau, au chant envoûtant et au cœur cruel. Elle attire ses proies vers leur perte pour les dévorer.",
-    "Perchée en hauteur, elle repère les voyageurs isolés et les attire à elle."
+    "La harpignasse est mi-femme, mi-oiseau, et entièrement de mauvais caractère. Elle chante divinement, se dispute avec tout le monde et ne digère que la viande fraîche.",
+    "Perchée en hauteur, elle repère les voyageurs isolés et les attire avec sa voix. Ceux qui arrivent jusqu'à elle découvrent qu'elle chantait pour le dîner, pas pour eux."
   ],
   "link_articles": [],
   "sections": [
@@ -58,19 +58,19 @@
         {
           "headline": "Où",
           "title": "Habitat",
-          "content": "Falaises, ruines, rivages rocheux et pics isolés.",
+          "content": "Falaises, ruines, rivages rocheux et pics isolés, toujours avec une belle vue sur le chemin.",
           "color": "#e8553d"
         },
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Elle chante pour attirer, puis attaque en piqué avant de s'éloigner. Elle évite le combat de front.",
+          "content": "Elle chante pour attirer, attaque en piqué, puis s’éloigne. Elle évite le combat de front et se moque bruyamment de ceux qui la ratent.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Plumes éparses, chants lointains, ossements au pied des falaises, voyageurs égarés.",
+          "content": "Plumes éparses, chants lointains, ossements au pied des falaises, voyageurs qui marchent dans la mauvaise direction en souriant.",
           "color": "#6f9fd8"
         }
       ]
@@ -134,21 +134,21 @@
       "type": "loot",
       "content": [
         {
-          "title": "Plumes de harpie",
+          "title": "Plumes de harpignasse",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Des plumes sombres, utilisées pour des flèches ou des parures.",
+          "content": "Des plumes sombres, pour des flèches ou des parures. Elles sentent un peu le poisson.",
           "link_article": null
         },
         {
-          "title": "Serre de harpie",
+          "title": "Serre de harpignasse",
           "rarity": "Peu commun",
           "color": "#6f9fd8",
           "kind": "Trophée",
           "rate": "Occasionnel",
-          "content": "Une serre acérée, souvent exhibée comme trophée.",
+          "content": "Une serre acérée, exhibée comme trophée par ceux qui ont gagné.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon les victimes",
-          "content": "Ce que ses proies portaient sur elles.",
+          "content": "Ce que ses proies portaient sur elles. Beaucoup de bijoux, peu de bouchons d’oreilles.",
           "link_article": null
         }
       ]
@@ -166,12 +166,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Bouchez-vous les oreilles et attachez-vous les uns aux autres avant d'approcher d'un nid."
+      "content": "Bouchez-vous les oreilles et encordez-vous les uns aux autres avant d'approcher d'un nid."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Certaines harpies sont asservies à une puissance qui les guide vers des proies précises."
+      "content": "Certaines harpignasses ne chantent pas pour elles-mêmes. Une puissance les guide vers des proies précises, et elles chantent alors des noms."
     }
   ]
 }

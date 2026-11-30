@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "La goule est une créature morte-vivante affamée de chair, qui hante les cimetières et les charniers. Sa seule présence glace le sang.",
-    "Ses griffes paralysent ses victimes, qu'elle dévore ensuite sans résistance."
+    "La goulafe est une morte-vivante affamée de chair, qui fait les cimetières comme d'autres font les marchés. Elle a de longues griffes, un appétit sans fond et aucune notion de politesse à table.",
+    "Ses griffes paralysent ses victimes, qu’elle dévore ensuite sans se presser. Elle n’aime pas ce qui gigote : elle préfère quand ça ne bouge plus."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Elle chasse en groupe, rôde autour des cadavres et se jette sur les blessés ou les isolés.",
+          "content": "Elle chasse en groupe, rôde autour des cadavres et se jette sur les blessés et les isolés.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Tombes profanées, restes de repas macabres, griffures sur les pierres tombales, odeur de charogne.",
+          "content": "Tombes profanées, restes de repas, griffures sur les pierres tombales, odeur de charogne.",
           "color": "#6f9fd8"
         }
       ]
@@ -134,12 +134,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Griffe de goule",
+          "title": "Griffe de goulafe",
           "rarity": "Peu commun",
           "color": "#6f9fd8",
           "kind": "Trophée",
           "rate": "Fréquent",
-          "content": "Une griffe jaunâtre, encore capable de paralyser.",
+          "content": "Une griffe jaunâtre, encore capable de paralyser. Manipulez-la avec des gants.",
           "link_article": null
         },
         {
@@ -148,7 +148,7 @@
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Des os fendus, souillés par des dents.",
+          "content": "Des os fendus, marqués de dents. Elle les a finis proprement.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon la tombe",
-          "content": "Des objets pillés dans les sépultures par la goule.",
+          "content": "Des objets pillés dans les sépultures. Leurs propriétaires les réclament parfois.",
           "link_article": null
         }
       ]
@@ -171,7 +171,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Les goules se rassemblent là où règne la mort en masse : massacre, épidémie ou rituel interdit."
+      "content": "Les goulafes se rassemblent là où la mort frappe en masse : massacre, épidémie ou rituel interdit. Quand elles arrivent avant la catastrophe, c’est qu’elles savent quelque chose."
     }
   ]
 }

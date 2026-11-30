@@ -440,7 +440,7 @@
     "id": 2,
     "type": "monstre",
     "title": "Coffrignard",
-    "description": "Le mimic est une créature capable de prendre l'apparence d'un objet ordinaire, le plus souvent un coffre. Immobile, il est presque impossible à distinguer de l'original, jusqu'au moment où quelqu'un le touche.",
+    "description": "Le coffrignard ressemble à un coffre. Il en a la serrure, les ferrures et l'air innocent. Il en a surtout le couvercle, qui se referme beaucoup plus vite qu'un couvercle ne devrait.",
     "image": "Mimic.webp",
     "url": "/wiki-monstre"
   },
@@ -496,7 +496,7 @@
     "id": 9,
     "type": "monstre",
     "title": "Koboulot",
-    "description": "Le kobold est un petit humanoïde reptilien, peureux et fourbe. Faible individuellement, il compense par le nombre, les pièges et une lâcheté intelligente.",
+    "description": "Le koboulot est un petit humanoïde à écailles, peureux, fourbe et extraordinairement travailleur. Seul, il s’enfuit. À vingt, il a creusé un labyrinthe, posé quarante pièges et oublié où se trouve la sortie.",
     "image": "Kobold.webp"
   },
   {
@@ -517,7 +517,7 @@
     "id": 12,
     "type": "monstre",
     "title": "Ogrignoteur",
-    "description": "L'ogre est un géant lourdaud et goinfre, à la force considérable et à l'intelligence réduite. Il vit pour manger et pour dormir.",
+    "description": "L'ogrignoteur est un géant lourdaud, goinfre et d'une force considérable. Il vit pour manger, dort pour digérer et se réveille pour manger encore. Entre les deux, il ne pense pas beaucoup.",
     "image": "Ogre.webp"
   },
   {
@@ -531,28 +531,28 @@
     "id": 14,
     "type": "monstre",
     "title": "Harpignasse",
-    "description": "La harpie est une créature mi-femme, mi-oiseau, au chant envoûtant et au cœur cruel. Elle attire ses proies vers leur perte pour les dévorer.",
+    "description": "La harpignasse est mi-femme, mi-oiseau, et entièrement de mauvais caractère. Elle chante divinement, se dispute avec tout le monde et ne digère que la viande fraîche.",
     "image": "Harpie.webp"
   },
   {
     "id": 15,
     "type": "monstre",
     "title": "Osquelette",
-    "description": "Le squelette est un cadavre réduit à ses os et animé par une magie funeste. Il obéit à celui qui l'a relevé, sans conscience ni hésitation.",
+    "description": "L'osquelette est un mort réduit à ses os et remis debout par une magie funeste. Il claque des dents en marchant, se démonte quand il tombe et obéit sans discuter à celui qui l'a relevé.",
     "image": "Osquelette.webp"
   },
   {
     "id": 16,
     "type": "monstre",
     "title": "Zombidon",
-    "description": "Le zombie est un cadavre animé par une magie nécromantique. Lent, vorace et résistant, il avance sans se soucier des blessures.",
+    "description": "Le zombidon est un cadavre ranimé par la nécromancie : lent, vorace et têtu. Il avance sans se soucier des coups, des obstacles ni de la bienséance, et perd parfois un morceau en route.",
     "image": "Zombie.webp"
   },
   {
     "id": 17,
     "type": "monstre",
     "title": "Goulafe",
-    "description": "La goule est une créature morte-vivante affamée de chair, qui hante les cimetières et les charniers. Sa seule présence glace le sang.",
+    "description": "La goulafe est une morte-vivante affamée de chair, qui fait les cimetières comme d'autres font les marchés. Elle a de longues griffes, un appétit sans fond et aucune notion de politesse à table.",
     "image": "Goule.webp"
   },
   {
@@ -587,7 +587,7 @@
     "id": 22,
     "type": "monstre",
     "title": "Loupignol",
-    "description": "Le loup est un prédateur gris, rusé et social, qui chasse en meute. Il évite l'homme en temps normal, mais devient dangereux quand il a faim.",
+    "description": "Le loupignol est un petit loup gris, court sur pattes, au derrière rond et aux oreilles trop grandes. On le trouve adorable jusqu'au moment où ils sont quinze.",
     "image": "Loup.webp"
   },
   {
@@ -615,7 +615,7 @@
     "id": 26,
     "type": "monstre",
     "title": "Araignouille",
-    "description": "L'araignée géante est un prédateur silencieux qui tend ses toiles dans les forêts et les grottes. Sa morsure empoisonnée immobilise ses proies avant qu'elle ne les dévore.",
+    "description": "L'araignouille est une araignée géante, velue et patiente, avec huit yeux qui ont l'air de vous juger. Elle tisse des toiles grandes comme des salles et attend que le dîner vienne s'y prendre.",
     "image": "Araignee_geante.webp"
   },
   {
@@ -629,7 +629,7 @@
     "id": 28,
     "type": "monstre",
     "title": "Krocodalle",
-    "description": "Le crocodile est un prédateur discret des eaux douces, capable d'attendre des heures sans bouger. Sa morsure est puissante et ne lâche pas.",
+    "description": "Le krocodalle est un prédateur d'eau douce, lent, plat et parfaitement immobile. Il passe ses journées à ressembler à un tronc, et il est très doué pour ça.",
     "image": "Crocodile.webp"
   },
   {

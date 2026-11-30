@@ -1,5 +1,5 @@
 {
-  "citation": "Un kobold ne gagne jamais seul. C'est pour ça qu'il ne vient jamais seul.",
+  "citation": "Un koboulot ne gagne jamais seul. C'est pour ça qu'il ne vient jamais seul.",
   "citation_author": "Dicton de chasseurs",
   "tags": [
     "Humanoïde",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le kobold est un petit humanoïde reptilien, peureux et fourbe. Faible individuellement, il compense par le nombre, les pièges et une lâcheté intelligente.",
-    "Il vénère souvent un dragon ou une créature plus puissante, qu'il sert avec zèle et crainte."
+    "Le koboulot est un petit humanoïde à écailles, peureux, fourbe et extraordinairement travailleur. Seul, il s’enfuit. À vingt, il a creusé un labyrinthe, posé quarante pièges et oublié où se trouve la sortie.",
+    "Il sert presque toujours un maître plus grand que lui, dragon ou pire, avec un zèle qui ressemble beaucoup à de la terreur."
   ],
   "link_articles": [],
   "sections": [
@@ -58,19 +58,19 @@
         {
           "headline": "Où",
           "title": "Habitat",
-          "content": "Tunnels, mines abandonnées, galeries creusées sous les ruines.",
+          "content": "Tunnels, mines abandonnées et galeries creusées sous les ruines. Toujours plus profond qu'on ne le croit.",
           "color": "#e8553d"
         },
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il évite le combat direct, tend des pièges et attaque en groupe. Il fuit dès que le rapport de force devient défavorable.",
+          "content": "Il évite le combat direct, tend des pièges et attaque en groupe. Il fuit dès que le rapport de force tourne, en hurlant des excuses.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Pièges rudimentaires, galeries étroites, marques à la craie, ossements rongés.",
+          "content": "Pièges rudimentaires, galeries trop étroites pour un humain, marques à la craie, petits os rongés.",
           "color": "#6f9fd8"
         }
       ]
@@ -106,7 +106,7 @@
         {
           "headline": "Passive",
           "title": "Tactique de meute",
-          "content": "Le kobold attaque plus facilement quand un allié se tient près de sa cible.",
+          "content": "Le koboulot attaque plus facilement quand un allié se tient près de sa cible.",
           "color": "#6f9fd8"
         },
         {
@@ -118,7 +118,7 @@
         {
           "headline": "Attaque",
           "title": "Dague",
-          "content": "Un coup rapide, souvent porté par surprise.",
+          "content": "Un coup rapide, presque toujours porté dans le dos.",
           "color": "#e8553d"
         },
         {
@@ -134,12 +134,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Piège de kobold",
+          "title": "Piège de koboulot",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Un piège rudimentaire mais redoutable pour qui ne le voit pas.",
+          "content": "Un piège rudimentaire mais redoutable pour qui ne le voit pas. Il est souvent encore armé.",
           "link_article": null
         },
         {
@@ -148,7 +148,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Fréquent",
-          "content": "Quelques pièces ramassées dans les galeries.",
+          "content": "Quelques pièces ramassées dans les galeries. Comptez-les : le koboulot l'a fait.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#6f9fd8",
           "kind": "Trophée",
           "rate": "Occasionnel",
-          "content": "Un morceau d'écaille offert au maître servi par le clan.",
+          "content": "Un morceau d'écaille offert au maître du clan. On ne sait pas toujours à qui elle appartenait.",
           "link_article": null
         }
       ]
@@ -166,12 +166,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Avancez prudemment dans les galeries : le danger vient des pièges, pas des kobolds."
+      "content": "Avancez prudemment dans les galeries : le danger vient des pièges, pas des koboulots."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un clan de kobolds sert souvent un maître plus puissant. Cherchez qui s'abrite derrière eux."
+      "content": "Un clan de koboulots sert toujours un maître plus puissant. Quand le clan disparaît d'un coup, ce n'est pas qu'il est parti : c'est que le maître avait faim."
     }
   ]
 }

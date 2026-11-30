@@ -1,5 +1,5 @@
 {
-  "citation": "Si vous voyez de la soie, rebroussez chemin.",
+  "citation": "Si vous voyez de la soie, rebroussez chemin. Si la soie vous voit, courez.",
   "citation_author": "Avertissement de forestiers",
   "tags": [
     "Bête",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "L'araignée géante est un prédateur silencieux qui tend ses toiles dans les forêts et les grottes. Sa morsure empoisonnée immobilise ses proies avant qu'elle ne les dévore.",
-    "Elle attend patiemment que le gibier se prenne au piège."
+    "L'araignouille est une araignée géante, velue et patiente, avec huit yeux qui ont l'air de vous juger. Elle tisse des toiles grandes comme des salles et attend que le dîner vienne s'y prendre.",
+    "Sa morsure empoisonnée immobilise ses proies, qu'elle emmaillote pour plus tard. Elle a toujours beaucoup de « plus tard » en réserve."
   ],
   "link_articles": [],
   "sections": [
@@ -70,7 +70,7 @@
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Toiles épaisses, cocons suspendus, ossements enveloppés de soie, arbres couverts de fils.",
+          "content": "Toiles épaisses, cocons suspendus, ossements emmaillotés, arbres couverts de fils jusqu'à la cime.",
           "color": "#6f9fd8"
         }
       ]
@@ -106,7 +106,7 @@
         {
           "headline": "Passive",
           "title": "Escalade",
-          "content": "L'araignée se déplace sans effort sur les murs et au plafond.",
+          "content": "L'araignouille se déplace sans effort sur les murs et au plafond, de préférence juste au-dessus de vous.",
           "color": "#6f9fd8"
         },
         {
@@ -134,12 +134,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Soie d'araignée",
+          "title": "Soie d'araignouille",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Un fil solide et léger, très recherché.",
+          "content": "Un fil solide et léger, très recherché des tisserands. Moins de ceux qui s'y sont pris.",
           "link_article": null
         },
         {
@@ -148,7 +148,7 @@
           "color": "#6f9fd8",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Un organe qui contient un poison puissant.",
+          "content": "Un organe qui contient un poison puissant. À ne pas presser.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon les victimes",
-          "content": "Un cocon qui renferme encore les affaires d'une proie.",
+          "content": "Un cocon qui renferme encore les affaires d’une proie. Et parfois la proie.",
           "link_article": null
         }
       ]
@@ -166,12 +166,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Brûlez la toile avant d'avancer : l'araignée perd son avantage."
+      "content": "Brûlez la toile avant d'avancer : l'araignouille perd son avantage."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Plus une toile est étendue, plus l'araignée est ancienne. Certaines peuvent couvrir des ruines entières."
+      "content": "Plus une toile est étendue, plus l'araignouille est ancienne. Certaines couvrent des ruines entières, et ce qu'elles y conservent n'est pas toujours mort."
     }
   ]
 }

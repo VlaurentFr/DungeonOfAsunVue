@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le crocodile est un prédateur discret des eaux douces, capable d'attendre des heures sans bouger. Sa morsure est puissante et ne lâche pas.",
-    "Il attaque les imprudents qui s'approchent des berges."
+    "Le krocodalle est un prédateur d'eau douce, lent, plat et parfaitement immobile. Il passe ses journées à ressembler à un tronc, et il est très doué pour ça.",
+    "Il attaque les imprudents qui s'approchent des berges, les saisit et les entraîne sous l'eau. Il ne lâche pas : il n'a jamais appris comment."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il guette sous la surface, saisit sa proie puis la noie.",
+          "content": "Il guette sous la surface, saisit sa proie, puis la noie sans se presser.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Empreintes sur les berges, troncs trop immobiles, silence des oiseaux, ossements flottants.",
+          "content": "Empreintes sur les berges, troncs un peu trop immobiles, silence des oiseaux, ossements flottants.",
           "color": "#6f9fd8"
         }
       ]
@@ -82,7 +82,7 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "Sa lenteur hors de l'eau : il peut être semé facilement.",
+          "content": "Sa lenteur hors de l'eau : on le sème facilement sur la terre ferme.",
           "color": "#c2660a"
         },
         {
@@ -106,7 +106,7 @@
         {
           "headline": "Passive",
           "title": "Retenue du souffle",
-          "content": "Le crocodile peut rester immergé très longtemps sans bouger.",
+          "content": "Le krocodalle peut rester immergé très longtemps sans bouger.",
           "color": "#6f9fd8"
         },
         {
@@ -128,7 +128,7 @@
       "type": "loot",
       "content": [
         {
-          "title": "Peau de crocodile",
+          "title": "Peau de krocodalle",
           "rarity": "Peu commun",
           "color": "#6f9fd8",
           "kind": "Matériau",
@@ -137,21 +137,21 @@
           "link_article": null
         },
         {
-          "title": "Dent de crocodile",
+          "title": "Dent de krocodalle",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Trophée",
           "rate": "Fréquent",
-          "content": "Une dent conique et acérée.",
+          "content": "Une dent conique et acérée. Il en repousse une à chaque fois.",
           "link_article": null
         },
         {
-          "title": "Viande de crocodile",
+          "title": "Viande de krocodalle",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Une viande maigre et ferme.",
+          "content": "Une viande maigre et ferme, qui a vaguement le goût de ce qu'il a mangé.",
           "link_article": null
         }
       ]
@@ -165,7 +165,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un crocodile unique peut devenir le totem d'un village riverain."
+      "content": "Un krocodalle très ancien peut devenir le totem d'un village riverain. Le village lui fait des offrandes ; personne ne se souvient plus de qui a eu l'idée."
     }
   ]
 }
