@@ -175,7 +175,7 @@
     </div>
 
     <!-- Calculateur de fin de session -->
-    <div class="grid-2 mb-6">
+    <div class="grid-2 calc mb-6">
       <div class="card card-container card-low">
         <div class="stack-y">
           <span class="label text-primary">Calculateur de fin de session</span>

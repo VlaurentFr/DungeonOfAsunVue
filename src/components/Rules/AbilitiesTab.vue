@@ -1,387 +1,290 @@
 <template>
   <section class="tab-pane abilities-layout">
-    <div class="page-header">
-      <div class="breadcrumb">
-        <span>Codex Primordial d'Asun</span> • <span>Section Arcanes & Disciplines</span> •
-        <span>Transcription Intégrale</span>
-      </div>
-      <div class="title-row">
-        <div class="cat-pills">
-          <button
-            class="pill-btn"
-            :class="{ active: activeCategory === 'all' }"
-            @click="setCategory('all')"
-          >
-            Toutes les Voies
-          </button>
-          <button
-            class="pill-btn"
-            :class="{ active: activeCategory === 'elemental' }"
-            @click="setCategory('elemental')"
-          >
-            Élémentaires
-          </button>
-          <button
-            class="pill-btn"
-            :class="{ active: activeCategory === 'occult_celestial' }"
-            @click="setCategory('occult_celestial')"
-          >
-            Occultes & Célestes
-          </button>
-          <button
-            class="pill-btn"
-            :class="{ active: activeCategory === 'martial' }"
-            @click="setCategory('martial')"
-          >
-            Disciplines Martiales
-          </button>
-        </div>
-      </div>
-
-      <div class="filter-bar">
-        <input
-          type="text"
-          class="search-input"
-          v-model="searchQuery"
-          placeholder="Filtrer par nom, mot-clé, dégât..."
-        />
-        <div class="tier-filters">
-          <span class="filter-label">Palier :</span>
-          <button
-            class="tier-btn"
-            :class="{ active: activeTier === 'all' }"
-            @click="setTier('all')"
-          >
-            Tous
-          </button>
-          <button
-            class="tier-btn"
-            :class="{ active: activeTier === '1' }"
-            @click="setTier('1')"
-          >
-            Nv 1
-          </button>
-          <button
-            class="tier-btn"
-            :class="{ active: activeTier === '2' }"
-            @click="setTier('2')"
-          >
-            Nv 2
-          </button>
-          <button
-            class="tier-btn"
-            :class="{ active: activeTier === '3' }"
-            @click="setTier('3')"
-          >
-            Nv 3
-          </button>
-          <button
-            class="tier-btn"
-            :class="{ active: activeTier === '4' }"
-            @click="setTier('4')"
-          >
-            Nv 4
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sections Dynamiques -->
-    <div
-      v-for="section in filteredSections"
-      :key="section.id"
-      class="voie-section"
-    >
-      <div
-        class="section-header"
-        :class="section.colorClass"
-      >
-        <div class="section-title-group">
-          <h2 class="section-title">{{ section.title }}</h2>
-        </div>
-        <span class="section-meta">{{ section.meta }}</span>
-      </div>
+    <header class="ab-head">
+      <h2 class="orn-title ab-title">Sorts et compétences</h2>
+      <p class="ab-intro">
+        Toutes les voies d'Asun : élémentaires, occultes, célestes et martiales. Marquez les
+        capacités que votre personnage a mémorisées pour les retrouver d'un coup d'œil.
+      </p>
 
       <div
-        class="voie-grid"
-        :class="section.gridClass"
+        class="ab-filters"
+        role="group"
+        aria-label="Filtrer les sorts"
       >
         <div
-          v-for="subCat in section.subCategories"
-          :key="subCat.name"
-          class="voie-column"
+          class="chips"
+          role="group"
+          aria-label="Catégorie"
         >
-          <div class="voie-column-header">
-            <div>
-              <span
-                class="voie-column-label"
-                :class="subCat.colorClass"
-                >{{ subCat.label }}</span
-              >
-              <h3 class="voie-column-title">{{ subCat.name }}</h3>
-            </div>
-            <span
-              v-if="subCat.badge"
-              class="voie-column-badge"
-              :class="subCat.badgeClass"
-              >{{ subCat.badge }}</span
-            >
-            <span
-              v-else
-              class="voie-column-count"
-              >{{ getAbilitiesForSubCat(subCat.name).length }} Formules</span
-            >
-          </div>
-          <div class="voie-list">
-            <article
-              v-for="spell in getAbilitiesForSubCat(subCat.name)"
-              :key="spell.id"
-              class="ability-card"
-              :class="{ learned: isLearned(spell.id) }"
-              @click="openInspector(spell)"
-            >
-              <div class="card-header">
-                <div>
-                  <div class="card-title-row">
-                    <h4 class="card-title">{{ spell.name }}</h4>
-                  </div>
-                  <span class="card-subcat">{{ spell.subCategory }}</span>
-                </div>
-                <span
-                  class="card-tier"
-                  :class="{ 'tier-apex': spell.tier === 4 }"
-                  >{{ spell.tierLabel }}</span
-                >
-              </div>
-              <div class="card-meta">
-                <span :class="spell.tier === 4 ? 'text-primary font-bold' : 'text-secondary'">{{
-                  spell.cost
-                }}</span>
-
-                <span>•</span><span>{{ spell.range }}</span>
-              </div>
-              <p class="card-desc">{{ spell.desc }}</p>
-              <div class="card-footer">
-                <span :class="isLearned(spell.id) ? 'text-secondary font-bold' : 'text-muted'">
-                  {{ isLearned(spell.id) ? '• Mémorisé' : '— Non Mémorisé' }}
-                </span>
-                <span class="card-action">Détails →</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Inspector Modal -->
-    <div
-      v-if="inspectorOpen"
-      class="modal-backdrop"
-      @click.self="closeInspector"
-    >
-      <div class="modal-panel">
-        <div class="modal-header">
-          <div>
-            <div class="modal-meta-row">
-              <span class="modal-category">— Voie d'Asun • {{ currentSpell.subCategory }}</span>
-              <span class="text-muted">•</span>
-              <span class="modal-tier">{{ currentSpell.tierLabel }}</span>
-            </div>
-            <h2 class="modal-title">{{ currentSpell.name }}</h2>
-          </div>
-          <!-- <button
-            class="modal-close"
-            @click="closeInspector"
-          >
-            Fermer
-          </button> -->
-        </div>
-
-        <div class="modal-body">
-          <div class="specs-matrix">
-            <div class="spec-item">
-              <span class="spec-label">Coût Actif</span>
-              <span class="spec-value text-secondary">{{ currentSpell.cost }}</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Portée / Zone</span>
-              <span class="spec-value text-parchment">{{ currentSpell.range }}</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Prérequis</span>
-              <span class="spec-value text-muted">{{ currentSpell.req }}</span>
-            </div>
-          </div>
-
-          <div class="desc-section">
-            <h4 class="desc-title">Formule & Effets Officiels</h4>
-            <p class="desc-text">{{ currentSpell.desc }}</p>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <span class="modal-state"
-            >État :
-            <span class="text-parchment font-bold">{{
-              isLearned(currentSpell.id) ? 'Appris' : 'Non appris'
-            }}</span></span
-          >
           <button
-            class="btn-learn"
-            :class="{ learned: isLearned(currentSpell.id) }"
-            @click="toggleLearnSpell"
+            v-for="cat in CATEGORIES"
+            :key="cat.id"
+            type="button"
+            class="chip"
+            :aria-pressed="activeCategory === cat.id"
+            @click="setCategory(cat.id)"
           >
-            {{ isLearned(currentSpell.id) ? 'Oublier la Capacité' : 'Apprendre la Capacité' }}
+            {{ cat.label }}
+          </button>
+        </div>
+
+        <div class="ab-search-row">
+          <label
+            class="sr-only"
+            for="ab-search"
+            >Rechercher un sort</label
+          >
+          <input
+            id="ab-search"
+            v-model="searchQuery"
+            type="search"
+            class="ab-search"
+            placeholder="Nom, mot-clé, dégâts…"
+          />
+          <div
+            class="chips"
+            role="group"
+            aria-label="Palier"
+          >
+            <span class="chips-label">Palier</span>
+            <button
+              v-for="t in TIERS"
+              :key="t.id"
+              type="button"
+              class="chip"
+              :aria-pressed="activeTier === t.id"
+              @click="setTier(t.id)"
+            >
+              {{ t.label }}
+            </button>
+          </div>
+        </div>
+
+        <p
+          class="ab-count"
+          aria-live="polite"
+        >
+          {{ totalResults }} capacité{{ totalResults > 1 ? 's' : '' }}
+          <span v-if="learnedSpells.length"> · {{ learnedSpells.length }} mémorisée{{ learnedSpells.length > 1 ? 's' : '' }}</span>
+        </p>
+      </div>
+    </header>
+
+    <p
+      v-if="!totalResults"
+      class="ab-empty"
+    >
+      Aucune capacité ne correspond. Essayez un autre mot-clé ou un autre palier.
+    </p>
+
+    <section
+      v-for="section in visibleSections"
+      :key="section.id"
+      class="ab-section"
+      :aria-labelledby="`ab-${section.id}`"
+    >
+      <div class="ab-section-head">
+        <h3
+          :id="`ab-${section.id}`"
+          class="orn-title ab-section-title"
+        >
+          {{ section.title }}
+        </h3>
+        <p class="ab-section-meta">{{ section.meta }}</p>
+      </div>
+
+      <div
+        v-for="subCat in section.visibleSubCats"
+        :key="subCat.name"
+        class="ab-voie"
+      >
+        <div class="ab-voie-head">
+          <span class="ab-eyebrow">{{ subCat.label }}</span>
+          <h4 class="ab-voie-title">{{ subCat.name }}</h4>
+          <span
+            v-if="subCat.badge"
+            class="ab-badge"
+            >{{ subCat.badge }}</span
+          >
+          <span class="ab-voie-count">{{ subCat.spells.length }} formule{{ subCat.spells.length > 1 ? 's' : '' }}</span>
+        </div>
+
+        <div class="ab-grid">
+          <button
+            v-for="spell in subCat.spells"
+            :key="spell.id"
+            type="button"
+            class="ab-card"
+            :class="{ learned: isLearned(spell.id) }"
+            @click="openInspector(spell, $event)"
+          >
+            <span class="ab-card-head">
+              <strong class="ab-card-name">{{ spell.name }}</strong>
+              <span
+                class="ab-tier"
+                :class="{ apex: spell.tier === 4 }"
+                >{{ spell.tierLabel }}</span
+              >
+            </span>
+            <span class="ab-card-meta">
+              <span class="ab-cost">{{ spell.cost }}</span>
+              <span aria-hidden="true">·</span>
+              <span>{{ spell.range }}</span>
+            </span>
+            <span class="ab-card-desc">{{ spell.desc }}</span>
+            <span class="ab-card-foot">
+              <span
+                class="ab-state"
+                :class="{ on: isLearned(spell.id) }"
+                >{{ isLearned(spell.id) ? 'Mémorisé' : 'Non mémorisé' }}</span
+              >
+              <span class="ab-go">Détails</span>
+            </span>
           </button>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Fiche détaillée -->
+    <transition name="fade">
+      <div
+        v-if="inspectorOpen"
+        class="ab-backdrop"
+        @click.self="closeInspector"
+      >
+        <div
+          class="ab-modal framed"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ab-modal-title"
+        >
+          <div class="ab-modal-head">
+            <div>
+              <span class="ab-eyebrow">{{ currentSpell.subCategory }}</span>
+              <h3
+                id="ab-modal-title"
+                class="ab-modal-title"
+              >
+                {{ currentSpell.name }}
+              </h3>
+            </div>
+            <button
+              ref="closeBtn"
+              type="button"
+              class="ab-close"
+              aria-label="Fermer la fiche"
+              @click="closeInspector"
+            >
+              ×
+            </button>
+          </div>
+
+          <dl class="ab-specs">
+            <div>
+              <dt>Palier</dt>
+              <dd :class="{ apex: currentSpell.tier === 4 }">{{ currentSpell.tierLabel }}</dd>
+            </div>
+            <div>
+              <dt>Coût</dt>
+              <dd>{{ currentSpell.cost }}</dd>
+            </div>
+            <div>
+              <dt>Portée / zone</dt>
+              <dd>{{ currentSpell.range }}</dd>
+            </div>
+            <div>
+              <dt>Prérequis</dt>
+              <dd>{{ currentSpell.req }}</dd>
+            </div>
+          </dl>
+
+          <h4 class="orn-title ab-desc-title">Effets</h4>
+          <p class="ab-desc">{{ currentSpell.desc }}</p>
+
+          <div class="ab-modal-foot">
+            <span class="ab-state" :class="{ on: isLearned(currentSpell.id) }">{{
+              isLearned(currentSpell.id) ? 'Mémorisé' : 'Non mémorisé'
+            }}</span>
+            <button
+              type="button"
+              class="ab-learn"
+              :class="{ learned: isLearned(currentSpell.id) }"
+              @click="toggleLearnSpell"
+            >
+              {{ isLearned(currentSpell.id) ? 'Oublier' : 'Mémoriser' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </transition>
   </section>
 </template>
 
 <script setup>
-  import { ref, computed, onMounted, onUnmounted } from 'vue'
+  import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
   import ASUN_ABILITIES from '../../data/rules/spellsAndAbilities.json'
   import { useStorage } from '@vueuse/core'
 
-  // Structure des sections
+  // Structure des sections (libellés et méta inchangés)
   const SECTIONS_DEF = [
     {
       id: 'elemental',
-      num: 'I',
       title: 'Voies Élémentaires Primordiales',
       meta: '4 Voies Fondatrices • 4 Variations • 32 Incantations Référencées',
-      colorClass: 'border-primary',
-      textClass: 'text-primary',
-      gridClass: 'grid-4',
       subCategories: [
-        {
-          name: 'Feu',
-          label: 'Voie I-A'
-        },
-        {
-          name: 'Eau',
-          label: 'Voie I-B'
-        },
-        {
-          name: 'Air',
-          label: 'Voie I-C'
-        },
-        {
-          name: 'Terre',
-          label: 'Voie I-D'
-        },
-        {
-          name: 'Foudre',
-          label: 'Voie I-E'
-        },
-        {
-          name: 'Druidyque',
-          label: 'Voie I-F'
-        },
-        {
-          name: 'Glace',
-          label: 'Voie I-G'
-        },
-        {
-          name: 'Poison',
-          label: 'Voie I-H'
-        }
+        { name: 'Feu', label: 'Voie I-A' },
+        { name: 'Eau', label: 'Voie I-B' },
+        { name: 'Air', label: 'Voie I-C' },
+        { name: 'Terre', label: 'Voie I-D' },
+        { name: 'Foudre', label: 'Voie I-E' },
+        { name: 'Druidyque', label: 'Voie I-F' },
+        { name: 'Glace', label: 'Voie I-G' },
+        { name: 'Poison', label: 'Voie I-H' }
       ]
     },
     {
       id: 'occult_celestial',
-      num: 'II',
       title: 'Voies Occultes, Nécromancie & Lumière Céleste',
       meta: 'Disciplines Rares • Démoniaques & Divines',
-      colorClass: 'border-secondary',
-      textClass: 'text-secondary',
-      gridClass: 'grid-3',
       subCategories: [
-        {
-          name: 'Voie Noire & Nécromancie',
-          label: 'Voie Interdite • II-A'
-        },
-        {
-          name: 'Voie Céleste',
-          label: 'Voie Sacrée • II-B'
-        },
-        {
-          name: 'Voie Stellaire',
-          label: 'Voie Sacrée • II-C'
-        }
+        { name: 'Voie Noire & Nécromancie', label: 'Voie Interdite • II-A' },
+        { name: 'Voie Céleste', label: 'Voie Sacrée • II-B' },
+        { name: 'Voie Stellaire', label: 'Voie Sacrée • II-C' }
       ]
     },
     {
       id: 'martial',
-      num: 'III',
       title: "Disciplines Martiales & Techniques d'Armes",
       meta: "8 Écoles Physiques • Dépense d'Énergie Directe (PE)",
-      colorClass: 'border-muted',
-      textClass: 'text-muted',
-      gridClass: 'grid-3',
       subCategories: [
-        {
-          name: 'Danse de combat',
-          label: 'Discipline III-A',
-          colorClass: 'text-muted',
-          badge: 'Régie DEX',
-          badgeClass: 'badge-stat'
-        },
-        {
-          name: 'Archerie',
-          label: 'Discipline III-B',
-          colorClass: 'text-muted',
-          badge: 'Régie DEX',
-          badgeClass: 'badge-stat'
-        },
-        {
-          name: 'Berserker',
-          label: 'Discipline III-C',
-          colorClass: 'text-muted',
-          badge: 'Régie FOR',
-          badgeClass: 'badge-stat'
-        },
-        {
-          name: 'Assassinat',
-          label: 'Discipline III-D',
-          colorClass: 'text-muted',
-          badge: 'Régie DEX',
-          badgeClass: 'badge-stat'
-        },
-        {
-          name: 'Arts Martiaux',
-          label: 'Discipline III-E',
-          colorClass: 'text-muted',
-          badge: 'Régie DEX',
-          badgeClass: 'badge-stat'
-        },
-        {
-          name: 'Tactique',
-          label: 'Discipline III-F',
-          colorClass: 'text-muted',
-          badge: 'Régie DEX',
-          badgeClass: 'badge-stat'
-        },
-        {
-          name: 'Finesse',
-          label: 'Discipline III-G',
-          colorClass: 'text-muted',
-          badge: 'Régie FOR',
-          badgeClass: 'badge-stat'
-        },
-        {
-          name: 'Impact',
-          label: 'Discipline III-H',
-          colorClass: 'text-muted',
-          badge: 'Régie FOR',
-          badgeClass: 'badge-stat'
-        }
+        { name: 'Danse de combat', label: 'Discipline III-A', badge: 'Régie DEX' },
+        { name: 'Archerie', label: 'Discipline III-B', badge: 'Régie DEX' },
+        { name: 'Berserker', label: 'Discipline III-C', badge: 'Régie FOR' },
+        { name: 'Assassinat', label: 'Discipline III-D', badge: 'Régie DEX' },
+        { name: 'Arts Martiaux', label: 'Discipline III-E', badge: 'Régie DEX' },
+        { name: 'Tactique', label: 'Discipline III-F', badge: 'Régie DEX' },
+        { name: 'Finesse', label: 'Discipline III-G', badge: 'Régie FOR' },
+        { name: 'Impact', label: 'Discipline III-H', badge: 'Régie FOR' }
       ]
     }
   ]
 
-  // --- STATE ---
+  const CATEGORIES = [
+    { id: 'all', label: 'Toutes les voies' },
+    { id: 'elemental', label: 'Élémentaires' },
+    { id: 'occult_celestial', label: 'Occultes et célestes' },
+    { id: 'martial', label: 'Disciplines martiales' }
+  ]
+  const TIERS = [
+    { id: 'all', label: 'Tous' },
+    { id: '1', label: 'Nv 1' },
+    { id: '2', label: 'Nv 2' },
+    { id: '3', label: 'Nv 3' },
+    { id: '4', label: 'Nv 4' }
+  ]
+
+  // --- État ---
   const activeCategory = ref('all')
   const activeTier = ref('all')
   const searchQuery = ref('')
@@ -392,18 +295,41 @@
 
   const inspectorOpen = ref(false)
   const currentSpell = ref(null)
-  const rollResult = ref(null)
-  const rollVerdict = ref('')
-  const rollColorClass = ref('')
+  const closeBtn = ref(null)
+  let declencheur = null
 
-  // --- COMPUTED ---
+  // --- Filtrage ---
+  function getAbilitiesForSubCat(subCatName) {
+    const q = searchQuery.value.toLowerCase()
+    return ASUN_ABILITIES.filter((spell) => {
+      if (spell.subCategory !== subCatName) return false
+      if (activeTier.value !== 'all' && spell.tier.toString() !== activeTier.value) return false
+      if (q && !spell.name.toLowerCase().includes(q) && !spell.desc.toLowerCase().includes(q)) {
+        return false
+      }
+      return true
+    }).sort((a, b) => a.tier - b.tier)
+  }
 
-  const filteredSections = computed(() => {
-    if (activeCategory.value === 'all') return SECTIONS_DEF
-    return SECTIONS_DEF.filter((s) => s.id === activeCategory.value)
-  })
+  // Sections et voies non vides après filtrage
+  const visibleSections = computed(() =>
+    SECTIONS_DEF.filter((s) => activeCategory.value === 'all' || s.id === activeCategory.value)
+      .map((s) => ({
+        ...s,
+        visibleSubCats: s.subCategories
+          .map((sc) => ({ ...sc, spells: getAbilitiesForSubCat(sc.name) }))
+          .filter((sc) => sc.spells.length)
+      }))
+      .filter((s) => s.visibleSubCats.length)
+  )
 
-  // --- METHODS ---
+  const totalResults = computed(() =>
+    visibleSections.value.reduce(
+      (n, s) => n + s.visibleSubCats.reduce((m, sc) => m + sc.spells.length, 0),
+      0
+    )
+  )
+
   function setCategory(cat) {
     activeCategory.value = cat
   }
@@ -413,1068 +339,434 @@
   }
 
   function isLearned(id) {
-    const learned = new Set(learnedSpells.value)
-    return learned.has(id)
+    return learnedSpells.value.includes(id)
   }
 
-  function getAbilitiesForSubCat(subCatName) {
-    const q = searchQuery.value.toLowerCase()
-    return ASUN_ABILITIES.filter((spell) => {
-      if (spell.subCategory !== subCatName) return false
-
-      // Tier filter
-      if (activeTier.value !== 'all' && spell.tier.toString() !== activeTier.value) return false
-
-      // Search filter
-      if (q) {
-        if (!spell.name.toLowerCase().includes(q) && !spell.desc.toLowerCase().includes(q)) {
-          return false
-        }
-      }
-
-      return true
-    }).sort((a, b) => a.tier - b.tier)
-  }
-
-  function openInspector(spell) {
+  // --- Fiche détaillée : focus sur Fermer, retour du focus à la carte ---
+  async function openInspector(spell, event) {
+    declencheur = event?.currentTarget ?? null
     currentSpell.value = spell
-    rollResult.value = null
-    rollVerdict.value = ''
     inspectorOpen.value = true
+    await nextTick()
+    closeBtn.value?.focus()
   }
 
   function closeInspector() {
     inspectorOpen.value = false
     currentSpell.value = null
+    declencheur?.focus()
   }
 
   function toggleLearnSpell() {
     if (!currentSpell.value) return
     const id = currentSpell.value.id
-
-    // Create new Set to trigger reactivity properly
     const newSet = new Set(learnedSpells.value)
-    if (newSet.has(id)) {
-      newSet.delete(id)
-    } else {
-      newSet.add(id)
-    }
-
+    if (newSet.has(id)) newSet.delete(id)
+    else newSet.add(id)
     learnedSpells.value = Array.from(newSet)
   }
 
-  // Global escape key listener
   const handleKeydown = (e) => {
-    if (e.key === 'Escape' && inspectorOpen.value) {
-      closeInspector()
-    }
+    if (e.key === 'Escape' && inspectorOpen.value) closeInspector()
   }
 
-  onMounted(() => {
-    window.addEventListener('keydown', handleKeydown)
-  })
-
-  onUnmounted(() => {
-    window.removeEventListener('keydown', handleKeydown)
-  })
+  onMounted(() => window.addEventListener('keydown', handleKeydown))
+  onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 </script>
 
 <style scoped>
-  /* ==========================================================================
-   CSS CUSTOM PROPERTIES (Thème Dungeon of Asun)
-   ========================================================================== */
-  .abilities-layout {
-    background-color: var(--bg-base);
-    color: var(--text-main);
-    font-family: var(--font-body);
-    min-height: 100vh;
-    user-select: none;
+  /* Onglet Sorts : même vocabulaire que le wiki (losanges, Cinzel, cartes bordées) */
+  .ab-head {
+    margin-bottom: var(--spacing-8);
+  }
+  .ab-title {
+    margin: 0 0 var(--spacing-2);
+    font-size: var(--font-size-2xl);
+  }
+  .ab-intro {
+    max-width: 70ch;
+    margin: 0 0 var(--spacing-6);
+    color: var(--text-secondary);
   }
 
-  /* ==========================================================================
-   UTILITY CLASSES
-   ========================================================================== */
-  .text-primary {
-    color: var(--crimson) !important;
-  }
-  .text-secondary {
-    color: var(--secondaryColor);
-  }
-  .text-tertiary {
-    color: var(--tertiary);
-  }
-  .text-crimson {
-    color: var(--crimson);
-  }
-  .text-muted {
-    color: var(--text-muted);
-  }
-  .text-parchment {
-    color: var(--text-parchment);
-  }
-  .font-bold {
-    font-weight: 700;
-  }
-  .font-mono {
-    font-family: var(--font-mono);
-  }
-
-  /* ==========================================================================
-   HEADER / TOP BAR
-   ========================================================================== */
-  .top-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 64px;
-    background-color: var(--bg-header-scroll);
-    border-bottom: 1px solid var(--border-subtle);
-    z-index: 40;
-    backdrop-filter: blur(12px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 24px;
-  }
-
-  .header-left,
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-  }
-
-  .brand-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .brand-accent {
-    width: 6px;
-    height: 16px;
-    background-color: var(--primary);
-    display: inline-block;
-  }
-
-  .brand-text {
-    font-family: var(--font-cinzel);
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text-parchment);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
-  .brand-subtitle {
-    font-size: 10px;
-    color: var(--secondaryColor);
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    margin-left: 14px;
-  }
-
-  .main-nav {
-    display: none;
-    border-left: 1px solid var(--border-ash);
-    padding-left: 24px;
-    gap: 4px;
-  }
-  @media (min-width: 1280px) {
-    .main-nav {
-      display: flex;
-    }
-  }
-
-  .main-nav a {
-    font-size: 11px;
-    color: var(--text-variant);
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 4px 12px;
-    transition: color 0.2s;
-  }
-
-  .main-nav a:hover {
-    color: var(--text-parchment);
-  }
-  .main-nav a.active {
-    color: var(--text-parchment);
-    background-color: var(--surface-container);
-    border-bottom: 2px solid var(--secondaryColor);
-  }
-
-  .ledger-box {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background-color: var(--surface-container-lowest);
-    padding: 6px 16px;
-    border: 1px solid var(--border-ash);
-    text-align: right;
-  }
-
-  .ledger-item {
+  .ab-filters {
     display: flex;
     flex-direction: column;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
   }
-
-  .ledger-item.border-right {
-    border-right: 1px solid var(--border-ash);
-    padding-right: 12px;
-  }
-
-  .ledger-label {
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-  }
-
-  .ledger-value {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-parchment);
-  }
-
-  .campaign-box {
-    border: 1px solid var(--border-ash);
-    padding: 4px 12px;
-    background-color: var(--surface-container);
-    text-align: right;
-  }
-
-  .campaign-label {
-    font-size: 9px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-  }
-  .campaign-value {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-parchment);
-    text-transform: uppercase;
-  }
-
-  /* ==========================================================================
-   SIDEBAR & LAYOUT
-   ========================================================================== */
-  .content-wrapper {
-    padding-top: 64px;
-    padding-left: 256px;
-  }
-
-  .sidebar {
-    position: fixed;
-    left: 0;
-    top: 64px;
-    bottom: 0;
-    width: 256px;
-    background-color: var(--bg-surface);
-    border-right: 1px solid var(--border-ash);
-    z-index: 30;
+  .ab-search-row {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-3) var(--spacing-6);
+  }
+  .ab-search {
+    flex: 1 1 260px;
+    min-height: 44px;
+    padding: 0 var(--spacing-3);
+    background: var(--input-bg);
+    color: var(--input-text);
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+  }
+  .ab-search::placeholder {
+    color: var(--input-placeholder);
   }
 
-  .sidebar-content {
-    padding: 20px 16px;
+  .chips {
     display: flex;
-    flex-direction: column;
-    gap: 24px;
-    overflow-y: auto;
-  }
-
-  .sidebar-title {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--secondaryColor);
-    border-bottom: 1px solid var(--border-ash);
-    padding-bottom: 4px;
-    margin-bottom: 8px;
-  }
-
-  .sidebar-title.text-muted {
-    color: var(--text-muted);
-  }
-
-  .nav-links {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .muted-links div {
-    padding: 4px 12px;
-    font-size: 12px;
-    color: var(--text-variant);
-  }
-  .muted-links div:first-child {
-    color: var(--text-parchment);
-  }
-
-  .nav-btn {
-    width: 100%;
-    text-align: left;
-    padding: 6px 12px;
-    font-size: 13px;
-    background: transparent;
-    border: none;
-    border-radius: var(--radius-sm);
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-2);
-    color: var(--text-variant);
-    cursor: pointer;
-    transition: all 0.2s;
   }
-
-  /* Marqueur losange (plein quand actif), comme les onglets */
-  .nav-btn::before {
+  .chips-label {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-height: 40px;
+    padding: 0 var(--spacing-3);
+    background: transparent;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+  }
+  .chip::before {
     content: '';
-    flex: none;
     width: 6px;
     height: 6px;
-    border: 1px solid transparent;
+    border: 1px solid var(--color-secondary-active);
     transform: rotate(45deg);
   }
-  .nav-btn.active::before {
+  .chip:hover {
+    background: var(--state-hover-overlay);
+    color: var(--text-primary);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--bg-surface-container-high);
+    color: var(--text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+  .chip[aria-pressed='true']::before {
     background: var(--color-secondary);
     border-color: var(--color-secondary);
   }
-
-  .nav-btn:hover {
-    color: var(--text-parchment);
-    background-color: var(--surface-container);
-  }
-  .nav-btn.active {
-    color: var(--text-parchment);
-    background-color: var(--surface-container);
-    font-weight: var(--font-weight-semibold);
-    font-weight: 500;
-  }
-
-  .rule-box {
-    background-color: var(--surface-container-lowest);
-    border: 1px solid var(--border-ash);
-    padding: 12px;
-    font-size: 11px;
-    line-height: 1.5;
-    color: var(--text-variant);
-  }
-
-  .rule-title {
-    display: block;
-    color: var(--secondaryColor);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
-  }
-
-  .sidebar-footer {
-    padding: 16px;
-    border-top: 1px solid var(--border-ash);
-    background-color: var(--surface-container-lowest);
-    font-size: 10px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  /* ==========================================================================
-   MAIN CONTENT
-   ========================================================================== */
-  .main-content {
-    padding: 32px;
-    max-width: 1700px;
-    margin: 0 auto;
-  }
-
-  .page-header {
-    border-bottom: 1px solid var(--border-ash);
-    padding-bottom: 24px;
-    margin-bottom: 24px;
-  }
-
-  .breadcrumb {
-    display: flex;
-    gap: 8px;
-    font-size: 10px;
-    color: var(--secondaryColor);
-    font-family: var(--font-cinzel);
-    font-weight: 700;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
-  .title-row {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  @media (min-width: 1024px) {
-    .title-row {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-  }
-
-  .headline {
-    font-family: var(--font-headline);
-    font-size: 30px;
-    color: var(--text-parchment);
-    font-weight: 700;
-    margin: 0 0 8px 0;
-  }
-  @media (min-width: 768px) {
-    .headline {
-      font-size: 36px;
-    }
-  }
-
-  .description {
-    font-size: 14px;
-    color: var(--text-variant);
-    max-width: 800px;
-    line-height: 1.6;
+  .ab-count {
     margin: 0;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+  }
+  .ab-empty {
+    padding: var(--spacing-8);
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
   }
 
-  .cat-pills {
+  /* Sections et voies */
+  .ab-section + .ab-section {
+    margin-top: var(--spacing-12);
+  }
+  .ab-section-head {
+    margin-bottom: var(--spacing-4);
+  }
+  .ab-section-title {
+    margin: 0;
+    font-size: var(--font-size-xl);
+  }
+  .ab-section-meta {
+    margin: var(--spacing-1) 0 0;
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+  }
+
+  .ab-voie {
+    margin-top: var(--spacing-6);
+  }
+  .ab-voie-head {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    align-items: baseline;
+    gap: var(--spacing-1) var(--spacing-3);
+    margin-bottom: var(--spacing-3);
   }
-  .pill-btn {
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    background-color: var(--surface-container);
-    border: 1px solid var(--border-ash);
-    color: var(--text-main);
-    cursor: pointer;
-    transition: all 0.2s;
-    border-radius: 4px;
-  }
-  .pill-btn:hover {
-    background-color: var(--surface-container-highest);
-    color: var(--text-parchment);
-  }
-  .pill-btn.active {
-    border-color: var(--secondaryColor);
-    color: var(--secondaryColor);
-  }
-
-  .filter-bar {
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border-subtle);
-    background-color: var(--surface-container-low);
-    padding: 12px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    border-radius: 12px;
-  }
-  @media (min-width: 768px) {
-    .filter-bar {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-    }
-  }
-
-  .search-input {
+  .ab-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
     width: 100%;
-    max-width: 400px;
-    background-color: var(--bg-base);
-    border: 1px solid var(--border-ash);
-    color: var(--text-parchment);
-    padding: 8px 12px;
-    font-size: 12px;
-    outline: none;
-    border-radius: 4px;
-  }
-  .search-input:focus {
-    border-color: var(--secondaryColor);
-  }
-  .search-input::placeholder {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-spacing-wide);
     color: var(--text-muted);
   }
-
-  .tier-filters {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 12px;
+  .ab-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--color-secondary);
+    transform: rotate(45deg);
   }
-  .filter-label {
-    color: var(--text-muted);
-    font-size: 11px;
-    text-transform: uppercase;
-    font-weight: 600;
-    margin-right: 8px;
-  }
-  .tier-btn {
-    padding: 4px 10px;
-    background-color: var(--bg-base);
-    border: 1px solid var(--border-ash);
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-    cursor: pointer;
-    border-radius: 4px;
-  }
-  .tier-btn:hover {
-    color: var(--text-parchment);
-  }
-  .tier-btn.active {
-    border-color: var(--secondaryColor);
-    color: var(--secondaryColor);
-    font-weight: 500;
-  }
-
-  /* ==========================================================================
-   VOIES SECTIONS & GRIDS
-   ========================================================================== */
-  .voie-section {
-    margin-bottom: 48px;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    border-bottom: 2px solid;
-    padding-bottom: 8px;
-    margin-bottom: 24px;
-  }
-  .section-header.border-primary {
-    border-color: var(--secondaryColor);
-  }
-  .section-header.border-secondary {
-    border-color: var(--secondaryColor);
-  }
-  .section-header.border-muted {
-    border-color: var(--border-ash);
-  }
-
-  .section-title-group {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-  .section-label {
-    font-size: 12px;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .section-title {
-    font-family: var(--font-headline);
-    font-size: 24px;
-    color: var(--text-parchment);
-    font-weight: 700;
+  .ab-voie-title {
     margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
   }
-  .section-meta {
-    font-size: 12px;
-    font-family: var(--font-mono);
-    color: var(--text-muted);
-    text-transform: uppercase;
+  .ab-badge,
+  .ab-tier {
+    padding: 0 var(--spacing-2);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .ab-badge {
+    border-color: var(--color-secondary-active);
+    color: var(--text-link);
+  }
+  .ab-voie-count {
+    margin-left: auto;
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
   }
 
-  .voie-grid {
+  /* Cartes de sort */
+  .ab-grid {
     display: grid;
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--spacing-3);
   }
-  .grid-4 {
-    grid-template-columns: repeat(1, 1fr);
-  }
-  @media (min-width: 768px) {
-    .grid-4 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1280px) {
-    .grid-4 {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .grid-3 {
-    grid-template-columns: repeat(1, 1fr);
-  }
-  @media (min-width: 768px) {
-    .grid-3 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1280px) {
-    .grid-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .grid-2 {
-    grid-template-columns: repeat(1, 1fr);
-  }
-  @media (min-width: 1024px) {
-    .grid-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  .voie-column {
+  .ab-card {
     display: flex;
     flex-direction: column;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-ash);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  .voie-column-header {
-    padding: 12px;
-    background-color: var(--surface-container-low);
-    border-bottom: 1px solid var(--border-ash);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-
-  .voie-column-label {
-    font-size: 10px;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    display: block;
-    margin-bottom: 2px;
-  }
-  .voie-column-title {
-    font-family: var(--font-headline);
-    font-size: 16px;
-    font-weight: 700;
-    margin: 0;
-  }
-  .voie-column-desc {
-    font-size: 12px;
-    color: var(--text-variant);
-    margin: 4px 0 0 0;
-  }
-  .voie-column-count {
-    font-size: 11px;
-    font-family: var(--font-mono);
-    color: var(--text-muted);
-  }
-
-  .voie-column-badge {
-    font-size: 12px;
-    font-family: var(--font-mono);
-    padding: 2px 8px;
-    border: 1px solid;
-    text-transform: uppercase;
-  }
-  .badge-crimson {
-    border-color: var(--primary);
-    color: var(--crimson);
-  }
-  .badge-secondary {
-    border-color: var(--secondaryColor);
-    color: var(--secondaryColor);
-  }
-  .badge-stat {
-    border-color: transparent;
-    color: var(--secondaryColor);
-    padding: 0;
-  }
-
-  .voie-list {
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1;
-  }
-
-  /* ==========================================================================
-   CARDS
-   ========================================================================== */
-  .ability-card {
-    padding: 12px;
-    border: 1px solid var(--border-ash);
-    background-color: var(--bg-base);
+    gap: var(--spacing-2);
+    padding: var(--spacing-3) var(--spacing-4);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    color: var(--text-secondary);
+    font: inherit;
+    text-align: left;
     cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border-radius: 4px;
   }
-  .ability-card:hover {
-    background-color: var(--surface-container-low);
-    border-color: var(--secondaryColor);
+  .ab-card:hover {
+    background: var(--card-bg-hover);
+    border-color: var(--card-border-hover);
   }
-
-  .ability-card.learned {
-    background-color: var(--surface-container);
-    border-color: var(--secondaryColor);
-    box-shadow: var(--shadow-inset);
+  .ab-card.learned {
+    border-color: var(--color-secondary-active);
   }
-
-  .card-header {
+  .ab-card-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 6px;
+    gap: var(--spacing-2);
   }
-
-  .card-title-row {
+  .ab-card-name {
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+  }
+  .ab-tier.apex,
+  dd.apex {
+    border-color: var(--color-primary);
+    color: var(--text-accent);
+  }
+  .ab-card-meta {
     display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .card-accent {
-    width: 4px;
-    height: 10px;
-    background-color: var(--border-ash);
-    display: inline-block;
-  }
-  .card-accent.active {
-    background-color: var(--secondaryColor);
-  }
-  .card-title {
-    font-family: var(--font-headline);
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-parchment);
-    margin: 0;
-    transition: color 0.2s;
-  }
-  .ability-card.learned .card-title {
-    color: var(--secondaryColor);
-  }
-
-  .card-subcat {
-    font-size: 9px;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
+    flex-wrap: wrap;
+    gap: var(--spacing-1) var(--spacing-2);
+    font-size: var(--font-size-xs);
     color: var(--text-muted);
-    display: block;
-    padding-left: 10px;
   }
-
-  .card-tier {
-    font-size: 9px;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    padding: 2px 6px;
-    border: 1px solid var(--border-ash);
-    color: var(--text-muted);
-    min-width: fit-content;
-    margin-right: 4px;
-    border-radius: 4px;
+  .ab-cost {
+    color: var(--text-link);
+    font-weight: var(--font-weight-medium);
   }
-  .card-tier.tier-apex {
-    border-color: var(--crimson);
-    color: var(--crimson);
-    font-weight: 700;
-  }
-
-  .card-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 10px;
-    font-family: var(--font-mono);
-    color: var(--text-muted);
-    margin-bottom: 8px;
-    padding-left: 10px;
-  }
-
-  .card-desc {
-    font-size: 11px;
-    line-height: 1.5;
-    margin: 0 0 8px 0;
-    padding-left: 10px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+  .ab-card-desc {
     overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    font-size: var(--font-size-sm);
   }
-
-  .card-footer {
-    padding-top: 8px;
-    border-top: 1px solid var(--border-subtle);
+  .ab-card-foot {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 10px;
-    font-family: var(--font-mono);
-    padding-left: 10px;
+    margin-top: auto;
+    padding-top: var(--spacing-2);
+    border-top: 1px solid var(--divider-color);
+    font-size: var(--font-size-xs);
   }
-  .card-action {
-    color: var(--text-muted);
-    text-transform: uppercase;
-    font-size: 9px;
-    transition: color 0.2s;
+  .ab-state {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: var(--text-subtle);
   }
-  .ability-card:hover .card-action {
-    color: var(--text-parchment);
+  .ab-state::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--border-strong);
+    transform: rotate(45deg);
+  }
+  .ab-state.on {
+    color: var(--text-link);
+  }
+  .ab-state.on::before {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+  }
+  .ab-go {
+    color: var(--text-link);
+  }
+  .ab-go::after {
+    content: '→';
+    display: inline-block;
+    margin-left: var(--spacing-1);
+    transition: transform var(--transition-fast);
+  }
+  .ab-card:hover .ab-go::after {
+    transform: translateX(3px);
   }
 
-  /* ==========================================================================
-   MODAL INSPECTOR
-   ========================================================================== */
-  .modal-backdrop {
+  /* Fiche détaillée (même fenêtre que la recherche) */
+  .ab-backdrop {
     position: fixed;
     inset: 0;
-    background-color: var(--bg-overlay);
-    z-index: 50;
+    z-index: 1500;
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 16px;
+    align-items: flex-start;
+    padding: 12vh var(--spacing-4) 0;
+    background: var(--bg-overlay);
   }
-
-  .modal-panel {
-    background-color: var(--bg-surface);
-    border: 2px solid var(--border-ash);
+  .ab-modal {
     width: 100%;
-    max-width: 672px;
-    max-height: 90vh;
-    overflow-y: auto;
+    max-width: 560px;
+    padding: var(--spacing-6);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
     box-shadow: var(--shadow-xl);
   }
-
-  .modal-header {
-    padding: 20px;
-    background-color: var(--surface-container-low);
-    border-bottom: 1px solid var(--border-ash);
+  .ab-modal-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: var(--spacing-4);
   }
-  .modal-meta-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 4px;
+  .ab-modal-title {
+    margin: var(--spacing-1) 0 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-2xl);
+    color: var(--text-primary);
   }
-  .modal-category {
-    font-size: 10px;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    color: var(--secondaryColor);
-    font-weight: 700;
-  }
-  .modal-tier {
-    font-size: 10px;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    color: var(--text-parchment);
-    background-color: var(--surface-container);
-    padding: 2px 8px;
-  }
-  .modal-title {
-    font-family: var(--font-headline);
-    font-size: 24px;
-    color: var(--text-parchment);
-    font-weight: 700;
-    margin: 0;
-  }
-  .modal-close {
-    background: var(--bg-base);
-    border: 1px solid var(--border-ash);
-    color: var(--text-muted);
-    font-size: 12px;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    padding: 4px 10px;
+  .ab-close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: var(--font-size-2xl);
+    line-height: 1;
     cursor: pointer;
   }
-  .modal-close:hover {
-    color: var(--text-parchment);
+  .ab-close:hover {
+    background: var(--state-hover-overlay);
+    color: var(--text-primary);
   }
-
-  .modal-body {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .specs-matrix {
+  .ab-specs {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    padding: 12px;
-    background-color: var(--surface-container-lowest);
-    border: 1px solid var(--border-ash);
-    border-radius: 4px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-3);
+    margin: var(--spacing-6) 0;
   }
-  @media (min-width: 640px) {
-    .specs-matrix {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .spec-item {
-    display: flex;
-    flex-direction: column;
-  }
-  .spec-label {
-    font-size: 10px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-  .spec-value {
-    font-size: 14px;
-    font-family: var(--font-mono);
-    font-weight: 700;
-  }
-
-  .desc-section {
-    margin-top: 8px;
-  }
-  .desc-title {
-    font-size: 12px;
-    text-transform: uppercase;
-    font-family: var(--font-cinzel);
-    font-weight: 700;
-    color: var(--secondaryColor);
-    border-bottom: 1px solid var(--border-ash);
-    padding-bottom: 4px;
-    margin: 0 0 8px 0;
-  }
-  .desc-text {
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  .conversion-note {
-    padding: 12px;
-    background-color: var(--bg-base);
+  .ab-specs div {
+    padding: var(--spacing-2) var(--spacing-3);
+    background: var(--bg-surface-container-low);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    font-size: 12px;
-    color: var(--text-variant);
-    line-height: 1.5;
   }
-
-  .simulator-box {
-    padding: 16px;
-    background-color: var(--surface-container-lowest);
-    border: 1px solid var(--border-ash);
+  .ab-specs dt {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
   }
-  .sim-header {
+  .ab-specs dd {
+    margin: 0;
+    color: var(--text-primary);
+  }
+  .ab-desc-title {
+    margin: 0 0 var(--spacing-2);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+  }
+  .ab-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+  .ab-modal-foot {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-4);
+    border-top: 1px solid var(--divider-color);
   }
-  .sim-title {
-    display: block;
-    font-size: 12px;
-    text-transform: uppercase;
-    font-family: var(--font-cinzel);
-    font-weight: 700;
-    color: var(--text-parchment);
-  }
-  .sim-subtitle {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-  .btn-roll {
-    background-color: var(--primary-container);
-    color: var(--on-primary-container);
-    border: none;
-    padding: 8px 16px;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    font-family: var(--font-mono);
+  .ab-learn {
+    min-height: 44px;
+    padding: 0 var(--spacing-5);
+    background: var(--button-primary-bg);
+    color: var(--button-primary-text);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: opacity 0.2s;
   }
-  .btn-roll:hover {
-    opacity: 0.8;
+  .ab-learn:hover {
+    background: var(--button-primary-bg-hover);
+  }
+  .ab-learn.learned {
+    background: transparent;
+    border-color: var(--border-default);
+    color: var(--text-secondary);
   }
 
-  .roll-result {
-    padding: 12px;
-    background-color: var(--bg-base);
-    border: 1px solid var(--border-ash);
-    text-align: center;
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity var(--transition-normal);
   }
-  .roll-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    display: block;
-  }
-  .roll-number {
-    font-size: 36px;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    margin: 4px 0;
-  }
-  .roll-verdict {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-family: var(--font-mono);
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
   }
 
-  .modal-footer {
-    padding: 16px 20px;
-    background-color: var(--surface-container-low);
-    border-top: 1px solid var(--border-ash);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .modal-state {
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .btn-learn {
-    padding: 8px 20px;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    font-family: var(--font-mono);
-    background-color: var(--secondaryColor);
-    color: var(--on-secondary);
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    border-radius: 4px;
-  }
-  .btn-learn:hover {
-    background-color: var(--secondaryColor);
-  }
-  .btn-learn.learned {
-    background-color: var(--surface-container-high);
-    color: var(--crimson);
-    border: 1px solid var(--color-primary-active);
-  }
-  .btn-learn.learned:hover {
-    background-color: var(--surface-container-highest);
+  @media (max-width: 640px) {
+    .ab-specs {
+      grid-template-columns: 1fr;
+    }
+    .ab-modal {
+      padding: var(--spacing-4);
+    }
   }
 </style>

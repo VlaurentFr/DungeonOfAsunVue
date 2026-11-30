@@ -617,3 +617,45 @@
   letter-spacing: var(--letter-spacing-wide);
 }
 .rules-ui .action-buttons .btn { white-space: nowrap; min-height: 44px; }
+
+/* ==========================================================
+   Règles : disposition (vides et espacements)
+   ========================================================== */
+
+/* Le contenu d'une carte part du haut (space-between écartait les blocs) */
+.rules-ui .card-container { justify-content: flex-start; }
+.rules-ui .mt-6 { margin-top: var(--spacing-6); }
+
+/* Grille sans étirement : une carte courte ne devient pas une boîte vide */
+.rules-ui .align-start { align-items: start; }
+
+/* Deux colonnes indépendantes (pile de cartes par colonne) */
+.rules-ui .cols-2 { display: grid; grid-template-columns: 1fr; gap: var(--spacing-6); }
+.rules-ui .cols-2 > .col { display: flex; flex-direction: column; gap: var(--spacing-6); min-width: 0; }
+@media (min-width: 768px) { .rules-ui .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Calculateurs : formulaire à gauche, résultat qui reste visible à droite */
+.rules-ui .calc { align-items: start; }
+@media (min-width: 1024px) {
+  .rules-ui .calc > :last-child {
+    position: sticky;
+    top: calc(var(--header-height) + var(--spacing-4));
+  }
+}
+
+/* Tous les champs des onglets (hors Sorts, qui a son propre style) */
+.rules-ui .tab-pane:not(.abilities-layout) :is(select, input[type="number"], input[type="text"]) {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--spacing-3);
+  background: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--input-border);
+  border-radius: var(--input-radius);
+  font-size: var(--font-size-sm);
+}
+.rules-ui .tab-pane:not(.abilities-layout) :is(select, input):hover { border-color: var(--input-border-hover); }
+.rules-ui .tab-pane:not(.abilities-layout) .sub-box.flex-between input { width: 72px; min-height: 36px; }
+/* Sous-titres successifs dans une carte : respiration avant chaque nouvelle partie */
+.rules-ui .card .stack-y > h3:not(:first-child),
+.rules-ui .card .stack-y > .label:not(:first-child) { margin-top: var(--spacing-6); }
