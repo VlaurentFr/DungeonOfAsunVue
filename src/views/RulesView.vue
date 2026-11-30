@@ -41,6 +41,7 @@
     }
   ]
   const IDS = GROUPES.flatMap((g) => g.onglets.map((o) => o.id))
+  const ONGLETS = GROUPES.flatMap((g) => g.onglets)
 
   const route = useRoute()
   const router = useRouter()
@@ -54,6 +55,8 @@
     },
     { immediate: true }
   )
+
+  const ongletActif = computed(() => ONGLETS.find((o) => o.id === activeTab.value))
 
   function switchTab(tabId) {
     if (tabId !== activeTab.value) router.push({ query: { ...route.query, tab: tabId } })
@@ -130,34 +133,35 @@
 
 <template>
   <div class="rules-view-container rules-ui">
-    <!-- En-tête / Hero Bandeau Synthétique -->
-    <header class="hero-header">
-      <div class="hero-content">
-        <div class="badge-group">
-          <span class="badge primary-badge">Moteur d20 Roll-Under / Inverse</span>
-          <span class="badge surface-badge text-primary">Système v2.0</span>
-          <span class="badge surface-badge text-variant">4 Attributs Fondamentaux</span>
-          <span class="badge secondary-badge">Gestion Dynamique PV/PE/Corruption</span>
-        </div>
-
-        <div class="hero-main">
-          <div class="hero-titles">
-            <h1 class="orn-title">Système de Jeu v2.0 — Codex des Règles &amp; Gestion de Personnage</h1>
-            <p>
-              Le moteur D20, la création d'aventurier, le combat tactique, la corruption de Neien et
-              l'aide-mémoire en jeu pour aventuriers et Maîtres de Donjon.
-            </p>
-          </div>
-
-          <div class="action-buttons">
-            <button
-              class="btn btn-primary"
-              @click="switchTab('tab-sheet')"
-            >
-              Fiche Mémo PJ
-            </button>
-          </div>
-        </div>
+    <!-- En-tête : même structure que les pages du wiki -->
+    <header class="rules-head">
+      <div class="tags">
+        <span class="tag">Moteur d20 Roll-Under / Inverse</span>
+        <span class="tag">Système v2.0</span>
+        <span class="tag">4 Attributs Fondamentaux</span>
+        <span class="tag">Gestion Dynamique PV/PE/Corruption</span>
+      </div>
+      <h1 class="orn-title page-title">Les Règles</h1>
+      <p class="page-subtitle">Système de Jeu v2.0 — Codex des Règles &amp; Gestion de Personnage</p>
+      <div class="rules-head-row">
+        <p class="page-intro">
+          Le moteur D20, la création d'aventurier, le combat tactique, la corruption de Neien et
+          l'aide-mémoire en jeu pour aventuriers et Maîtres de Donjon.
+        </p>
+        <button
+          type="button"
+          class="btn-grand secondaire memo-btn"
+          @click="switchTab('tab-sheet')"
+        >
+          <span
+            class="losange"
+            aria-hidden="true"
+          ></span
+          >Fiche mémo PJ<span
+            class="losange"
+            aria-hidden="true"
+          ></span>
+        </button>
       </div>
     </header>
 
@@ -212,6 +216,8 @@
         </option>
       </optgroup>
     </select>
+
+    <h2 class="orn-title tab-title">{{ ongletActif?.long }}</h2>
 
     <!-- TAB 1 : MOTEUR DE JEU & ATTRIBUTS -->
     <EngineTab v-show="activeTab === 'tab-engine'"></EngineTab>
@@ -745,6 +751,27 @@
         </div>
       </div> -->
     </section>
+
+    <div
+      class="fleuron"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.2"
+      >
+        <path d="M12 3l3 9-3 9-3-9z" />
+        <path d="M3 12h4M17 12h4" />
+        <circle
+          cx="12"
+          cy="12"
+          r="1.5"
+          fill="currentColor"
+        />
+      </svg>
+    </div>
   </div>
 </template>
 

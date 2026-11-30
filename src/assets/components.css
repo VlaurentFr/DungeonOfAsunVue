@@ -322,8 +322,10 @@
 }
 
 /* Cadre à équerres cuivrées dans les coins */
-.framed { position: relative; }
-.framed::after {
+.framed,
+.rules-ui .tab-pane > .card { position: relative; }
+.framed::after,
+.rules-ui .tab-pane > .card::after {
   content: "";
   position: absolute;
   inset: 5px;
@@ -659,3 +661,73 @@
 /* Sous-titres successifs dans une carte : respiration avant chaque nouvelle partie */
 .rules-ui .card .stack-y > h3:not(:first-child),
 .rules-ui .card .stack-y > .label:not(:first-child) { margin-top: var(--spacing-6); }
+
+/* ==========================================================
+   Page des Règles : même langage que le wiki et le suivi de la Pression
+   ========================================================== */
+
+/* En-tête façon page du wiki (plus de bloc encadré) */
+.rules-ui .rules-head { margin-bottom: var(--spacing-10); }
+.rules-ui .rules-head .tags { display: flex; flex-wrap: wrap; gap: var(--spacing-1); margin-bottom: var(--spacing-3); }
+.rules-ui .rules-head .tag {
+  padding: 0 var(--spacing-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+.rules-ui .rules-head .tag:first-child { border-color: var(--color-primary); color: var(--text-accent); }
+.rules-ui .rules-head .page-title { margin: 0; font-size: var(--font-size-4xl); }
+.rules-ui .rules-head .page-subtitle {
+  margin: var(--spacing-3) 0 var(--spacing-2);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  color: var(--text-accent);
+}
+.rules-ui .rules-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-8);
+}
+.rules-ui .rules-head .page-intro { max-width: 65ch; margin: 0; color: var(--text-secondary); }
+.rules-ui .memo-btn { min-height: 48px; padding: 0 var(--spacing-6); font-size: var(--font-size-base); }
+
+/* Titre de l'onglet ouvert */
+.rules-ui .tab-title { margin: 0 0 var(--spacing-6); font-size: var(--font-size-2xl); }
+
+/* Lignes « libellé → valeur » : repères à filet (comme le suivi), plus de pile de boîtes */
+.rules-ui .sub-box.flex-between {
+  min-height: 40px;
+  padding: var(--spacing-2) 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--divider-color);
+  border-radius: 0;
+}
+.rules-ui .sub-box.flex-between + .sub-box.flex-between { margin-top: 0; }
+.rules-ui .sub-box.flex-between > :first-child { color: var(--text-secondary); }
+.rules-ui .sub-box.flex-between > strong:last-child { font-weight: var(--font-weight-semibold); }
+
+/* Tableaux : filets au lieu du zébrage (comme les tableaux du wiki) */
+.rules-ui .data-table tr:nth-child(odd),
+.rules-ui .data-table tr:nth-child(even) { background: transparent; }
+.rules-ui .data-table td { border: none; border-top: 1px solid var(--table-border); }
+.rules-ui .data-table th { border: none; }
+.rules-ui .data-table tbody tr:hover td { background: var(--table-row-hover); }
+
+/* Respiration entre les blocs d'un onglet */
+.rules-ui .tab-pane > * + * { margin-top: var(--spacing-6); }
+.rules-ui .tab-pane > .mb-6 { margin-bottom: 0; }
+
+@media (max-width: 768px) {
+  .rules-ui .rules-head .page-title { font-size: var(--font-size-3xl); }
+  .rules-ui .memo-btn { width: 100%; }
+}
+/* Sur mobile, le menu déroulant affiche déjà le nom de l'onglet : titre gardé pour les lecteurs d'écran */
+@media (max-width: 768px) {
+  .rules-ui .tab-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
