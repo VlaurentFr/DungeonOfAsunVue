@@ -451,3 +451,169 @@
   #container > article,
   #container > #wiki_container { margin-left: 0; }
 }
+
+
+/* ==========================================================
+   Règles : harmonisation avec le wiki (même vocabulaire visuel).
+   Placé en fin de fichier : remplace les règles .rules-ui plus haut.
+   ========================================================== */
+
+/* Titres en Cinzel, comme le reste du site */
+.rules-ui :is(h2, h3, .title-lg, .title-md) {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.01em;
+}
+.rules-ui .card h3 { margin: var(--spacing-1) 0 var(--spacing-3); font-size: var(--font-size-xl); }
+.rules-ui .card p { color: var(--text-secondary); line-height: var(--line-height-relaxed); }
+.rules-ui .card strong { color: var(--text-primary); }
+
+/* Étiquettes d'en-tête : au trait, la première en cramoisi (comme les tags d'article) */
+.rules-ui .badge,
+.rules-ui .primary-badge,
+.rules-ui .surface-badge,
+.rules-ui .secondary-badge {
+  padding: 0 var(--spacing-2);
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-wide);
+}
+.rules-ui .primary-badge { border-color: var(--color-primary); color: var(--text-accent); }
+
+/* En-tête : surface de carte encadrée, pas un bloc noir */
+.rules-ui .hero-header {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+.rules-ui .hero-header p { color: var(--text-secondary); max-width: 70ch; }
+
+/* Cartes : surface unique, bordure fine, padding régulier */
+.rules-ui .card-container,
+.rules-ui .card-low,
+.rules-ui .card-lowest {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+.rules-ui .card { padding: var(--spacing-6); }
+
+/* Sur-titre : losange + petites capitales Cinzel ; la couleur d'origine passe au losange */
+.rules-ui .card-header-sm { margin-bottom: var(--spacing-1); }
+.rules-ui .label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--text-muted);
+}
+.rules-ui .label::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--color-secondary);
+  transform: rotate(45deg);
+}
+.rules-ui .label.text-primary,
+.rules-ui .label.text-secondary,
+.rules-ui .label.text-error { color: var(--text-muted); }
+.rules-ui .label.text-primary::before,
+.rules-ui .label.text-error::before { background: var(--color-primary); border-color: var(--color-primary); }
+.rules-ui .label.text-secondary::before { background: var(--color-secondary); border-color: var(--color-secondary); }
+
+/* Pied de carte : séparé par un filet cuivré */
+.rules-ui .card-footer-box {
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-3);
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--divider-ornamental), transparent) 1;
+}
+.rules-ui .card-footer-box .label { margin-bottom: var(--spacing-1); }
+
+/* Encarts : surface plus sombre bordée (comme les mini-cartes du wiki) */
+.rules-ui .sub-box,
+.rules-ui .tag-box,
+.rules-ui .tag-footer {
+  background: var(--bg-surface-container-low);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+.rules-ui .sub-box { padding: var(--spacing-3) var(--spacing-4); }
+
+/* Formules : encadré à équerres discret, police à chasse fixe */
+.rules-ui .code-box {
+  padding: var(--spacing-3);
+  background: var(--bg-surface-container-lowest);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-sm);
+}
+.rules-ui code { font-family: var(--font-family-mono); color: var(--text-accent); }
+
+/* Étapes numérotées : médaillon cuivré en Cinzel, plus de carré rouge */
+.rules-ui .step-num {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border: 1px solid var(--color-secondary);
+  outline: 1px solid var(--color-secondary-active);
+  outline-offset: 3px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-container-high);
+  color: var(--text-link);
+  font-family: var(--font-family-heading);
+}
+
+/* Petites pastilles (+1 FOR, rang…) : au trait */
+.rules-ui .badge-sm,
+.rules-ui .badge-sm.secondary,
+.rules-ui .badge-sm.error,
+.rules-ui .badge-sm.primary {
+  padding: 0 var(--spacing-2);
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.rules-ui .badge-sm.primary,
+.rules-ui .badge-sm.error { border-color: var(--color-primary); color: var(--text-accent); }
+.rules-ui .badge-sm.secondary { border-color: var(--color-secondary-active); color: var(--text-link); }
+
+/* Boutons secondaires au trait */
+.rules-ui .btn-surface {
+  background: transparent;
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+.rules-ui .btn-surface:hover { background: var(--state-hover-overlay); color: var(--text-primary); border-color: var(--border-strong); }
+
+/* Formulaires des calculateurs : libellé au-dessus, champ pleine largeur */
+.rules-ui label { display: block; margin: var(--spacing-3) 0 var(--spacing-1); color: var(--text-muted); }
+.rules-ui :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select).sub-box,
+.rules-ui .select-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--spacing-3);
+  background: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--input-border);
+  border-radius: var(--input-radius);
+  font-size: var(--font-size-sm);
+}
+.rules-ui :is(input, select).sub-box:hover { border-color: var(--input-border-hover); }
+.rules-ui .sub-box.flex-between input { width: 64px; min-height: 36px; }
+
+/* Tableaux : en-têtes en Cinzel, plus de majuscules criardes */
+.rules-ui .data-table th {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-sm);
+  text-transform: none;
+  letter-spacing: var(--letter-spacing-wide);
+}
+.rules-ui .action-buttons .btn { white-space: nowrap; min-height: 44px; }
