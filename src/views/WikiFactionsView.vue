@@ -47,60 +47,68 @@
 <template>
   <WikiAsideMenu></WikiAsideMenu>
 
-  <article id="wiki_container">
+  <article id="wiki_container" class="wiki-list cols-3">
     <WikiBreadcrumbs></WikiBreadcrumbs>
-    <section id="wiki_head">
-      <h4>Une Géopolitique</h4>
-      <h5>de sang, de pactes et de révolte</h5>
-      <p>Découvrez les factions de Dungeon of Asun</p>
-    </section>
+    <header id="wiki_head">
+      <h1 class="orn-title page-title">Une Géopolitique</h1>
+      <p class="page-subtitle">de sang, de pactes et de révolte</p>
+      <p class="page-intro">Découvrez les factions de Dungeon of Asun</p>
+    </header>
     <section id="wiki_filters">
-      <div>
-        <h4>FILTRES</h4>
-      </div>
-      <div id="filtre_tags">
-        <div
-          :class="[{ active: filters.includes('Vieux Monde') }, 'tag-dm']"
-          @click="() => filterArticles('Vieux Monde')"
+      <h2 class="orn-title section-title">Filtres</h2>
+      <div class="filters" role="group" aria-label="Filtres">
+        <button
+          type="button"
+          class="chip"
+          :aria-pressed="filters.includes('Vieux Monde')"
+          @click="filterArticles('Vieux Monde')"
         >
-          <p>Vieux Monde</p>
-        </div>
-        <div
-          :class="[{ active: filters.includes('Nordheim') }, 'tag-public']"
-          @click="() => filterArticles('Nordheim')"
+          Vieux Monde
+        </button>
+        <button
+          type="button"
+          class="chip"
+          :aria-pressed="filters.includes('Nordheim')"
+          @click="filterArticles('Nordheim')"
         >
-          <p>Nordheim</p>
-        </div>
-        <div
-          :class="[{ active: filters.includes('Nouveau Monde') }, 'tag-dm']"
-          @click="() => filterArticles('Nouveau Monde')"
+          Nordheim
+        </button>
+        <button
+          type="button"
+          class="chip"
+          :aria-pressed="filters.includes('Nouveau Monde')"
+          @click="filterArticles('Nouveau Monde')"
         >
-          <p>Nouveau Monde</p>
-        </div>
-        <div
-          :class="[{ active: filters.includes('Tangfall') }, 'tag-public']"
-          @click="() => filterArticles('Tangfall')"
+          Nouveau Monde
+        </button>
+        <button
+          type="button"
+          class="chip"
+          :aria-pressed="filters.includes('Tangfall')"
+          @click="filterArticles('Tangfall')"
         >
-          <p>Tangfall</p>
-        </div>
-        <div
-          :class="[{ active: filters.includes('Elogos') }, 'tag-dm']"
-          @click="() => filterArticles('Elogos')"
+          Tangfall
+        </button>
+        <button
+          type="button"
+          class="chip"
+          :aria-pressed="filters.includes('Elogos')"
+          @click="filterArticles('Elogos')"
         >
-          <p>Elogos</p>
-        </div>
-        <div
-          :class="[{ active: filters.includes('Autres') }, 'tag-public']"
-          @click="() => filterArticles('Autres')"
+          Elogos
+        </button>
+        <button
+          type="button"
+          class="chip"
+          :aria-pressed="filters.includes('Autres')"
+          @click="filterArticles('Autres')"
         >
-          <p>Autres</p>
-        </div>
+          Autres
+        </button>
       </div>
     </section>
     <section id="wiki_articles">
-      <div>
-        <h4>ARTICLES</h4>
-      </div>
+      <h2 class="orn-title section-title">Articles</h2>
       <div>
         <ul class="grid-container">
           <li
@@ -109,15 +117,19 @@
             class="grid-item"
           >
             <RouterLink :to="{ path: article.url + '/' + article.id }">
-              <img :src="getImageUrl(article.image)" />
-              <div :class="`tag-area`">
+              <img
+                v-if="getImageUrl(article.image)"
+                :src="getImageUrl(article.image)"
+                alt=""
+              />
+              <div class="card-tag">
                 <p>{{ article.area }}</p>
               </div>
               <p
                 class="consulted"
                 v-if="isConsulted(article.type, article.id)"
               >
-                <span><i class="far fa-eye"></i> Déjà vu</span>
+                <span><i class="far fa-eye" aria-hidden="true"></i> Déjà vu</span>
               </p>
               <h5>{{ article.title }}</h5>
               <p>{{ article.description }}</p>
@@ -129,216 +141,3 @@
   </article>
 </template>
 
-<style lang="css" scoped>
-  .consulted {
-    position: absolute;
-    right: 16px;
-    border: 1px solid white;
-    filter: drop-shadow(2px 4px 6px black);
-    background-color: #1c181a !important;
-    border-radius: 4px;
-    color: white !important;
-    padding: 4px;
-  }
-
-  .grid-container {
-    columns: 1;
-    column-gap: 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .grid-container {
-      columns: 2;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .grid-container {
-      columns: 3;
-    }
-  }
-
-  .grid-item {
-    break-inside: avoid;
-    display: block;
-    margin-bottom: 1rem;
-  }
-
-  .grid-item p {
-    text-overflow: ellipsis;
-    word-wrap: break-word;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 6; /* number of lines to show */
-    line-clamp: 6;
-    -webkit-box-orient: vertical;
-  }
-
-  #wiki_head {
-    margin-bottom: 32px;
-  }
-
-  #wiki_container #wiki_head h4 {
-    font-size: 2.2rem;
-    font-weight: bold;
-    color: white;
-    font-family: var(--font-display);
-  }
-  #wiki_container #wiki_head h5 {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: white;
-    font-family: var(--font-ui);
-  }
-
-  article {
-    margin-left: 250px;
-  }
-
-  #wiki_articles {
-    display: flex;
-    flex-direction: column;
-  }
-
-  #wiki_container {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  #wiki_container h4 {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    color: var(--secondaryColor);
-    margin-bottom: 24px;
-  }
-
-  #wiki_articles ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  #wiki_articles ul li {
-    transition: all 0.3s;
-    /* transform: skewX(4deg); */
-  }
-
-  #wiki_articles ul li a {
-    position: relative;
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 16px;
-    /* transform: skewX(16deg); */
-    border: 1px solid #11151d;
-    border-radius: 4px;
-    transition: all 300ms ease-in-out;
-    background: #1e2022;
-  }
-
-  #wiki_articles ul li a:hover {
-    /* border: 1px solid var(--secondaryColor); */
-    background: rgba(201, 47, 24, 0.2);
-    /* background: linear-gradient(100deg, rgba(201, 47, 24, 0.42) 0%, rgba(201, 47, 24, 0.12) 100%); */
-  }
-
-  #wiki_articles ul li a img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 4px;
-  }
-
-  #wiki_articles ul li h5 {
-    margin: 0 0 0 8px;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: var(--red-text);
-    /* transform: skewX(-16deg); */
-  }
-
-  #wiki_articles ul li p {
-    margin: 0;
-    font-size: 0.8rem;
-    color: #737880;
-    /* transform: skewX(-16deg); */
-  }
-
-  #filtre_tags {
-    display: flex;
-    flex-direction: row;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-
-  div.tag-public {
-    background-color: transparent;
-    border: 1px solid var(--secondaryColor);
-    color: white !important;
-    padding: 4px 8px;
-    border-radius: 4px;
-    width: fit-content;
-    cursor: pointer;
-    transform: skewX(16deg);
-  }
-  div.tag-dm {
-    background-color: transparent;
-    border: 1px solid #7a0e13;
-    color: white !important;
-    padding: 4px 8px;
-    border-radius: 4px;
-    width: fit-content;
-    cursor: pointer;
-    transform: skewX(16deg);
-  }
-
-  div.tag-dm > *,
-  div.tag-public > * {
-    transform: skewX(-16deg);
-  }
-
-  div.tag-public.active {
-    background-color: var(--secondaryColor);
-    color: white !important;
-    padding: 4px 8px;
-    border-radius: 4px;
-  }
-  div.tag-dm.active {
-    background-color: #7a0e13;
-    color: white !important;
-    padding: 4px 8px;
-    border-radius: 4px;
-  }
-
-  div.tag-area {
-    background-color: transparent;
-    border: 1px solid #7a0e13;
-
-    padding: 4px 8px;
-    border-radius: 4px;
-    width: fit-content;
-    cursor: pointer;
-    transform: skewX(16deg);
-  }
-
-  div.tag-area p {
-    transform: skewX(-16deg);
-    color: white !important;
-  }
-
-  a .tag-public {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    background-color: var(--secondaryColor);
-    color: white !important;
-    padding: 4px 8px;
-    border-radius: 4px;
-  }
-</style>

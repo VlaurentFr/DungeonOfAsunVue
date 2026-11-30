@@ -1,0 +1,373 @@
+/* ==========================================================
+   Pages du wiki : styles communs (listes et articles).
+   Activés par la classe .wiki-list ou .wiki-article sur la racine de la vue.
+   ========================================================== */
+
+/* ---------- En-tête de page ---------- */
+.wiki-list,
+.wiki-article {
+  margin-left: 250px; /* largeur de WikiAsideMenu ; annulé sous 1024 px dans components.css */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-bottom: var(--spacing-16);
+}
+.wiki-list .page-title {
+  margin: 0;
+  font-size: var(--font-size-4xl);
+}
+.wiki-list .page-subtitle {
+  margin: var(--spacing-3) 0 var(--spacing-2);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  color: var(--text-accent);
+}
+.wiki-list .page-intro {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.wiki-list .section-title {
+  margin: 0 0 var(--spacing-4);
+  font-size: var(--font-size-xl);
+}
+.wiki-list .wip {
+  margin: 0;
+  color: var(--text-subtle);
+  font-style: italic;
+}
+
+/* ---------- Filtres (boutons à bascule) ---------- */
+.wiki-list .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+.wiki-list .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-height: 44px;
+  padding: 0 var(--spacing-4);
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.wiki-list .chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--color-secondary-active);
+  transform: rotate(45deg);
+}
+.wiki-list .chip:hover {
+  background: var(--state-hover-overlay);
+  color: var(--text-primary);
+}
+/* Actif : surface claire + losange plein, comme les onglets */
+.wiki-list .chip[aria-pressed="true"] {
+  background: var(--bg-surface-container-high);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+.wiki-list .chip[aria-pressed="true"]::before {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+/* Filtre réservé au MJ : losange cramoisi */
+.wiki-list .chip.mj::before { border-color: var(--color-primary); }
+.wiki-list .chip.mj[aria-pressed="true"]::before { background: var(--color-primary); border-color: var(--color-primary); }
+
+/* ---------- Grille de cartes (colonnes façon mosaïque) ---------- */
+.wiki-list .grid-container {
+  columns: 1;
+  column-gap: var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) { .wiki-list .grid-container { columns: 2; } }
+@media (min-width: 1024px) { .wiki-list .grid-container { columns: 4; } }
+@media (min-width: 1024px) { .wiki-list.cols-3 .grid-container { columns: 3; } }
+
+.wiki-list .grid-item {
+  break-inside: avoid;
+  margin-bottom: var(--spacing-4);
+}
+.wiki-list .grid-item > a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.wiki-list .grid-item > a:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  color: var(--text-secondary);
+}
+.wiki-list .grid-item img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+.wiki-list.cols-3 .grid-item img {
+  height: 150px;
+}
+.wiki-list .grid-item h5 {
+  margin: var(--spacing-1) 0 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  color: var(--text-primary);
+}
+.wiki-list .grid-item p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+}
+
+/* Étiquettes dans la carte (zone, public / MJ) */
+.wiki-list .card-tag {
+  align-self: flex-start;
+  font-size: var(--font-size-xs);
+  padding: 0 var(--spacing-2);
+  border-radius: var(--radius-sm);
+  background: var(--badge-secondary-bg);
+  color: var(--badge-secondary-text);
+}
+.wiki-list .card-tag.mj {
+  background: var(--badge-danger-bg);
+  color: var(--badge-danger-text);
+}
+.wiki-list .card-tag p { margin: 0; -webkit-line-clamp: unset; display: inline; }
+
+/* « Déjà vu » : pastille discrète posée sur l'image */
+.wiki-list .consulted {
+  position: absolute;
+  top: calc(var(--spacing-3) + var(--spacing-2));
+  right: calc(var(--spacing-3) + var(--spacing-2));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: 0 var(--spacing-2);
+  border-radius: var(--radius-sm);
+  background: var(--bg-overlay);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  -webkit-line-clamp: unset;
+}
+
+
+/* ==========================================================
+   Articles du wiki
+   ========================================================== */
+
+/* ---------- En-tête ---------- */
+.wiki-article .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1);
+  margin-bottom: var(--spacing-3);
+}
+.wiki-article .tag {
+  padding: 0 var(--spacing-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+.wiki-article .tag:first-child {
+  border-color: var(--color-primary);
+  color: var(--text-accent);
+}
+.wiki-article .article-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+.wiki-article .article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1) var(--spacing-6);
+  margin: var(--spacing-3) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+.wiki-article .article-meta strong {
+  color: var(--text-link);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Citation : guillemet orné, pas de barre collée */
+.wiki-article .citation {
+  position: relative;
+  margin: var(--spacing-6) 0 0;
+  padding: var(--spacing-2) 0 0 var(--spacing-10);
+  max-width: 70ch;
+}
+.wiki-article .citation::before {
+  content: "“";
+  position: absolute;
+  top: -0.15em;
+  left: 0;
+  font-family: var(--font-family-decorative);
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--color-primary);
+}
+.wiki-article .citation p:first-child {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  color: var(--text-primary);
+}
+.wiki-article .citation-author {
+  margin-top: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  color: var(--text-muted);
+}
+.wiki-article .citation-author::before {
+  content: "— ";
+}
+
+/* ---------- Présentation ---------- */
+.wiki-article .presentation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+.wiki-article .banner {
+  width: 100%;
+  aspect-ratio: 24 / 9;
+  object-fit: cover;
+  border-radius: var(--card-radius);
+}
+
+/* Fiche d'identité : médaillon + infos */
+.wiki-article .fiche {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--spacing-2) var(--spacing-6);
+  align-items: start;
+  padding: var(--spacing-6);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+}
+.wiki-article .medaillon {
+  grid-row: span 2;
+  width: 140px;
+  height: 140px;
+  padding: var(--spacing-3);
+  object-fit: contain;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-secondary);
+  outline: 1px solid var(--color-secondary-active);
+  outline-offset: 5px;
+  background: radial-gradient(circle at 50% 40%, var(--bg-surface-container-high), var(--bg-surface-container-lowest) 75%);
+}
+.wiki-article .fiche-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+.wiki-article .fiche-head h2 {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+.wiki-article .bookmark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-accent);
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+}
+.wiki-article .bookmark:hover {
+  background: var(--state-hover-overlay);
+}
+.wiki-article .fiche-infos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--spacing-6);
+  margin: 0;
+}
+.wiki-article .fiche-infos > div {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) 1fr;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) 0;
+  border-bottom: 1px solid var(--divider-color);
+}
+.wiki-article .fiche-infos dt {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+.wiki-article .fiche-infos dd {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.wiki-article .section-title {
+  margin: 0 0 var(--spacing-4);
+  font-size: var(--font-size-2xl);
+}
+.wiki-article .presentation-text p {
+  margin: 0;
+  max-width: 75ch;
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+/* Lettrine cramoisie sur le premier paragraphe */
+.wiki-article .lettrine p:first-of-type::first-letter {
+  float: left;
+  padding: 0.08em var(--spacing-2) 0 0;
+  font-family: var(--font-family-decorative);
+  font-size: 3.2em;
+  line-height: 0.85;
+  color: var(--text-accent);
+}
+
+@media (max-width: 1024px) {
+  .wiki-article .fiche-infos {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .wiki-article .fiche {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    padding: var(--spacing-4);
+  }
+  .wiki-article .medaillon {
+    grid-row: auto;
+    width: 112px;
+    height: 112px;
+  }
+  .wiki-article .fiche-head,
+  .wiki-article .fiche-infos {
+    width: 100%;
+  }
+  .wiki-article .fiche-infos > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

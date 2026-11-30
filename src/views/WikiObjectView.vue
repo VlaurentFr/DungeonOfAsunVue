@@ -5,15 +5,16 @@
 <template>
   <WikiAsideMenu></WikiAsideMenu>
 
-  <article id="wiki_container" class="rules-ui">
+  <article id="wiki_container" class="rules-ui objets">
     <WikiBreadcrumbs></WikiBreadcrumbs>
+    <h1 class="orn-title page-title">Objets</h1>
     <details class="accordion-item">
       <summary class="accordion-item__summary">
         <span class="accordion-item__summary-title">
           <p>Consommables</p>
         </span>
-        <span class="row-line"></span>
-        <i class="fas fa-chevron-down"></i>
+        <span class="row-line" aria-hidden="true"></span>
+        <span class="chevron" aria-hidden="true"></span>
       </summary>
       <div class="accordion-item__content">
         <div class="table-responsive">
@@ -181,8 +182,8 @@
         <span class="accordion-item__summary-title">
           <p>Arsenal d'armes</p>
         </span>
-        <span class="row-line"></span>
-        <i class="fas fa-chevron-down"></i>
+        <span class="row-line" aria-hidden="true"></span>
+        <span class="chevron" aria-hidden="true"></span>
       </summary>
       <div class="accordion-item__content">
         <div class="table-responsive">
@@ -284,8 +285,8 @@
         <span class="accordion-item__summary-title">
           <p>Arsenal d'équipement</p>
         </span>
-        <span class="row-line"></span>
-        <i class="fas fa-chevron-down"></i>
+        <span class="row-line" aria-hidden="true"></span>
+        <span class="chevron" aria-hidden="true"></span>
       </summary>
       <div class="accordion-item__content">
         <div class="table-responsive">
@@ -350,59 +351,65 @@
 </template>
 
 <style scoped>
-  .row-line {
-    background-color: white;
-    height: 1px;
-    width: 100%;
-    margin: 0px 16px;
-  }
-
   article {
     margin-left: 250px;
-  }
-  #wiki_container {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    width: inherit;
+    gap: var(--spacing-3);
+    padding-bottom: var(--spacing-16);
+    color: var(--text-primary);
   }
+  .page-title {
+    margin: 0 0 var(--spacing-4);
+    font-size: var(--font-size-4xl);
+  }
+
   .accordion-item {
-    margin-top: 6px;
-    background-color: #1e2022;
-    border-radius: 8px;
-    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
   }
   .accordion-item__summary {
-    padding: 12px;
-    cursor: pointer;
-
     display: flex;
-    justify-content: space-between;
     align-items: center;
-
-    font-weight: 700;
-    font-size: 1rem;
-    line-height: 1.5ch;
-    transition: color 300ms ease-in-out;
+    gap: var(--spacing-4);
+    min-height: 56px;
+    padding: 0 var(--spacing-4);
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
   }
-  .accordion-item__summary:hover {
-    color: var(--red-text);
-    transition: all 300ms ease-in-out;
-  }
-  .accordion-item__summary:hover .row-line {
-    background-color: var(--red-text);
+  .accordion-item__summary::-webkit-details-marker {
+    display: none;
   }
   .accordion-item__summary-title {
-    width: stretch;
+    flex: none;
   }
-</style>
-
-<style lang="scss" scoped>
-  /* --- Design System / Variables CSS du Thème (Material Dark) --- */
-  article {
-    color: var(--text-main);
-    font-family: 'Inter', sans-serif;
-    width: 100%;
+  /* Filet cuivré + chevron qui pivote à l ouverture */
+  .row-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--divider-ornamental), transparent);
   }
-
+  .chevron {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--text-link);
+    border-bottom: 2px solid var(--text-link);
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform var(--transition-normal);
+  }
+  .accordion-item[open] .chevron {
+    transform: translateY(2px) rotate(-135deg);
+  }
+  .accordion-item__summary:hover {
+    background: var(--state-hover-overlay);
+  }
+  .accordion-item__content {
+    padding: 0 var(--spacing-4) var(--spacing-4);
+  }
 </style>
