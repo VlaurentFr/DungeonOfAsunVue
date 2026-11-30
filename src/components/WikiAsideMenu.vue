@@ -1,130 +1,67 @@
 <template>
-  <aside :class="{ hasNavbar: hasNavbar }">
+  <aside
+    :class="{ hasNavbar: hasNavbar }"
+    aria-label="Catégories du wiki"
+  >
     <WikiSearch></WikiSearch>
     <ul>
       <li>
         <RouterLink
           to="/wiki"
+          class="menu-link"
           :class="{ active: route.name === 'wiki' }"
+          :aria-current="route.name === 'wiki' ? 'page' : undefined"
         >
-          <div>
-            <i class="fas fa-align-justify"></i>
-            <p>Sommaire</p>
-          </div>
-          <span>{{ ARTICLES.length }}</span></RouterLink
-        >
+          <span class="menu-label">
+            <i
+              class="fas fa-align-justify"
+              aria-hidden="true"
+            ></i
+            >Sommaire
+          </span>
+          <span class="count">{{ ARTICLES.length }}</span>
+        </RouterLink>
       </li>
     </ul>
-    <h3>Categories</h3>
+    <p class="menu-title orn-title">Catégories</p>
     <ul>
-      <li>
+      <li
+        v-for="cat in CATEGORIES"
+        :key="cat.label"
+      >
+        <span
+          v-if="cat.bientot"
+          class="menu-link bientot"
+          aria-disabled="true"
+        >
+          <span class="menu-label">
+            <i
+              :class="cat.icon"
+              aria-hidden="true"
+            ></i
+            >{{ cat.label }}
+          </span>
+          <span class="bientot-badge">Bientôt</span>
+        </span>
         <RouterLink
-          to="/wiki-univers"
-          :class="{ active: route.path.includes('wiki-univers') }"
+          v-else
+          :to="cat.to"
+          class="menu-link"
+          :class="{ active: isActive(cat) }"
+          :aria-current="isActive(cat) ? 'page' : undefined"
         >
-          <div>
-            <i class="fas fa-globe-europe"></i>
-            <p>Univers</p>
-          </div>
-          <span>{{
-            ARTICLES.filter((a) => a.type === 'univers' || a.type === 'divinites').length
-          }}</span></RouterLink
-        >
-      </li>
-      <li>
-        <RouterLink
-          to="/wiki-histoire"
-          :class="{ active: route.path.includes('wiki-histoire') }"
-        >
-          <div>
-            <i class="fas fa-book"></i>
-            <p>Histoire</p>
-          </div>
-          <span>{{ ARTICLES.filter((a) => a.type === 'histoire').length }}</span></RouterLink
-        >
-      </li>
-      <li>
-        <RouterLink
-          to="/wiki-geographie"
-          :class="{ active: route.path.includes('wiki-geographie') }"
-        >
-          <div>
-            <i class="fas fa-map-marked-alt"></i>
-            <p>Geographie</p>
-          </div>
-          <span>{{ ARTICLES.filter((a) => a.type === 'geographie').length }}</span></RouterLink
-        >
-      </li>
-      <li>
-        <RouterLink
-          to="/wiki-peuples"
-          :class="{ active: route.path.includes('wiki-peuples') }"
-        >
-          <div>
-            <i class="fas fa-users"></i>
-            <p>Peuples</p>
-          </div>
-          <span>{{ ARTICLES.filter((a) => a.type === 'peuple').length }}</span></RouterLink
-        >
-      </li>
-      <li>
-        <RouterLink
-          to="/wiki-factions"
-          :class="{ active: route.path.includes('wiki-factions') }"
-        >
-          <div>
-            <i class="fas fa-user-shield"></i>
-            <p>Factions</p>
-          </div>
-          <span>{{ ARTICLES.filter((a) => a.type === 'faction').length }}</span></RouterLink
-        >
-      </li>
-      <li>
-        <RouterLink
-          to="/wiki-cults"
-          :class="{ active: route.path.includes('wiki-cults') }"
-        >
-          <div>
-            <i class="fas fa-praying-hands"></i>
-            <p>Cultes et religions</p>
-          </div>
-          <span>{{ ARTICLES.filter((a) => a.type === 'cult').length }}</span></RouterLink
-        >
-      </li>
-      <li>
-        <RouterLink
-          to="/wiki-personnages"
-          :class="{ active: route.path.includes('wiki-personnages') }"
-        >
-          <div>
-            <i class="fas fa-user"></i>
-            <p>Personnages</p>
-          </div>
-          <span>{{ ARTICLES.filter((a) => a.type === 'personnages').length }}</span></RouterLink
-        >
-      </li>
-      <li>
-        <RouterLink
-          to="/wiki-monstres"
-          :class="{ active: route.path.includes('wiki-monstres') }"
-        >
-          <div>
-            <i class="fas fa-skull"></i>
-            <p>Créatures</p>
-          </div>
-          <span>{{ ARTICLES.filter((a) => a.type === 'monstres').length }}</span></RouterLink
-        >
-      </li>
-      <li>
-        <RouterLink
-          to="/wiki-object"
-          :class="{ active: route.path.includes('wiki-object') }"
-        >
-          <div>
-            <i class="fas fa-boxes"></i>
-            <p>Objets</p>
-          </div>
-          <!-- <span>{{ ARTICLES.filter((a) => a.type === 'monstres').length }}</span> -->
+          <span class="menu-label">
+            <i
+              :class="cat.icon"
+              aria-hidden="true"
+            ></i
+            >{{ cat.label }}
+          </span>
+          <span
+            v-if="cat.count != null"
+            class="count"
+            >{{ cat.count }}</span
+          >
         </RouterLink>
       </li>
     </ul>
@@ -136,8 +73,35 @@
   import ARTICLES from '@/data/articles_index.json'
   import { hasNavbar } from '@/composables/useNavbar'
   import WikiSearch from './WikiSearch.vue'
+  import SPELLS from '@/data/rules/spellsAndAbilities.json'
+
+  type Category = {
+    label: string
+    to: string
+    icon: string
+    match?: string
+    count?: number
+    bientot?: boolean
+  }
 
   const route = useRoute()
+  const compte = (...types: string[]) => ARTICLES.filter((a) => types.includes(a.type)).length
+
+  // match : segment d'URL qui rend la catégorie active ; bientot : page pas encore créée
+  const CATEGORIES: Category[] = [
+    { label: 'Univers', to: '/wiki-univers', match: 'wiki-univers', icon: 'fas fa-globe-europe', count: compte('univers', 'divinites') },
+    { label: 'Histoire', to: '/wiki-histoire', match: 'wiki-histoire', icon: 'fas fa-book', count: compte('histoire') },
+    { label: 'Géographie', to: '/wiki-geographie', icon: 'fas fa-map-marked-alt', bientot: true },
+    { label: 'Peuples', to: '/wiki-peuples', match: 'wiki-peuples', icon: 'fas fa-users', count: compte('peuple') },
+    { label: 'Factions', to: '/wiki-factions', match: 'wiki-factions', icon: 'fas fa-user-shield', count: compte('faction') },
+    { label: 'Cultes et religions', to: '/wiki-cults', match: 'wiki-cults', icon: 'fas fa-praying-hands', count: compte('cult') },
+    { label: 'Personnages', to: '/wiki-personnages', icon: 'fas fa-user', bientot: true },
+    { label: 'Créatures', to: '/wiki-monstre', match: 'wiki-monstre', icon: 'fas fa-skull', count: compte('monstre') },
+    { label: 'Sorts et compétences', to: '/regles?tab=tab-abilities', icon: 'fas fa-burn', count: SPELLS.length },
+    { label: 'Objets', to: '/wiki-object', match: 'wiki-object', icon: 'fas fa-boxes' }
+  ]
+
+  const isActive = (cat: Category) => !!cat.match && route.path.includes(cat.match)
 </script>
 
 <style lang="css" scoped>
@@ -147,80 +111,121 @@
     top: 0;
     width: 250px;
     height: 100%;
-    color: var(--secondaryColor);
-    /* border-right: 1px solid #737880; */
-    transition: all 0.3s;
-    overflow: hidden;
-    z-index: 999;
+    padding: var(--spacing-4) var(--spacing-3);
+    overflow-y: auto;
+    z-index: 998;
+    background: var(--bg-app);
+    border-right: 1px solid var(--divider-color);
+    transition: top var(--transition-slow);
   }
-
   aside.hasNavbar {
-    top: 83px;
+    top: var(--header-height);
   }
 
-  aside h3 {
-    font-size: 0.8rem;
-    margin-bottom: 24px;
-    margin: 8px 16px;
-    text-transform: uppercase;
+  .menu-title {
+    margin: var(--spacing-6) 0 var(--spacing-2);
+    padding: 0 var(--spacing-3);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-sm);
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--text-muted);
   }
 
-  aside ul {
+  ul {
     list-style: none;
+    margin: var(--spacing-3) 0 0;
     padding: 0;
-    margin: 0;
     display: flex;
     flex-direction: column;
-    color: #737880;
-    margin-left: 16px;
+    gap: 2px;
   }
 
-  aside ul li a {
+  .menu-link {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 16px;
-    /* border-radius: 4px; */
-    /* border: 1px solid #737880; */
+    gap: var(--spacing-2);
+    min-height: 40px;
+    padding: 0 var(--spacing-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
     text-decoration: none;
-    color: inherit;
-    transform: skewX(16deg);
   }
-
-  aside ul li a:hover {
-    background: #1e2022;
-    color: var(--textColorWhite);
-    /* transform: skewX(0); */
-  }
-
-  aside ul li a.active {
-    background: linear-gradient(100deg, rgba(201, 47, 24, 0.42) 0%, rgba(201, 47, 24, 0.12) 100%);
-    color: var(--textColorWhite);
-  }
-
-  aside ul li a.active svg {
-    background: linear-gradient(100deg, rgba(201, 47, 24, 0.42) 0%, rgba(201, 47, 24, 0.12) 100%);
-    color: var(--red-text);
-  }
-
-  span,
-  svg,
-  p {
-    transform: skewX(-16deg);
-  }
-
-  aside ul li a div {
+  .menu-label {
     display: flex;
-    gap: 8px;
     align-items: center;
+    gap: var(--spacing-3);
+    min-width: 0;
+  }
+  .menu-label i {
+    width: 16px;
+    text-align: center;
+    color: var(--text-subtle);
+  }
+  a.menu-link:hover {
+    background: var(--state-hover-overlay);
+    color: var(--text-primary);
+  }
+  /* Actif : surface claire + icône cuivrée (même logique que les onglets) */
+  .menu-link.active {
+    background: var(--bg-surface-container-high);
+    border-color: var(--border-default);
+    color: var(--text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+  .menu-link.active .menu-label i {
+    color: var(--color-secondary);
   }
 
-  aside ul li a span:last-child {
-    background-color: #11151d;
-    color: white;
-    border-radius: 4px;
-    padding: 4px 8px;
-    font-size: 0.6rem;
-    border: 0.5px solid #737880;
+  .count {
+    flex: none;
+    min-width: 28px;
+    padding: 0 var(--spacing-1);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-container);
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  /* Sous 1024 px : bande horizontale au-dessus du contenu */
+  @media (max-width: 1024px) {
+    aside,
+    aside.hasNavbar {
+      position: static;
+      width: 100%;
+      height: auto;
+      padding: 0 0 var(--spacing-4);
+      margin-bottom: var(--spacing-4);
+      border-right: none;
+      border-bottom: 1px solid var(--divider-color);
+      background: transparent;
+    }
+    .menu-title,
+    aside > ul:first-of-type {
+      display: none;
+    }
+    /* Une seule ligne de catégories qui défile à l'horizontale (dans le menu, pas la page) */
+    ul {
+      flex-direction: row;
+      gap: var(--spacing-2);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    li {
+      flex: none;
+    }
+    .menu-link {
+      min-height: 44px;
+      border-color: var(--border-subtle);
+      white-space: nowrap;
+    }
+    .menu-link .count {
+      display: none;
+    }
   }
 </style>

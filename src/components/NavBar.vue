@@ -1,251 +1,186 @@
 <script setup lang="ts">
-  import { RouterLink } from 'vue-router'
-  import { useDark, useToggle, useWindowSize } from '@vueuse/core'
-  import { computed, ref, watch } from 'vue'
-  import { useRoute } from 'vue-router'
+  import { RouterLink, useRoute } from 'vue-router'
   import { hasNavbar } from '@/composables/useNavbar'
   import WikiSearch from './WikiSearch.vue'
   import BookmarkList from './BookmarkList.vue'
 
-  const isDark = useDark()
-  const toggleDark = useToggle(isDark)
-  const { width } = useWindowSize()
   const route = useRoute()
 
+  // court : libellé affiché sous 768 px ; bientot : page pas encore créée
   const LINKS = [
-    {
-      url: '/accueil',
-      name: 'Accueil'
-    },
-    {
-      url: '/wiki',
-      name: 'Wiki'
-    },
-    {
-      url: '/regles',
-      name: 'Règles du jeu'
-    },
-    {
-      url: '/builder',
-      name: 'Builder'
-    }
+    { url: '/accueil', name: 'Accueil' },
+    { url: '/wiki', name: 'Wiki' },
+    { url: '/regles', name: 'Règles du jeu', court: 'Règles' },
+    { url: '/builder', name: 'Builder', bientot: true }
   ]
 </script>
 
 <template>
-  <nav :class="{ isDisplayed: hasNavbar }">
-    <!-- <div class="background-blur"></div> -->
-    <div>
+  <nav
+    :class="{ isDisplayed: hasNavbar }"
+    aria-label="Navigation principale"
+  >
+    <div class="nav-inner">
       <RouterLink
         id="main-title"
         to="/accueil"
-        ><img src="../assets/images/logo/01-logo/web/svg/symbole-dungeon-of-asun-blanc.svg"
+        aria-label="Dungeon of Asun, accueil"
+        ><img
+          src="../assets/images/logo/01-logo/web/svg/symbole-dungeon-of-asun-blanc.svg"
+          alt=""
       /></RouterLink>
-      <div id="content">
-        <ul>
-          <li
-            class="link"
-            v-for="link of LINKS"
-            :key="link.url"
-            :class="{ active: route.path.startsWith(link.url) }"
+      <ul>
+        <li
+          v-for="link of LINKS"
+          :key="link.url"
+          :class="{ bientotItem: link.bientot }"
+        >
+          <span
+            v-if="link.bientot"
+            class="nav-link bientot"
+            aria-disabled="true"
           >
-            <RouterLink
-              :to="link.url"
-              v-if="link.url"
-              >{{ link.name }}</RouterLink
+            {{ link.name }} <span class="bientot-badge">Bientôt</span>
+          </span>
+          <RouterLink
+            v-else
+            :to="link.url"
+            class="nav-link"
+            :class="{ active: route.path.startsWith(link.url) }"
+            :aria-current="route.path.startsWith(link.url) ? 'page' : undefined"
+          >
+            <span
+              class="losange"
+              aria-hidden="true"
+            ></span>
+            <span :class="{ long: link.court }">{{ link.name }}</span>
+            <span
+              v-if="link.court"
+              class="court"
+              >{{ link.court }}</span
             >
-            <a v-else>{{ link.name }}</a>
-          </li>
-        </ul>
-        <!-- <button class="cta"><RouterLink to="/wiki"><span>Explorez le Wiki</span></RouterLink></button> -->
-        <!-- <a id="coffee" href='https://www.buymeacoffee.com/dungeonOfAsun'>Soutenir</a> -->
-        <!-- <RouterLink id="sign_up" to='/signUp'>S'inscrire</RouterLink> -->
-        <!-- <RouterLink id="connect" to='/Connect'>Connexion</RouterLink> -->
-        <!-- <a href='https://www.paypal.com/paypalme/DungeonOfAsun?v=1&utm_source=unp&utm_medium=email&utm_campaign=RT000269&utm_unptid=dfbce4e8-0c44-11ee-a37f-3cecef432e8b&ppid=RT000269&cnac=FR&rsta=fr_FR%28fr-FR%29&cust=33MHU9E7LYTKW&unptid=dfbce4e8-0c44-11ee-a37f-3cecef432e8b&calc=f47253660671a&unp_tpcid=ppme-social-user-profile-created&page=main%3Aemail%3ART000269&pgrp=main%3Aemail&e=cl&mchn=em&s=ci&mail=sys&appVersion=1.178.0&xt=104038%2C127632'>Donnations</a> -->
-        <!-- <div v-if="isDark" id="sun" @click="toggleDark()">
-            <i class="fas fa-sun"></i>
-          </div>
-          <div v-if="!isDark" id="moon" @click="toggleDark()">
-            <i class="fas fa-moon"></i>
-          </div> -->
+          </RouterLink>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <WikiSearch icon-only></WikiSearch>
+        <BookmarkList></BookmarkList>
       </div>
-      <WikiSearch icon-only></WikiSearch>
-      <BookmarkList></BookmarkList>
     </div>
   </nav>
 </template>
 
 <style scoped>
-  #main-title {
-    flex: 1;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    margin: 0px;
-    border: none;
-  }
-
-  #main-title img {
-    /* filter: invert(1); */
-    height: auto;
-    width: 48px;
-  }
-  #content {
-    display: flex;
-    flex: auto;
-    justify-content: space-between;
-  }
-
-  #menu {
-    position: absolute;
-    height: 100vh;
-    width: 100%;
-    background-color: transparent;
-    z-index: 1000;
-    line-height: 48px;
-  }
-
   nav {
     position: fixed;
-    text-align: center;
-    display: flex;
+    top: 0;
     width: 100%;
-    height: 83px;
-    background: transparent;
-    -webkit-transition: all 0.3s;
-    transition: all 0.3s;
+    height: var(--header-height);
+    display: flex;
+    justify-content: center;
     z-index: 999;
-    align-items: center;
-    justify-content: center;
-    background-color: transparent;
-    color: white;
-    /* border-bottom: 0.1rem solid #737880; */
+    background: var(--bg-header-scroll);
+    border-bottom: 1px solid var(--divider-color);
+    backdrop-filter: blur(6px);
+    transition: transform var(--transition-slow);
   }
-
   nav:not(.isDisplayed) {
-    transform: translateY(-100px);
-    transition: all 0.3s;
+    transform: translateY(-100%);
   }
+
+  .nav-inner {
+    width: 100%;
+    max-width: var(--container);
+    padding: 0 var(--spacing-6);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+
+  #main-title {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-right: auto;
+  }
+  #main-title img {
+    width: 44px;
+    height: auto;
+  }
+
   ul {
-    padding: 0;
+    display: flex;
+    gap: var(--spacing-1);
     margin: 0;
+    padding: 0;
     list-style: none;
-    display: flex;
-    gap: 0.5rem;
-    font-size: 2.2rem;
   }
 
-  ul:before {
-    content: '';
-    position: absolute;
-    position-anchor: --li;
-    inset: auto anchor(right) calc(anchor(bottom) - 8px) anchor(left);
-    background: var(--secondaryColor);
-    height: 0.2rem;
-    transition: 0.2s 0.2s;
-  }
-
-  ul li:is(:hover, .active) {
-    anchor-name: --li;
-    background-size: 100% 100%;
-    color: var(--secondaryColor);
-    transition: 0.2s;
-  }
-  ul:has(li:hover) li.active:not(:hover) {
-    anchor-name: none;
-    background-size: 100% 0%;
-    transition: 0.2s;
-  }
-
-  ul li a {
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-height: 44px;
+    padding: 0 var(--spacing-3);
+    border-radius: var(--radius-sm);
+    color: var(--navigation-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
     text-decoration: none;
-    font-weight: 900;
-    line-height: 1.5;
-    padding-inline: 0;
-    display: block;
+    white-space: nowrap;
+  }
+  .nav-link .losange {
+    border-color: transparent;
+  }
+  a.nav-link:hover {
+    color: var(--navigation-text-hover);
+    background: var(--state-hover-overlay);
+  }
+  a.nav-link:hover .losange {
+    border-color: var(--color-secondary-active);
+  }
+  /* Actif : texte plein + losange cuivré plein, comme les onglets des règles */
+  .nav-link.active {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+  .nav-link.active .losange {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
   }
 
-  nav > div {
-    width: 1120px;
+  .court {
+    display: none;
+  }
+
+  .nav-actions {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    margin-left: var(--spacing-4);
   }
 
-  nav a,
-  nav p {
-    color: inherit;
-    position: relative;
-    padding: 0 20px;
-    margin: 0 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    text-decoration: none;
-    overflow: visible;
-  }
-  .cta {
-    border: none;
-    background-color: inherit;
-  }
-  .cta a {
-    border-radius: 4px;
-    padding: 8px 24px;
-    border: 1px solid var(--secondaryColor);
-    background-color: transparent;
-    color: var(--secondaryColor);
-    transform: skewX(-16deg);
-  }
-
-  .cta a span {
-    display: block;
-    transform: skewX(16deg);
-  }
-
-  .cta a:hover {
-    background-color: var(--secondaryColor);
-    color: var(--textColorWhite);
-  }
-
-  #coffee {
-    margin-left: 32px;
-    border-radius: 8px;
-    border: 1px solid var(--textColor);
-    padding: 8px 24px;
-    transition: all 300ms ease-in-out;
-  }
-  #coffee:hover {
-    border: 1px var(--primaryColor) solid;
-    color: var(--primaryColor);
-  }
-  #connect:hover {
-    background-color: var(--secondaryColor);
-  }
-  #connect {
-    border-radius: 8px;
-    padding: 8px 24px;
-    transition: all 300ms ease-in-out;
-    background-color: var(--primaryColor);
-    color: var(--textColorWhite);
-  }
-
-  #content,
-  #content > div {
-    height: calc(48px + (16px * 2));
-    display: flex;
-    align-items: center;
-  }
-
-  .fa-bars,
-  .fa-times {
-    height: 24px;
-    width: 24px;
-  }
-  .fa-times {
-    position: absolute;
-    right: 8px;
-    top: 16px;
-    z-index: 1001;
+  @media (max-width: 768px) {
+    .nav-inner {
+      padding: 0 var(--spacing-2);
+      gap: 0;
+    }
+    .nav-link {
+      padding: 0 var(--spacing-2);
+    }
+    .nav-link:not(.active) .losange {
+      display: none;
+    }
+    .long {
+      display: none;
+    }
+    .court {
+      display: inline;
+    }
+    .bientotItem {
+      display: none;
+    }
+    .nav-actions {
+      margin-left: 0;
+    }
   }
 </style>

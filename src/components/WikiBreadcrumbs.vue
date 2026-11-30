@@ -1,44 +1,29 @@
 <template>
-  <section
-    id="wiki_search"
-    :class="{ hasNavbar: hasNavbar }"
+  <nav
+    class="breadcrumbs"
+    aria-label="Fil d'Ariane"
   >
-    <div>
-      <ol>
-        <li>
-          <router-link to="/wiki">Wiki</router-link>
-        </li>
-
-        <li
-          v-for="(crumb, index) in allCrumbs"
-          :key="index"
+    <ol>
+      <li>
+        <router-link to="/wiki">Wiki</router-link>
+      </li>
+      <li
+        v-for="(crumb, index) in allCrumbs"
+        :key="index"
+      >
+        <span
+          v-if="index === allCrumbs.length - 1"
+          aria-current="page"
+          >{{ crumb?.label }}</span
         >
-          <!-- Cas normal : Lien cliquable -->
-          <!-- <router-link v-if="!crumb.isDropdown" :to="crumb.path">
-          {{ crumb.label }}
-        </router-link> -->
-          <router-link :to="{ path: crumb?.path ?? '/' }">
-            {{ crumb?.label }}
-          </router-link>
-
-          <!-- Cas tronqué : Menu au survol (...) -->
-          <!-- <div v-else class="dropdown">
-          <span class="ellipsis">...</span>
-          <div class="dropdown-menu">
-            <router-link 
-              v-for="(hidden, hIdx) in crumb.hiddenItems" 
-              :key="hIdx" 
-              :to="hidden.path"
-              class="dropdown-item"
-            >
-              {{ hidden.label }}
-            </router-link>
-          </div>
-        </div> -->
-        </li>
-      </ol>
-    </div>
-  </section>
+        <router-link
+          v-else
+          :to="{ path: crumb?.path ?? '/' }"
+          >{{ crumb?.label }}</router-link
+        >
+      </li>
+    </ol>
+  </nav>
 </template>
 
 <script setup lang="ts">
@@ -125,71 +110,35 @@
 </script>
 
 <style lang="css" scoped>
-  /* Alignement de la liste */
   ol {
     display: flex;
-    list-style: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-1) var(--spacing-2);
+    margin: 0 0 var(--spacing-6);
     padding: 0;
-    gap: 8px;
-    margin-bottom: 32px;
+    list-style: none;
+    font-size: var(--font-size-sm);
   }
-
-  #wiki_search li:not(:last-child)::after {
-    content: '>';
-    margin-left: 8px;
-    color: #ccc;
-  }
-
-  #wiki_search li a {
-    text-decoration: none;
-    color: white;
-  }
-  #wiki_search li a:hover {
-    text-decoration: none;
-    color: var(--secondaryColor);
-  }
-
-  /* Gestion du menu au survol (...) */
-  .dropdown {
-    position: relative;
-    display: inline-block;
-    cursor: pointer;
-  }
-
-  .ellipsis {
-    padding: 0 4px;
-    font-weight: bold;
-  }
-
-  .dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: white;
-    border: 1px solid #ddd;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-    border-radius: 4px;
-    z-index: 10;
-    min-width: 120px;
-  }
-
-  .dropdown-item {
-    display: block;
-    padding: 8px 12px;
-    text-decoration: none;
-    color: #333;
-    white-space: nowrap;
-  }
-
-  .dropdown-item:hover {
-    background-color: #f5f5f5;
-  }
-
-  /* Affichage au survol */
-  .dropdown:hover .dropdown-menu {
+  li {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: var(--text-muted);
+  }
+  li:not(:last-child)::after {
+    content: '›';
+    color: var(--text-subtle);
+  }
+  a {
+    color: var(--text-link);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--text-link-hover);
+    text-decoration: underline;
+  }
+  [aria-current='page'] {
+    color: var(--text-primary);
   }
 </style>

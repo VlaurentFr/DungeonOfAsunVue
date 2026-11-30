@@ -1,51 +1,91 @@
 <script setup lang="ts">
   import { RouterView, useRoute } from 'vue-router'
-  // import Footer from './components/FooterBar.vue'
   import Nav from './components/NavBar.vue'
-  // import MegaNavBar from './components/MegaNavBar.vue';
   import { ref, watch } from 'vue'
   import { useNavbar } from './composables/useNavbar.js'
 
   const route = useRoute()
-  const loading = ref(true)
+  // Fondu du logo à l'arrivée sur l'accueil : décoratif, ne bloque pas le site
+  const intro = ref(false)
+  let premiereNavigation = true
 
   watch(route, (newValue) => {
-    if (newValue.name == 'accueil') {
-      setTimeout(() => (loading.value = false), 1000)
-    } else {
-      loading.value = false
+    if (premiereNavigation) {
+      intro.value = newValue.name === 'accueil'
+      premiereNavigation = false
     }
     window.scrollTo(0, 0)
   })
+
+  const allerAuContenu = () => document.getElementById('container')?.focus()
 
   useNavbar()
 </script>
 
 <template>
-  <div
-    v-if="!loading"
-    class="visible"
+  <!-- Routeur en mode hash : un href="#container" changerait de route, on déplace le focus en JS -->
+  <a
+    class="skip-link"
+    href="#"
+    @click.prevent="allerAuContenu"
+    >Aller au contenu</a
   >
-    <Nav></Nav>
-    <!-- <MegaNavBar></MegaNavBar> -->
-    <div id="container">
-      <RouterView />
-      <!-- <Footer></Footer> -->
-    </div>
-  </div>
-  <div v-else>
-    <div id="container">
-      <img
-        id="logo-loading"
-        src="../src/assets/images/logo/01-logo/web/svg/symbole-dungeon-of-asun-blanc.svg"
-      />
-    </div>
+  <Nav></Nav>
+  <main
+    id="container"
+    tabindex="-1"
+  >
+    <RouterView />
+  </main>
+  <div
+    v-if="intro"
+    class="intro"
+    aria-hidden="true"
+    @animationend="intro = false"
+  >
+    <img
+      src="../src/assets/images/logo/01-logo/web/svg/symbole-dungeon-of-asun-blanc.svg"
+      alt=""
+    />
   </div>
 </template>
 
 <style scoped>
-  #logo-loading {
-    height: 300px;
-    margin: auto;
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    background: var(--bg-app);
+    pointer-events: none;
+    animation: intro-out 400ms ease 200ms forwards;
+  }
+  .intro img {
+    width: min(240px, 50vw);
+  }
+  @keyframes intro-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  .skip-link {
+    position: fixed;
+    top: var(--spacing-2);
+    left: var(--spacing-2);
+    z-index: 3000;
+    padding: var(--spacing-2) var(--spacing-4);
+    background: var(--button-primary-bg);
+    color: var(--button-primary-text);
+    border-radius: var(--radius-sm);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+  #container:focus {
+    outline: none;
   }
 </style>
