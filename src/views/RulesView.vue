@@ -248,7 +248,7 @@
       class="tab-pane"
     >
       <div>
-        <div class="grid-2 mb-6">
+        <div class="grid-2 align-start mb-6">
           <div class="card card-container">
             <div class="stack-y">
               <span class="title-md">Points de Vie (PV)</span>
@@ -389,7 +389,7 @@
           </div>
         </div>
       </div>
-      <div class="grid-2 mb-6">
+      <div class="grid-2 align-start mb-6">
         <div class="card card-container card-low">
           <div class="stack-y">
             <span class="label text-secondary">Défense Passive</span>
@@ -453,7 +453,16 @@
               </div>
             </div>
 
-            <h3>Blessures &amp; Paliers</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blessures : pleine largeur, causes | paliers -->
+      <div class="card card-container card-low mb-6">
+        <span class="label text-error">Léthale Réalité</span>
+        <h3>Blessures &amp; Paliers</h3>
+        <div class="grid-2 align-start mt-3">
+          <div class="stack-y">
             <p class="text-sm">
               Les Blessures ne viennent plus seulement de l'Agonie. Un personnage gagne
               <strong class="text-error">+1 Blessure</strong> quand il subit :
@@ -471,6 +480,8 @@
                 d'Agonie ci-dessus s'appliquent.
               </div>
             </div>
+          </div>
+          <div class="stack-y">
             <p class="text-sm">
               Chaque palier atteint retire des points au <strong>seuil</strong> de tous vos jets d'attaque, de
               sort et d'attribut (y compris le jet de FOR de l'Agonie). L'esquive passive n'est pas modifiée.
@@ -494,10 +505,10 @@
               </div>
             </div>
           </div>
-          <span class="text-xs text-outline mt-3"
-            >Récupération : 1 blessure soignée par repos complet en lieu fortifié sécurisé.</span
-          >
         </div>
+        <p class="text-xs text-outline mt-3">
+          Récupération : 1 blessure soignée par repos complet en lieu fortifié sécurisé.
+        </p>
       </div>
       <div class="card card-low mb-6">
         <div class="mb-6">

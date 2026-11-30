@@ -14,6 +14,9 @@
   const seuilZone = computed(() => Math.ceil(capacite.value * PRESSION.zone_ratio))
   const enZone = computed(() => pression.value >= seuilZone.value)
   const pourcent = computed(() => Math.min(100, Math.round((pression.value / capacite.value) * 100)))
+  // Coût du prochain Gonflé à bloc (la piste ne redescend qu au repos long)
+  const prochainCout = computed(() => PRESSION.piste[Math.min(usages.value, PRESSION.piste.length - 1)].texte)
+  const etat = computed(() => (enZone.value ? PRESSION.zone.nom : 'Au calme'))
 
   function d(faces) {
     return Math.floor(Math.random() * faces) + 1
@@ -196,108 +199,400 @@
       </div>
     </div>
 
-    <!-- Suivi interactif -->
-    <div class="card card-container card-low">
-      <div class="stack-y">
-        <span class="label text-primary">Suivi de la Pression</span>
+    <!-- Suivi interactif : tableau de bord de combat -->
+    <div class="card card-container card-low suivi framed">
+      <span class="label text-primary">Suivi de la Pression</span>
+      <h3>Votre jauge en combat</h3>
 
-        <div class="grid-2 text-xs">
-          <div class="sub-box flex-between">
-            <span>Votre SAG</span>
-            <input
-              v-model="sag"
-              type="number"
-              min="1"
-              max="16"
-              style="width: 4rem"
-            />
-          </div>
-          <div class="sub-box flex-between">
-            <span>Capacité</span><strong class="text-primary">{{ capacite }}</strong>
-          </div>
-          <div class="sub-box flex-between">
-            <span>Pression</span>
-            <strong :class="enZone ? 'text-error' : 'text-primary'"
-              >{{ pression }} / {{ capacite }}</strong
+      <div class="suivi-grid">
+        <div class="suivi-jauge">
+          <div class="compteur">
+            <span
+              class="compteur-val"
+              :class="{ zone: enZone }"
+              >{{ pression }}</span
+            >
+            <span class="compteur-cap">/ {{ capacite }}</span>
+            <span
+              class="etat"
+              :class="{ zone: enZone }"
+              >{{ etat }}</span
             >
           </div>
-          <div class="sub-box flex-between">
-            <span>Piste (utilisations)</span><strong class="text-primary">{{ usages }}</strong>
-          </div>
-        </div>
 
-        <div
-          class="sub-box text-xs"
-          style="padding: 0"
-        >
           <div
-            :style="{
-              width: pourcent + '%',
-              height: '0.75rem',
-              background: enZone ? 'var(--color-error, #e8553d)' : 'var(--color-primary, #6f9fd8)'
-            }"
-          ></div>
-        </div>
-        <p class="text-xs">
-          <strong v-if="enZone">{{ PRESSION.zone.nom }} : +{{ PRESSION.zone.bonus_seuil }} au seuil.</strong>
-          <span v-else>Seuil de la zone : {{ seuilZone }}.</span>
-          <strong v-if="actionPerdue"> Prochaine Action Principale perdue.</strong>
-        </p>
+            class="jauge"
+            role="meter"
+            :aria-valuenow="pression"
+            aria-valuemin="0"
+            :aria-valuemax="capacite"
+            :aria-label="`Pression ${pression} sur ${capacite}`"
+          >
+            <span
+              v-for="n in capacite"
+              :key="n"
+              class="seg"
+              :class="{ on: n <= pression, zone: n >= seuilZone }"
+            ></span>
+          </div>
+          <div class="jauge-legende">
+            <span>0</span>
+            <span>Prêt à craquer dès {{ seuilZone }}</span>
+            <span>{{ capacite }}</span>
+          </div>
 
-        <div class="flex-between text-xs">
-          <button
-            class="btn btn-surface btn-sm"
-            @click="gonfler"
+          <p
+            v-if="enZone || actionPerdue"
+            class="alerte"
           >
-            Gonflé à bloc
-          </button>
+            <span v-if="enZone">+{{ PRESSION.zone.bonus_seuil }} au seuil de vos attaques et sorts.</span>
+            <strong v-if="actionPerdue"> Prochaine Action Principale perdue.</strong>
+          </p>
+        </div>
+
+        <dl class="reperes">
+          <div>
+            <dt><label for="suivi-sag">Votre SAG</label></dt>
+            <dd>
+              <input
+                id="suivi-sag"
+                v-model="sag"
+                type="number"
+                min="1"
+                max="16"
+              />
+            </dd>
+          </div>
+          <div>
+            <dt>Capacité</dt>
+            <dd>{{ capacite }}</dd>
+          </div>
+          <div>
+            <dt>Prochain Gonflé à bloc</dt>
+            <dd class="accent">{{ prochainCout }}</dd>
+          </div>
+          <div>
+            <dt>Utilisations (piste)</dt>
+            <dd>{{ usages }}</dd>
+          </div>
+          <div>
+            <dt>Éclatements ce combat</dt>
+            <dd :class="{ accent: eclatements }">{{ eclatements }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="act act-main"
+          @click="gonfler"
+        >
+          Gonflé à bloc <small>{{ prochainCout }}</small>
+        </button>
+        <button
+          type="button"
+          class="act"
+          @click="decompresser"
+        >
+          Décompresser <small>÷ 2</small>
+        </button>
+        <span
+          class="ajust"
+          role="group"
+          aria-label="Ajuster la Pression"
+        >
           <button
-            class="btn btn-surface btn-sm"
-            @click="decompresser"
-          >
-            Décompresser
-          </button>
-          <button
-            class="btn btn-surface btn-sm"
-            @click="ajuster(1)"
-          >
-            +1 Pression
-          </button>
-          <button
-            class="btn btn-surface btn-sm"
+            type="button"
+            class="act act-mini"
+            aria-label="Retirer 1 Pression"
             @click="ajuster(-1)"
           >
-            -1 Pression
+            −1
           </button>
-        </div>
-        <div class="flex-between text-xs">
           <button
-            class="btn btn-surface btn-sm"
+            type="button"
+            class="act act-mini"
+            aria-label="Ajouter 1 Pression"
+            @click="ajuster(1)"
+          >
+            +1
+          </button>
+        </span>
+        <span class="reset">
+          <button
+            type="button"
+            class="act act-ghost"
             @click="finDeCombat"
           >
             Fin de combat
           </button>
           <button
-            class="btn btn-surface btn-sm"
+            type="button"
+            class="act act-ghost"
             @click="reposLong"
           >
             Repos long
           </button>
-        </div>
-
-        <ul
-          v-if="journal.length"
-          class="stack-y text-xs"
-        >
-          <li
-            v-for="(ligne, i) in journal"
-            :key="i"
-            class="sub-box"
-          >
-            {{ ligne }}
-          </li>
-        </ul>
+        </span>
       </div>
+
+      <h4 class="orn-title journal-title">Journal du combat</h4>
+      <ol
+        v-if="journal.length"
+        class="journal"
+        aria-live="polite"
+      >
+        <li
+          v-for="(ligne, i) in journal"
+          :key="ligne + i"
+          :class="{ recent: i === 0 }"
+        >
+          {{ ligne }}
+        </li>
+      </ol>
+      <p
+        v-else
+        class="journal-vide"
+      >
+        Rien à signaler pour l'instant. Gonflez-vous, on verra bien.
+      </p>
     </div>
   </section>
 </template>
+
+<style scoped>
+  /* Suivi de la Pression : tableau de bord (jauge segmentée validée en maquette) */
+  .suivi h3 {
+    margin-bottom: var(--spacing-6);
+  }
+  .suivi-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--spacing-8);
+    align-items: start;
+  }
+
+  .compteur {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-3);
+  }
+  .compteur-val {
+    font-family: var(--font-family-heading);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--text-primary);
+  }
+  .compteur-val.zone {
+    color: var(--text-accent);
+  }
+  .compteur-cap {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-xl);
+    color: var(--text-muted);
+  }
+  .etat {
+    margin-left: auto;
+    padding: 0 var(--spacing-2);
+    border: 1px solid var(--color-secondary-active);
+    border-radius: var(--radius-sm);
+    color: var(--text-link);
+    font-size: var(--font-size-sm);
+  }
+  .etat.zone {
+    border-color: var(--color-primary);
+    color: var(--text-accent);
+    background: var(--color-danger-container);
+  }
+
+  .jauge {
+    display: flex;
+    gap: 3px;
+  }
+  .seg {
+    flex: 1;
+    height: 18px;
+    border-radius: var(--radius-xs);
+    background: var(--bg-surface-container-highest);
+  }
+  .seg.zone {
+    box-shadow: inset 0 0 0 1px var(--color-primary-active);
+  }
+  .seg.on {
+    background: var(--color-secondary);
+  }
+  .seg.on.zone {
+    background: var(--color-primary);
+    box-shadow: none;
+  }
+  .jauge-legende {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--spacing-2);
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+  }
+  .alerte {
+    margin: var(--spacing-4) 0 0;
+    padding: var(--spacing-2) var(--spacing-3);
+    border: 1px solid var(--color-primary-active);
+    border-radius: var(--radius-sm);
+    background: var(--color-danger-container);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+  }
+
+  .reperes {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+  .reperes > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-3);
+    min-height: 44px;
+    border-bottom: 1px solid var(--divider-color);
+  }
+  .reperes dt,
+  .reperes label {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+  }
+  .reperes dd {
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .reperes dd.accent {
+    color: var(--text-accent);
+  }
+  .reperes input {
+    width: 72px !important;
+    min-height: 36px !important;
+    text-align: center;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-4);
+    border-top: 1px solid var(--divider-color);
+  }
+  .act {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-height: 44px;
+    padding: 0 var(--spacing-4);
+    background: transparent;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+  }
+  .act:hover {
+    background: var(--state-hover-overlay);
+    border-color: var(--border-strong);
+  }
+  .act small {
+    color: var(--text-muted);
+    font-weight: var(--font-weight-regular);
+  }
+  .act-main {
+    background: var(--button-primary-bg);
+    border-color: transparent;
+    color: var(--button-primary-text);
+  }
+  .act-main:hover {
+    background: var(--button-primary-bg-hover);
+    border-color: transparent;
+  }
+  .act-main small {
+    color: var(--color-on-primary-container);
+  }
+  .act-mini {
+    min-width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  .ajust {
+    display: inline-flex;
+    gap: var(--spacing-1);
+  }
+  .reset {
+    display: inline-flex;
+    gap: var(--spacing-1);
+    margin-left: auto;
+  }
+  .act-ghost {
+    border-color: transparent;
+    color: var(--text-muted);
+  }
+
+  .journal-title {
+    margin: var(--spacing-6) 0 var(--spacing-3);
+    font-size: var(--font-size-lg);
+  }
+  .journal {
+    display: grid;
+    gap: var(--spacing-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .journal li {
+    display: flex;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+  }
+  .journal li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 0.5em;
+    border: 1px solid var(--color-secondary-active);
+    transform: rotate(45deg);
+  }
+  .journal li.recent {
+    background: var(--bg-surface-container-low);
+    color: var(--text-primary);
+  }
+  .journal li.recent::before {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+  }
+  .journal-vide {
+    margin: 0;
+    color: var(--text-subtle);
+    font-style: italic;
+    font-size: var(--font-size-sm);
+  }
+
+  @media (max-width: 768px) {
+    .suivi-grid {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-6);
+    }
+    .reset {
+      margin-left: 0;
+    }
+    .compteur-val {
+      font-size: 2.5rem;
+    }
+  }
+</style>
