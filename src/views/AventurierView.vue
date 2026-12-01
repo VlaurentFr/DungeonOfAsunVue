@@ -1,13 +1,15 @@
 <script setup lang="ts">
-  // Fiche provisoire : la création en six actes (phase 3) et la fiche vivante (phase 4) la remplaceront.
-  import { computed } from 'vue'
+  // En création : les six actes. Sceau posé : la fiche (la fiche vivante arrive à la phase 4).
+  import { computed, ref } from 'vue'
   import { useRoute } from 'vue-router'
+  import CreationAventurier from '@/components/Builder/CreationAventurier.vue'
+  import ParcheminFiche from '@/components/Builder/ParcheminFiche.vue'
   import { useAventuriers } from '@/composables/useAventuriers'
-  import { ACTES, CLES, LIBELLES, attributsFinaux, maitrisesActives, resume } from '@/composables/usePersonnage'
 
   const route = useRoute()
   const { trouver } = useAventuriers()
   const a = computed(() => trouver(String(route.params.id)))
+  const justeScelle = ref(false)
 </script>
 
 <template>
@@ -18,37 +20,37 @@
       >Mes aventuriers</RouterLink
     >
 
-    <template v-if="a">
+    <template v-if="a && a.acte !== null">
       <header>
-        <p class="sur-titre">
-          {{ a.acte === null ? 'Sceau posé' : `En création · acte ${a.acte + 1} : ${ACTES[a.acte]}` }}
-        </p>
-        <h1 class="orn-title page-title">{{ a.nom || 'Sans nom' }}</h1>
-        <p class="meta">
-          <template v-if="resume(a).peuple">{{ resume(a).peuple }} · </template>Rang {{ resume(a).rang }} · PV
-          {{ resume(a).pv }} · PA {{ resume(a).pa }}
+        <p class="sur-titre">Le registre de la guilde</p>
+        <h1 class="orn-title page-title">Inscrire un aventurier</h1>
+      </header>
+      <CreationAventurier
+        :key="a.id"
+        :aventurier="a"
+        @scelle="justeScelle = true"
+      />
+    </template>
+
+    <template v-else-if="a">
+      <header>
+        <p class="sur-titre">Sceau posé</p>
+        <h1 class="orn-title page-title nom">{{ a.nom || 'Sans nom' }}</h1>
+        <p
+          v-if="justeScelle"
+          class="bienvenue"
+          role="status"
+        >
+          Le scribe souffle sur l’encre. {{ a.nom }} fait désormais partie du registre de la guilde.
         </p>
       </header>
-
-      <dl class="attributs">
-        <div
-          v-for="c in CLES"
-          :key="c"
-        >
-          <dt>{{ LIBELLES[c] }}</dt>
-          <dd>{{ attributsFinaux(a)[c] }}</dd>
-        </div>
-      </dl>
-      <p
-        v-if="maitrisesActives(a).length"
-        class="meta"
-      >
-        Maîtrises :
-        {{ maitrisesActives(a).map((m) => `${m.nom} ${m.rang}`).join(', ') }}
-      </p>
-
+      <ParcheminFiche
+        class="fiche"
+        :aventurier="a"
+      />
       <p class="bientot-note">
-        La création en six actes et la fiche de suivi arrivent bientôt. Le scribe prépare son encre.
+        Bientôt, cette fiche deviendra une fiche de suivi : PV, PA, Corruption, XP et équipement à faire vivre au
+        fil de la campagne.
       </p>
     </template>
 
@@ -65,7 +67,7 @@
 <style scoped>
   .aventurier {
     width: 100%;
-    max-width: 1040px;
+    max-width: 1200px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -97,36 +99,18 @@
   }
   .page-title {
     margin: 0;
-    font-family: var(--font-family-decorative);
     font-size: var(--font-size-4xl);
   }
-  .meta {
-    margin: var(--spacing-2) 0 0;
+  .page-title.nom {
+    font-family: var(--font-family-decorative);
+  }
+  .bienvenue {
+    margin: var(--spacing-3) 0 0;
     color: var(--text-secondary);
+    font-style: italic;
   }
-  .attributs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 6rem));
-    gap: var(--spacing-2);
-    margin: 0;
-  }
-  .attributs > div {
-    padding: var(--spacing-2);
-    background: var(--bg-surface-container);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
-    text-align: center;
-  }
-  .attributs dt {
-    font-family: var(--font-family-heading);
-    font-size: var(--font-size-xs);
-    color: var(--text-muted);
-  }
-  .attributs dd {
-    margin: 0;
-    font-family: var(--font-family-heading);
-    font-size: var(--font-size-xl);
-    color: var(--text-primary);
+  .fiche {
+    max-width: 480px;
   }
   .bientot-note {
     margin: 0;

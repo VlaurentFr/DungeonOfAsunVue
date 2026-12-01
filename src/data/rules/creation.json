@@ -120,13 +120,36 @@
     "max_creation": 10,
     "plafond_brut": 12,
     "plafond_absolu": 16,
-    "point_libre_aux_rangs": ["B", "S", "H"]
+    "point_libre_aux_rangs": ["B", "S", "H"],
+    "descriptions": {
+      "for": { "nom": "Force", "regit": "Haches, Masses, Épées, PV Max" },
+      "agi": { "nom": "Dextérité", "regit": "Arcs, Dagues, seuil d'esquive" },
+      "int": { "nom": "Intelligence", "regit": "Sortilèges, Connaissances, PA Max" },
+      "cha": { "nom": "Sagesse", "regit": "Résistance à la Corruption, Survie, PA Max" }
+    }
   },
   "maitrises": {
     "liste": ["Épée", "Hache", "Lance", "Masse", "Arc", "Dague", "Poing", "Magie"],
     "xp_depart": 20000,
-    "rang_max_depart": "C"
+    "rang_max_depart": "C",
+    "attribut": {
+      "Épée": "for",
+      "Hache": "for",
+      "Masse": "for",
+      "Lance": "agi",
+      "Arc": "agi",
+      "Dague": "agi",
+      "Poing": "agi",
+      "Magie": "int"
+    }
   },
+  "esquive": [
+    { "dex_min": 12, "malus": -4 },
+    { "dex_min": 10, "malus": -3 },
+    { "dex_min": 8, "malus": -2 },
+    { "dex_min": 5, "malus": -1 },
+    { "dex_min": 1, "malus": 0 }
+  ],
   "rangs": [
     { "rang": "E", "xp": 0, "touche": 0, "de": null, "bonus_pv": 0, "pr_max": 3, "pc": 0 },
     { "rang": "D", "xp": 8000, "touche": 1, "de": "1d4", "bonus_pv": 0, "pr_max": 3, "pc": 0 },

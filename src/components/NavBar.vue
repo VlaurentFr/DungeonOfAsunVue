@@ -8,10 +8,11 @@
 
   // court : libellé affiché sous 768 px ; bientot : page pas encore créée
   const LINKS = [
-    { url: '/accueil', name: 'Accueil' },
+    // Sous 768 px, le logo suffit pour revenir à l'accueil
+    { url: '/accueil', name: 'Accueil', cacheMobile: true },
     { url: '/wiki', name: 'Wiki' },
     { url: '/regles', name: 'Règles du jeu', court: 'Règles' },
-    { url: '/builder', name: 'Builder', bientot: true }
+    { url: '/builder', name: 'Builder' }
   ]
 </script>
 
@@ -33,7 +34,7 @@
         <li
           v-for="link of LINKS"
           :key="link.url"
-          :class="{ bientotItem: link.bientot }"
+          :class="{ bientotItem: link.bientot, cacheMobile: link.cacheMobile }"
         >
           <span
             v-if="link.bientot"
@@ -176,7 +177,8 @@
     .court {
       display: inline;
     }
-    .bientotItem {
+    .bientotItem,
+    .cacheMobile {
       display: none;
     }
     .nav-actions {

@@ -2,6 +2,10 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import {
   attributsFinaux,
   depuisPretire,
+  erreursActe,
+  manqueDon,
+  pointsCapacites,
+  sceller,
   normaliser,
   nouvelAventurier,
   paMax,
@@ -47,6 +51,53 @@ describe('calculs', () => {
   it('le +1 au choix des Valm va dans l’attribut choisi', () => {
     const a = { ...nouvelAventurier(), peuple: 'valm', sangChoix: 'int' as const }
     expect(attributsFinaux(a).int).toBe(2)
+  })
+})
+
+describe('création en six actes', () => {
+  it('un prétiré remplit toutes les exigences', () => {
+    for (const id of ['combattant', 'tireuse', 'canaliseur', 'soigneuse']) {
+      const a = depuisPretire(id)!
+      for (let acte = 0; acte < 6; acte++) expect(erreursActe(a, acte), `${id} acte ${acte}`).toEqual([])
+    }
+  })
+
+  it('un aventurier vierge est bloqué là où il le faut', () => {
+    const a = nouvelAventurier()
+    expect(erreursActe(a, 0)).toEqual(['Choisissez un peuple.'])
+    expect(erreursActe(a, 1)).toEqual(['Il reste 21 points à répartir.'])
+    // fr-FR sépare les milliers par une espace insécable
+    expect(erreursActe(a, 2)).toEqual([
+      `Il reste ${(20000).toLocaleString('fr-FR')} XP à placer.`,
+      'Choisissez un set de départ.'
+    ])
+    expect(erreursActe(a, 3)).toEqual([])
+    expect(erreursActe(a, 4)).toEqual(['Choisissez 1 don (0 choisi).'])
+    expect(erreursActe(a, 5)).toEqual(['Choisissez un métier.', 'Donnez-lui un nom.'])
+  })
+
+  it('une maîtrise au rang C donne un point de capacité, deux au rang D aucun', () => {
+    const a = nouvelAventurier()
+    a.maitrises.Magie = 20000
+    expect(pointsCapacites(a)).toEqual({ pc: 0, pm: 1 })
+    a.maitrises.Magie = 8000
+    a.maitrises.Arc = 8000
+    a.maitrises.Dague = 4000
+    expect(pointsCapacites(a)).toEqual({ pc: 0, pm: 0 })
+    a.maitrises.Arc = 28000
+    expect(erreursActe({ ...a, set: 'guetteur' }, 2)).toContain('Aucune maîtrise ne dépasse le rang C au départ.')
+  })
+
+  it('signale les prérequis manquants d’un don', () => {
+    const a = depuisPretire('canaliseur')!
+    expect(manqueDon(a, 'Bras de Fer')).toEqual(['FOR 6'])
+    expect(manqueDon(a, 'Surchauffe Runique')).toEqual([])
+  })
+
+  it('le sceau démarre PV et PA au maximum', () => {
+    const a = sceller({ ...depuisPretire('combattant')!, acte: 5 })
+    expect(a.acte).toBeNull()
+    expect(a.etat).toMatchObject({ pv: 27, pa: 18 })
   })
 })
 
