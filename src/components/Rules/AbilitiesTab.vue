@@ -7,7 +7,8 @@
       </p>
       <p class="ab-intro ab-regle">
         <strong>Toucher</strong> : d20 ≤ attribut + bonus de la maîtrise. Les sorts magiques se lancent sur
-        l'INT, voie sacrée comprise ; les compétences martiales sur la FOR ou la DEX, selon la compétence.
+        l'INT, voie sacrée comprise. Les compétences martiales se jettent sur la FOR (Berserker, Impact,
+        Tactique) ou sur la DEX (Archerie, Assassinat, Finesse, Danse de combat, Arts Martiaux).
         <strong>« Arme »</strong> dans les dégâts : pour une compétence martiale, le dé de l'arme plus le dé
         bonus de la maîtrise ; pour un sort, le dé bonus de la maîtrise Magie seul, les focalisateurs n'ayant
         pas de dé. On y ajoute le dé du sort ou de la compétence.
@@ -192,6 +193,10 @@
               <dd :class="{ apex: currentSpell.tier === 4 }">{{ currentSpell.tierLabel }}</dd>
             </div>
             <div>
+              <dt>Jet de toucher</dt>
+              <dd>d20 ≤ {{ jetDe(currentSpell) }} + maîtrise</dd>
+            </div>
+            <div>
               <dt>Coût</dt>
               <dd>{{ currentSpell.cost }}</dd>
             </div>
@@ -199,7 +204,7 @@
               <dt>Portée / zone</dt>
               <dd>{{ currentSpell.range }}</dd>
             </div>
-            <div>
+            <div class="ab-spec-large">
               <dt>Prérequis</dt>
               <dd>{{ currentSpell.req }}</dd>
             </div>
@@ -230,7 +235,13 @@
 <script setup>
   import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
   import ASUN_ABILITIES from '../../data/rules/spellsAndAbilities.json'
+  import ECOLES from '../../data/rules/ecoles.json'
   import { useStorage } from '@vueuse/core'
+
+  // Attribut du jet : INT pour les sorts, FOR ou DEX selon l'école martiale
+  const LIBELLES = { for: 'FOR', agi: 'DEX', int: 'INT', cha: 'SAG' }
+  const jetDe = (s) =>
+    LIBELLES[s.category === 'Compétence Martiale' ? ECOLES.martial[s.subCategory] : ECOLES.sorts] ?? '—'
 
   // Structure des sections (libellés et méta inchangés)
   const SECTIONS_DEF = [
@@ -712,6 +723,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--spacing-3);
     margin: var(--spacing-6) 0;
+  }
+  .ab-spec-large {
+    grid-column: 1 / -1;
   }
   .ab-specs div {
     padding: var(--spacing-2) var(--spacing-3);
