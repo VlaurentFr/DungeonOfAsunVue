@@ -407,11 +407,14 @@
   }
 
   @media (max-width: 768px) {
-    .actions > .btn-grand,
-    .pretires,
-    .pretires summary {
+    .pretires {
       flex: 1 1 100%;
-      width: 100%;
+    }
+    .actions > .btn-grand {
+      flex: 1 1 calc(100% - 2 * var(--btn-fil));
+    }
+    .pretires summary {
+      width: calc(100% - 2 * var(--btn-fil));
     }
   }
 </style>

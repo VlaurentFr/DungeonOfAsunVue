@@ -246,8 +246,9 @@
     .lead {
       font-size: var(--font-size-lg);
     }
+    /* Pleine largeur, moins la place des fils de chaque côté */
     .ctas .btn-grand {
-      flex: 1 1 100%;
+      flex: 1 1 calc(100% - 2 * var(--btn-fil));
     }
   }
 </style>

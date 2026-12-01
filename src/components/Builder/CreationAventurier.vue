@@ -1165,7 +1165,7 @@
       grid-column: 1 / -1;
     }
     .navigation .btn-grand {
-      flex: 1 1 100%;
+      flex: 1 1 calc(100% - 2 * var(--btn-fil));
     }
   }
 </style>

@@ -305,7 +305,7 @@
 
           <button
             type="button"
-            class="btn-grand primaire"
+            class="btn-grand primaire large"
             @click="composerRencontre"
           >
             <span
@@ -638,7 +638,6 @@
   }
 
   .btn-grand {
-    width: 100%;
     margin-top: var(--spacing-2);
   }
 

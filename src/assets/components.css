@@ -392,33 +392,79 @@
 .reveal > :not(summary) { color: var(--text-primary); padding: 0 var(--spacing-3) var(--spacing-3) calc(var(--spacing-3) + 18px + var(--spacing-3)); margin: 0; }
 @media (max-width: 768px) { .reveal > :not(summary) { padding-left: var(--spacing-3); } }
 
-/* Bouton d'apparat : plaque gravée, Cinzel, losanges */
+/* Bouton d'apparat : étiquette à pointes suspendue à un fil cuivré.
+   La forme est dessinée par ::before (liseré) et ::after (fond), découpés en pointe :
+   le bouton lui-même n'est pas découpé, ses deux .losange peuvent donc sortir sur les côtés. */
 .btn-grand {
+  --btn-pointe: 14px;
+  --btn-fil: 22px; /* place réservée de chaque côté pour le fil et son fleuron */
+  --btn-lisere: transparent;
+  --btn-fond: var(--color-primary);
+  --btn-forme: polygon(var(--btn-pointe) 0, calc(100% - var(--btn-pointe)) 0, 100% 50%, calc(100% - var(--btn-pointe)) 100%, var(--btn-pointe) 100%, 0 50%);
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-3);
-  min-height: 56px;
-  padding: 0 var(--spacing-8);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  min-height: 44px;
+  margin-inline: var(--btn-fil);
+  padding: 0 var(--spacing-6);
+  background: none;
+  border: 0;
   font-family: var(--font-family-heading);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
   letter-spacing: var(--letter-spacing-wide);
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  box-shadow: var(--shadow-md);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+  transition: transform var(--transition-fast), color var(--transition-fast);
 }
-.btn-grand::after { content: ""; position: absolute; inset: 4px; border: 1px solid currentColor; opacity: 0.35; border-radius: var(--radius-xs); pointer-events: none; }
-.btn-grand .losange { border-color: currentColor; opacity: 0.8; width: 6px; height: 6px; }
-.btn-grand:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
-.btn-grand:active { transform: translateY(0); box-shadow: var(--shadow-sm); }
-.btn-grand.primaire { background: linear-gradient(180deg, var(--color-primary-hover), var(--color-primary) 55%, var(--color-primary-active)); color: var(--button-primary-text); }
-.btn-grand.primaire:hover { background: linear-gradient(180deg, var(--color-primary-hover), var(--color-primary-hover) 55%, var(--color-primary)); color: var(--button-primary-text); }
-.btn-grand.secondaire { background: var(--bg-surface-container); color: var(--text-link); border-color: var(--color-secondary-active); }
-.btn-grand.secondaire:hover { background: var(--bg-surface-container-high); color: var(--text-link-hover); border-color: var(--color-secondary); }
+.btn-grand::before,
+.btn-grand::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  clip-path: var(--btn-forme);
+  transition: background-color var(--transition-fast);
+}
+.btn-grand::before { inset: 0; background: var(--btn-lisere); }
+.btn-grand::after { inset: 1px; background: var(--btn-fond); }
+/* Les losanges du balisage deviennent le fil cuivré et son petit fleuron, de part et d'autre */
+.btn-grand .losange {
+  position: absolute;
+  top: 50%;
+  width: var(--btn-fil);
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--color-secondary) 70%);
+  transform: none;
+  opacity: 1;
+}
+.btn-grand .losange::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  background: var(--color-secondary);
+  transform: rotate(45deg);
+}
+.btn-grand .losange:first-child { right: 100%; }
+.btn-grand .losange:last-child { left: 100%; transform: scaleX(-1); }
+.btn-grand:hover { transform: translateY(-1px); }
+.btn-grand:active { transform: translateY(0); }
+.btn-grand.primaire { color: var(--button-primary-text); }
+.btn-grand.primaire:hover { --btn-fond: var(--color-primary-hover); color: var(--button-primary-text); }
+.btn-grand.secondaire { --btn-lisere: var(--color-secondary-active); --btn-fond: var(--bg-surface-container); color: var(--text-link); }
+.btn-grand.secondaire:hover { --btn-lisere: var(--color-secondary); --btn-fond: var(--bg-surface-container-high); color: var(--text-link-hover); }
+/* Bouton pleine largeur : il laisse la place des fils ; sur petit écran, le texte passe avant */
+.btn-grand.large { width: calc(100% - 2 * var(--btn-fil)); }
+@media (max-width: 640px) {
+  .btn-grand { --btn-fil: 12px; }
+  .btn-grand.large { --btn-fil: 0px; font-size: var(--font-size-sm); }
+  .btn-grand.large .losange { display: none; }
+}
 
 /* Élément pas encore disponible */
 .bientot { color: var(--text-disabled) !important; cursor: not-allowed; }
@@ -694,7 +740,6 @@
   gap: var(--spacing-4) var(--spacing-8);
 }
 .rules-ui .rules-head .page-intro { max-width: 65ch; margin: 0; color: var(--text-secondary); }
-.rules-ui .memo-btn { min-height: 48px; padding: 0 var(--spacing-6); font-size: var(--font-size-base); }
 
 /* Titre de l'onglet ouvert */
 .rules-ui .tab-title { margin: 0 0 var(--spacing-6); font-size: var(--font-size-2xl); }
@@ -725,7 +770,6 @@
 
 @media (max-width: 768px) {
   .rules-ui .rules-head .page-title { font-size: var(--font-size-3xl); }
-  .rules-ui .memo-btn { width: 100%; }
 }
 /* Sur mobile, le menu déroulant affiche déjà le nom de l'onglet : titre gardé pour les lecteurs d'écran */
 @media (max-width: 768px) {
