@@ -440,13 +440,14 @@
   transform: none;
   opacity: 1;
 }
+/* Le fleuron se pose sur la pointe du bouton ; le fil s'efface vers l'extérieur */
 .btn-grand .losange::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: -2px;
-  width: 4px;
-  height: 4px;
+  right: -3px;
+  top: -2.5px;
+  width: 5px;
+  height: 5px;
   background: var(--color-secondary);
   transform: rotate(45deg);
 }
