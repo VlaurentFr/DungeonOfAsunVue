@@ -1,5 +1,5 @@
 {
-  "citation": "Un gobelin court. Un hobgobelin marche en rang.",
+  "citation": "Un gobelin court. Un hobgobelin marche en rang. Et il revient.",
   "citation_author": "Dicton de mercenaires",
   "tags": [
     "Humanoïde",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le hobgobelin est un humanoïde discipliné et belliqueux, proche parent des gobelins mais bien plus organisé. Il combat en formation et obéit à une hiérarchie stricte.",
-    "Il voit la guerre comme un métier et la défaite comme une humiliation."
+    "Le hobgobelin est le cousin sérieux du gobelutin : discipliné, belliqueux et terriblement ponctuel. Il combat en formation, obéit à une hiérarchie stricte et range ses armes par taille.",
+    "Il voit la guerre comme un métier et la défaite comme une humiliation. Il ne pardonne ni l'une ni l'autre."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il se bat en formation, protège ses camarades et sacrifie sans hésiter les plus faibles. Il respecte la force et méprise l'indiscipline.",
+          "content": "Il se bat en formation, protège ses camarades et sacrifie sans hésiter les plus faibles. Il respecte la force et méprise l’indiscipline, surtout chez les gobelutins.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Pistes tracées, sentinelles postées, camps carrés et entretenus, armes soigneusement affûtées.",
+          "content": "Pistes tracées au cordeau, sentinelles postées, camps carrés et propres, armes soigneusement affûtées.",
           "color": "#6f9fd8"
         }
       ]
@@ -112,7 +112,7 @@
         {
           "headline": "Attaque",
           "title": "Épée longue",
-          "content": "Un coup précis, appuyé par son armure et son bouclier.",
+          "content": "Un coup précis, appuyé par son armure et son bouclier, exactement comme à l’exercice.",
           "color": "#e8553d"
         },
         {
@@ -133,7 +133,7 @@
           "color": "#5fb37c",
           "kind": "Arme",
           "rate": "Fréquent",
-          "content": "Une arme d'ordonnance, solide mais sans éclat.",
+          "content": "Une arme d'ordonnance, solide mais sans éclat. Elle porte un numéro de série.",
           "link_article": null
         },
         {
@@ -151,7 +151,7 @@
           "color": "#5fb37c",
           "kind": "Trophée",
           "rate": "Fréquent",
-          "content": "Un emblème de campagne, preuve de la présence d'une troupe organisée.",
+          "content": "Un emblème de campagne, preuve qu’une troupe organisée rôde dans le coin.",
           "link_article": null
         }
       ]
@@ -165,7 +165,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Une troupe de hobgobelins travaille parfois pour un commanditaire. Cherchez qui les paie et pourquoi."
+      "content": "Une troupe de hobgobelins travaille souvent pour un commanditaire. Cherchez qui les paie, et pourquoi il a besoin d'une armée qui ne pose pas de questions."
     }
   ]
 }

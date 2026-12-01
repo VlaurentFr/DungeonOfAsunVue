@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le dragon rouge adulte est l'un des prédateurs les plus redoutés du monde. Sa taille, sa puissance et son souffle peuvent détruire une armée entière.",
-    "Il règne sur un territoire qu'il considère comme sa propriété, et sur tout ce qui s'y trouve."
+    "Le dragon rouge adulte est l'un des prédateurs les plus redoutés du monde. Sa taille, sa puissance et son souffle peuvent détruire une armée, et il est assez intelligent pour ne pas avoir à le faire souvent.",
+    "Il règne sur un territoire qu'il considère comme sa propriété, et sur tout ce qui s'y trouve. Les villages du coin le savent ; ils paient, et ils sourient."
   ],
   "link_articles": [
     4,
@@ -68,13 +68,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Calculateur et arrogant, il n'attaque que lorsqu'il est certain de gagner. Il exige parfois tribut ou obéissance avant de choisir la violence.",
+          "content": "Calculateur et arrogant, il n'attaque que lorsqu'il est certain de gagner. Il exige souvent un tribut ou de l'obéissance avant de choisir la violence.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Peuplades qui paient un tribut, routes désertes, montagne brûlante, terres cendrées autour du repaire.",
+          "content": "Peuplades qui paient un tribut, routes désertes, montagne brûlante, terres couvertes de cendres autour du repaire.",
           "color": "#6f9fd8"
         }
       ]
@@ -170,7 +170,7 @@
           "color": "#e8553d",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "L'organe qui alimente le souffle du dragon, précieux pour certaines préparations alchimiques.",
+          "content": "L’organe qui alimente le souffle du dragon, précieux pour certaines préparations alchimiques. À transporter dans un récipient très solide.",
           "link_article": null
         },
         {
@@ -179,7 +179,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon l'âge du repaire",
-          "content": "Tout ce que le dragon a accumulé sur son territoire.",
+          "content": "Tout ce que le dragon a accumulé sur son territoire, soigneusement compté.",
           "link_article": null
         }
       ]
@@ -188,12 +188,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Ne l'affrontez pas sans protection contre le feu ni sans plan pour résister à la peur."
+      "content": "Ne l’affrontez pas sans protection contre le feu ni sans plan pour résister à la peur."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un dragon adulte connaît sa réputation. Il négocie parfois avant de combattre, s'il y trouve son intérêt."
+      "content": "Un dragon adulte connaît sa réputation. Il négocie volontiers avant de combattre, s'il y trouve son intérêt, et il tient toujours parole. C'est ce qui rend ses contrats si effrayants."
     }
   ]
 }

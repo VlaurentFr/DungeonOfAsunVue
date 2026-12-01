@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le dragon rouge ancien est une créature presque légendaire. Il a vécu assez longtemps pour voir des royaumes apparaître et disparaître.",
-    "Sa puissance, son trésor et son orgueil sont tels qu'il se considère souvent comme au-dessus des mortels et même de certains dieux."
+    "Le dragon rouge ancien est une créature presque légendaire. Il a vu des royaumes naître et tomber, et il se souvient de leurs rois surtout pour ce qu'ils avaient dans leurs coffres.",
+    "Sa puissance, son trésor et son orgueil sont tels qu'il se considère au-dessus des mortels, et même de certains dieux. Il n'a jamais rencontré personne pour le contredire deux fois."
   ],
   "link_articles": [
     4,
@@ -68,13 +68,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Patient et méthodique, il joue avec ses adversaires avant de les écraser. Il affronte rarement un ennemi sans être sûr de la victoire.",
+          "content": "Patient et méthodique, il joue avec ses adversaires avant de les écraser. Il n'affronte presque jamais un ennemi sans être sûr de la victoire.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Régions entières désertées, tribut séculaire, ruines fondues par la chaleur, légendes qui parlent d'un seigneur de feu.",
+          "content": "Régions entières désertées, tribut séculaire, ruines fondues par la chaleur, légendes qui parlent d’un seigneur de feu.",
           "color": "#6f9fd8"
         }
       ]
@@ -167,7 +167,7 @@
           "color": "#e8553d",
           "kind": "Relique",
           "rate": "Rarissime",
-          "content": "Un noyau de chaleur qui brûle encore longtemps après la mort du dragon.",
+          "content": "Un noyau de chaleur qui brûle encore longtemps après la mort du dragon. Des années, dit-on.",
           "link_article": null
         },
         {
@@ -185,7 +185,7 @@
           "color": "#e8553d",
           "kind": "Objets divers",
           "rate": "Selon le règne",
-          "content": "Des siècles de richesses, d'artefacts et de reliques volés.",
+          "content": "Des siècles de richesses, d’artefacts et de reliques volés. Certains propriétaires d’origine ont encore des descendants, et des avocats.",
           "link_article": null
         }
       ]
@@ -199,7 +199,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un dragon ancien a rarement besoin de combattre : il règne par la crainte de ce qu'il pourrait faire."
+      "content": "Un dragon ancien a rarement besoin de combattre : il règne par la crainte de ce qu'il pourrait faire. Certaines dynasties humaines ne doivent leur trône qu'à un accord passé avec lui, il y a très longtemps."
     }
   ]
 }

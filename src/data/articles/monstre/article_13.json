@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le troll est un géant sauvage et vorace, dont le corps se régénère à une vitesse effrayante. Même démembré, il parvient à se relever.",
-    "Il ne craint que le feu et l'acide, qui empêchent ses blessures de se refermer."
+    "Le troll est un géant sauvage et vorace, dont le corps se répare à une vitesse effrayante. Coupez-lui un bras, il en fait repousser un. Coupez-lui la tête, il cherche où vous l'avez mise.",
+    "Il ne craint que le feu et l'acide, qui empêchent ses blessures de se refermer. Tout le reste, il le prend comme une gêne passagère."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il attaque sans retenue, sûr de sa capacité à guérir. Il traque ses proies à l'odeur sur de longues distances.",
+          "content": "Il attaque sans retenue, sûr de sa capacité à guérir. Il traque ses proies à l'odeur, sur de longues distances.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Cadavres déchiquetés, traces de sang séché, odeur âcre, restes de feux de camp piétinés.",
+          "content": "Cadavres déchiquetés, traces de sang séché, odeur âcre, feux de camp piétinés.",
           "color": "#6f9fd8"
         }
       ]
@@ -82,7 +82,7 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "Le feu et l'acide : sans eux, le troll se relève toujours.",
+          "content": "Le feu et l’acide : sans eux, le troll se relève toujours.",
           "color": "#c2660a"
         },
         {
@@ -112,7 +112,7 @@
         {
           "headline": "Passive",
           "title": "Odorat aiguisé",
-          "content": "Il suit une piste à l'odeur sur de grandes distances.",
+          "content": "Il suit une piste à l’odeur sur de grandes distances.",
           "color": "#6f9fd8"
         },
         {
@@ -139,7 +139,7 @@
           "color": "#6f9fd8",
           "kind": "Trophée",
           "rate": "Fréquent",
-          "content": "Une griffe épaisse qui continue de frémir un moment après la mort.",
+          "content": "Une griffe épaisse qui continue de frémir un moment après la mort. Un long moment.",
           "link_article": null
         },
         {
@@ -148,7 +148,7 @@
           "color": "#c2660a",
           "kind": "Matériau",
           "rate": "Occasionnel",
-          "content": "Un cuir qui se répare tout seul, très prisé des alchimistes.",
+          "content": "Un cuir qui se répare tout seul, très prisé des alchimistes. Gardez-le dans un sac fermé.",
           "link_article": null
         },
         {
@@ -166,12 +166,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Préparez du feu ou de l'acide avant de l'affronter. Sans cela, vous ne ferez que le ralentir."
+      "content": "Préparez du feu ou de l’acide avant de l’affronter. Sans cela, vous ne ferez que le ralentir."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un troll ne meurt vraiment que lorsque sa régénération est interrompue. Brûler le corps évite les mauvaises surprises."
+      "content": "Un troll ne meurt vraiment que si sa régénération est interrompue. Brûlez le corps, et tous les morceaux : on a déjà vu un troll entier repousser d'un doigt oublié."
     }
   ]
 }

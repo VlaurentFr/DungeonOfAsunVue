@@ -448,7 +448,7 @@
     "id": 3,
     "type": "monstre",
     "title": "Liche",
-    "description": "Une liche est un mage qui a refusé la mort au point de transformer son corps et son existence pour lui échapper. Elle n'est plus tout à fait vivante, ni simplement morte.",
+    "description": "Une liche est un mage qui a refusé de mourir, avec beaucoup d'obstination et un sens discutable des priorités. Pour échapper à la Mort, elle a transformé son corps et son existence : elle n'est plus tout à fait vivante, ni simplement morte.",
     "image": "Liche.webp",
     "url": "/wiki-monstre"
   },
@@ -456,7 +456,7 @@
     "id": 4,
     "type": "monstre",
     "title": "Dragonnet rouge",
-    "description": "Le dragonnet rouge est un dragon tout juste sorti de l'œuf. Il est encore petit, mais ses écailles sont déjà dures et son souffle brûle comme celui de ses aînés.",
+    "description": "Le dragonnet rouge est un dragon tout juste sorti de l'œuf : la taille d'un gros chien, des écailles déjà dures et un souffle qui brûle aussi bien que celui de ses aînés.",
     "image": "Dragonnet_rouge.webp",
     "url": "/wiki-monstre"
   },
@@ -464,7 +464,7 @@
     "id": 5,
     "type": "monstre",
     "title": "Jeune dragon rouge",
-    "description": "Le jeune dragon rouge est un prédateur qui n'a pas encore atteint sa pleine puissance. Il est déjà assez grand pour terroriser une région entière.",
+    "description": "Le jeune dragon rouge n'a pas encore atteint sa pleine puissance, mais il est déjà assez grand pour terroriser une région entière. Il a l'âge où l'on se croit invincible, et la taille pour le prouver.",
     "image": "Jeune_dragon_rouge.webp",
     "url": "/wiki-monstre"
   },
@@ -472,7 +472,7 @@
     "id": 6,
     "type": "monstre",
     "title": "Dragon rouge adulte",
-    "description": "Le dragon rouge adulte est l'un des prédateurs les plus redoutés du monde. Sa taille, sa puissance et son souffle peuvent détruire une armée entière.",
+    "description": "Le dragon rouge adulte est l'un des prédateurs les plus redoutés du monde. Sa taille, sa puissance et son souffle peuvent détruire une armée, et il est assez intelligent pour ne pas avoir à le faire souvent.",
     "image": "Dragon_rouge_adulte.webp",
     "url": "/wiki-monstre"
   },
@@ -480,7 +480,7 @@
     "id": 7,
     "type": "monstre",
     "title": "Dragon rouge ancien",
-    "description": "Le dragon rouge ancien est une créature presque légendaire. Il a vécu assez longtemps pour voir des royaumes apparaître et disparaître.",
+    "description": "Le dragon rouge ancien est une créature presque légendaire. Il a vu des royaumes naître et tomber, et il se souvient de leurs rois surtout pour ce qu'ils avaient dans leurs coffres.",
     "image": "Dragon_rouge_ancien.webp",
     "url": "/wiki-monstre"
   },
@@ -489,7 +489,7 @@
     "id": 8,
     "type": "monstre",
     "title": "Hobgobelin",
-    "description": "Le hobgobelin est un humanoïde discipliné et belliqueux, proche parent des gobelins mais bien plus organisé. Il combat en formation et obéit à une hiérarchie stricte.",
+    "description": "Le hobgobelin est le cousin sérieux du gobelutin : discipliné, belliqueux et terriblement ponctuel. Il combat en formation, obéit à une hiérarchie stricte et range ses armes par taille.",
     "image": "Hobgobelin.webp"
   },
   {
@@ -503,14 +503,14 @@
     "id": 10,
     "type": "monstre",
     "title": "Gnoll",
-    "description": "Le gnoll est un humanoïde à tête de hyène, cruel et toujours affamé. Il vit en bande et pille voyageurs, villages isolés et caravanes.",
+    "description": "Le gnoll est un humanoïde à tête de hyène, toujours affamé et toujours en train de ricaner. On ne sait jamais de quoi il rit. Il vaut mieux ne pas le savoir.",
     "image": "Gnoll.webp"
   },
   {
     "id": 11,
     "type": "monstre",
     "title": "Orc Vert",
-    "description": "L'orc est un humanoïde robuste et belliqueux, organisé en clans guidés par la force. Il admire le courage et le bruit des armes.",
+    "description": "L'orc vert est un humanoïde robuste, bruyant et belliqueux, organisé en clans menés par le plus fort. Il admire le courage, le bruit des armes et les bonnes bagarres de fin de repas.",
     "image": "Orc.webp"
   },
   {
@@ -524,7 +524,7 @@
     "id": 13,
     "type": "monstre",
     "title": "Troll",
-    "description": "Le troll est un géant sauvage et vorace, dont le corps se régénère à une vitesse effrayante. Même démembré, il parvient à se relever.",
+    "description": "Le troll est un géant sauvage et vorace, dont le corps se répare à une vitesse effrayante. Coupez-lui un bras, il en fait repousser un. Coupez-lui la tête, il cherche où vous l'avez mise.",
     "image": "Troll.webp"
   },
   {
@@ -559,7 +559,7 @@
     "id": 18,
     "type": "monstre",
     "title": "Spectre",
-    "description": "Le spectre est l'esprit d'un mort agité par la rancune ou la douleur. Il traverse les murs et draine la vie de ceux qu'il touche.",
+    "description": "Le spectre est l'esprit d'un mort que la rancune ou la douleur empêche de partir. Il traverse les murs, refroidit les pièces et vide de leur vie ceux qu'il touche.",
     "image": "Spectre.webp"
   },
   {

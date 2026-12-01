@@ -1,5 +1,5 @@
 {
-  "citation": "Même un dragonnet crache déjà du feu.",
+  "citation": "Même un dragonnet crache déjà du feu. Il ne sait juste pas encore où viser.",
   "citation_author": "Dicton de chasseurs",
   "tags": [
     "Dragon",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le dragonnet rouge est un dragon tout juste sorti de l'œuf. Il est encore petit, mais ses écailles sont déjà dures et son souffle brûle comme celui de ses aînés.",
-    "Il possède déjà l'orgueil et la cupidité de son espèce, sans la prudence que l'âge apporte."
+    "Le dragonnet rouge est un dragon tout juste sorti de l'œuf : la taille d'un gros chien, des écailles déjà dures et un souffle qui brûle aussi bien que celui de ses aînés.",
+    "Il a déjà l'orgueil et la cupidité de son espèce, sans la prudence que l'âge apporte. Il collectionne tout ce qui brille, y compris les boucles de ceinture de ceux qui s'approchent trop."
   ],
   "link_articles": [
     5,
@@ -68,13 +68,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Agressif et impatient, il attaque tout ce qui s'approche de son nid. Il cherche surtout à accumuler ses premiers trésors.",
+          "content": "Agressif et impatient, il attaque tout ce qui s'approche de son nid. Il s'occupe surtout d'amasser ses premiers trésors, avec un sérieux attendrissant.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Roche noircie, odeur de soufre, pièces et bijoux éparpillés autour d'une cavité.",
+          "content": "Roche noircie, odeur de soufre, pièces et bijoux éparpillés autour d’une cavité, et une cuillère en argent soigneusement posée au milieu.",
           "color": "#6f9fd8"
         }
       ]
@@ -86,7 +86,7 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "Son impatience : il se jette sur les intrus sans évaluer le danger.",
+          "content": "Son impatience : il se jette sur les intrus sans mesurer le danger.",
           "color": "#c2660a"
         },
         {
@@ -149,7 +149,7 @@
           "color": "#6f9fd8",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Une petite écaille encore souple, utilisable pour des alliages ou de l'alchimie.",
+          "content": "Une petite écaille encore souple, utilisable pour des alliages ou de l’alchimie.",
           "link_article": null
         },
         {
@@ -158,7 +158,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon le nid",
-          "content": "Les premiers trésors amassés par le dragonnet.",
+          "content": "Les premiers trésors amassés par le dragonnet. Beaucoup de cuivre, quelques bagues, une cuillère.",
           "link_article": null
         }
       ]
@@ -167,12 +167,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Frappez-le dès qu'il a utilisé son souffle : il lui faut du temps pour le reprendre."
+      "content": "Frappez-le juste après son souffle : il lui faut du temps pour le reprendre."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un dragonnet n'a pas encore de véritable repaire. Cherchez qui l'a élevé, ou ce qui l'a abandonné."
+      "content": "Un dragonnet n'a pas encore de vrai repaire. Cherchez qui l'a élevé, ou ce qui l'a abandonné. Les dragons ne laissent pas leurs petits sans raison."
     }
   ]
 }

@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le jeune dragon rouge est un prédateur qui n'a pas encore atteint sa pleine puissance. Il est déjà assez grand pour terroriser une région entière.",
-    "Il cherche à établir son territoire et à constituer son premier véritable trésor, quitte à s'attaquer à plus fort que lui."
+    "Le jeune dragon rouge n'a pas encore atteint sa pleine puissance, mais il est déjà assez grand pour terroriser une région entière. Il a l'âge où l'on se croit invincible, et la taille pour le prouver.",
+    "Il cherche à établir son territoire et à constituer son premier vrai trésor, quitte à s'attaquer à plus fort que lui. Il ne perd jamais : il « se replie temporairement »."
   ],
   "link_articles": [
     4,
@@ -68,7 +68,7 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Orgueilleux et territorial, il attaque pour se faire un nom autant que pour piller. Il n'hésite pas à poursuivre ceux qui lui échappent.",
+          "content": "Orgueilleux et territorial, il attaque pour se faire un nom autant que pour piller. Il n'hésite pas à poursuivre ceux qui lui échappent, longtemps.",
           "color": "#c2660a"
         },
         {
@@ -86,7 +86,7 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "Son orgueil et sa cupidité : il se laisse attirer par un trésor ou provoquer.",
+          "content": "Son orgueil et sa cupidité : un trésor bien placé ou une insulte bien sentie le font sortir de son abri.",
           "color": "#c2660a"
         },
         {
@@ -164,7 +164,7 @@
           "color": "#c2660a",
           "kind": "Matériau",
           "rate": "Occasionnel",
-          "content": "Une dent solide, utilisable pour l'artisanat ou comme trophée.",
+          "content": "Une dent solide, utilisable pour l’artisanat ou comme trophée. Elle sent encore la fumée.",
           "link_article": null
         },
         {
@@ -173,7 +173,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon le territoire",
-          "content": "Les richesses que le dragon a pillées jusqu'ici.",
+          "content": "Les richesses que le dragon a pillées jusqu’ici. Moins qu’il ne le prétend.",
           "link_article": null
         }
       ]
@@ -187,7 +187,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un jeune dragon cherche encore sa place. Il peut s'attaquer à plus puissant que lui par pure vanité."
+      "content": "Un jeune dragon cherche encore sa place. Il peut s'attaquer à plus puissant que lui par pure vanité, et certains seigneurs le savent : ils lui offrent des ennemis à brûler."
     }
   ]
 }

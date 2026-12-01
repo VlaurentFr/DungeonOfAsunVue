@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "L'orc est un humanoïde robuste et belliqueux, organisé en clans guidés par la force. Il admire le courage et le bruit des armes.",
-    "Tous les orcs ne sont pas des pillards, mais beaucoup vivent de la guerre et de la razzia."
+    "L'orc vert est un humanoïde robuste, bruyant et belliqueux, organisé en clans menés par le plus fort. Il admire le courage, le bruit des armes et les bonnes bagarres de fin de repas.",
+    "Tous les orcs ne sont pas des pillards, mais beaucoup vivent de la guerre et de la razzia, et ils en parlent avec beaucoup d’enthousiasme."
   ],
   "link_articles": [],
   "sections": [
@@ -70,7 +70,7 @@
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Fumées de camp, totems de clans, défrichements brutaux, chants de guerre.",
+          "content": "Fumées de camp, totems de clans, défrichements brutaux, chants de guerre qu’on entend à une lieue.",
           "color": "#6f9fd8"
         }
       ]
@@ -82,7 +82,7 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "Son agressivité : il se précipite parfois sans se protéger.",
+          "content": "Son agressivité : il se précipite souvent sans se protéger.",
           "color": "#c2660a"
         },
         {
@@ -112,7 +112,7 @@
         {
           "headline": "Attaque",
           "title": "Grande hache",
-          "content": "Un coup brutal qui profite de toute sa force.",
+          "content": "Un coup brutal qui profite de toute sa force, et de tout son élan.",
           "color": "#e8553d"
         },
         {
@@ -142,7 +142,7 @@
           "color": "#5fb37c",
           "kind": "Armure",
           "rate": "Fréquent",
-          "content": "Une protection grossière faite de cuirs cousus.",
+          "content": "Une protection grossière faite de cuirs cousus. Elle a beaucoup vécu.",
           "link_article": null
         },
         {
@@ -151,7 +151,7 @@
           "color": "#6f9fd8",
           "kind": "Trophée",
           "rate": "Occasionnel",
-          "content": "Un symbole sculpté qui identifie le clan de son porteur.",
+          "content": "Un symbole sculpté qui identifie le clan de son porteur. Le clan voudra le récupérer.",
           "link_article": null
         }
       ]
@@ -160,12 +160,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Tenez une position défensive : un orc qui charge à découvert s'épuise vite."
+      "content": "Tenez une position défensive : un orc qui charge à découvert s’épuise vite."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Les orcs ne forment pas un peuple unique. Chaque clan a ses coutumes, ses alliés et ses rancunes."
+      "content": "Les orcs ne forment pas un peuple unique. Chaque clan a ses coutumes, ses alliés et ses rancunes, et certaines rancunes datent d'avant les Dragons."
     }
   ]
 }

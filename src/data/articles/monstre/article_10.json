@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le gnoll est un humanoïde à tête de hyène, cruel et toujours affamé. Il vit en bande et pille voyageurs, villages isolés et caravanes.",
-    "Pour beaucoup de gnolls, la chasse est autant un rite qu'un besoin."
+    "Le gnoll est un humanoïde à tête de hyène, toujours affamé et toujours en train de ricaner. On ne sait jamais de quoi il rit. Il vaut mieux ne pas le savoir.",
+    "Il vit en bande et pille voyageurs, villages isolés et caravanes. Pour beaucoup de gnolls, la chasse est autant un rite qu'un repas."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il attaque en bande, traque les blessés et s'acharne sur les proies affaiblies.",
+          "content": "Il attaque en bande, traque les blessés et s’acharne sur les proies affaiblies.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Rires lointains, ossements rongés, campements nomades abandonnés, empreintes de bande.",
+          "content": "Rires au loin, ossements rongés, campements nomades abandonnés, empreintes de toute une bande.",
           "color": "#6f9fd8"
         }
       ]
@@ -148,7 +148,7 @@
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Un cuir rêche et tacheté.",
+          "content": "Un cuir rêche et tacheté, qui ne perd jamais son odeur.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#6f9fd8",
           "kind": "Trophée",
           "rate": "Occasionnel",
-          "content": "Un ornement macabre qui rappelle les victimes de la bande.",
+          "content": "Un ornement macabre : chaque os rappelle une victime de la bande. Celui-ci est long.",
           "link_article": null
         }
       ]
@@ -171,7 +171,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Une bande de gnolls obéit parfois à un chef charismatique ou à une puissance qui la guide vers ses proies."
+      "content": "Une bande de gnolls obéit parfois à un chef charismatique, ou à une puissance qui la guide vers ses proies. Dans ce cas, elle ne rit plus. Et c’est pire."
     }
   ]
 }

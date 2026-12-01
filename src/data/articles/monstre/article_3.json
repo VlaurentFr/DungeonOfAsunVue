@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Une liche est un mage qui a refusé la mort au point de transformer son corps et son existence pour lui échapper. Elle n'est plus tout à fait vivante, ni simplement morte.",
-    "Sa puissance repose sur la magie et sur ses serviteurs morts. Son véritable danger tient moins à sa force qu'à sa patience : elle a tout le temps devant elle.",
+    "Une liche est un mage qui a refusé de mourir, avec beaucoup d'obstination et un sens discutable des priorités. Pour échapper à la Mort, elle a transformé son corps et son existence : elle n'est plus tout à fait vivante, ni simplement morte.",
+    "Sa puissance repose sur la magie et sur ses serviteurs morts. Son vrai danger tient moins à sa force qu'à sa patience : elle a tout le temps devant elle, et elle compte bien s'en servir.",
     "Pour les fidèles de Fauscht, une liche est l'une des plus graves transgressions de l'ordre naturel de la Mort."
   ],
   "link_articles": [],
@@ -65,13 +65,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Une liche agit rarement par impulsion. Elle observe, prépare ses recherches et laisse ses serviteurs affronter les intrus avant d'intervenir elle-même.",
+          "content": "Une liche agit rarement sur un coup de tête. Elle observe, prépare ses recherches et laisse ses serviteurs accueillir les intrus avant de se déranger elle-même.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Cimetières vidés, villages silencieux, morts qui marchent sans maître visible, froid anormal et animaux qui fuient la région.",
+          "content": "Cimetières vidés, villages trop silencieux, morts qui marchent sans maître visible, froid anormal et animaux qui ont déménagé.",
           "color": "#6f9fd8"
         }
       ]
@@ -107,7 +107,7 @@
         {
           "headline": "Passive",
           "title": "Corps sans vie",
-          "content": "La liche n'a besoin ni de manger, ni de respirer, ni de dormir. Elle ne ressent plus la fatigue et ne connaît plus la peur.",
+          "content": "La liche n'a besoin ni de manger, ni de respirer, ni de dormir. Elle ne ressent plus la fatigue et ne connaît plus la peur. Elle a aussi oublié le goût du pain, et ça la rend amère.",
           "color": "#6f9fd8"
         },
         {
@@ -158,7 +158,7 @@
           "color": "#c2660a",
           "kind": "Objet de savoir",
           "rate": "Occasionnel",
-          "content": "Des notes de recherche sur la mort et la nécromancie, dangereuses à lire sans préparation.",
+          "content": "Des notes de recherche sur la mort et la nécromancie, dangereuses à lire sans préparation. Les marges sont pleines de calculs, et de listes de noms.",
           "link_article": null
         },
         {
@@ -167,7 +167,7 @@
           "color": "#6f9fd8",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Les restes de la liche, prisés pour certains rituels funéraires ou nécromantiques.",
+          "content": "Les restes de la liche, prisés pour certains rituels funéraires ou nécromantiques. Rangez-la loin des courants d’air.",
           "link_article": null
         },
         {
@@ -176,7 +176,7 @@
           "color": "#e8553d",
           "kind": "Relique",
           "rate": "Seulement si détruit",
-          "content": "Ce qui liait l'âme de la liche à ce monde. Une fois brisé, il garde une trace de son pouvoir.",
+          "content": "Ce qui liait l'âme de la liche à ce monde. Une fois brisé, il garde une trace de son pouvoir, et parfois une voix.",
           "link_article": null
         }
       ]
@@ -185,12 +185,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Ne combattez jamais une liche sans avoir identifié l'objet qui l'ancre. La tuer sans le détruire ne règle rien."
+      "content": "Ne combattez jamais une liche sans avoir identifié l'objet qui l'ancre. La tuer sans le détruire ne règle rien : elle reviendra, de très mauvaise humeur."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Une liche cherche rarement le pouvoir pour lui-même. Elle poursuit presque toujours une peur plus ancienne : celle de disparaître. Personne ne sait combien de liches existent réellement."
+      "content": "Une liche cherche rarement le pouvoir pour lui-même. Elle fuit presque toujours une peur plus ancienne : celle de disparaître. Personne ne sait combien de liches existent vraiment, parce que les plus prudentes ne font jamais parler d'elles."
     }
   ]
 }
