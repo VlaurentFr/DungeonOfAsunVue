@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le loup des neiges est un grand prédateur blanc des régions glaciales. Il chasse en meute et crache un souffle de froid mortel.",
-    "Il est parfaitement camouflé dans la neige et attaque par surprise."
+    "Le frimaloup est un grand loup blanc des terres glacées, si bien camouflé dans la neige qu’on le prend pour une congère jusqu’à ce que la congère ait des dents.",
+    "Il chasse en meute et crache un souffle de froid mortel. Les voyageurs qui l’ont croisé décrivent surtout le silence, juste avant."
   ],
   "link_articles": [
     22,
@@ -67,13 +67,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il guette dans la neige avant de bondir. La meute encercle et épuise ses proies.",
+          "content": "Il guette dans la neige avant de bondir. La meute encercle et épuise ses proies, sans un bruit.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Pistes effacées, froid inhabituel, carcasses gelées, hurlements étouffés.",
+          "content": "Pistes effacées, froid inhabituel, carcasses gelées, hurlements étouffés par le vent.",
           "color": "#6f9fd8"
         }
       ]
@@ -109,7 +109,7 @@
         {
           "headline": "Passive",
           "title": "Camouflage dans la neige",
-          "content": "Dans un paysage enneigé, le loup est presque invisible.",
+          "content": "Dans un paysage enneigé, le frimaloup est presque invisible.",
           "color": "#6f9fd8"
         },
         {
@@ -157,16 +157,16 @@
           "color": "#6f9fd8",
           "kind": "Matériau",
           "rate": "Occasionnel",
-          "content": "Un croc qui reste froid au toucher.",
+          "content": "Un croc qui reste froid au toucher, même en plein été.",
           "link_article": null
         },
         {
-          "title": "Fourrure de loup des neiges",
+          "title": "Fourrure de frimaloup",
           "rarity": "Rare",
           "color": "#c2660a",
           "kind": "Matériau",
           "rate": "Occasionnel",
-          "content": "Une fourrure dense, idéale pour résister au grand froid.",
+          "content": "Une fourrure dense, idéale pour affronter le grand froid.",
           "link_article": null
         }
       ]
@@ -175,12 +175,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Ne combattez jamais dans la neige profonde : c'est son terrain."
+      "content": "Ne combattez jamais dans la neige profonde : c’est son terrain, et il le connaît mieux que vous."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Dans certaines régions, le loup des neiges est vénéré comme un envoyé de l'hiver."
+      "content": "Dans certaines régions, le frimaloup est vénéré comme un envoyé de l'hiver. Les villages qui lui laissent des offrandes passent l'hiver sans perte. Les autres en perdent un ou deux."
     }
   ]
 }

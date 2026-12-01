@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "La banshee est l'esprit d'une femme morte dans la douleur ou la tristesse, dont le cri annonce un trépas. Elle ne cherche pas toujours à tuer, mais sa présence glace le sang.",
-    "Son hurlement peut être mortel pour quiconque l'entend de trop près."
+    "La hurlequine est l'esprit d'une femme morte dans la douleur ou le chagrin. Elle flotte dans un voile de brume, très pâle et très théâtrale, et son cri annonce une mort prochaine.",
+    "Elle ne cherche pas toujours à tuer. Mais son hurlement peut emporter quiconque l'entend de trop près, et elle a beaucoup de raisons de hurler."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Elle hante un lieu lié à sa douleur. Elle gémit, observe et frappe quand on la provoque.",
+          "content": "Elle hante un lieu lié à son chagrin. Elle gémit, elle observe, et elle frappe quand on la provoque.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Cris au crépuscule, brume anormale, froid soudain, animaux qui fuient la région.",
+          "content": "Cris au crépuscule, brume anormale, froid soudain, animaux qui fuient la région et miroirs embués de l’intérieur.",
           "color": "#6f9fd8"
         }
       ]
@@ -106,7 +106,7 @@
         {
           "headline": "Passive",
           "title": "Forme intangible",
-          "content": "La banshee traverse murs et matériaux solides.",
+          "content": "La hurlequine traverse murs et matériaux solides.",
           "color": "#6f9fd8"
         },
         {
@@ -118,7 +118,7 @@
         {
           "headline": "Attaque",
           "title": "Hurlement",
-          "content": "Une fois par combat, la banshee pousse un cri mortel pour tous ceux qui l'entendent de près.",
+          "content": "Une fois par combat, la hurlequine pousse un cri mortel pour tous ceux qui l'entendent de près.",
           "color": "#e8553d"
         },
         {
@@ -134,12 +134,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Larme de banshee",
+          "title": "Larme de hurlequine",
           "rarity": "Rare",
           "color": "#c2660a",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Une larme glacée, précieuse pour certains rituels.",
+          "content": "Une larme glacée, précieuse pour certains rituels. Elle ne sèche jamais.",
           "link_article": null
         },
         {
@@ -148,7 +148,7 @@
           "color": "#6f9fd8",
           "kind": "Trophée",
           "rate": "Fréquent",
-          "content": "Une mèche qui reste froide au toucher.",
+          "content": "Une mèche qui reste froide au toucher, et qui bouge sans vent.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#c2660a",
           "kind": "Relique",
           "rate": "Rare",
-          "content": "Un tissu léger comme la brume, qui absorbe les sons.",
+          "content": "Un tissu léger comme la brume, qui étouffe tous les sons. Même les vôtres.",
           "link_article": null
         }
       ]
@@ -166,12 +166,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Éloignez-vous avant qu'elle ne hurle : son cri est mortel à courte distance."
+      "content": "Éloignez-vous avant qu’elle ne hurle : son cri est mortel à courte distance."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "On dit que la banshee n'attaque que lorsqu'elle sent un danger imminent pour ceux qu'elle pleure."
+      "content": "On dit que la hurlequine n'attaque que lorsqu'elle sent un danger approcher ceux qu'elle pleure. Si elle hurle devant votre porte, elle ne vous menace peut-être pas : elle vous prévient."
     }
   ]
 }

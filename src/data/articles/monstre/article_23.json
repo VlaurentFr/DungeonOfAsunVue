@@ -1,5 +1,5 @@
 {
-  "citation": "Quand un loup devient grand, les autres le suivent.",
+  "citation": "Quand un loup devient grand, les autres le suivent. Quand il devient très grand, ils le suivent de loin.",
   "citation_author": "Dicton de chasseurs",
   "tags": [
     "Bête",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le loup géant est une version massive du loup commun, plus lourde et plus puissante. Il mène souvent une meute ou sert de monture à de petits humanoïdes.",
-    "Sa morsure peut briser un os en un instant."
+    "Le groslouf est un loup qui a beaucoup trop mangé : massif, lourd et assez costaud pour porter un gobelin en selle. Il mène souvent la meute, surtout parce que personne n’ose passer devant.",
+    "Sa morsure peut briser un os en un instant. Il le sait, et il prend son temps pour choisir lequel."
   ],
   "link_articles": [
     22,
@@ -67,13 +67,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il mène l'attaque et laisse la meute se disperser pour encercler. Il n'abandonne pas sa proie facilement.",
+          "content": "Il mène l'attaque et laisse la meute se disperser pour encercler. Il n'abandonne pas facilement une proie qu'il a choisie.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Empreintes immenses, troncs marqués, restes de grosses proies, hurlements graves.",
+          "content": "Empreintes immenses, troncs marqués, restes de grosses proies, hurlements graves qui font vibrer le sol.",
           "color": "#6f9fd8"
         }
       ]
@@ -109,7 +109,7 @@
         {
           "headline": "Passive",
           "title": "Tactique de meute",
-          "content": "Le loup géant attaque plus facilement quand un allié se tient près de sa cible.",
+          "content": "Le groslouf attaque plus facilement quand un allié se tient près de sa cible.",
           "color": "#6f9fd8"
         },
         {
@@ -137,7 +137,7 @@
       "type": "loot",
       "content": [
         {
-          "title": "Peau de loup géant",
+          "title": "Peau de groslouf",
           "rarity": "Peu commun",
           "color": "#6f9fd8",
           "kind": "Matériau",
@@ -151,7 +151,7 @@
           "color": "#6f9fd8",
           "kind": "Trophée",
           "rate": "Occasionnel",
-          "content": "Un croc de la taille d'une dague.",
+          "content": "Un croc de la taille d'une dague. On peut d'ailleurs s'en servir comme tel.",
           "link_article": null
         },
         {
@@ -160,7 +160,7 @@
           "color": "#c2660a",
           "kind": "Objets divers",
           "rate": "Si dressé",
-          "content": "Un collier qui trahit un maître gobelinoïde.",
+          "content": "Un collier qui trahit un maître gobelinoïde. Il porte un petit nom gravé.",
           "link_article": null
         }
       ]
@@ -174,7 +174,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Les gobelins et les hobgobelins dressent parfois des loups géants comme montures de guerre."
+      "content": "Les gobelutins et les hobgobelins dressent parfois des grosloufs comme montures de guerre. Un groslouf sans cavalier a souvent mangé le sien."
     }
   ]
 }

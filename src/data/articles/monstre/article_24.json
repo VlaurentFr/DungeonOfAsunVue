@@ -1,5 +1,5 @@
 {
-  "citation": "On ne dérange pas un ours qui dort. Encore moins s'il a des petits.",
+  "citation": "On ne dérange pas un ours qui dort. Encore moins s'il a des petits. Encore moins s'il a faim.",
   "citation_author": "Dicton de montagnards",
   "tags": [
     "Bête",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "L'ours des cavernes est un grand prédateur massif qui hiberne dans des grottes. Il est puissant, territorial et très dangereux quand il protège sa tanière.",
-    "Il ne cherche pas la bagarre, mais il ne recule devant personne."
+    "L'ours des cavernes est un grand prédateur massif qui passe l'hiver à ronfler au fond d'une grotte. Il est puissant, territorial, et d'une humeur exécrable au réveil.",
+    "Il ne cherche pas la bagarre. Mais il ne recule devant personne, et il a un avis très tranché sur les visiteurs."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il défend son territoire avec violence. Il charge d'abord, puis frappe de ses griffes.",
+          "content": "Il défend son territoire avec violence : il charge d’abord, puis frappe de ses griffes.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Griffures sur les arbres, traces de pas, tanières, restes de proies.",
+          "content": "Griffures sur les arbres, traces de pas profondes, tanières, restes de proies, ronflements dans la montagne.",
           "color": "#6f9fd8"
         }
       ]
@@ -151,7 +151,7 @@
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Une graisse nourrissante, aussi utilisée en onguent.",
+          "content": "Une graisse nourrissante, aussi utilisée en onguent. L’odeur, en revanche, reste.",
           "link_article": null
         }
       ]
@@ -165,7 +165,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un ours inhabituellement agressif a souvent été blessé, dérangé ou affamé par une cause extérieure."
+      "content": "Un ours inhabituellement agressif a souvent été blessé, dérangé ou affamé par une cause extérieure. Cherchez ce qui l’a chassé de sa grotte : c’est plus gros que lui."
     }
   ]
 }

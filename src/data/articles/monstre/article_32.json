@@ -1,5 +1,5 @@
 {
-  "citation": "Il n'a pas de souffle. Il a un dard.",
+  "citation": "Il n’a pas de souffle. Il a un dard. Et il vise bien.",
   "citation_author": "Dicton de chasseurs de dragons",
   "tags": [
     "Dragonoïde",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "La wyvern est une créature reptilienne ailée, proche cousine des dragons mais dépourvue de souffle. Elle compense par un dard venimeux et une grande agilité en vol.",
-    "Elle est souvent chassée pour ses ailes et son venin, plus faciles à obtenir que ceux d'un vrai dragon."
+    "La wyvern est une cousine des dragons, ailée, reptilienne et vexée de ne pas avoir de souffle. Elle compense avec un dard venimeux et une agilité redoutable en vol.",
+    "On la chasse pour ses ailes et son venin, plus faciles à obtenir que ceux d'un vrai dragon. « Plus faciles », pas « faciles »."
   ],
   "link_articles": [],
   "sections": [
@@ -70,7 +70,7 @@
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Ombres au-dessus des falaises, bétail déchiré, nids faits de ronces et d'os.",
+          "content": "Ombres au-dessus des falaises, bétail déchiré, nids faits de ronces et d’os.",
           "color": "#6f9fd8"
         }
       ]
@@ -148,7 +148,7 @@
           "color": "#c2660a",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Un venin puissant, prisé des alchimistes.",
+          "content": "Un venin puissant, prisé des alchimistes et des héritiers pressés.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#6f9fd8",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Une écaille robuste, plus légère que celle d'un dragon.",
+          "content": "Une écaille robuste, plus légère que celle d’un dragon.",
           "link_article": null
         }
       ]
@@ -166,12 +166,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Forcez-la à atterrir : un filet ou une arbalète lourde l'empêchent de fuir en vol."
+      "content": "Forcez-la à atterrir : un filet ou une arbalète lourde l’empêchent de fuir en vol."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Les wyverns sont parfois élevées par ceux qui veulent un dragon sans en payer le prix."
+      "content": "Certains élèvent des wyverns pour avoir un dragon sans en payer le prix. Elles finissent toujours par le leur faire payer autrement."
     }
   ]
 }

@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le drake est un reptile cuirassé qui ressemble à un jeune dragon sans ailes. Il arpente les plaines et les collines en solitaire.",
-    "Il n'a ni l'intelligence ni la puissance d'un vrai dragon, mais son souffle brûlant en fait un adversaire à ne pas sous-estimer."
+    "Le drake ressemble à un jeune dragon à qui on aurait oublié de donner des ailes. Il compense en étant cuirassé, têtu et très pressé de vous rentrer dedans.",
+    "Il n'a ni l'intelligence ni la puissance d'un vrai dragon, mais son souffle brûlant en fait un adversaire à ne pas sous-estimer. Lui, en tout cas, ne se sous-estime jamais."
   ],
   "link_articles": [],
   "sections": [
@@ -64,7 +64,7 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il charge de front, protège son territoire et crache son souffle sur ceux qui s'approchent trop.",
+          "content": "Il charge de front, défend son territoire et crache son souffle sur ceux qui s’approchent trop.",
           "color": "#c2660a"
         },
         {
@@ -157,7 +157,7 @@
           "color": "#5fb37c",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Une poudre ardente, utile pour allumer un feu.",
+          "content": "Une poudre ardente, très pratique pour allumer un feu. Ou une grange.",
           "link_article": null
         }
       ]
@@ -171,7 +171,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un drake est parfois le fruit d'un croisement ou d'une malédiction. Certains érudits y voient un dragon dégénéré."
+      "content": "Un drake est parfois le fruit d’un croisement ou d’une malédiction. Certains érudits y voient un dragon dégénéré ; les dragons, eux, refusent d’en parler."
     }
   ]
 }

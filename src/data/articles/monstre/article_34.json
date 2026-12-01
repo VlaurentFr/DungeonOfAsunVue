@@ -1,5 +1,5 @@
 {
-  "citation": "Ne le regardez pas dans les yeux. Ne le touchez pas non plus.",
+  "citation": "Ne le regardez pas dans les yeux. Ne le touchez pas non plus. Et surtout, ne rigolez pas.",
   "citation_author": "Avertissement de naturalistes",
   "tags": [
     "Dragonoïde",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le cocatrix est une petite créature mi-coq, mi-reptile, dont la morsure peut transformer la chair en pierre. Il est aussi dangereux que repoussant.",
-    "Il attaque par réflexe quand on empiète sur son territoire."
+    "Le cocotrix est une petite bestiole mi-poule, mi-lézard, qui caquette, gratte la terre et transforme la chair en pierre d’un coup de bec. Il est aussi ridicule que dangereux.",
+    "Il attaque par réflexe dès qu'on empiète sur son territoire, c'est-à-dire à peu près partout où il se trouve."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il reste caché près de son nid et se jette sur ce qui s'approche. Il fuit si on l'affronte de près.",
+          "content": "Il reste caché près de son nid et se jette sur ce qui s’approche. Il fuit si on l’affronte de trop près.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Statues de bétail, oiseaux figés, plumes grises, silence autour d'un nid.",
+          "content": "Statues de bétail, oiseaux figés en plein vol, plumes grises, silence autour d’un nid.",
           "color": "#6f9fd8"
         }
       ]
@@ -128,7 +128,7 @@
       "type": "loot",
       "content": [
         {
-          "title": "Plume de cocatrix",
+          "title": "Plume de cocotrix",
           "rarity": "Peu commun",
           "color": "#6f9fd8",
           "kind": "Ingrédient",
@@ -137,12 +137,12 @@
           "link_article": null
         },
         {
-          "title": "Œuf de cocatrix",
+          "title": "Œuf de cocotrix",
           "rarity": "Rare",
           "color": "#c2660a",
           "kind": "Objets divers",
           "rate": "Occasionnel",
-          "content": "Un œuf qui reste tiède, prisé des alchimistes.",
+          "content": "Un œuf qui reste tiède, prisé des alchimistes. Ne pas le mettre à couver.",
           "link_article": null
         },
         {
@@ -160,12 +160,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Ne l'affrontez pas à mains nues. Un tir à distance est préférable."
+      "content": "Ne l’affrontez pas à mains nues. Un tir à distance est préférable."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "On raconte que les victimes pétrifiées peuvent être libérées avec le bon remède."
+      "content": "On raconte que les victimes pétrifiées peuvent être libérées avec le bon remède. Certains jardins de nobles sont pleins de statues très ressemblantes, et personne n’a cherché le remède."
     }
   ]
 }

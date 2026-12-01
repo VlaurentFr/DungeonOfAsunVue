@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le serpent géant est un prédateur discret qui enserre ses proies avant de les étouffer. Sa taille lui permet d'avaler un adulte.",
-    "Il évite l'effort inutile et choisit toujours le moment propice."
+    "Le serpent géant est un prédateur discret, long comme une charrette et patient comme un notaire. Il enserre ses proies, les étouffe, puis les avale entières.",
+    "Il évite l’effort inutile et choisit toujours son moment. Ensuite, il digère pendant des semaines, et on sait très bien où il a dîné."
   ],
   "link_articles": [],
   "sections": [
@@ -70,7 +70,7 @@
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Mues immenses, empreintes lisses dans la vase, silence inhabituel, animaux disparus.",
+          "content": "Mues immenses, empreintes lisses dans la vase, silence inhabituel, animaux disparus, et parfois une bosse suspecte.",
           "color": "#6f9fd8"
         }
       ]
@@ -151,7 +151,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon la saison",
-          "content": "Une couvée qui peut valoir une petite fortune.",
+          "content": "Une couvée qui peut valoir une petite fortune. La mère, elle, n’est pas à vendre.",
           "link_article": null
         }
       ]
@@ -160,12 +160,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Libérez les victimes avant qu'il ne les étouffe : il est moins dangereux quand on le tient à distance."
+      "content": "Libérez les victimes avant qu’il ne les étouffe : il est moins dangereux quand on le tient à distance."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Les serpents géants se rassemblent parfois autour d'une source de chaleur magique."
+      "content": "Les serpents géants se rassemblent parfois autour d’une source de chaleur magique. Ce qu’ils gardent là-dessous n’a pas toujours envie d’être dérangé."
     }
   ]
 }

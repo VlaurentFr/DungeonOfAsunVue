@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le revenant est un mort qui se relève pour accomplir une vengeance. Il conserve sa mémoire et son esprit, mais son seul but est de retrouver celui qui l'a trahi.",
-    "Pour les fidèles de Fauscht, c'est l'une des ruptures les plus graves de l'ordre naturel de la Mort."
+    "Le revenchard est un mort qui s'est relevé pour régler un compte. Il garde sa mémoire, son esprit et une rancune impeccablement conservée ; il n'a plus qu'un seul but : retrouver celui qui l'a trahi.",
+    "Il n'est pas pressé. Il ne dort plus, ne mange plus et ne se fatigue plus, ce qui laisse beaucoup de temps pour marcher. Pour les fidèles de Fauscht, c'est l'une des ruptures les plus graves de l'ordre naturel de la Mort."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il traque sa cible sans relâche, sans manger ni dormir. Il ne s'intéresse pas aux autres, sauf s'ils se mettent en travers de sa route.",
+          "content": "Il traque sa cible sans relâche. Il ignore tous les autres, sauf ceux qui se mettent en travers de son chemin, et il ne fait pas de détail.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Traces froides, témoins évanouis, animaux morts, silhouettes en haillons croisées à l'aube.",
+          "content": "Traces froides, témoins évanouis, animaux morts, silhouette en haillons croisée à l'aube, qui demande poliment son chemin.",
           "color": "#6f9fd8"
         }
       ]
@@ -112,13 +112,13 @@
         {
           "headline": "Passive",
           "title": "Traqueur vengeur",
-          "content": "Il sait toujours dans quelle direction se trouve sa cible, où qu'elle aille.",
+          "content": "Il sait toujours dans quelle direction se trouve sa cible, où qu’elle aille.",
           "color": "#6f9fd8"
         },
         {
           "headline": "Attaque",
           "title": "Poings",
-          "content": "Deux coups de poing puissants à chaque tour.",
+          "content": "Deux coups de poing puissants à chaque tour. Il a eu le temps de s’entraîner.",
           "color": "#e8553d"
         },
         {
@@ -145,7 +145,7 @@
           "color": "#c2660a",
           "kind": "Relique",
           "rate": "Occasionnel",
-          "content": "Un cœur froid, qui bat encore quand on s'approche de celui qui l'a trahi.",
+          "content": "Un cœur froid, qui se remet à battre quand on approche de celui qui l’a trahi. Pratique, pour qui cherche un coupable.",
           "link_article": null
         },
         {
@@ -163,7 +163,7 @@
           "color": "#5fb37c",
           "kind": "Objets divers",
           "rate": "Selon l'histoire",
-          "content": "Une lettre ou un message qui révèle la raison de son retour.",
+          "content": "Une lettre ou un message qui révèle la raison de son retour. Souvent avec un nom. Parfois, avec le vôtre.",
           "link_article": null
         }
       ]
@@ -172,12 +172,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Découvrez qui le revenant poursuit : le protéger ou le mener au repos met fin au combat."
+      "content": "Découvrez qui le revenchard poursuit : protéger sa cible, ou la lui livrer, met fin au combat. Ce choix-là, c’est vous qui le portez."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un revenant dit rarement ce qu'il cherche. Interroger ceux qui l'ont connu révèle la trahison."
+      "content": "Un revenchard dit rarement ce qu'il cherche. Interroger ceux qui l'ont connu révèle la trahison, et souvent des complices que personne n'avait soupçonnés."
     }
   ]
 }

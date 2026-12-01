@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le vampire est un mort-vivant raffiné, puissant et patient, qui se nourrit du sang des vivants. Il combine force physique, magie et charme.",
-    "Dans les récits d'Asun, il est souvent associé à Archombre, dieu des Vampires et de la nuit éternelle."
+    "Le vampire est un mort-vivant raffiné, puissant et d'une politesse irréprochable. Il se nourrit du sang des vivants, avec de très bonnes manières, et mêle force, magie et charme.",
+    "Dans les récits d'Asun, il est souvent associé à Archombre, dieu des Vampires et de la nuit éternelle. Il a tout son temps, et il le dit souvent."
   ],
   "link_articles": [],
   "sections": [
@@ -64,13 +64,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il agit dans l'ombre, séduit ses proies avant de frapper et laisse ses serviteurs affronter les intrus. Il craint la lumière du jour.",
+          "content": "Il agit dans l'ombre, séduit ses proies avant de frapper et laisse ses serviteurs recevoir les intrus. Il craint la lumière du jour, et les invités qui arrivent sans prévenir.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Victimes exsangues, serviteurs étrangement fidèles, manoir qui reste intact, nuits sans lune.",
+          "content": "Victimes exsangues, serviteurs étrangement dévoués, manoir parfaitement entretenu au milieu de nulle part, nuits sans lune.",
           "color": "#6f9fd8"
         }
       ]
@@ -112,7 +112,7 @@
         {
           "headline": "Passive",
           "title": "Forme changeante",
-          "content": "Il peut se changer en brume ou en chauve-souris pour s'échapper ou s'infiltrer.",
+          "content": "Il peut se changer en brume ou en chauve-souris pour s’échapper ou s’infiltrer.",
           "color": "#6f9fd8"
         },
         {
@@ -124,7 +124,7 @@
         {
           "headline": "Attaque",
           "title": "Charme",
-          "content": "Son regard peut asservir momentanément la volonté d'une cible.",
+          "content": "Son regard peut asservir un moment la volonté d'une cible. Il préfère qu'on lui dise oui.",
           "color": "#e8553d"
         },
         {
@@ -172,7 +172,7 @@
           "color": "#c2660a",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Un sang noir et épais, prisé de certains alchimistes.",
+          "content": "Un sang noir et épais, prisé de certains alchimistes. Il ne coagule jamais.",
           "link_article": null
         },
         {
@@ -181,7 +181,7 @@
           "color": "#e8553d",
           "kind": "Vêtement",
           "rate": "Rare",
-          "content": "Une cape qui semble absorber la lumière.",
+          "content": "Une cape qui semble absorber la lumière. Elle est aussi très bien coupée.",
           "link_article": null
         }
       ]
@@ -190,12 +190,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Combattez-le de jour, ou éloignez-le de son cercueil : sans repos, il s'affaiblit."
+      "content": "Combattez-le de jour, ou éloignez-le de son cercueil : sans repos, il s’affaiblit. Et n’acceptez pas son invitation à dîner."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Un vampire peut servir d'autres puissances ou en être l'esclave. Son vrai maître est rarement visible."
+      "content": "Un vampire peut servir d’autres puissances, ou en être l’esclave. Son vrai maître est rarement visible, et il ne porte presque jamais de cape."
     }
   ]
 }

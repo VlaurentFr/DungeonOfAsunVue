@@ -566,21 +566,21 @@
     "id": 19,
     "type": "monstre",
     "title": "Revenchard",
-    "description": "Le revenant est un mort qui se relève pour accomplir une vengeance. Il conserve sa mémoire et son esprit, mais son seul but est de retrouver celui qui l'a trahi.",
+    "description": "Le revenchard est un mort qui s'est relevé pour régler un compte. Il garde sa mémoire, son esprit et une rancune impeccablement conservée ; il n'a plus qu'un seul but : retrouver celui qui l'a trahi.",
     "image": "Revenant.webp"
   },
   {
     "id": 20,
     "type": "monstre",
     "title": "Hurlequine",
-    "description": "La banshee est l'esprit d'une femme morte dans la douleur ou la tristesse, dont le cri annonce un trépas. Elle ne cherche pas toujours à tuer, mais sa présence glace le sang.",
+    "description": "La hurlequine est l'esprit d'une femme morte dans la douleur ou le chagrin. Elle flotte dans un voile de brume, très pâle et très théâtrale, et son cri annonce une mort prochaine.",
     "image": "Banshee.webp"
   },
   {
     "id": 21,
     "type": "monstre",
     "title": "Vampire",
-    "description": "Le vampire est un mort-vivant raffiné, puissant et patient, qui se nourrit du sang des vivants. Il combine force physique, magie et charme.",
+    "description": "Le vampire est un mort-vivant raffiné, puissant et d'une politesse irréprochable. Il se nourrit du sang des vivants, avec de très bonnes manières, et mêle force, magie et charme.",
     "image": "Vampire.webp"
   },
   {
@@ -594,14 +594,14 @@
     "id": 23,
     "type": "monstre",
     "title": "Groslouf",
-    "description": "Le loup géant est une version massive du loup commun, plus lourde et plus puissante. Il mène souvent une meute ou sert de monture à de petits humanoïdes.",
+    "description": "Le groslouf est un loup qui a beaucoup trop mangé : massif, lourd et assez costaud pour porter un gobelin en selle. Il mène souvent la meute, surtout parce que personne n’ose passer devant.",
     "image": "Loup_geant.webp"
   },
   {
     "id": 24,
     "type": "monstre",
     "title": "Ours des cavernes",
-    "description": "L'ours des cavernes est un grand prédateur massif qui hiberne dans des grottes. Il est puissant, territorial et très dangereux quand il protège sa tanière.",
+    "description": "L'ours des cavernes est un grand prédateur massif qui passe l'hiver à ronfler au fond d'une grotte. Il est puissant, territorial, et d'une humeur exécrable au réveil.",
     "image": "Ours_des_cavernes.webp"
   },
   {
@@ -622,7 +622,7 @@
     "id": 27,
     "type": "monstre",
     "title": "Serpent géant",
-    "description": "Le serpent géant est un prédateur discret qui enserre ses proies avant de les étouffer. Sa taille lui permet d'avaler un adulte.",
+    "description": "Le serpent géant est un prédateur discret, long comme une charrette et patient comme un notaire. Il enserre ses proies, les étouffe, puis les avale entières.",
     "image": "Serpent_geant.webp"
   },
   {
@@ -636,7 +636,7 @@
     "id": 29,
     "type": "monstre",
     "title": "Frimaloup",
-    "description": "Le loup des neiges est un grand prédateur blanc des régions glaciales. Il chasse en meute et crache un souffle de froid mortel.",
+    "description": "Le frimaloup est un grand loup blanc des terres glacées, si bien camouflé dans la neige qu’on le prend pour une congère jusqu’à ce que la congère ait des dents.",
     "image": "Loup_des_neiges.webp"
   },
   {
@@ -657,21 +657,21 @@
     "id": 32,
     "type": "monstre",
     "title": "Wyvern",
-    "description": "La wyvern est une créature reptilienne ailée, proche cousine des dragons mais dépourvue de souffle. Elle compense par un dard venimeux et une grande agilité en vol.",
+    "description": "La wyvern est une cousine des dragons, ailée, reptilienne et vexée de ne pas avoir de souffle. Elle compense avec un dard venimeux et une agilité redoutable en vol.",
     "image": "Wyvern.webp"
   },
   {
     "id": 33,
     "type": "monstre",
     "title": "Drake",
-    "description": "Le drake est un reptile cuirassé qui ressemble à un jeune dragon sans ailes. Il arpente les plaines et les collines en solitaire.",
+    "description": "Le drake ressemble à un jeune dragon à qui on aurait oublié de donner des ailes. Il compense en étant cuirassé, têtu et très pressé de vous rentrer dedans.",
     "image": "Drake.webp"
   },
   {
     "id": 34,
     "type": "monstre",
     "title": "Cocotrix",
-    "description": "Le cocatrix est une petite créature mi-coq, mi-reptile, dont la morsure peut transformer la chair en pierre. Il est aussi dangereux que repoussant.",
+    "description": "Le cocotrix est une petite bestiole mi-poule, mi-lézard, qui caquette, gratte la terre et transforme la chair en pierre d’un coup de bec. Il est aussi ridicule que dangereux.",
     "image": "Cocatrix.webp"
   },
   {
