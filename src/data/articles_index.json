@@ -706,7 +706,7 @@
     "id": 39,
     "type": "monstre",
     "title": "Gélajesté",
-    "description": "La gelée royale est une gelée de grande taille, couronnée d'un halo coloré qui change selon son humeur. Elle commande aux autres gelées et utilise leurs saveurs.",
+    "description": "La gélajesté est une gelée énorme et très consciente de sa propre importance, coiffée d’un halo coloré qui change avec son humeur. Les autres gelées lui obéissent, lui apportent des fruits et ne la contredisent jamais.",
     "image": "Gelee_royale.webp"
   },
   {
@@ -762,21 +762,21 @@
     "id": 47,
     "type": "monstre",
     "title": "Ossoldat",
-    "description": "Le légionnaire d'os est un squelette discipliné, revêtu des restes de son armure et animé pour servir dans une armée. Contrairement à un squelette ordinaire, il se bat en formation et obéit à des ordres précis.",
+    "description": "L'ossoldat est un squelette discipliné, encore sanglé dans les restes de son armure, relevé pour servir dans une armée de morts. Contrairement à un osquelette ordinaire, il marche au pas, salue ses supérieurs et garde sa lance bien droite.",
     "image": "Legionnaire_dos.webp"
   },
   {
     "id": 48,
     "type": "monstre",
     "title": "Barbesouche",
-    "description": "L'Ancien des bois est un arbre ancien que la forêt a éveillé, nourri de tout ce qui est tombé à son pied. Il semble immobile jusqu'à ce qu'on s'approche trop de ses racines.",
+    "description": "La barbesouche est un vieil arbre que la forêt a réveillé, avec une barbe de mousse jusqu’aux racines et une très longue mémoire. Elle semble immobile, et un peu endormie, jusqu’à ce qu’on marche sur ses racines.",
     "image": "Ancien_des_bois.webp"
   },
   {
     "id": 49,
     "type": "monstre",
     "title": "Gardien de pierre",
-    "description": "Le gardien de pierre est une sentinelle de roche taillée, éveillée pour garder un lieu, un objet ou un secret. Il ne cherche pas à tuer : il empêche de passer.",
+    "description": "Le gardien de pierre est une sentinelle de roche taillée, éveillée pour garder un lieu, un objet ou un secret. Il ne cherche pas à tuer : il empêche de passer, avec la patience d’un mur et la conviction d’un douanier.",
     "image": "Gardien_de_pierre.webp"
   },
   {

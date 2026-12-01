@@ -1,5 +1,5 @@
 {
-  "citation": "Quand elle porte sa couronne, les autres lui obéissent.",
+  "citation": "Quand elle porte sa couronne, les autres lui obéissent. Quand elle la penche, ils tremblent.",
   "citation_author": "Dicton d'aventuriers",
   "tags": [
     "Gelée",
@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "La gelée royale est une gelée de grande taille, couronnée d'un halo coloré qui change selon son humeur. Elle commande aux autres gelées et utilise leurs saveurs.",
-    "Elle apparaît quand plusieurs gelées se rassemblent pour protéger un territoire."
+    "La gélajesté est une gelée énorme et très consciente de sa propre importance, coiffée d’un halo coloré qui change avec son humeur. Les autres gelées lui obéissent, lui apportent des fruits et ne la contredisent jamais.",
+    "Elle apparaît quand plusieurs gelées se rassemblent pour défendre un territoire. À partir de là, ce n’est plus un rassemblement : c’est une cour."
   ],
   "link_articles": [
     35,
@@ -69,13 +69,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Elle reste au centre d'un groupe et envoie ses subalternes avant de frapper elle-même. Elle appelle à l'aide quand elle est en danger.",
+          "content": "Elle reste au centre de sa cour et envoie ses sujets avant de se déranger elle-même. Quand elle est en danger, elle appelle à l’aide, très fort.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Traînées multicolores, gelées en cercle, odeur sucrée, couronne de liquide coloré.",
+          "content": "Traînées multicolores, gelées disposées en cercle, odeur sucrée, couronne de liquide coloré qui flotte au-dessus des herbes.",
           "color": "#6f9fd8"
         }
       ]
@@ -123,7 +123,7 @@
         {
           "headline": "Réaction",
           "title": "Appel",
-          "content": "Quand elle est blessée, la gelée royale appelle à elle des gelées plus petites.",
+          "content": "Quand elle est blessée, la gélajesté appelle à elle des gelées plus petites.",
           "color": "#c2660a"
         },
         {
@@ -145,12 +145,12 @@
       "type": "loot",
       "content": [
         {
-          "title": "Gelée royale",
+          "title": "Gelée de gélajesté",
           "rarity": "Peu commun",
           "color": "#6f9fd8",
           "kind": "Consommable",
           "rate": "Fréquent",
-          "content": "Un amas précieux et savoureux, très recherché.",
+          "content": "Un amas précieux et savoureux, très recherché. Il a meilleur goût quand on ne pense pas à sa provenance.",
           "link_article": null
         },
         {
@@ -159,7 +159,7 @@
           "color": "#c2660a",
           "kind": "Trophée",
           "rate": "Occasionnel",
-          "content": "Un halo solidifié aux reflets changeants.",
+          "content": "Un halo solidifié aux reflets changeants. Il refuse de rester sur une tête qui ne lui plaît pas.",
           "link_article": null
         },
         {
@@ -168,7 +168,7 @@
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Une substance à la fois sucrée, froide, brûlante et acide.",
+          "content": "Une substance à la fois sucrée, froide, brûlante et acide. Ne pas lécher.",
           "link_article": null
         }
       ]
@@ -177,12 +177,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Éliminez d'abord les petites gelées : la royale appelle sinon d'autres renforts."
+      "content": "Éliminez d’abord les petites gelées : sinon, la gélajesté appelle d’autres renforts."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Si on la laisse vivre, la gelée royale rassemble des dizaines de gelées et finit par envahir une région entière."
+      "content": "Si on la laisse vivre, la gélajesté rassemble des dizaines de gelées et finit par recouvrir une région entière. Ce qui disparaît sous la gelée n’en ressort pas."
     }
   ]
 }

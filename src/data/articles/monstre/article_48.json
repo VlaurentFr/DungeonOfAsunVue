@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "L'Ancien des bois est un arbre ancien que la forêt a éveillé, nourri de tout ce qui est tombé à son pied. Il semble immobile jusqu'à ce qu'on s'approche trop de ses racines.",
-    "Il se souvient de tout, y compris des batailles livrées sur son sol. Chaque nouvelle victime renforce sa mémoire et son écorce."
+    "La barbesouche est un vieil arbre que la forêt a réveillé, avec une barbe de mousse jusqu’aux racines et une très longue mémoire. Elle semble immobile, et un peu endormie, jusqu’à ce qu’on marche sur ses racines.",
+    "Elle se souvient de tout, y compris des batailles livrées sur son sol. Elle s’est nourrie de tout ce qui est tombé à son pied, et chaque nouvelle victime épaissit sa mémoire et son écorce."
   ],
   "link_articles": [
     52,
@@ -67,13 +67,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il reste figé jusqu'à ce qu'un intrus franchisse ses racines. Il frappe alors de ses branches et appelle à lui les créatures de la forêt.",
+          "content": "Elle reste figée jusqu'à ce qu'un intrus franchisse ses racines. Elle frappe alors de ses branches et appelle à elle les créatures de la forêt.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Arbres sans oiseaux, racines à fleur de sol, ossements incrustés dans l'écorce, silence inhabituel.",
+          "content": "Arbres sans oiseaux, racines à fleur de sol, ossements pris dans l’écorce, silence épais.",
           "color": "#6f9fd8"
         }
       ]
@@ -109,7 +109,7 @@
         {
           "headline": "Passive",
           "title": "Faux arbre",
-          "content": "Immobile, l'Ancien est impossible à distinguer d'un arbre ordinaire sans l'examiner de près.",
+          "content": "Immobile, la barbesouche est impossible à distinguer d'un arbre ordinaire sans l'examiner de près.",
           "color": "#6f9fd8"
         },
         {
@@ -127,7 +127,7 @@
         {
           "headline": "Invocation",
           "title": "Appel de la forêt",
-          "content": "L'Ancien fait surgir 1d4 créatures de la forêt : animaux, jeunes pousses ou esprits des bois.",
+          "content": "La barbesouche fait surgir 1d4 créatures de la forêt : animaux, jeunes pousses ou esprits des bois.",
           "color": "#e8553d"
         },
         {
@@ -148,7 +148,7 @@
           "color": "#c2660a",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Une écorce dure, striée d'anneaux sombres, utilisée pour des boucliers ou des rituels.",
+          "content": "Une écorce dure, striée d’anneaux sombres, utilisée pour des boucliers ou des rituels.",
           "link_article": null
         },
         {
@@ -157,7 +157,7 @@
           "color": "#e8553d",
           "kind": "Ingrédient",
           "rate": "Occasionnel",
-          "content": "Une résine dorée dans laquelle on croit voir des visages.",
+          "content": "Une résine dorée dans laquelle on croit voir des visages. On les voit. Ils vous voient aussi.",
           "link_article": null
         },
         {
@@ -166,7 +166,7 @@
           "color": "#c2660a",
           "kind": "Relique",
           "rate": "Rare",
-          "content": "Le noyau de l'arbre, encore chaud, qui bat quelques jours après sa mort.",
+          "content": "Le cœur de l’arbre, encore chaud, qui bat quelques jours après sa mort.",
           "link_article": null
         }
       ]
@@ -175,12 +175,12 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Ne le brûlez qu'en dernier recours : la forêt entière répondrait à son appel."
+      "content": "Ne la brûlez qu’en dernier recours : la forêt entière répondrait à son appel."
     },
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "L'Ancien n'agit pas par méchanceté. Il défend simplement ce qu'il croit être le dernier endroit sûr pour les siens."
+      "content": "La barbesouche n’agit pas par méchanceté. Elle défend ce qu’elle croit être le dernier endroit sûr pour les siens, et elle se souvient très bien de qui a coupé les autres."
     }
   ]
 }

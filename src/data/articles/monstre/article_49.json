@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le gardien de pierre est une sentinelle de roche taillée, éveillée pour garder un lieu, un objet ou un secret. Il ne cherche pas à tuer : il empêche de passer.",
-    "Beaucoup de ces gardiens veillent depuis si longtemps que plus personne ne sait ce qu'ils protègent, ni qui leur a donné cet ordre."
+    "Le gardien de pierre est une sentinelle de roche taillée, éveillée pour garder un lieu, un objet ou un secret. Il ne cherche pas à tuer : il empêche de passer, avec la patience d’un mur et la conviction d’un douanier.",
+    "Beaucoup de ces gardiens veillent depuis si longtemps que plus personne ne sait ce qu'ils protègent, ni qui leur a donné cet ordre. Eux non plus, peut-être. Ils continuent quand même."
   ],
   "link_articles": [
     47
@@ -66,13 +66,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il reste immobile jusqu'à ce qu'on franchisse sa limite. Il frappe alors avec lenteur et précision, puis reprend sa place.",
+          "content": "Il reste immobile jusqu’à ce qu’on franchisse sa limite. Il frappe alors, lentement et précisément, puis retourne à sa place.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Statues trop nettes dans une ruine, poussière absente, inscriptions de garde, traces de chocs sur les murs.",
+          "content": "Statues trop nettes dans une ruine, aucune poussière, inscriptions de garde, traces de chocs sur les murs.",
           "color": "#6f9fd8"
         }
       ]
@@ -156,7 +156,7 @@
           "color": "#c2660a",
           "kind": "Objets divers",
           "rate": "Occasionnel",
-          "content": "Une rune qui fixait l'ordre donné au gardien.",
+          "content": "Une rune qui fixait l’ordre donné au gardien. Elle vibre encore quand on la tourne vers ce qu’il gardait.",
           "link_article": null
         },
         {
@@ -179,7 +179,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Certains gardiens veillent sur des reliques que l'on dit liées à Neien. Leurs inscriptions pourraient trahir qui les a créés."
+      "content": "Certains gardiens veillent sur des reliques que l’on dit liées à Neien. Leurs inscriptions pourraient trahir qui les a créés, et pourquoi ce qu’ils gardent ne doit surtout pas sortir."
     }
   ]
 }

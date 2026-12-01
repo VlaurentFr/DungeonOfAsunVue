@@ -45,8 +45,8 @@
     }
   ],
   "presentation": [
-    "Le légionnaire d'os est un squelette discipliné, revêtu des restes de son armure et animé pour servir dans une armée. Contrairement à un squelette ordinaire, il se bat en formation et obéit à des ordres précis.",
-    "On le rencontre en archers, en élites et en éclaireurs presque invisibles. Les fidèles de Fauscht les pourchassent sans relâche, car chacun d'eux est un mort qui n'a pas pu partir."
+    "L'ossoldat est un squelette discipliné, encore sanglé dans les restes de son armure, relevé pour servir dans une armée de morts. Contrairement à un osquelette ordinaire, il marche au pas, salue ses supérieurs et garde sa lance bien droite.",
+    "On le rencontre en archers, en élites et en éclaireurs presque invisibles. Les fidèles de Fauscht les pourchassent sans relâche, car chacun d’eux est un mort qui n’a pas pu rentrer chez lui."
   ],
   "link_articles": [
     15,
@@ -67,13 +67,13 @@
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il avance en rang, protège ses voisins et change de formation sur un simple signal. Si l'ordre cesse, il reste immobile, le regard fixe.",
+          "content": "Il avance en rang, protège ses voisins et change de formation sur un simple signal. Si l'ordre cesse, il reste immobile, le regard fixe, au garde-à-vous.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Pas cadencés dans la nuit, restes d'armures alignées, cairns de boucliers, marques de commandement gravées sur la pierre.",
+          "content": "Pas cadencés dans la nuit, restes d’armures alignés, cairns de boucliers, marques de commandement gravées dans la pierre.",
           "color": "#6f9fd8"
         }
       ]
@@ -109,13 +109,13 @@
         {
           "headline": "Passive",
           "title": "Corps sans vie",
-          "content": "Le légionnaire n'a besoin ni de manger, ni de respirer, ni de dormir, et ne ressent aucune peur.",
+          "content": "L'ossoldat n'a besoin ni de manger, ni de respirer, ni de dormir, et ne ressent aucune peur.",
           "color": "#6f9fd8"
         },
         {
           "headline": "Passive",
           "title": "Formation serrée",
-          "content": "Il gagne en défense quand un autre légionnaire se tient près de lui.",
+          "content": "Il gagne en défense quand un autre ossoldat se tient près de lui.",
           "color": "#6f9fd8"
         },
         {
@@ -127,7 +127,7 @@
         {
           "headline": "Réaction",
           "title": "Rang à rang",
-          "content": "Quand un légionnaire tombe, un voisin prend sa place sans attendre.",
+          "content": "Quand un ossoldat tombe, un voisin prend sa place sans attendre.",
           "color": "#c2660a"
         },
         {
@@ -148,16 +148,16 @@
           "color": "#5fb37c",
           "kind": "Armure",
           "rate": "Fréquent",
-          "content": "Une armure de légion que le temps n'a pas épargnée.",
+          "content": "Une armure de légion que le temps n’a pas épargnée.",
           "link_article": null
         },
         {
-          "title": "Os de légionnaire",
+          "title": "Os d'ossoldat",
           "rarity": "Commun",
           "color": "#5fb37c",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Des os longs, solides, souvent marqués d'un numéro de légion.",
+          "content": "Des os longs et solides, souvent marqués d’un numéro de légion.",
           "link_article": null
         },
         {
@@ -166,7 +166,7 @@
           "color": "#6f9fd8",
           "kind": "Trophée",
           "rate": "Occasionnel",
-          "content": "Un emblème de bronze qui rappelle quel maître commandait.",
+          "content": "Un emblème de bronze qui rappelle quel maître commandait. Certains insignes portent un nom encore vivant.",
           "link_article": null
         }
       ]
@@ -180,7 +180,7 @@
     {
       "title": "Secrets",
       "type": "dm-banner",
-      "content": "Les légionnaires d'os sont rarement levés au hasard. Quelqu'un a pris soin de les former, de les armer et de les ordonner."
+      "content": "Les ossoldats sont rarement levés au hasard. Quelqu'un a pris soin de les former, de les armer et de les ordonner. Une armée qui ne mange pas, ne dort pas et ne déserte pas : beaucoup de seigneurs en rêvent."
     }
   ]
 }
