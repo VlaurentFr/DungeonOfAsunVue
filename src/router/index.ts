@@ -162,6 +162,16 @@ const router = createRouter({
       path: '/premiere-partie',
       name: 'premiere-partie',
       component: () => import('../views/PremierePartieView.vue')
+    },
+    {
+      path: '/builder',
+      name: 'builder',
+      component: () => import('../views/BuilderView.vue')
+    },
+    {
+      path: '/builder/:id',
+      name: 'aventurier',
+      component: () => import('../views/AventurierView.vue')
     }
     // {
     //   path: '/Map',
