@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "notes": "Situations de combat pour le MJ. Le modificateur de budget s'applique au budget de base de la rencontre (voir monsterBuilder.json). 'simulé' = mesuré par simulation (4 PJ rang B, attaques de base seulement) ; 'estimé' = estimation à confirmer en jeu.",
+  "sitreps": [
+    {
+      "id": "embuscade",
+      "nom": "Guet-apens dans les boyaux",
+      "resume": "Le groupe est pris en tenaille dans des galeries étroites et sombres.",
+      "objectif_pj": "Se dégager : éliminer les assaillants ou atteindre la sortie, à 27 m (trois déplacements).",
+      "defaite": "Tous les PJ sont à 0 PV, ou le groupe est cerné sans voie de fuite.",
+      "duree_tours": null,
+      "modif_budget": 0.9,
+      "calibrage": "estimé",
+      "composition_conseillee": "Deux tiers de Menus Fretins qui prennent le groupe en tenaille, un Cracheur ou un Embrouilleur en retrait.",
+      "regles_speciales": [
+        {
+          "titre": "Tour de surprise",
+          "texte": "Les ennemis jouent un tour complet avant les PJ. Chaque PJ qui réussit un jet de SAG n'est pas surpris et agit normalement au premier tour."
+        },
+        {
+          "titre": "Obscurité",
+          "texte": "Désavantage aux attaques à distance au-delà de 9 m."
+        },
+        {
+          "titre": "Galerie étroite",
+          "texte": "La galerie fait 3 m de large : deux combattants de front au maximum de chaque côté."
+        }
+      ],
+      "renforts": [],
+      "secrets_mj": "Les assaillants battent en retraite quand la moitié d'entre eux est à terre, sauf les Barbouillés."
+    },
+    {
+      "id": "tenir-la-position",
+      "nom": "Tenir le coup",
+      "resume": "Vague après vague : il faut résister jusqu'à l'ouverture de la voie de repli.",
+      "objectif_pj": "Survivre 6 tours sur la position.",
+      "defaite": "Deux ennemis ont terminé leur tour dans la zone de repli, ou tous les PJ sont à 0 PV.",
+      "duree_tours": 6,
+      "modif_budget": 1.1,
+      "calibrage": "simulé",
+      "composition_conseillee": "Menus Fretins en masse, un Gros Dur ou un Costaud dans la dernière vague.",
+      "regles_speciales": [
+        {
+          "titre": "Zone de repli",
+          "texte": "Une zone de 3 m de côté est à protéger. Chaque ennemi qui y termine son tour compte comme ayant franchi la position."
+        },
+        {
+          "titre": "Voie de repli",
+          "texte": "La voie de repli s'ouvre à la fin du tour 6 : les PJ survivants peuvent se retirer."
+        }
+      ],
+      "renforts": [
+        {
+          "tour": 1,
+          "part": 0.5,
+          "texte": "Première vague, déjà en place au début du combat."
+        },
+        {
+          "tour": 3,
+          "part": 0.25,
+          "texte": "Deuxième vague, par le côté le plus exposé."
+        },
+        {
+          "tour": 5,
+          "part": 0.25,
+          "texte": "Dernière vague, avec l'ennemi le plus dangereux."
+        }
+      ],
+      "secrets_mj": "Si le groupe tient bien, la dernière vague peut inclure un Costaud. L'ouverture de la voie de repli peut être liée à un événement de ton scénario."
+    },
+    {
+      "id": "rituel-interrompu",
+      "nom": "Rituel dérangé",
+      "resume": "Des fanatiques de Neien alimentent un rituel : il faut briser les cristaux avant qu'il n'aboutisse.",
+      "objectif_pj": "Détruire les 3 cristaux de rituel avant la fin du tour 6.",
+      "defaite": "À la fin du tour 6, au moins un cristal est intact : le rituel s'achève.",
+      "duree_tours": 6,
+      "modif_budget": 0.85,
+      "calibrage": "estimé",
+      "composition_conseillee": "Un Costaud ou un Gros Bonnet Barbouillé, entouré de Menus Fretins qui gardent les cristaux.",
+      "regles_speciales": [
+        {
+          "titre": "Cristaux de rituel",
+          "texte": "Trois cristaux immobiles : PV = 6 × la Menace la plus haute de la rencontre, PR 3. Ils n'esquivent pas."
+        },
+        {
+          "titre": "Résonance",
+          "texte": "À la fin de chaque tour, chaque cristal intact inflige 1 Corruption au PJ le plus proche, sauf s'il réussit un jet de SAG."
+        }
+      ],
+      "renforts": [],
+      "secrets_mj": "Un rituel qui aboutit même partiellement peut ouvrir une faille vers Neien : à toi d'en décider les conséquences pour la suite."
+    },
+    {
+      "id": "escorte",
+      "nom": "Le colis fragile",
+      "resume": "Un PNJ vulnérable doit traverser une zone infestée.",
+      "objectif_pj": "Mener le PNJ jusqu'au point d'arrivée, à 36 m (quatre déplacements).",
+      "defaite": "Le PNJ tombe à 0 PV.",
+      "duree_tours": null,
+      "modif_budget": 0.8,
+      "calibrage": "simulé",
+      "composition_conseillee": "Un mélange de Cogneurs et de Cracheurs : ils visent la cible facile.",
+      "regles_speciales": [
+        {
+          "titre": "PNJ à protéger",
+          "texte": "PV égaux à ceux d'un PJ du groupe, PR 2, aucune esquive, ne combat pas. Il se déplace de 9 m par tour."
+        },
+        {
+          "titre": "Cible prioritaire",
+          "texte": "Compte environ une attaque ennemie sur quatre contre le PNJ, davantage si aucun PJ ne s'interpose."
+        }
+      ],
+      "renforts": [],
+      "secrets_mj": "Le PNJ peut avoir un secret ou une information utile pour la suite de l'aventure, ce qui donne une raison de le protéger."
+    },
+    {
+      "id": "effondrement",
+      "nom": "Ça s'effondre",
+      "resume": "La galerie s'écroule derrière le groupe : il faut sortir ou finir vite.",
+      "objectif_pj": "Atteindre la sortie, à 36 m, avant la fin du tour 6.",
+      "defaite": "À la fin du tour 6, tout PJ encore dans la galerie est enseveli : 0 PV et en Agonie.",
+      "duree_tours": 6,
+      "modif_budget": 0.7,
+      "calibrage": "estimé",
+      "composition_conseillee": "Peu d'ennemis mais mobiles (Cogneurs), qui retiennent le groupe.",
+      "regles_speciales": [
+        {
+          "titre": "Front d'effondrement",
+          "texte": "À la fin de chaque tour, une tranche de 6 m s'effondre, en partant du côté opposé à la sortie. Toute créature dans la tranche fait un jet de DEX : en cas d'échec, elle subit 2 × la Menace la plus haute de la rencontre en dégâts (sans PR) et perd son prochain déplacement."
+        }
+      ],
+      "renforts": [],
+      "secrets_mj": "Les ennemis peuvent aussi être ensevelis : c'est un levier tactique pour les PJ qui le remarquent."
+    },
+    {
+      "id": "controle-de-zones",
+      "nom": "Chacun son cristal",
+      "resume": "Trois cristaux de commande dominent le champ de bataille.",
+      "objectif_pj": "Tenir au moins 2 des 3 cristaux à la fin de deux tours consécutifs, ou éliminer tous les ennemis.",
+      "defaite": "Les ennemis tiennent au moins 2 cristaux à la fin de deux tours consécutifs.",
+      "duree_tours": null,
+      "modif_budget": 1.0,
+      "calibrage": "estimé",
+      "composition_conseillee": "Un mélange équilibré de rôles, avec au moins un Embrouilleur.",
+      "regles_speciales": [
+        {
+          "titre": "Cristaux de commande",
+          "texte": "Un cristal est tenu par le camp qui a au moins une créature à moins de 3 m et aucune créature adverse à cette distance."
+        },
+        {
+          "titre": "Avantage de position",
+          "texte": "Le camp qui tient 2 cristaux ou plus à la fin d'un tour gagne +1 au seuil de ses jets d'attaque jusqu'à la fin du tour suivant."
+        }
+      ],
+      "renforts": [],
+      "secrets_mj": "Les ennemis intelligents se répartissent : un Gros Dur tient un cristal pendant que les autres se disputent le deuxième."
+    }
+  ],
+  "terrain": [
+    {
+      "d6": 1,
+      "titre": "Noir complet",
+      "texte": "Désavantage aux attaques à distance au-delà de 9 m."
+    },
+    {
+      "d6": 2,
+      "titre": "Ça glisse",
+      "texte": "Un déplacement de plus de 4,5 m exige un jet de DEX : en cas d'échec, la créature chute, son déplacement s'arrête et elle subit -2 au seuil de sa prochaine attaque."
+    },
+    {
+      "d6": 3,
+      "titre": "Brume chatouilleuse",
+      "texte": "Un PJ qui termine son tour dans la brume fait un jet de SAG : en cas d'échec, +1 Corruption."
+    },
+    {
+      "d6": 4,
+      "titre": "Cristaux capricieux",
+      "texte": "Un échec sombre (20 naturel) dans la zone fait exploser un cristal : 1d6 dégâts (sans PR) à 3 m autour de lui."
+    },
+    {
+      "d6": 5,
+      "titre": "Ça se bouscule",
+      "texte": "Couloir de 1,5 m : un seul combattant de front de chaque côté, aucun encerclement."
+    },
+    {
+      "d6": 6,
+      "titre": "Gadoue",
+      "texte": "Déplacement divisé par 2 dans la zone."
+    }
+  ],
+  "twists": [
+    {
+      "d6": 1,
+      "titre": "Oups, le plafond",
+      "texte": "Une zone de 3 × 3 m devient impraticable. Les créatures dedans font un jet de DEX : en cas d'échec, 2 × la Menace la plus haute de la rencontre en dégâts (sans PR)."
+    },
+    {
+      "d6": 2,
+      "titre": "Les copains arrivent",
+      "texte": "Des ennemis d'une valeur de 20 % du budget arrivent par le bord de la carte, de préférence en Menus Fretins."
+    },
+    {
+      "d6": 3,
+      "titre": "Toux de la faille",
+      "texte": "Chaque PJ fait un jet de SAG : en cas d'échec, +1 Corruption."
+    },
+    {
+      "d6": 4,
+      "titre": "Rayon de soleil suspect",
+      "texte": "Chaque PJ regagne 1d6 PA."
+    },
+    {
+      "d6": 5,
+      "titre": "Écho moqueur",
+      "texte": "Tous les ennemis gagnent +1 au bonus d'attaque jusqu'à la fin du tour suivant."
+    },
+    {
+      "d6": 6,
+      "titre": "Un qui tourne mal",
+      "texte": "Un ennemi au choix du MJ gagne le template Barbouillé : ses attaques infligent des dégâts du néant, et ses critiques ajoutent 1 Corruption à la cible."
+    }
+  ]
+}
