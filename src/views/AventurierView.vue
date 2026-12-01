@@ -1,9 +1,9 @@
 <script setup lang="ts">
-  // En création : les six actes. Sceau posé : la fiche (la fiche vivante arrive à la phase 4).
+  // En création : les six actes. Sceau posé : la fiche de suivi.
   import { computed, ref } from 'vue'
   import { useRoute } from 'vue-router'
   import CreationAventurier from '@/components/Builder/CreationAventurier.vue'
-  import ParcheminFiche from '@/components/Builder/ParcheminFiche.vue'
+  import FicheVivante from '@/components/Builder/FicheVivante.vue'
   import { useAventuriers } from '@/composables/useAventuriers'
 
   const route = useRoute()
@@ -33,25 +33,18 @@
     </template>
 
     <template v-else-if="a">
-      <header>
-        <p class="sur-titre">Sceau posé</p>
-        <h1 class="orn-title page-title nom">{{ a.nom || 'Sans nom' }}</h1>
-        <p
-          v-if="justeScelle"
-          class="bienvenue"
-          role="status"
-        >
-          Le scribe souffle sur l’encre. {{ a.nom }} fait désormais partie du registre de la guilde.
-        </p>
-      </header>
-      <ParcheminFiche
-        class="fiche"
+      <p
+        v-if="justeScelle"
+        class="bienvenue"
+        role="status"
+      >
+        Le scribe souffle sur l’encre. {{ a.nom }} fait désormais partie du registre de la guilde.
+      </p>
+      <h1 class="sr-only">{{ a.nom || 'Sans nom' }}</h1>
+      <FicheVivante
+        :key="a.id"
         :aventurier="a"
       />
-      <p class="bientot-note">
-        Bientôt, cette fiche deviendra une fiche de suivi : PV, PA, Corruption, XP et équipement à faire vivre au
-        fil de la campagne.
-      </p>
     </template>
 
     <p
@@ -101,16 +94,10 @@
     margin: 0;
     font-size: var(--font-size-4xl);
   }
-  .page-title.nom {
-    font-family: var(--font-family-decorative);
-  }
   .bienvenue {
-    margin: var(--spacing-3) 0 0;
+    margin: 0;
     color: var(--text-secondary);
     font-style: italic;
-  }
-  .fiche {
-    max-width: 480px;
   }
   .bientot-note {
     margin: 0;

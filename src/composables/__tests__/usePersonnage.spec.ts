@@ -1,6 +1,15 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
   attributsFinaux,
+  capacitesAccessibles,
+  donsPermis,
+  peutMonter,
+  pointsCapacitesRestants,
+  pointsLibresRestants,
+  prerequisRemplis,
+  reposCourt,
+  reposLong,
+  stadeCorruption,
   depuisPretire,
   erreursActe,
   manqueDon,
@@ -98,6 +107,55 @@ describe('création en six actes', () => {
     const a = sceller({ ...depuisPretire('combattant')!, acte: 5 })
     expect(a.acte).toBeNull()
     expect(a.etat).toMatchObject({ pv: 27, pa: 18 })
+  })
+})
+
+describe('suivi de campagne', () => {
+  it('le passage au rang B donne un point d’attribut libre, borné par les plafonds', () => {
+    const a = depuisPretire('combattant')!
+    expect(pointsLibresRestants(a)).toBe(0)
+    a.maitrises.Hache = 40000
+    expect(pointsLibresRestants(a)).toBe(1)
+    expect(peutMonter(a, 'int')).toBe(true)
+    a.pointsLibres.int = 1
+    expect(pointsLibresRestants(a)).toBe(0)
+    expect(peutMonter(a, 'for')).toBe(false)
+  })
+
+  it('les rangs A et M donnent un don de plus', () => {
+    const a = depuisPretire('tireuse')!
+    expect(donsPermis(a)).toBe(1)
+    a.maitrises.Arc = 62000
+    expect(donsPermis(a)).toBe(2)
+  })
+
+  it('les prérequis « & » et « / » sont respectés, sans tenir compte de la casse', () => {
+    expect(prerequisRemplis('Aucun', [])).toBe(true)
+    expect(prerequisRemplis('Boule de feu & Tornade', ['Boule de feu'])).toBe(false)
+    expect(prerequisRemplis('Boule de feu & Tornade', ['boule de feu', 'Tornade'])).toBe(true)
+    expect(prerequisRemplis('Croche-Pied / Percée défensive', ['Percée Défensive'])).toBe(true)
+  })
+
+  it('montée de rang : de nouvelles capacités se débloquent', () => {
+    const a = depuisPretire('canaliseur')!
+    expect(pointsCapacitesRestants(a)).toEqual({ pc: 0, pm: 0 })
+    a.maitrises.Magie = 40000
+    expect(pointsCapacitesRestants(a)).toEqual({ pc: 0, pm: 1 })
+    expect(capacitesAccessibles(a, 'pm').some((s) => s.name === 'Bolganone')).toBe(true)
+    expect(capacitesAccessibles(a, 'pm').some((s) => s.name === 'Météore')).toBe(false)
+  })
+
+  it('les repos respectent la Corruption Sombre', () => {
+    const a = { ...depuisPretire('combattant')!, etat: { pv: 5, pa: 2, corruption: 0, blessures: 0 } }
+    const court = reposCourt(a, () => 0.99)
+    expect(court.gain).toEqual({ pv: 6, pa: 4 })
+    expect(court.aventurier.etat).toMatchObject({ pv: 11, pa: 6 })
+    expect(reposLong(a).etat).toMatchObject({ pv: 27, pa: 18 })
+    const sombre = { ...a, etat: { ...a.etat, corruption: 16 } }
+    expect(reposCourt(sombre, () => 0.99).gain.pv).toBe(0)
+    expect(reposLong(sombre).etat).toMatchObject({ pv: 5, pa: 18 })
+    expect(stadeCorruption(16).stade).toBe('Sombre')
+    expect(stadeCorruption(5).stade).toBe('Pur')
   })
 })
 

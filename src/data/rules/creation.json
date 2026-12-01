@@ -143,6 +143,16 @@
       "Magie": "int"
     }
   },
+  "corruption": [
+    { "min": 0, "stade": "Pur", "effet": "Aura intacte. Le repos récupère tous les PV et PA." },
+    { "min": 6, "stade": "Entaché", "effet": "Désavantage aux jets de résistance mentale contre les créatures du néant." },
+    { "min": 16, "stade": "Sombre", "effet": "Impossible de soigner ses PV lors des repos." },
+    { "min": 20, "stade": "Perdu", "effet": "L'aventurier devient un PNJ monstrueux hostile, sous le contrôle du MJ." }
+  ],
+  "repos": {
+    "court": { "pv": "1d6", "pa": "1d4" },
+    "blessures_max": 6
+  },
   "esquive": [
     { "dex_min": 12, "malus": -4 },
     { "dex_min": 10, "malus": -3 },
