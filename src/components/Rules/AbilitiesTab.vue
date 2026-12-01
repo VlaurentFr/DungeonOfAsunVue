@@ -432,7 +432,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 var(--spacing-3);
     background: transparent;
     border: 1px solid var(--border-default);
@@ -616,7 +616,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    color: var(--text-subtle);
+    color: var(--text-muted);
   }
   .ab-state::before {
     content: '';

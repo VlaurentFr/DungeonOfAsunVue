@@ -2,9 +2,6 @@
 @import './base.css';
 @import './components.css';
 @import './wiki.css';
-@import './footer.css';
-/* @import './nav.css'; */
-@import './header.css';
 
 body::-webkit-scrollbar {
   width: 0.5rem;
@@ -13,7 +10,7 @@ body::-webkit-scrollbar-track {
   background: transparent;
 }
 body::-webkit-scrollbar-thumb {
-  background: var(--primaryColor);
+  background: var(--color-primary);
   border-radius: 10px;
 }
 
@@ -57,7 +54,7 @@ h3:after {
   content: "";
   width: calc(100% + 8px);
   height: 4px;
-  background-color: var(--primaryColor);
+  background-color: var(--color-primary);
   position: absolute;
   bottom: -16px;
   right: -8px;

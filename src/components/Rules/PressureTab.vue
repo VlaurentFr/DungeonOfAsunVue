@@ -475,7 +475,7 @@
   }
   .reperes input {
     width: 72px !important;
-    min-height: 36px !important;
+    min-height: 44px !important;
     text-align: center;
   }
 

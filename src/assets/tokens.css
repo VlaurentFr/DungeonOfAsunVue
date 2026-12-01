@@ -691,96 +691,13 @@ button {
 :root {
   /* Texte cramoisi lisible sur fond sombre (accents, en-têtes de tableau) */
   --text-accent: var(--palette-crimson-400);
-}
 
+  /* Barre de navigation : fond charbon légèrement transparent, largeur du contenu */
+  --header-bg: rgb(17 16 18 / 94%);
+  --nav-max-width: 1280px;
 
-/* ==========================================================
-   10. ALIAS LEGACY
-   alias legacy — à supprimer en fin de chantier
-   Anciennes variables encore utilisées par le code,
-   redirigées vers les tokens.
-   ========================================================== */
-
-:root {
-
-  /* Ancien base.css : polices */
-  --font-display: var(--font-family-heading);
-  --font-logo: var(--font-family-decorative);
-  --font-ui: var(--font-family-body);
-
-  /* Ancien base.css : fonds */
-  --bg-page: var(--bg-app);
-  --bg-hero: var(--bg-surface);
-  --bg-card: var(--card-bg);
-  --bg-header-scroll: rgb(17 16 18 / 94%);
-  --bg-input: var(--input-bg);
-
-  /* Ancien base.css : textes */
-  --text-strong: var(--text-primary);
-  --text-logo: var(--text-primary);
-  --text-body: var(--text-secondary);
-  --text-soft: var(--text-secondary);
-
-  /* Ancien base.css : rouge de marque */
-  --red-brand: var(--color-primary);
-  --red-brand-hover: var(--color-primary-hover);
-  --red-active-bg: var(--color-primary-active);
-  --red-text: var(--palette-crimson-400);
-  --red-text-hover: var(--palette-crimson-200);
-
-  /* Ancien base.css : traits, dégradés, formes, layout */
-  --line-subtle: var(--border-subtle);
-  --line: var(--border-default);
-  --line-strong: var(--border-strong);
-  --grad-card: linear-gradient(100deg, rgb(180 58 61 / 14%) 0%, var(--card-bg) 42%);
-  --grad-active: linear-gradient(100deg, rgb(180 58 61 / 42%) 0%, rgb(180 58 61 / 12%) 100%);
-  --radius: var(--radius-xs);
-  --radius-icon: var(--radius-md);
-  --skew-card: 28px;
-  --skew-nav: 12px;
-  --container: 1280px;
-  --gutter: 48px;
-  --header-h: 80px;
-  --sidebar-w: var(--sidebar-width);
-  --touch: 44px;
-  --search-bar-height: 66px;
-
-  /* Ancien base.css : V1 */
-  --asun-red: var(--color-primary);
-  --asun-red-dark: var(--color-primary-active);
-  --asun-black: var(--palette-charcoal-950);
-  --asun-white: var(--text-primary);
-  --primaryColor: var(--color-primary);
-  --secondaryColor: var(--color-primary);
-  --background: var(--table-header-bg);
-  --backgroundColor: var(--border-default);
-  --textColor: var(--text-primary);
-  --textColorWhite: var(--text-primary);
-
-  /* Variables autrefois définies dans RulesView, WikiObjectView, AbilitiesTab */
-  --bg-base: var(--bg-app);
-  --surface-container-lowest: var(--bg-surface-container-lowest);
-  --surface-container-low: var(--bg-surface-container-low);
-  --surface-container: var(--bg-surface-container);
-  --surface-container-high: var(--bg-surface-container-high);
-  --surface-container-highest: var(--bg-surface-container-highest);
-  --primary: var(--palette-crimson-400);
-  --primary-container: var(--color-primary);
-  --on-primary-container: var(--color-on-primary);
-  --secondary: var(--color-secondary);
-  --secondary-container: var(--color-secondary-container);
-  --on-secondary: var(--color-on-secondary);
-  --tertiary: var(--text-secondary);
-  --crimson: var(--palette-crimson-400);
-  --error: var(--color-danger-text);
-  --color-error: var(--color-danger-text);
-  --text-main: var(--text-primary);
-  --text-variant: var(--text-secondary);
-  --text-outline: var(--text-primary);
-  --text-parchment: var(--text-primary);
-  --border-ash: var(--border-subtle);
-  --font-headline: var(--font-family-heading);
-  --font-cinzel: var(--font-family-heading);
-  --font-body: var(--font-family-body);
-  --font-mono: var(--font-family-mono);
+  /* Voile sur l’illustration de l’accueil et ombre de texte posé sur image */
+  --hero-veil-mid: rgb(17 16 18 / 55%);
+  --hero-veil-top: rgb(17 16 18 / 30%);
+  --shadow-text: 0 2px 8px rgb(0 0 0 / 60%);
 }

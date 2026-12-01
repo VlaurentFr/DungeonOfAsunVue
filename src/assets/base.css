@@ -31,12 +31,12 @@ table {
 	border-collapse: collapse;
 	border-spacing: 0;
   border-radius: 8px;
-  border: var(--backgroundColor) 1px solid;
+  border: var(--border-default) 1px solid;
   overflow: hidden;
 }
 
 table, td, th, tr {
-  border-bottom: var(--backgroundColor) 1px solid;
+  border-bottom: var(--border-default) 1px solid;
   padding: 16px;
   margin-bottom: 16px;
   height: fit-content;
@@ -44,11 +44,11 @@ table, td, th, tr {
 }
 
 thead {
-  background-color: var(--background) !important;
-  color: var(--textColor) !important;
+  background-color: var(--table-header-bg) !important;
+  color: var(--text-primary) !important;
 }
 
 thead:first-child tr {
-  background-color: var(--background);
-  color: var(--textColor);
+  background-color: var(--table-header-bg);
+  color: var(--text-primary);
 }

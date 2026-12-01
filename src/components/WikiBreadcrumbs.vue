@@ -133,6 +133,9 @@
   a {
     color: var(--text-link);
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   a:hover {
     color: var(--text-link-hover);

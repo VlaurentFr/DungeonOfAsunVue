@@ -79,7 +79,7 @@
     display: flex;
     justify-content: center;
     z-index: 999;
-    background: var(--bg-header-scroll);
+    background: var(--header-bg);
     border-bottom: 1px solid var(--divider-color);
     backdrop-filter: blur(6px);
     transition: transform var(--transition-slow);
@@ -90,7 +90,7 @@
 
   .nav-inner {
     width: 100%;
-    max-width: var(--container);
+    max-width: var(--nav-max-width);
     padding: 0 var(--spacing-6);
     display: flex;
     align-items: center;

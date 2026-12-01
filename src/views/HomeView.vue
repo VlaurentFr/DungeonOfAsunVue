@@ -139,7 +139,7 @@
     height: min(100vh, 900px);
     z-index: -1;
     background:
-      linear-gradient(0deg, var(--bg-app) 8%, rgb(17 16 18 / 55%) 60%, rgb(17 16 18 / 30%)),
+      linear-gradient(0deg, var(--bg-app) 8%, var(--hero-veil-mid) 60%, var(--hero-veil-top)),
       url(../assets/images/hero.png) top / cover no-repeat;
   }
 
@@ -163,7 +163,7 @@
     margin: var(--spacing-8) 0 var(--spacing-2);
     font-size: var(--font-size-xl);
     color: var(--text-primary);
-    text-shadow: 0 2px 8px rgb(0 0 0 / 60%);
+    text-shadow: var(--shadow-text);
   }
   .omen {
     margin: 0 0 var(--spacing-8);
@@ -214,7 +214,7 @@
   }
   .door .aparte {
     margin-top: var(--spacing-3);
-    color: var(--text-subtle);
+    color: var(--text-muted);
     font-size: var(--font-size-sm);
     font-style: italic;
   }
