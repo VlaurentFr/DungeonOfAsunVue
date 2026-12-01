@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "xp": {
+    "depart": 20000,
+    "xp_moyenne_session": 2494,
+    "plafond_session": 4500,
+    "seuils": [
+      { "rang": "E", "xp": 0 },
+      { "rang": "D", "xp": 8000 },
+      { "rang": "C", "xp": 20000 },
+      { "rang": "B", "xp": 40000 },
+      { "rang": "A", "xp": 62000 },
+      { "rang": "S", "xp": 82000 },
+      { "rang": "M", "xp": 100000 },
+      { "rang": "H", "xp": 130000 }
+    ],
+    "sessions": [
+      { "id": "calme", "label": "Session calme (jeu de rôle, voyage, préparation)", "socle": 1600, "total_typique": 1775 },
+      { "id": "standard", "label": "Session standard (exploration et un défi)", "socle": 1500, "total_typique": 2450 },
+      { "id": "epique", "label": "Session épique (boss, fin de donjon, tournant majeur)", "socle": 1400, "total_typique": 3300 }
+    ],
+    "defis": [
+      { "id": "facile", "label": "Facile", "xp": 300 },
+      { "id": "standard", "label": "Standard", "xp": 600 },
+      { "id": "difficile", "label": "Difficile", "xp": 900 },
+      { "id": "boss", "label": "Boss", "xp": 1200 },
+      { "id": "extreme", "label": "Extrême", "xp": 1500 }
+    ],
+    "eclat": { "valeur_par_point": 100, "max_par_session": 2 }
+  },
+  "ec": {
+    "rangs": [
+      { "id": "C", "label": "Rang C (début de campagne)", "taux": 2 },
+      { "id": "B", "label": "Rang B", "taux": 4 },
+      { "id": "A", "label": "Rang A", "taux": 6.5 },
+      { "id": "S", "label": "Rang S", "taux": 10 }
+    ],
+    "note": "Taux = Éclats de Cristal pour 100 XP gagnés, par PJ. Rangs M et H non calibrés."
+  },
+  "butin": [
+    { "rarete": "Commun", "valeur": 5 },
+    { "rarete": "Peu commun", "valeur": 15 },
+    { "rarete": "Variable", "valeur": 15 },
+    { "rarete": "Rare", "valeur": 40 },
+    { "rarete": "Très rare", "valeur": 100 },
+    { "rarete": "Légendaire", "valeur": 0 }
+  ],
+  "regles": [
+    "Tous les PJ présents gagnent la même XP à la fin de la session. Chaque joueur la dépense immédiatement dans les maîtrises de son choix.",
+    "Un défi est un combat, une énigme, un piège ou une épreuve sociale. Son XP ne dépend pas du rang : le budget de rencontre règle la difficulté, l'XP récompense le risque.",
+    "Un coup d'éclat est un geste marquant : le MJ le récompense d'un D6 × 100 XP, au plus 2 par session.",
+    "La paie en EC est proportionnelle à l'XP de la session et au rang du personnage. Le butin trouvé en fait partie : on retire sa valeur de la paie à verser.",
+    "Les EC se partagent en parts égales. Chaque objet va à celui qui s'en sert. Un objet vendu rapporte sa valeur entière, partagée en parts égales. Un objet légendaire ne se vend pas."
+  ]
+}
