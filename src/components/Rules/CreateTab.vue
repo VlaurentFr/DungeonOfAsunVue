@@ -233,7 +233,7 @@
       <div class="step-header">
         <span class="step-num">4</span>
         <div>
-          <h3>Étape 4 : Le Corps (Formules des PV &amp; PE)</h3>
+          <h3>Étape 4 : Le Corps (Formules des PV &amp; PA)</h3>
           <p class="text-sm">Calcul strict de la résistance physique et de la réserve de sorts.</p>
         </div>
       </div>
@@ -260,13 +260,13 @@
         </div>
         <div class="card card-container">
           <div class="stack-y">
-            <span class="title-md">Points d'Énergie (PE)</span>
+            <span class="title-md">Points d'Alwu (PA)</span>
             <div class="code-box">
-              <code class="text-secondary font-bold">PE = [INT + SAG] × 2</code>
+              <code class="text-secondary font-bold">PA = [INT + SAG] × 2</code>
             </div>
             <p class="text-sm">
-              Les PE alimentent les sorts magiques, les techniques de combat martiales et les
-              manœuvres extraordinaires. Sans PE, le personnage est épuisé et ne peut plus incanter.
+              Les PA mesurent l'Alwu que le personnage peut canaliser, la force qui alimente ses exploits : sorts,
+              techniques de combat martiales et manœuvres extraordinaires. Sans PA, le personnage est épuisé et ne peut plus incanter.
             </p>
           </div>
         </div>
@@ -393,7 +393,7 @@
           </div>
           <div class="card card-container">
             <strong class="text-sm block">Lent d'esprit</strong
-            ><span class="text-xs">-4 PE Max et désavantage aux énigmes.</span>
+            ><span class="text-xs">-4 PA Max et désavantage aux énigmes.</span>
           </div>
           <div class="card card-container">
             <strong class="text-sm block">Boiteux</strong

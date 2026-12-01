@@ -131,7 +131,7 @@
               puissance des incantations ésotériques.
             </p>
           </div>
-          <div class="tag-footer">Régit : Sortilèges, Connaissances, PE Max</div>
+          <div class="tag-footer">Régit : Sortilèges, Connaissances, PA Max</div>
         </div>
         <!-- SAG -->
         <div class="card card-container">
@@ -145,7 +145,7 @@
               résistance spirituelle contre l'emprise de Neien.
             </p>
           </div>
-          <div class="tag-footer">Régit : Résistance Corruption, Survie, PE Max</div>
+          <div class="tag-footer">Régit : Résistance Corruption, Survie, PA Max</div>
         </div>
       </div>
 

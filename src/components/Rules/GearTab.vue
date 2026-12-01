@@ -119,7 +119,7 @@
         </div>
         <div class="sub-box">
           <strong class="text-primary text-sm block">Sceptre de fer (100 EC)</strong
-          ><span class="text-sm">Canalisation : -1 au coût en Énergie (1x par Combat).</span>
+          ><span class="text-sm">Canalisation : -1 au coût en Alwu (1x par Combat).</span>
         </div>
         <div class="sub-box">
           <strong class="text-primary text-sm block">Grimoire de cuir (150 EC)</strong
@@ -272,21 +272,21 @@
           <div class="sub-box flex-between">
             <div>
               <strong class="text-sm block">Élixir des Héros</strong
-              ><span class="text-xs">Régénère 1d6 + 3 Points d'Énergie (PE).</span>
+              ><span class="text-xs">Régénère 1d6 + 3 Points d'Alwu (PA).</span>
             </div>
             <span class="text-xs font-bold">25 EC</span>
           </div>
           <!-- <div class="sub-box flex-between">
             <div>
               <strong class="text-sm block">Tonique des Héros</strong
-              ><span class="text-xs">Régénère 2d6 + 6 Points d'Énergie (PE).</span>
+              ><span class="text-xs">Régénère 2d6 + 6 Points d'Alwu (PA).</span>
             </div>
             <span class="text-xs font-bold">50 EC</span>
           </div>
           <div class="sub-box flex-between">
             <div>
               <strong class="text-sm block">Ambroisie des Héros</strong
-              ><span class="text-xs">Régénère 4d6 + 12 Points d'Énergie (PE).</span>
+              ><span class="text-xs">Régénère 4d6 + 12 Points d'Alwu (PA).</span>
             </div>
             <span class="text-xs font-bold">100 EC</span>
           </div> -->

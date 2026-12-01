@@ -60,19 +60,19 @@
               </tr>
               <tr>
                 <td class="font-semibold">Élixir des Héros</td>
-                <td>Soigne 1d6+3 PE.</td>
+                <td>Régénère 1d6+3 PA.</td>
                 <td class="text-outline">25 EC</td>
                 <td class="text-outline">Rare</td>
               </tr>
               <tr>
                 <td class="font-semibold">Tonique des Héros</td>
-                <td>Soigne 2d6+6 PE.</td>
+                <td>Régénère 2d6+6 PA.</td>
                 <td class="text-outline">50 EC</td>
                 <td class="text-outline">Rare</td>
               </tr>
               <tr>
                 <td class="font-semibold">Ambroisie des Héros</td>
-                <td>Soigne 4d6+12 PE.</td>
+                <td>Régénère 4d6+12 PA.</td>
                 <td class="text-outline">100 EC</td>
                 <td class="text-outline">Très rare</td>
               </tr>
@@ -321,7 +321,7 @@
               </tr>
               <tr>
                 <td class="font-semibold">Sceptre de fer</td>
-                <td>Canalisation : -1 au coût en Énergie (1x par Combat).</td>
+                <td>Canalisation : -1 au coût en Alwu (1x par Combat).</td>
                 <td class="text-outline">100 EC</td>
               </tr>
               <tr>

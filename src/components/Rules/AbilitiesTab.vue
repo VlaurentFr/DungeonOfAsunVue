@@ -256,7 +256,7 @@
     {
       id: 'martial',
       title: "Disciplines Martiales & Techniques d'Armes",
-      meta: "8 Écoles Physiques • Dépense d'Énergie Directe (PE)",
+      meta: "8 Écoles Physiques • Dépense d'Alwu directe (PA)",
       subCategories: [
         { name: 'Danse de combat', label: 'Discipline III-A', badge: 'Régie DEX' },
         { name: 'Archerie', label: 'Discipline III-B', badge: 'Régie DEX' },

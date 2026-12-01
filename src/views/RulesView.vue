@@ -139,7 +139,7 @@
         <span class="tag">d20 roll-under</span>
         <span class="tag">Version 2.0</span>
         <span class="tag">4 attributs</span>
-        <span class="tag">PV, PE et Corruption</span>
+        <span class="tag">PV, PA et Corruption</span>
       </div>
       <h1 class="orn-title page-title">Les Règles</h1>
       <p class="page-subtitle">Le codex complet, du premier jet de dé au dernier soupir</p>
@@ -276,13 +276,13 @@
           </div>
           <div class="card card-container">
             <div class="stack-y">
-              <span class="title-md">Points d'Énergie (PE)</span>
+              <span class="title-md">Points d'Alwu (PA)</span>
               <div class="code-box">
-                <code class="text-secondary font-bold">PE = [INT + SAG] × 2</code>
+                <code class="text-secondary font-bold">PA = [INT + SAG] × 2</code>
               </div>
               <p class="text-sm">
-                Les PE alimentent les sorts magiques, les techniques de combat martiales et les
-                manœuvres extraordinaires. Sans PE, le personnage est épuisé et ne peut plus
+                Les PA mesurent l'Alwu que le personnage peut canaliser, la force qui alimente ses exploits : sorts,
+                techniques de combat martiales et manœuvres extraordinaires. Sans PA, le personnage est épuisé et ne peut plus
                 incanter.
               </p>
             </div>
@@ -527,7 +527,7 @@
             <h4 class="title-md mb-2">Aura Intacte</h4>
             <p class="text-sm">
               L'esprit est limpide. Aucun signe d'altération visible. Le repos permet la
-              récupération normale de tous les PV et PE.
+              récupération normale de tous les PV et PA.
             </p>
           </div>
           <div class="card card-container">
@@ -674,7 +674,7 @@
               </div>
               <div class="card card-container text-center">
                 <span class="text-xs text-outline font-semibold uppercase block"
-                  >Énergie Max (PE)</span
+                  >Alwu Max (PA)</span
                 >
                 <p class="stat-number text-secondary my-1">{{ calcPe }}</p>
                 <span class="text-xs">[INT+SAG] × 2</span>
@@ -740,7 +740,7 @@
             </div>
             <div>
               <strong class="block mb-1">Régénération :</strong>
-              Repos court = 1d6 PV + 1d4 PE. Repos long = Totalité (sauf Corruption Sombre 16+).
+              Repos court = 1d6 PV + 1d4 PA. Repos long = Totalité (sauf Corruption Sombre 16+).
             </div>
           </div>
         </div>

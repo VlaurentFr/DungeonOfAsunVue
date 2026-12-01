@@ -16,7 +16,7 @@
           <h4 class="title-md mb-2">Aura Intacte</h4>
           <p class="text-sm">
             L'esprit est limpide. Aucun signe d'altération visible. Le repos permet la récupération
-            normale de tous les PV et PE.
+            normale de tous les PV et PA.
           </p>
         </div>
         <div class="card card-container">
