@@ -269,11 +269,11 @@
               <span class="title-md">Points de Vie (PV)</span>
               <div class="code-box">
                 <code class="text-primary font-bold"
-                  >PV = [FOR + DEX] + 10 + (20 × Rangs &gt; C)</code
+                  >PV = [FOR + DEX] + 10 + bonus de Rang</code
                 >
               </div>
               <p class="text-sm">
-                On prend en compte le <strong>Rang du personnage</strong> (XP totale de toutes ses maîtrises) :
+                Le <strong>bonus de Rang</strong> dépend du Rang du personnage (XP totale de toutes ses maîtrises). Il est nul jusqu'au rang C :
               </p>
               <div class="grid-5-sm text-center text-xs">
                 <div class="sub-box"><strong>B</strong><br />+20 PV</div>
@@ -680,7 +680,7 @@
                   >Points de Vie Max</span
                 >
                 <p class="stat-number text-primary my-1">{{ calcPv }}</p>
-                <span class="text-xs">[FOR+DEX]+10+Rang</span>
+                <span class="text-xs">[FOR+DEX] + 10 + bonus de Rang</span>
               </div>
               <div class="card card-container text-center">
                 <span class="text-xs text-outline font-semibold uppercase block"

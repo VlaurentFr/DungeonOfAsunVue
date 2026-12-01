@@ -6,6 +6,11 @@
         Toutes les voies d'Asun : élémentaires, occultes, célestes et martiales. Marquez les
         capacités que votre personnage a mémorisées pour les retrouver d'un coup d'œil.
       </p>
+      <p class="ab-intro ab-regle">
+        <strong>Toucher avec un sort</strong> : d20 ≤ INT + bonus de la maîtrise Magie, pour toutes les voies,
+        sacrée comprise. <strong>« Arme »</strong> dans les dégâts : le dé de l'arme ou du focalisateur, plus
+        le dé bonus de la maîtrise. On y ajoute le dé du sort ou de la compétence.
+      </p>
 
       <div
         class="ab-filters"
@@ -387,6 +392,18 @@
     max-width: 70ch;
     margin: 0 0 var(--spacing-6);
     color: var(--text-secondary);
+  }
+  /* Rappel de règle : encart discret sous l'intro */
+  .ab-intro + .ab-regle {
+    margin-top: calc(-1 * var(--spacing-3));
+    padding: var(--spacing-3) var(--spacing-4);
+    background: var(--bg-surface-container);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+  }
+  .ab-regle strong {
+    color: var(--text-primary);
   }
 
   .ab-filters {

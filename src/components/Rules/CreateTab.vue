@@ -220,11 +220,7 @@
         <div class="tag-box">Magie</div>
       </div>
       <div class="text-sm mt-8">
-        Le niveau de maitrise vous octroie des Point de Compétences (PC) ou Point de Magie (PM) à
-        dépenser dans l'arbres de compétences (ou de magie si s'il provient de la maitrise magique)
-        comme suivant :
-        <strong class="text-primary">1 PC par Rang supérieur ou égale à C </strong> à l'exception du
-        rang M qui en donne 2
+        Chaque maîtrise donne <strong class="text-primary">1 point par rang atteint à partir du rang C</strong> (2 au rang M) : des Points de Compétence (PC) à dépenser dans l'arbre de compétences de votre choix, ou des Points de Magie (PM) dans les arbres de magie si la maîtrise est Magie.
       </div>
     </div>
 
@@ -243,11 +239,11 @@
             <span class="title-md">Points de Vie (PV)</span>
             <div class="code-box">
               <code class="text-primary font-bold"
-                >PV = [FOR + DEX] + 10 + (20 × Rangs &gt; C)</code
+                >PV = [FOR + DEX] + 10 + bonus de Rang</code
               >
             </div>
             <p class="text-sm">
-              On prend en compte le <strong>Rang du personnage</strong> (XP totale de toutes ses maîtrises) :
+              Le <strong>bonus de Rang</strong> dépend du Rang du personnage (XP totale de toutes ses maîtrises). Il est nul jusqu'au rang C :
             </p>
             <div class="grid-5-sm text-center text-xs">
               <div class="sub-box"><strong>B</strong><br />+20 PV</div>
