@@ -6,9 +6,11 @@
         capacités que votre personnage a mémorisées pour les retrouver d'un coup d'œil.
       </p>
       <p class="ab-intro ab-regle">
-        <strong>Toucher avec un sort</strong> : d20 ≤ INT + bonus de la maîtrise Magie, pour toutes les voies,
-        sacrée comprise. <strong>« Arme »</strong> dans les dégâts : le dé de l'arme ou du focalisateur, plus
-        le dé bonus de la maîtrise. On y ajoute le dé du sort ou de la compétence.
+        <strong>Toucher</strong> : d20 ≤ attribut + bonus de la maîtrise. Les sorts magiques se lancent sur
+        l'INT, voie sacrée comprise ; les compétences martiales sur la FOR ou la DEX, selon la compétence.
+        <strong>« Arme »</strong> dans les dégâts : pour une compétence martiale, le dé de l'arme plus le dé
+        bonus de la maîtrise ; pour un sort, le dé bonus de la maîtrise Magie seul, les focalisateurs n'ayant
+        pas de dé. On y ajoute le dé du sort ou de la compétence.
       </p>
 
       <div
