@@ -116,13 +116,32 @@ const router = createRouter({
       }
     },
     {
-      path: '/wiki-univers/:id',
-      name: 'wiki-univers-article',
-      component: () => import('../views/WikiPeuplesArticleView.vue'),
+      path: '/wiki-divinites/:id',
+      name: 'wiki-divinites-article',
+      component: () => import('../views/WikiUniversArticleView.vue'),
       meta: {
         breadcrumb: (route: any) =>
           ARTICLES.find(
-            (article) => article.id.toString() === route.params.id && article.type === 'peuple'
+            (article) => article.id.toString() === route.params.id && article.type === 'divinites'
+          )?.title
+      }
+    },
+    {
+      path: '/wiki-monstre',
+      name: 'wiki-monstre',
+      component: () => import('../views/WikiMonstreView.vue'),
+      meta: {
+        breadcrumb: 'Créatures & Monstres'
+      }
+    },
+    {
+      path: '/wiki-monstre/:id',
+      name: 'wiki-monstre-article',
+      component: () => import('../views/WikiMonstreArticleView.vue'),
+      meta: {
+        breadcrumb: (route: any) =>
+          ARTICLES.find(
+            (article) => article.id.toString() === route.params.id && article.type === 'monstre'
           )?.title
       }
     },
