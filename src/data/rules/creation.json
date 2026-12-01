@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "notes": "Données de création de personnage, source unique de l'onglet Création et du Builder. Clés d'attribut : for, agi (DEX), int, cha (SAG), comme les fiches. bonus_sang « choix » = +1 dans l'attribut de son choix. Les rangs suivent la table des maîtrises (onglet Combat) ; pc = points de compétence cumulés de la maîtrise à ce rang.",
+  "peuples": [
+    {
+      "id": "valm",
+      "nom": "Valm",
+      "devise": "Ceux des terres habitées",
+      "espece": "Humains",
+      "bonus_sang": "choix",
+      "trait": { "nom": "Conquérant", "texte": "Avantage aux jets de résistance contre la Corruption de Neien." },
+      "article": { "type": "peuple", "id": 1 }
+    },
+    {
+      "id": "urielar",
+      "nom": "Urielar",
+      "devise": "Enfants d'Uriel",
+      "espece": "Hauts-Elfes",
+      "bonus_sang": "int",
+      "trait": { "nom": "Éloquence", "texte": "Avantage lors de toute tentative de persuasion, diplomatie ou négociation." },
+      "article": { "type": "peuple", "id": 9 }
+    },
+    {
+      "id": "lythari",
+      "nom": "Lythari",
+      "devise": "Peuple des feuilles portées par le vent",
+      "espece": "Elfes des Bois",
+      "bonus_sang": "agi",
+      "trait": { "nom": "Œil de Faucon", "texte": "Avantage permanent sur tous les jets de Perception visuelle et pistage." },
+      "article": { "type": "peuple", "id": 6 }
+    },
+    {
+      "id": "virelith",
+      "nom": "Virelith",
+      "devise": "Peuple de la pierre obscure",
+      "espece": "Elfes Noirs",
+      "bonus_sang": "for",
+      "trait": { "nom": "Nyctalope", "texte": "Vision parfaite dans le noir absolu sans source de lumière requise." },
+      "article": { "type": "peuple", "id": 7 }
+    },
+    {
+      "id": "umiyori",
+      "nom": "Umiyori",
+      "devise": "Lys des Mers",
+      "espece": "Elfes des Mers",
+      "bonus_sang": "agi",
+      "trait": { "nom": "Souffle des Marées", "texte": "Temps d'apnée multiplié par 2 et aisance aquatique totale." },
+      "article": { "type": "peuple", "id": 8 }
+    },
+    {
+      "id": "morndal",
+      "nom": "Morndal",
+      "devise": "Habitants des hautes pierres",
+      "espece": "Nains des Montagnes",
+      "bonus_sang": "for",
+      "trait": {
+        "nom": "Alcoolisme & Robustesse",
+        "texte": "Avantage aux jets de FOR (endurance) contre le poison, toxines et alcool fort."
+      },
+      "article": { "type": "peuple", "id": 11 }
+    },
+    {
+      "id": "gnome",
+      "nom": "Gnome de Tirwar",
+      "devise": "Les Rats de Métal",
+      "espece": "Gnomes",
+      "bonus_sang": "cha",
+      "trait": { "nom": "Réparation", "texte": "Les kits de réparation restaurent 2 fois plus de Points de Qualité (PQ)." },
+      "article": { "type": "faction", "id": 14 }
+    },
+    {
+      "id": "kovraks",
+      "nom": "Kovraks",
+      "devise": "Guerriers de Koven",
+      "espece": "Orcs",
+      "bonus_sang": "for",
+      "trait": {
+        "nom": "Résistance Orc",
+        "texte": "Avantage sur tout jet d'intimidation et tolérance accrue aux blessures critiques."
+      },
+      "article": { "type": "peuple", "id": 2 }
+    },
+    {
+      "id": "drazuun",
+      "nom": "Dra'Zuun",
+      "devise": "Dragons Errants",
+      "espece": "Drakéides",
+      "bonus_sang": "cha",
+      "trait": {
+        "nom": "Volonté du Dragon",
+        "texte": "Avantage absolu contre la peur, la terreur spectrale et les charmes mentaux."
+      },
+      "article": { "type": "peuple", "id": 4 }
+    },
+    {
+      "id": "vhaerith",
+      "nom": "Vhaerith",
+      "devise": "Les Cornues",
+      "espece": "Tieffelins",
+      "bonus_sang": "int",
+      "trait": {
+        "nom": "Être de Magie",
+        "texte": "Double les effets numériques de toutes les potions et élixirs alchimiques ingérés."
+      },
+      "article": { "type": "peuple", "id": 10 }
+    },
+    {
+      "id": "fenghou",
+      "nom": "Fenghou",
+      "devise": "Singe du Vent",
+      "espece": "Hommes-Singes",
+      "bonus_sang": "agi",
+      "trait": { "nom": "Escalade Agile", "texte": "Avantage sur tous les jets d'acrobatie, varappe et équilibre précaire." },
+      "article": { "type": "peuple", "id": 13 }
+    }
+  ],
+  "attributs": {
+    "points": 25,
+    "min": 1,
+    "max_creation": 10,
+    "plafond_brut": 12,
+    "plafond_absolu": 16,
+    "point_libre_aux_rangs": ["B", "S", "H"]
+  },
+  "maitrises": {
+    "liste": ["Épée", "Hache", "Lance", "Masse", "Arc", "Dague", "Poing", "Magie"],
+    "xp_depart": 20000,
+    "rang_max_depart": "C"
+  },
+  "rangs": [
+    { "rang": "E", "xp": 0, "touche": 0, "de": null, "bonus_pv": 0, "pr_max": 3, "pc": 0 },
+    { "rang": "D", "xp": 8000, "touche": 1, "de": "1d4", "bonus_pv": 0, "pr_max": 3, "pc": 0 },
+    { "rang": "C", "xp": 20000, "touche": 1, "de": "1d6", "bonus_pv": 0, "pr_max": 3, "pc": 1 },
+    { "rang": "B", "xp": 40000, "touche": 2, "de": "1d8", "bonus_pv": 20, "pr_max": 4, "pc": 2 },
+    { "rang": "A", "xp": 62000, "touche": 2, "de": "1d10", "bonus_pv": 40, "pr_max": 5, "pc": 3 },
+    { "rang": "S", "xp": 82000, "touche": 3, "de": "1d12", "bonus_pv": 60, "pr_max": 6, "pc": 4 },
+    { "rang": "M", "xp": 100000, "touche": 3, "de": "1d20", "bonus_pv": 80, "pr_max": 7, "pc": 6 },
+    { "rang": "H", "xp": 130000, "touche": 4, "de": "2d12", "bonus_pv": 100, "pr_max": 8, "pc": 7 }
+  ],
+  "dons": {
+    "initiaux": 1,
+    "par_handicap": 1,
+    "sans_handicap_aux_rangs": ["A", "M"],
+    "liste": [
+      { "nom": "Robustesse Épique", "texte": "+10 PV Max permanents.", "requis": null },
+      { "nom": "Bras de Fer", "texte": "+2 aux dégâts de corps-à-corps utilisant FOR.", "requis": { "for": 6 } },
+      { "nom": "Indomptable", "texte": "1 fois par combat, ignore une attaque fatale et reste à 1 PV.", "requis": { "for": 6 } },
+      {
+        "nom": "Porteur de Tourmente",
+        "texte": "Permet de manier une arme lourde à deux mains avec une seule main, permettant de porter un bouclier.",
+        "requis": { "for": 8 }
+      },
+      { "nom": "Esprit Analytique", "texte": "Avantage sur la détection des pièges et mécanismes d'Asun.", "requis": { "int": 6 } },
+      {
+        "nom": "Surchauffe Runique",
+        "texte": "Sacrifier 5 PV pour ajouter +1d6 de dégâts magiques à ton prochain sort.",
+        "requis": { "int": 7 }
+      },
+      {
+        "nom": "Contre-Sort",
+        "texte": "Utilise ton action pour tenter de dissiper ou dévier un sortilège lancé par un ennemi à vue.",
+        "requis": { "int": 8 }
+      },
+      { "nom": "Attaque en Puissance", "texte": "Subit -2 au toucher pour infliger +4 aux dégâts physiques.", "requis": null },
+      {
+        "nom": "Volonté de Fer",
+        "texte": "Bonus de +3 pour résister aux effets de peur, de folie ou de possession.",
+        "requis": { "cha": 6 }
+      },
+      { "nom": "Sixième Sens", "texte": "Jet de Perception se fait automatiquement avec un bonus de +2.", "requis": { "cha": 7 } },
+      {
+        "nom": "Guérisseur Pragmatique",
+        "texte": "Lorsque vous utilisez n'importe quel soin (sauf repos), vous lancez deux fois l'effet.",
+        "requis": { "cha": 7 }
+      },
+      { "nom": "Pas de Chat", "texte": "Avantage sur le déplacement silencieux et l'escalade légère.", "requis": { "agi": 6 } },
+      { "nom": "Aisance des mouvements", "texte": "Suppression des malus de Dextérité des Armures.", "requis": { "agi": 8 } },
+      { "nom": "Chanceux", "texte": "Un 2 au d20 est aussi compté comme une Réussite Héroïque.", "requis": { "agi": 9 } }
+    ]
+  },
+  "handicaps": [
+    { "nom": "Chétif", "texte": "-10 PV Max permanents." },
+    { "nom": "Lent d'esprit", "texte": "-4 PA Max et désavantage aux énigmes." },
+    { "nom": "Boiteux", "texte": "Vitesse réduite de moitié, fuite difficile." },
+    { "nom": "Téméraire", "texte": "Ne peut pas refuser un défi en duel." },
+    { "nom": "Phobique", "texte": "Désavantage en présence de son angoisse (araignées, feu, sang)." },
+    { "nom": "Maladroit", "texte": "Un 19 au d20 est aussi compté comme Échec Sombre." },
+    { "nom": "Esprit Poreux", "texte": "+1 point de corruption supplémentaire subi." },
+    { "nom": "Arrogant", "texte": "Désavantage lors des tentatives d'apaisement ou de diplomatie humble." }
+  ],
+  "metiers": [
+    { "nom": "Chasseur", "texte": "Pistage & piégeage en milieu hostile" },
+    { "nom": "Garde", "texte": "Vigilance & détection d'embuscades" },
+    { "nom": "Mercenaire", "texte": "Connaissance des tactiques de guerre" },
+    { "nom": "Voleur", "texte": "Crochetage & marché noir urbain" },
+    { "nom": "Marchand", "texte": "Estimation des reliques & négoce" },
+    { "nom": "Paladin Déchu", "texte": "Résistance aux spectres & hérésie" },
+    { "nom": "Herboriste", "texte": "Confection de remèdes & cataplasmes" },
+    { "nom": "Marin", "texte": "Navigation fluviale souterraine & nœuds" },
+    { "nom": "Érudit", "texte": "Déchiffrage d'anciens parchemins d'Asun" },
+    { "nom": "Occultiste", "texte": "Compréhension des rituels de Neien" }
+  ],
+  "sets_depart": [
+    {
+      "id": "veilleur",
+      "maitrise": "Épée",
+      "nom": "Le Veilleur",
+      "objets": [
+        { "nom": "Épée Longue des Veilleurs", "detail": "1d8 · FOR · Polyvalente", "qte": 1, "prix": 40 },
+        { "nom": "Cuir Souple", "detail": "PR 1", "qte": 1, "prix": 20 },
+        { "nom": "Bouclier léger", "detail": "PR +1", "qte": 1, "prix": 35 },
+        { "nom": "Bandages", "detail": "Soigne 1d4 PV", "qte": 1, "prix": 5 }
+      ]
+    },
+    {
+      "id": "fendeur",
+      "maitrise": "Hache",
+      "nom": "Le Fendeur",
+      "objets": [
+        { "nom": "Hache de Brèche Morndal", "detail": "1d10 · FOR · Lourde, 2 mains", "qte": 1, "prix": 60 },
+        { "nom": "Cuir Souple", "detail": "PR 1", "qte": 1, "prix": 20 },
+        { "nom": "Bandages", "detail": "Soigne 1d4 PV", "qte": 3, "prix": 5 },
+        { "nom": "Ration de survie / Torche", "detail": "", "qte": 2, "prix": 2 }
+      ]
+    },
+    {
+      "id": "sentinelle",
+      "maitrise": "Lance",
+      "nom": "La Sentinelle",
+      "objets": [
+        { "nom": "Lance d'Obsidienne", "detail": "1d8 · DEX · Polyvalente", "qte": 1, "prix": 40 },
+        { "nom": "Armure Matelassée", "detail": "PR 2", "qte": 1, "prix": 45 },
+        { "nom": "Bandages", "detail": "Soigne 1d4 PV", "qte": 3, "prix": 5 }
+      ]
+    },
+    {
+      "id": "rempart",
+      "maitrise": "Masse",
+      "nom": "Le Rempart",
+      "objets": [
+        { "nom": "Masse Brise-Os", "detail": "1d6 · FOR", "qte": 1, "prix": 25 },
+        { "nom": "Armure Matelassée", "detail": "PR 2", "qte": 1, "prix": 45 },
+        { "nom": "Bouclier léger", "detail": "PR +1", "qte": 1, "prix": 35 }
+      ]
+    },
+    {
+      "id": "guetteur",
+      "maitrise": "Arc",
+      "nom": "Le Guetteur",
+      "objets": [
+        { "nom": "Arc Composite Lythari", "detail": "1d8 · DEX · Portée 20 m, 2 mains", "qte": 1, "prix": 30 },
+        { "nom": "Dague d'Obsidienne", "detail": "1d4 · DEX · Dissimulable", "qte": 1, "prix": 10 },
+        { "nom": "Cuir Souple", "detail": "PR 1", "qte": 1, "prix": 20 },
+        { "nom": "Élixir des Héros", "detail": "Régénère 1d6+3 PA", "qte": 1, "prix": 25 },
+        { "nom": "Bandages", "detail": "Soigne 1d4 PV", "qte": 3, "prix": 5 }
+      ]
+    },
+    {
+      "id": "ombre",
+      "maitrise": "Dague",
+      "nom": "L'Ombre",
+      "objets": [
+        { "nom": "Dague d'Obsidienne", "detail": "1d4 · DEX · Dissimulable", "qte": 2, "prix": 10 },
+        { "nom": "Cuir Souple", "detail": "PR 1", "qte": 1, "prix": 20 },
+        { "nom": "Élixir des Héros", "detail": "Régénère 1d6+3 PA", "qte": 1, "prix": 25 },
+        { "nom": "Bandages", "detail": "Soigne 1d4 PV", "qte": 3, "prix": 5 },
+        { "nom": "Ration de survie / Torche", "detail": "", "qte": 5, "prix": 2 }
+      ]
+    },
+    {
+      "id": "pugiliste",
+      "maitrise": "Poing",
+      "nom": "Le Pugiliste",
+      "objets": [
+        { "nom": "Cestes de pugiliste", "detail": "1d4 · DEX · Dissimulable", "qte": 1, "prix": 10 },
+        { "nom": "Cuir Souple", "detail": "PR 1", "qte": 1, "prix": 20 },
+        { "nom": "Élixir des Héros", "detail": "Régénère 1d6+3 PA", "qte": 2, "prix": 25 },
+        { "nom": "Bandages", "detail": "Soigne 1d4 PV", "qte": 4, "prix": 5 }
+      ]
+    },
+    {
+      "id": "apprenti",
+      "maitrise": "Magie",
+      "nom": "L'Apprenti",
+      "objets": [
+        { "nom": "Baguette en Bois-Fiel", "detail": "Focalisateur · Légère", "qte": 1, "prix": 60 },
+        { "nom": "Vêtements épais", "detail": "PR 0", "qte": 1, "prix": 2 },
+        { "nom": "Élixir des Héros", "detail": "Régénère 1d6+3 PA", "qte": 1, "prix": 25 },
+        { "nom": "Bandages", "detail": "Soigne 1d4 PV", "qte": 2, "prix": 5 }
+      ]
+    }
+  ]
+}

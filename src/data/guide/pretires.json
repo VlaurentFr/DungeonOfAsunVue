@@ -93,7 +93,7 @@
         "nom": "Volonté du Dragon",
         "texte": "Avantage absolu contre la peur, la terreur spectrale et les charmes mentaux."
       },
-      "attributs": { "for": 6, "agi": 5, "int": 5, "cha": 9 },
+      "attributs": { "for": 5, "agi": 4, "int": 7, "cha": 9 },
       "bonus_sang": { "cha": 1 },
       "rang": "C",
       "maitrises": [{ "nom": "Magie", "xp": 20000, "rang": "C", "attribut": "int" }],
