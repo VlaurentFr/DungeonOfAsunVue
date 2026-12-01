@@ -283,6 +283,67 @@
     <details class="accordion-item">
       <summary class="accordion-item__summary">
         <span class="accordion-item__summary-title">
+          <p>Focalisateurs arcaniques</p>
+        </span>
+        <span class="row-line" aria-hidden="true"></span>
+        <span class="chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="accordion-item__content">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Focalisateur</th>
+                <th>Propriétés</th>
+                <th>Prix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Fétiche de Sang</td>
+                <td>Sacrifice : Perdez 2 PV pour transformer un échec en réussite (1x par combat).</td>
+                <td class="text-outline">120 EC</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Baguette en Bois-Fiel</td>
+                <td>Légère : Se cache facilement dans une manche.</td>
+                <td class="text-outline">60 EC</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Baguette en Cristal</td>
+                <td>Précision : +1 au jet de toucher magique.</td>
+                <td class="text-outline">150 EC</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Sphère de pouvoir</td>
+                <td>Surcharge : Ajoutez +1d8 aux dégâts, mais gagnez +1 Corruption.</td>
+                <td class="text-outline">350 EC</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Sceptre de fer</td>
+                <td>Canalisation : -1 au coût en Énergie (1x par Combat).</td>
+                <td class="text-outline">100 EC</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Grimoire de cuir</td>
+                <td>Mémoire : Relancez un jet d'INT raté (1x par jour).</td>
+                <td class="text-outline">150 EC</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Grimoire Scellé d'Asun</td>
+                <td>
+                  Savoir : 1x par repos long, permet de doubler (relancer immédiatement) un sort lancé.
+                </td>
+                <td class="text-outline">400 EC</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="accordion-item">
+      <summary class="accordion-item__summary">
+        <span class="accordion-item__summary-title">
           <p>Arsenal d'équipement</p>
         </span>
         <span class="row-line" aria-hidden="true"></span>
@@ -411,5 +472,9 @@
   }
   .accordion-item__content {
     padding: 0 var(--spacing-4) var(--spacing-4);
+  }
+  /* « 350 EC » ne se coupe pas en deux lignes */
+  td.text-outline {
+    white-space: nowrap;
   }
 </style>
