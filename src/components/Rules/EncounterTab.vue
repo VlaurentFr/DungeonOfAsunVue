@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import { computed, onMounted, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
-  import { toast } from 'vue3-toastify'
   import BUILDER from '@/data/rules/monsterBuilder.json'
   import SITREPS from '@/data/rules/sitreps.json'
   import RENCONTRES from '@/data/rules/rencontres.json'
@@ -164,23 +163,13 @@
     if (lignes.value.length) query.r = encoder(lignes.value)
     if (route.query.tab === 'tab-rencontres') router.replace({ query })
   }, { deep: true })
-
-  async function copierLien() {
-    try {
-      await navigator.clipboard.writeText(location.href)
-      toast.success('Lien de la rencontre copié')
-    } catch {
-      toast.error('Copie impossible : copiez l’adresse de la page')
-    }
-  }
-  const imprimer = () => window.print()
 </script>
 
 <template>
   <section class="tab-pane rencontres">
     <div class="grid-2 calc mb-6">
       <!-- Réglages -->
-      <div class="card card-container card-low no-print">
+      <div class="card card-container card-low">
         <div class="stack-y">
           <span class="label text-primary">Outil MJ</span>
           <h3>Préparer la rencontre</h3>
@@ -373,26 +362,6 @@
           >
             {{ accroche }}
           </blockquote>
-
-          <div
-            v-if="lignes.length"
-            class="actions no-print"
-          >
-            <button
-              type="button"
-              class="btn btn-surface"
-              @click="copierLien"
-            >
-              Copier le lien
-            </button>
-            <button
-              type="button"
-              class="btn btn-surface"
-              @click="imprimer"
-            >
-              Imprimer
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -426,7 +395,7 @@
                 <th>PV</th>
                 <th>Attaque</th>
                 <th>Coût</th>
-                <th class="no-print"><span class="sr-only">Actions</span></th>
+                <th><span class="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>
@@ -442,7 +411,6 @@
                   <div class="qte">
                     <button
                       type="button"
-                      class="no-print"
                       :aria-label="`Retirer un ${l.monstre.title}`"
                       :disabled="l.qte <= 1"
                       @click="changerQte(l, -1)"
@@ -452,7 +420,6 @@
                     <strong>{{ l.qte }}</strong>
                     <button
                       type="button"
-                      class="no-print"
                       :aria-label="`Ajouter un ${l.monstre.title}`"
                       @click="changerQte(l, 1)"
                     >
@@ -467,7 +434,7 @@
                 <td>{{ l.monstre.pv }}</td>
                 <td>+{{ l.monstre.attaque?.bonus }} · {{ l.monstre.attaque?.degats }}</td>
                 <td>{{ arrondi(cout(l.monstre) * l.qte) }}</td>
-                <td class="no-print">
+                <td>
                   <div class="outils">
                     <button
                       type="button"
@@ -721,14 +688,6 @@
     content: ' »';
     color: var(--text-accent);
   }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-2);
-  }
-  .actions .btn {
-    min-height: 44px;
-  }
 
   .vide {
     margin: 0;
@@ -799,17 +758,6 @@
   @media (max-width: 640px) {
     .champs {
       grid-template-columns: 1fr;
-    }
-  }
-
-  @media print {
-    :global(nav),
-    :global(.rules-head),
-    :global(.tabbar),
-    :global(.tabselect),
-    :global(.tab-title),
-    .no-print {
-      display: none !important;
     }
   }
 </style>

@@ -98,7 +98,6 @@
   ]
   // Routeur en mode hash : un lien #ancre changerait de route
   const aller = (id: string) => document.getElementById(id)?.scrollIntoView()
-  const imprimer = () => window.print()
 </script>
 
 <template>
@@ -111,7 +110,7 @@
         Un monde en une minute, les règles en cinq, et quatre héros prêts à mourir pour vous. De préférence pas tout de suite.
       </p>
       <nav
-        class="sommaire no-print"
+        class="sommaire"
         aria-label="Sommaire du guide"
       >
         <a
@@ -180,7 +179,7 @@
           </ul>
           <RouterLink
             :to="r.lien.to"
-            class="go no-print"
+            class="go"
             >{{ r.lien.texte }}</RouterLink
           >
         </div>
@@ -192,27 +191,11 @@
       id="pretires"
       class="bloc"
     >
-      <p class="sur-titre">choisissez, imprimez, jouez</p>
+      <p class="sur-titre">choisissez, jouez</p>
       <h2 class="orn-title section-title">Quatre personnages prêts à jouer</h2>
-      <div class="pretires-head">
-        <p class="aide">
-          Rang C, 25 points d’attributs et 20 000 XP de maîtrise : ils sortent tout droit de l’onglet Création.
-        </p>
-        <button
-          type="button"
-          class="btn-grand secondaire no-print"
-          @click="imprimer"
-        >
-          <span
-            class="losange"
-            aria-hidden="true"
-          ></span
-          >Imprimer les fiches<span
-            class="losange"
-            aria-hidden="true"
-          ></span>
-        </button>
-      </div>
+      <p class="aide">
+        Rang C, 25 points d’attributs et 20 000 XP de maîtrise : ils sortent tout droit de l’onglet Création.
+      </p>
 
       <div class="fiches">
         <article
@@ -321,7 +304,7 @@
     <!-- 4. L'aventure -->
     <section
       id="aventure"
-      class="bloc no-print"
+      class="bloc"
     >
       <p class="sur-titre">la première descente</p>
       <h2 class="orn-title section-title">
@@ -336,7 +319,7 @@
     <!-- 5. La suite -->
     <section
       id="apres"
-      class="bloc no-print"
+      class="bloc"
     >
       <h2 class="orn-title section-title">Et après ?</h2>
       <div class="suites">
@@ -375,7 +358,7 @@
     </section>
 
     <div
-      class="fleuron no-print"
+      class="fleuron"
       aria-hidden="true"
     >
       <svg
@@ -549,17 +532,9 @@
   }
 
   /* ---------- 3. Les prétirés ---------- */
-  .pretires-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-4);
-    margin-bottom: var(--spacing-6);
-  }
   .aide {
     max-width: 52ch;
-    margin: 0;
+    margin: 0 0 var(--spacing-6);
     color: var(--text-muted);
   }
   .fiches {
@@ -721,38 +696,6 @@
     .details dt,
     .details dd {
       grid-column: 1;
-    }
-  }
-
-  /* ---------- Impression : le guide et les fiches, en noir sur blanc ---------- */
-  @media print {
-    :global(nav),
-    :global(.skip-link),
-    .no-print {
-      display: none !important;
-    }
-    :global(body),
-    :global(#app),
-    :global(#container) {
-      background: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    .guide,
-    .guide :is(h1, h2, h3, p, li, dt, dd, strong, small, span) {
-      color: CanvasText !important;
-      text-shadow: none !important;
-    }
-    .guide :is(.regle, .fiche, .attributs > div, .jauges > div) {
-      background: none !important;
-      border-color: GrayText !important;
-      box-shadow: none !important;
-    }
-    .fiches {
-      grid-template-columns: 1fr;
-    }
-    .fiche {
-      break-before: page;
     }
   }
 </style>
