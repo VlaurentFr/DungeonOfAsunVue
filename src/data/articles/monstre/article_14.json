@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Humanoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Hybrides"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Montagnes et collines",
+    "Marais et rivages",
+    "Ruines et donjons"
   ],
   "presentation": [
     "La harpignasse est mi-femme, mi-oiseau, et entièrement de mauvais caractère. Elle chante divinement, se dispute avec tout le monde et ne digère que la viande fraîche.",

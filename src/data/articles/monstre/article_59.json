@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Rongeurs"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Nocturne"
     }
+  ],
+  "habitats": [
+    "Souterrains",
+    "Villes et campagnes"
   ],
   "presentation": [
     "L’egoureuil est le cousin citadin du noigoureuil : même taille, mêmes joues, mais un pelage gris pelé, des yeux rouges et une odeur qui le précède de trois rues. Il a troqué les noix contre tout ce que la ville jette.",

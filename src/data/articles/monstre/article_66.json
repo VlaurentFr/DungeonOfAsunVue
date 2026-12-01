@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Plantes"
+    },
+    {
+      "label": "Famille",
+      "value": "Champignons"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,9 @@
       "label": "Activité",
       "value": "Nocturne"
     }
+  ],
+  "habitats": [
+    "Forêts"
   ],
   "presentation": [
     "Le champignol est un petit champignon rose et rond, cousin du rigolignon, qui a l’air de sourire en permanence. Contrairement à son cousin, il ne fait pas rire : il soigne.",

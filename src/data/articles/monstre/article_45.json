@@ -24,6 +24,10 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Blops"
+    },
+    {
       "label": "Famille",
       "value": "Blops"
     },
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le Biblop est un petit bourgeon gélatineux détaché d'un Blop, qui prend la couleur et l'élément de son parent. Il est plus doux et plus fragile que lui.",

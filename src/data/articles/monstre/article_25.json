@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Bêtes de charge"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Crépusculaire"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Marais et rivages"
   ],
   "presentation": [
     "Le bourrasson est une boule de muscles poilue, montée sur quatre pattes trop courtes et deux défenses trop longues. Il n'a pas de mauvaises intentions : il n'a qu'une intention, et elle fonce droit devant.",

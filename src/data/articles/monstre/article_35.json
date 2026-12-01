@@ -24,6 +24,10 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Gelées"
+    },
+    {
       "label": "Famille",
       "value": "Gelées"
     },
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Plaines et prairies",
+    "Marais et rivages"
   ],
   "presentation": [
     "La myrtillette est une petite gelée bleue qui sent la myrtille et rebondit partout en faisant « ploc ». Elle asperge les intrus de jets d’eau, puis rebondit un peu plus loin, très contente d’elle.",

@@ -24,6 +24,10 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Blops"
+    },
+    {
       "label": "Famille",
       "value": "Blops"
     },
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Diurne, surtout au crépuscule"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le Blopnoix est une boule de gelée brune, coiffée d’une coque dure comme de l’écorce. Il vit au pied des noyers, lent, têtu et parfaitement convaincu d’être un arbre.",

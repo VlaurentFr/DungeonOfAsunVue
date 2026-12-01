@@ -24,6 +24,10 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Gelées"
+    },
+    {
       "label": "Famille",
       "value": "Gelées"
     },
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Plaines et prairies"
   ],
   "presentation": [
     "La gélajesté est une gelée énorme et très consciente de sa propre importance, coiffée d’un halo coloré qui change avec son humeur. Les autres gelées lui obéissent, lui apportent des fruits et ne la contredisent jamais.",

@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Dragonoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Drakes"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,12 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Plaines et prairies",
+    "Montagnes et collines",
+    "Ruines et donjons",
+    "Terres brûlées"
   ],
   "presentation": [
     "Le drake ressemble à un jeune dragon à qui on aurait oublié de donner des ailes. Il compense en étant cuirassé, têtu et très pressé de vous rentrer dedans.",

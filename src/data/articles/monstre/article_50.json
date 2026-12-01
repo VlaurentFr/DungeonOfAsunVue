@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Bêtes de charge"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Plaines et prairies",
+    "Montagnes et collines",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le mouflard est un mouton cornu et carnassier, au regard borné et aux cornes redoutables. Il charge sans réfléchir et sans jamais se demander pourquoi.",

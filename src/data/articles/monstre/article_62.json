@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Carapaces et piquants"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Crépusculaire"
     }
+  ],
+  "habitats": [
+    "Plaines et prairies",
+    "Montagnes et collines"
   ],
   "presentation": [
     "La piqueboule est une petite boule de poils hérissée de piquants, avec deux yeux noirs et un museau qui renifle tout. Elle a l’air d’un jouet. Elle n’en est pas un.",

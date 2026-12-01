@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Ours"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Surtout crépusculaire"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Montagnes et collines",
+    "Souterrains"
   ],
   "presentation": [
     "L'ours des cavernes est un grand prédateur massif qui passe l'hiver à ronfler au fond d'une grotte. Il est puissant, territorial, et d'une humeur exécrable au réveil.",

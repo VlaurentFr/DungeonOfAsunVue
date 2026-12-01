@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Morts-vivants"
+    },
+    {
+      "label": "Famille",
+      "value": "Seigneurs de la nuit"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Constante : elle ne dort jamais"
     }
+  ],
+  "habitats": [
+    "Souterrains",
+    "Ruines et donjons",
+    "Cryptes et cimetières"
   ],
   "presentation": [
     "Une liche est un mage qui a refusé de mourir, avec beaucoup d'obstination et un sens discutable des priorités. Pour échapper à la Mort, elle a transformé son corps et son existence : elle n'est plus tout à fait vivante, ni simplement morte.",

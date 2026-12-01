@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Loups"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,12 @@
       "label": "Activité",
       "value": "Surtout nocturne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Plaines et prairies",
+    "Montagnes et collines",
+    "Ruines et donjons"
   ],
   "presentation": [
     "Le groslouf est un loup qui a beaucoup trop mangé : massif, lourd et assez costaud pour porter un gobelin en selle. Il mène souvent la meute, surtout parce que personne n’ose passer devant.",

@@ -24,8 +24,12 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Morts-vivants"
+    },
+    {
       "label": "Famille",
-      "value": "Mort-vivants"
+      "value": "Esprits"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,12 @@
       "label": "Activité",
       "value": "Crépusculaire et nocturne"
     }
+  ],
+  "habitats": [
+    "Plaines et prairies",
+    "Marais et rivages",
+    "Ruines et donjons",
+    "Cryptes et cimetières"
   ],
   "presentation": [
     "La hurlequine est l'esprit d'une femme morte dans la douleur ou le chagrin. Elle flotte dans un voile de brume, très pâle et très théâtrale, et son cri annonce une mort prochaine.",

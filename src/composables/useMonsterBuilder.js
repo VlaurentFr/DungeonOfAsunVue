@@ -135,12 +135,14 @@ export function buildMonsterJson(m) {
     attributs: m.attributs,
     attaque: { bonus: m.bonus, degats: m.degats },
     infos: [
+      { label: 'Groupe', value: 'À définir' },
       { label: 'Famille', value: 'À définir' },
       { label: 'Habitat', value: 'À définir' },
       { label: 'Taille', value: 'À définir' },
       { label: 'Mode de vie', value: 'À définir' },
       { label: 'Activité', value: 'À définir' }
     ],
+    habitats: [],
     presentation: ['À écrire.'],
     link_articles: [],
     sections: [

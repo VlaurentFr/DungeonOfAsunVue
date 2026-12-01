@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Plantes"
+    },
+    {
+      "label": "Famille",
+      "value": "Fleurs"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Plaines et prairies",
+    "Villes et campagnes"
   ],
   "presentation": [
     "La pétardelle désigne toutes les fleurs devenues carnivores : tournesols gloutons, pissenlits sournois, roses maudites. Elles ont l’air parfaitement ordinaires, et elles en sont très fières.",

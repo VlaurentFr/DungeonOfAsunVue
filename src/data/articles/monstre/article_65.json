@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Plantes"
+    },
+    {
+      "label": "Famille",
+      "value": "Arbres vivants"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,9 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Forêts"
   ],
   "presentation": [
     "Le troncognon est un petit arbre grand comme un enfant, au tronc noueux et à la mine renfrognée. Ses deux branches maîtresses se terminent par de grosses excroissances rondes et dures, qui ressemblent à s’y méprendre à des gants de boxe.",

@@ -7,6 +7,7 @@
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import WikiSections from '@/components/WikiSections.vue'
+  import WikiRelated from '@/components/WikiRelated.vue'
   import WikiSaveButton from '@/components/WikiSaveButton.vue'
   import { useViewArticle } from '@/composables/useViewArticle'
   import { getImageUrl } from '@/composables/useImages'
@@ -168,23 +169,11 @@
       :article-type="ARTICLE_BASE.type"
       :article-id="ARTICLE_BASE.id"
     ></WikiSections>
+    <WikiRelated
+      :links="ARTICLE.link_articles"
+      :type="ARTICLE_BASE.type"
+      :id="ARTICLE_BASE.id"
+    ></WikiRelated>
 
-    <!-- <h4 class="linked_articles">Articles liées</h4>
-    <section id="article_cards">
-      <RouterLink
-        :to="ARTICLES.find((article) => article.id === id)?.url + '/' + id"
-        v-for="id in ARTICLE?.link_articles"
-        :key="id"
-        class="article_card"
-      >
-        <div>
-          <h4>{{ ARTICLES.find((article) => article.id === id)?.type }}</h4>
-          <div class="tag">{{ ARTICLES.find((article) => article.id === id)?.tag }}</div>
-        </div>
-        <h5>{{ ARTICLES.find((article) => article.id === id)?.title }}</h5>
-        <p>{{ ARTICLES.find((article) => article.id === id)?.description }}</p>
-        <p>Lire l'article</p>
-      </RouterLink>
-    </section> -->
   </div>
 </template>

@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Reptiles et batraciens"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Surtout nocturne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Marais et rivages",
+    "Souterrains"
   ],
   "presentation": [
     "Le serpent géant est un prédateur discret, long comme une charrette et patient comme un notaire. Il enserre ses proies, les étouffe, puis les avale entières.",

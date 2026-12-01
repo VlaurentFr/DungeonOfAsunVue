@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Arachnides"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Surtout nocturne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Souterrains",
+    "Ruines et donjons"
   ],
   "presentation": [
     "L'araignouille est une araignée géante, velue et patiente, avec huit yeux qui ont l'air de vous juger. Elle tisse des toiles grandes comme des salles et attend que le dîner vienne s'y prendre.",

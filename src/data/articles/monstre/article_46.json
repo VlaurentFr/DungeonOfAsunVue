@@ -24,6 +24,10 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Blops"
+    },
+    {
       "label": "Famille",
       "value": "Blops"
     },
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Villes et campagnes"
   ],
   "presentation": [
     "La Blopicolore est une énorme gelée couronnée de pétales de toutes les couleurs. Elle règne sur les Blops de tous les éléments, qui l’adorent, la nourrissent et meurent pour elle sans se poser de questions.",

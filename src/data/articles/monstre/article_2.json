@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Aberrations"
+    },
+    {
+      "label": "Famille",
+      "value": "Imitateurs"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Patiente, sans cycle connu"
     }
+  ],
+  "habitats": [
+    "Ruines et donjons",
+    "Cryptes et cimetières"
   ],
   "presentation": [
     "Le coffrignard ressemble à un coffre. Il en a la serrure, les ferrures et l'air innocent. Il en a surtout le couvercle, qui se referme beaucoup plus vite qu'un couvercle ne devrait.",

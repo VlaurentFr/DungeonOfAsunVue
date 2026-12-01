@@ -24,8 +24,12 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Morts-vivants"
+    },
+    {
       "label": "Famille",
-      "value": "Mort-vivants"
+      "value": "Esprits"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Nocturne"
     }
+  ],
+  "habitats": [
+    "Ruines et donjons",
+    "Cryptes et cimetières"
   ],
   "presentation": [
     "Le spectre est l'esprit d'un mort que la rancune ou la douleur empêche de partir. Il traverse les murs, refroidit les pièces et vide de leur vie ceux qu'il touche.",

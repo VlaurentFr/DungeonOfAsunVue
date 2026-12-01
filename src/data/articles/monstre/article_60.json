@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Reptiles et batraciens"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,9 @@
       "label": "Activité",
       "value": "Crépusculaire"
     }
+  ],
+  "habitats": [
+    "Marais et rivages"
   ],
   "presentation": [
     "Le crôapule est un gros amphibien pustuleux, couvert de mousse, au teint de vieille soupe. Quand on l’approche, il se gonfle jusqu’à doubler de volume, en espérant que ça suffise à vous faire partir.",

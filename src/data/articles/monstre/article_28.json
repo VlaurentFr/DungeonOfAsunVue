@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Reptiles et batraciens"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,9 @@
       "label": "Activité",
       "value": "Crépusculaire"
     }
+  ],
+  "habitats": [
+    "Marais et rivages"
   ],
   "presentation": [
     "Le krocodalle est un prédateur d'eau douce, lent, plat et parfaitement immobile. Il passe ses journées à ressembler à un tronc, et il est très doué pour ça.",

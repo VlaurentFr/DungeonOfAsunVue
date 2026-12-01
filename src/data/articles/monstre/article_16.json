@@ -24,8 +24,12 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Morts-vivants"
+    },
+    {
       "label": "Famille",
-      "value": "Mort-vivants"
+      "value": "Cadavres"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Constante"
     }
+  ],
+  "habitats": [
+    "Marais et rivages",
+    "Cryptes et cimetières",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le zombidon est un cadavre ranimé par la nécromancie : lent, vorace et têtu. Il avance sans se soucier des coups, des obstacles ni de la bienséance, et perd parfois un morceau en route.",

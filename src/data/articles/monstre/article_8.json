@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Humanoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Gobelinoïdes"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,9 @@
       "label": "Activité",
       "value": "Veille organisée"
     }
+  ],
+  "habitats": [
+    "Ruines et donjons"
   ],
   "presentation": [
     "Le hobgobelin est le cousin sérieux du gobelutin : discipliné, belliqueux et terriblement ponctuel. Il combat en formation, obéit à une hiérarchie stricte et range ses armes par taille.",

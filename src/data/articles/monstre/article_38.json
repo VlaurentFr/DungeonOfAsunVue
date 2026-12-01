@@ -24,6 +24,10 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Gelées"
+    },
+    {
       "label": "Famille",
       "value": "Gelées"
     },
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Plaines et prairies",
+    "Ruines et donjons",
+    "Villes et campagnes"
   ],
   "presentation": [
     "La citronouille est une gelée jaune qui sent l’agrume et pique les yeux. Elle asperge les intrus de giclées acides et ronge le métal avec un plaisir évident.",

@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Humanoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Géants"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Surtout nocturne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Montagnes et collines",
+    "Souterrains"
   ],
   "presentation": [
     "L'ogrignoteur est un géant lourdaud, goinfre et d'une force considérable. Il vit pour manger, dort pour digérer et se réveille pour manger encore. Entre les deux, il ne pense pas beaucoup.",

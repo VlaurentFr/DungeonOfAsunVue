@@ -24,6 +24,10 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Blops"
+    },
+    {
       "label": "Famille",
       "value": "Blops"
     },
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Diurne, surtout au crépuscule"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Montagnes et collines",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le Blopomme est une boule de gelée vert pâle, surmontée d’une pomme claire et légère. Il rebondit si haut qu’on le croirait fâché avec le sol.",

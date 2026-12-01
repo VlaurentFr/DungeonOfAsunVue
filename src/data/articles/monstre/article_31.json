@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Ours"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Montagnes et collines",
+    "Marais et rivages",
+    "Terres glacées"
   ],
   "presentation": [
     "L'ourskimo est un ours blanc énorme, emmitouflé dans une fourrure si épaisse qu'on le dirait habillé pour l'hiver toute l'année. Il a l'air doux. Il ne l'est pas.",

@@ -6,6 +6,7 @@
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import WikiSections from '@/components/WikiSections.vue'
+  import WikiRelated from '@/components/WikiRelated.vue'
   import WikiSaveButton from '@/components/WikiSaveButton.vue'
   import { useViewArticle } from '@/composables/useViewArticle'
   import { getImageUrl } from '@/composables/useImages'
@@ -263,6 +264,11 @@
       :article-type="ARTICLE_BASE.type"
       :article-id="ARTICLE_BASE.id"
     ></WikiSections>
+    <WikiRelated
+      :links="ARTICLE.link_articles"
+      :type="ARTICLE_BASE.type"
+      :id="ARTICLE_BASE.id"
+    ></WikiRelated>
 
     <div
       class="fleuron"

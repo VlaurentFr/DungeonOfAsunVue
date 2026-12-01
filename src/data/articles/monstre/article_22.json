@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Loups"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,12 @@
       "label": "Activité",
       "value": "Surtout crépusculaire et nocturne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Plaines et prairies",
+    "Montagnes et collines",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le loupignol est un petit loup gris, court sur pattes, au derrière rond et aux oreilles trop grandes. On le trouve adorable jusqu'au moment où ils sont quinze.",

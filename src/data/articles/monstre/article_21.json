@@ -24,8 +24,12 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Morts-vivants"
+    },
+    {
       "label": "Famille",
-      "value": "Mort-vivants"
+      "value": "Seigneurs de la nuit"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Nocturne"
     }
+  ],
+  "habitats": [
+    "Ruines et donjons",
+    "Cryptes et cimetières"
   ],
   "presentation": [
     "Le vampire est un mort-vivant raffiné, puissant et d'une politesse irréprochable. Il se nourrit du sang des vivants, avec de très bonnes manières, et mêle force, magie et charme.",

@@ -24,6 +24,10 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Blops"
+    },
+    {
       "label": "Famille",
       "value": "Blops"
     },
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Diurne, surtout au crépuscule"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Marais et rivages",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le Bloprune est une boule de gelée violette, surmontée d’une prune lourde et couverte de buée. Il vit près des mares et des sous-bois humides, où il se fond dans les flaques.",

@@ -24,8 +24,12 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Morts-vivants"
+    },
+    {
       "label": "Famille",
-      "value": "Mort-vivants"
+      "value": "Squelettes"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Constante"
     }
+  ],
+  "habitats": [
+    "Ruines et donjons",
+    "Cryptes et cimetières"
   ],
   "presentation": [
     "L'ossoldat est un squelette discipliné, encore sanglé dans les restes de son armure, relevé pour servir dans une armée de morts. Contrairement à un osquelette ordinaire, il marche au pas, salue ses supérieurs et garde sa lance bien droite.",

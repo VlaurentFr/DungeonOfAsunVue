@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Dragons"
+    },
+    {
+      "label": "Famille",
+      "value": "Dragons rouges"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Vigilant, surtout quand on approche de son or"
     }
+  ],
+  "habitats": [
+    "Montagnes et collines",
+    "Souterrains",
+    "Terres brûlées"
   ],
   "presentation": [
     "Le jeune dragon rouge n'a pas encore atteint sa pleine puissance, mais il est déjà assez grand pour terroriser une région entière. Il a l'âge où l'on se croit invincible, et la taille pour le prouver.",

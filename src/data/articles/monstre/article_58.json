@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Rongeurs"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,9 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Forêts"
   ],
   "presentation": [
     "Le noigoureuil est un écureuil roux devenu énorme, grand comme un chien, avec des joues capables de contenir un sac de noix entier. Il est le noixreuil qui a survécu, et il en est fier.",

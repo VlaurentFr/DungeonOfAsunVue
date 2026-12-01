@@ -24,8 +24,12 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Morts-vivants"
+    },
+    {
       "label": "Famille",
-      "value": "Mort-vivants"
+      "value": "Squelettes"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Constante"
     }
+  ],
+  "habitats": [
+    "Ruines et donjons",
+    "Cryptes et cimetières"
   ],
   "presentation": [
     "L'osquelette est un mort réduit à ses os et remis debout par une magie funeste. Il claque des dents en marchant, se démonte quand il tombe et obéit sans discuter à celui qui l'a relevé.",

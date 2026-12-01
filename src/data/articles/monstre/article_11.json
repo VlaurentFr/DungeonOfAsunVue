@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Humanoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Pillards"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Diurne et nocturne"
     }
+  ],
+  "habitats": [
+    "Ruines et donjons",
+    "Terres brûlées"
   ],
   "presentation": [
     "L'orc vert est un humanoïde robuste, bruyant et belliqueux, organisé en clans menés par le plus fort. Il admire le courage, le bruit des armes et les bonnes bagarres de fin de repas.",

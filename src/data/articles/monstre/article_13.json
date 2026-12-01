@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Humanoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Géants"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Surtout nocturne"
     }
+  ],
+  "habitats": [
+    "Marais et rivages",
+    "Souterrains",
+    "Ruines et donjons"
   ],
   "presentation": [
     "Le troll est un géant sauvage et vorace, dont le corps se répare à une vitesse effrayante. Coupez-lui un bras, il en fait repousser un. Coupez-lui la tête, il cherche où vous l'avez mise.",

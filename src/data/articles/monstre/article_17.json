@@ -24,8 +24,12 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Morts-vivants"
+    },
+    {
       "label": "Famille",
-      "value": "Mort-vivants"
+      "value": "Cadavres"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Surtout nocturne"
     }
+  ],
+  "habitats": [
+    "Souterrains",
+    "Cryptes et cimetières",
+    "Villes et campagnes"
   ],
   "presentation": [
     "La goulafe est une morte-vivante affamée de chair, qui fait les cimetières comme d'autres font les marchés. Elle a de longues griffes, un appétit sans fond et aucune notion de politesse à table.",

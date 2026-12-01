@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Humanoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Gobelinoïdes"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Surtout nocturne"
     }
+  ],
+  "habitats": [
+    "Souterrains",
+    "Ruines et donjons"
   ],
   "presentation": [
     "Le koboulot est un petit humanoïde à écailles, peureux, fourbe et extraordinairement travailleur. Seul, il s’enfuit. À vingt, il a creusé un labyrinthe, posé quarante pièges et oublié où se trouve la sortie.",

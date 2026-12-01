@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Oiseaux"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Plaines et prairies",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le plumeron est un tout petit oiseau aux plumes ébouriffées, d'une agressivité sans rapport avec sa taille. Il vit en volée organisée en véritable monarchie.",

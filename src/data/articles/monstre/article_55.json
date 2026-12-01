@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Oiseaux"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le corbwack est un jeune corbeau noir et luisant, curieux de tout et propriétaire de rien. Il croasse « wack ! » en volant, chaparde ce qui brille et se moque ouvertement de ceux qui le poursuivent.",

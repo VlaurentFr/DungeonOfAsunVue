@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Humanoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Pillards"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Active surtout au crépuscule"
     }
+  ],
+  "habitats": [
+    "Plaines et prairies",
+    "Ruines et donjons"
   ],
   "presentation": [
     "Le gnoll est un humanoïde à tête de hyène, toujours affamé et toujours en train de ricaner. On ne sait jamais de quoi il rit. Il vaut mieux ne pas le savoir.",

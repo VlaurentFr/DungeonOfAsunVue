@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Dragonoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Wyvernes"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Montagnes et collines",
+    "Ruines et donjons"
   ],
   "presentation": [
     "La wyvern est une cousine des dragons, ailée, reptilienne et vexée de ne pas avoir de souffle. Elle compense avec un dard venimeux et une agilité redoutable en vol.",

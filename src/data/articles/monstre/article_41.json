@@ -24,6 +24,10 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Blops"
+    },
+    {
       "label": "Famille",
       "value": "Blops"
     },
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Diurne, surtout au crépuscule"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le Blopcerise est une boule de gelée rouge sombre, surmontée d’une petite cerise luisante. Il vit dans les sous-bois et les vergers sauvages, se nourrit de fruits tombés et rougit pour un rien.",

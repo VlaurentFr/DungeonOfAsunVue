@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Plantes"
+    },
+    {
+      "label": "Famille",
+      "value": "Arbres vivants"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,10 @@
       "label": "Activité",
       "value": "Constante, très lente"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Cryptes et cimetières"
   ],
   "presentation": [
     "La barbesouche est un vieil arbre que la forêt a réveillé, avec une barbe de mousse jusqu’aux racines et une très longue mémoire. Elle semble immobile, et un peu endormie, jusqu’à ce qu’on marche sur ses racines.",

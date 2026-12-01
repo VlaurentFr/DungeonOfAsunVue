@@ -24,6 +24,10 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Gelées"
+    },
+    {
       "label": "Famille",
       "value": "Gelées"
     },
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Plaines et prairies",
+    "Villes et campagnes"
   ],
   "presentation": [
     "La mentholée est une gelée verte qui sent la menthe fraîche et laisse un petit nuage glacé derrière elle. Elle souffle des bouffées d’air froid sur ceux qui la dérangent.",

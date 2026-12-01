@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Carapaces et piquants"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,9 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Montagnes et collines"
   ],
   "presentation": [
     "Le carapoulet est un petit quadrupède à carapace ronde et bombée, avec une tête de poule et des pattes ridiculement courtes. Il picore, il caquette, il a l’air parfaitement inoffensif.",

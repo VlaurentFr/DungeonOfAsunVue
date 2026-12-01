@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Constructions"
+    },
+    {
+      "label": "Famille",
+      "value": "Golems"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,9 @@
       "label": "Activité",
       "value": "Constante"
     }
+  ],
+  "habitats": [
+    "Ruines et donjons"
   ],
   "presentation": [
     "Le gardien de pierre est une sentinelle de roche taillée, éveillée pour garder un lieu, un objet ou un secret. Il ne cherche pas à tuer : il empêche de passer, avec la patience d’un mur et la conviction d’un douanier.",

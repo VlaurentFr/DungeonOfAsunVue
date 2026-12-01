@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Rongeurs"
     },
     {
       "label": "Habitat",
@@ -44,11 +48,20 @@
       "value": "Sans cycle de jour : la vie sous terre"
     }
   ],
+  "habitats": [
+    "Souterrains",
+    "Ruines et donjons"
+  ],
   "presentation": [
     "Les Rakthar sont des créatures mi-rat, mi-humanoïdes, créées dans les laboratoires des gnomes chercheurs de Tirwar, qui voulaient une main-d'œuvre et des cobayes peu coûteux.",
     "Ils ont fini par se rebeller. Aujourd'hui, ils vivent sous les terres d'Asun, comme leurs anciens créateurs."
   ],
-  "link_articles": [],
+  "link_articles": [
+    {
+      "type": "faction",
+      "id": 14
+    }
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

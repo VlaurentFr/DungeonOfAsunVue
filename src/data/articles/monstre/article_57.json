@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Rongeurs"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,9 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Forêts"
   ],
   "presentation": [
     "Le noixreuil est un tout petit écureuil roux, aux joues pleines et à la queue plus grosse que lui. Il passe ses journées à ramasser des noix et ses soirées à les lancer sur les passants.",

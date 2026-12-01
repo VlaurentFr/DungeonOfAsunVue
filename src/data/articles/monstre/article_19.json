@@ -24,8 +24,12 @@
   },
   "infos": [
     {
+      "label": "Groupe",
+      "value": "Morts-vivants"
+    },
+    {
       "label": "Famille",
-      "value": "Mort-vivants"
+      "value": "Esprits"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,9 @@
       "label": "Activité",
       "value": "Constante"
     }
+  ],
+  "habitats": [
+    "Cryptes et cimetières"
   ],
   "presentation": [
     "Le revenchard est un mort qui s'est relevé pour régler un compte. Il garde sa mémoire, son esprit et une rancune impeccablement conservée ; il n'a plus qu'un seul but : retrouver celui qui l'a trahi.",

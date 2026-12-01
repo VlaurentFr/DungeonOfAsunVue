@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Humanoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Gobelinoïdes"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Surtout nocturne"
     }
+  ],
+  "habitats": [
+    "Forêts",
+    "Souterrains",
+    "Ruines et donjons"
   ],
   "presentation": [
     "Le gobelutin est un petit humanoïde vert, aux oreilles en pointe et au sourire trop large pour sa tête. Seul, il chaparde, se trompe de chemin et s'excuse en mentant. En bande, il devient une embuscade qui ricane.",

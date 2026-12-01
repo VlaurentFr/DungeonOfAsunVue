@@ -24,8 +24,12 @@
   },
   "infos": [
     {
-      "label": "Famille",
+      "label": "Groupe",
       "value": "Dragonoïdes"
+    },
+    {
+      "label": "Famille",
+      "value": "Drakes"
     },
     {
       "label": "Habitat",
@@ -43,6 +47,11 @@
       "label": "Activité",
       "value": "Diurne"
     }
+  ],
+  "habitats": [
+    "Plaines et prairies",
+    "Marais et rivages",
+    "Villes et campagnes"
   ],
   "presentation": [
     "Le porcodrake est un hybride improbable entre un dragon et un cochon, doté d'écailles, de petites ailes inutiles et d'un appétit sans limite. Il fouille la terre à la recherche de tout ce qui se mange.",
