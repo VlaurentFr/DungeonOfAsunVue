@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "notes": "Générateur de rencontres. Le budget et les coûts viennent de monsterBuilder.json ; ce fichier ne contient que les accroches tirées selon l'habitat (clés = catégories du champ habitats des fiches monstres).",
+  "accroches": {
+    "Forêts": [
+      "Les oiseaux se sont tus d'un coup. Ce n'est jamais pour une bonne nouvelle.",
+      "Un sentier trop bien entretenu pour une forêt où personne ne vit.",
+      "Des branches cassées à hauteur d'homme, puis à hauteur de deux hommes."
+    ],
+    "Plaines et prairies": [
+      "L'herbe haute ondule contre le vent. Quelque chose avance dedans.",
+      "Un troupeau s'enfuit en courant vers vous. Il ne fuit pas vous.",
+      "Rien à l'horizon, rien pour se cacher. Pour personne."
+    ],
+    "Montagnes et collines": [
+      "Le col se resserre, et des cailloux roulent d'en haut sans que le vent y soit pour rien.",
+      "Une grotte offre un abri contre la tempête. Elle sent déjà quelqu'un.",
+      "Un écho répond à vos pas avec un temps de retard. Puis un deuxième."
+    ],
+    "Marais et rivages": [
+      "L'eau est calme. Trop calme pour une eau qui fait des bulles.",
+      "Le gué est à moitié englouti, et la moitié qui reste bouge.",
+      "Une odeur de vase, de pourriture et, plus étrange, de fruit mûr."
+    ],
+    "Souterrains": [
+      "La torche vacille sans courant d'air. Quelque chose respire plus loin.",
+      "Des traces de griffes au plafond. Fraîches.",
+      "Le tunnel se divise en trois. Les trois grattent."
+    ],
+    "Ruines et donjons": [
+      "Une porte que personne n'a ouverte depuis un siècle est entrouverte.",
+      "Des braises encore tièdes dans un âtre effondré : vous n'êtes pas les premiers ici.",
+      "Le butin est là, bien en vue, au milieu de la salle. Évidemment."
+    ],
+    "Cryptes et cimetières": [
+      "Une tombe ouverte. De l'intérieur.",
+      "Les cloches sonnent à minuit dans un village qui n'a plus de clocher.",
+      "La brume monte du sol et refuse obstinément de redescendre."
+    ],
+    "Terres glacées": [
+      "Des empreintes dans la neige, plus grandes que les vôtres, et qui tournent en rond autour du camp.",
+      "La glace craque sous vos pieds. Puis ailleurs, sous les pieds de quelqu'un d'autre.",
+      "Un blizzard se lève. Dans le blanc, des silhouettes ne bougent pas avec le vent."
+    ],
+    "Terres brûlées": [
+      "L'air tremble de chaleur. Une ombre passe sur le soleil.",
+      "Le sol est noir, encore chaud, et parfaitement rond.",
+      "Une carcasse fraîchement nettoyée au bord du chemin. Très nettoyée."
+    ],
+    "Villes et campagnes": [
+      "Le fermier jure que c'est la troisième nuit qu'on lui vole ses poules. Ce soir, il vous paie pour veiller.",
+      "Les égouts débordent, et ce qui en sort n'est pas que de l'eau.",
+      "Le marché est désert en plein jour. Les étals sont renversés vers l'extérieur."
+    ]
+  }
+}

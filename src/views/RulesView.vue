@@ -2,6 +2,7 @@
   import AbilitiesTab from '@/components/Rules/AbilitiesTab.vue'
   import MonsterBuilderTab from '@/components/Rules/MonsterBuilderTab.vue'
   import SitrepTab from '@/components/Rules/SitrepTab.vue'
+  import EncounterTab from '@/components/Rules/EncounterTab.vue'
   import PressureTab from '@/components/Rules/PressureTab.vue'
   import RewardsTab from '@/components/Rules/RewardsTab.vue'
   import CombatTab from '@/components/Rules/CombatTab.vue'
@@ -31,8 +32,9 @@
       onglets: [
         { id: 'tab-monsters', court: 'VII. Monstres', long: 'VII. Créer un monstre' },
         { id: 'tab-sitreps', court: 'VIII. Situations', long: 'VIII. Situations de combat' },
-        { id: 'tab-pressure', court: 'IX. Pression', long: 'IX. La Pression (optionnel)' },
-        { id: 'tab-rewards', court: 'X. Récompenses', long: 'X. Récompenses et XP' }
+        { id: 'tab-rencontres', court: 'IX. Rencontres', long: 'IX. Générateur de rencontres' },
+        { id: 'tab-pressure', court: 'X. Pression', long: 'X. La Pression (optionnel)' },
+        { id: 'tab-rewards', court: 'XI. Récompenses', long: 'XI. Récompenses et XP' }
       ]
     },
     {
@@ -245,6 +247,9 @@
 
     <!-- TAB 8 : SITUATIONS DE COMBAT (MJ) -->
     <SitrepTab v-show="activeTab === 'tab-sitreps'"></SitrepTab>
+
+    <!-- TAB 9 : GÉNÉRATEUR DE RENCONTRES (MJ) -->
+    <EncounterTab v-show="activeTab === 'tab-rencontres'"></EncounterTab>
 
     <!-- TAB 9 : LA PRESSION (OPTIONNEL) -->
     <PressureTab v-show="activeTab === 'tab-pressure'"></PressureTab>

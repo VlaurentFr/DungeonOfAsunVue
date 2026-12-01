@@ -3,7 +3,7 @@
   // Remplace les copies du même gabarit dans chaque vue d'article.
   import { getImageUrl } from '@/composables/useImages'
   import { useShowSecret } from '@/composables/useShowSecret'
-  import REWARDS from '@/data/rules/rewards.json'
+  import { prixRevente } from '@/composables/useButin'
 
   const props = defineProps<{
     sections: any[]
@@ -22,14 +22,6 @@
   }
 
   const paragraphes = (content: string | string[]) => ([] as string[]).concat(content)
-
-  // Prix de revente du butin : barème des Récompenses, selon la rareté
-  const prixRevente = (rarete: string) => {
-    if (rarete === 'Légendaire') return 'Invendable'
-    const ligne = REWARDS.butin.find((b) => b.rarete === rarete)
-    if (!ligne) return null
-    return `${rarete === 'Variable' ? '~' : ''}${ligne.valeur} EC`
-  }
 </script>
 
 <template>

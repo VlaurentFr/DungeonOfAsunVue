@@ -118,10 +118,22 @@
             · {{ ARTICLE.citation_author }}</span
           >
         </p>
-        <WikiSaveButton
-          :article-type="ARTICLE_BASE.type"
-          :article-id="ARTICLE_BASE.id"
-        ></WikiSaveButton>
+        <div class="beast-actions">
+          <WikiSaveButton
+            :article-type="ARTICLE_BASE.type"
+            :article-id="ARTICLE_BASE.id"
+          ></WikiSaveButton>
+          <RouterLink
+            class="rencontre"
+            :to="{ path: '/regles', query: { tab: 'tab-rencontres', avec: ARTICLE_BASE.id } }"
+          >
+            <span
+              class="losange"
+              aria-hidden="true"
+            ></span
+            >Composer une rencontre autour
+          </RouterLink>
+        </div>
       </div>
       <div
         v-if="ARTICLE.menace"
@@ -313,6 +325,30 @@
     font-size: var(--font-size-lg);
     letter-spacing: var(--letter-spacing-wide);
     color: var(--text-accent);
+  }
+  /* Sauvegarder + aller au générateur de rencontres, même allure */
+  .beast-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--spacing-2);
+  }
+  .rencontre {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-height: 44px;
+    padding: 0 var(--spacing-4);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+  }
+  .rencontre:hover {
+    background: var(--state-hover-overlay);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
   }
   .beast-quote {
     margin: var(--spacing-3) 0 0;

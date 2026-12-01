@@ -2,6 +2,7 @@
   import { ref, computed } from 'vue'
   import BUILDER from '@/data/rules/monsterBuilder.json'
   import SITREPS from '@/data/rules/sitreps.json'
+  import { budgetRencontre, verdict as verdictRencontre } from '@/composables/useRencontre'
 
   const nbPj = ref(4)
   const rangId = ref('B')
@@ -22,10 +23,18 @@
   const victoireVisee = computed(() =>
     difficulteId.value === 'standard' ? rang.value.victoire_standard : difficulte.value.victoire
   )
-  const budgetBase = computed(
-    () => Math.max(1, Number(nbPj.value) || 1) * budgetParPj.value * pressionUsage.value.mult * potionsUsage.value.mult * groupe.value.mult
+  // Même calcul que le générateur de rencontres
+  const budget = computed(() =>
+    budgetRencontre({
+      nbPj: nbPj.value,
+      rangId: rangId.value,
+      difficulteId: difficulteId.value,
+      pressionId: pressionId.value,
+      potionsId: potionsId.value,
+      groupeId: groupeId.value,
+      modif: sitrep.value.modif_budget
+    })
   )
-  const budget = computed(() => Math.round(budgetBase.value * sitrep.value.modif_budget * 10) / 10)
 
   function points(part) {
     return Math.round(part * budget.value * 10) / 10
@@ -43,13 +52,7 @@
 
   const total = computed(() => Math.round(lignes.value.reduce((s, l) => s + coutLigne(l), 0) * 100) / 100)
   const ecart = computed(() => (budget.value > 0 ? (total.value - budget.value) / budget.value : 0))
-  const verdict = computed(() => {
-    if (total.value === 0) return 'Aucun ennemi'
-    if (ecart.value < -0.2) return 'Plus facile que prévu'
-    if (ecart.value <= 0.1) return 'Dans le budget'
-    if (ecart.value <= 0.3) return 'Au-dessus du budget : plus dur que prévu'
-    return 'Très au-dessus du budget : risque de défaite du groupe'
-  })
+  const verdict = computed(() => verdictRencontre(total.value, budget.value).texte)
 
   function ajouterLigne() {
     lignes.value.push({ menace: 1, role: 'tireur', template: 'pietaille', qte: 1 })
