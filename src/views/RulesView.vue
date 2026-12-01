@@ -146,6 +146,11 @@
       <div class="rules-head-row">
         <p class="page-intro">
           Tout ce qu'il faut pour créer un aventurier, le lancer au combat et le ramener vivant. Ou presque. Avec, en prime, la corruption de Neien et un aide-mémoire pour la table.
+          <RouterLink
+            to="/premiere-partie"
+            class="nouveau"
+            >Nouveau ? Commencez par la Première partie</RouterLink
+          >
         </p>
         <button
           type="button"
@@ -778,6 +783,21 @@
     color: var(--text-primary);
   }
 
+  /* Renvoi vers le guide des nouveaux joueurs */
+  .nouveau {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-link);
+    font-weight: var(--font-weight-medium);
+  }
+  .nouveau::after {
+    content: '→';
+    margin-left: var(--spacing-1);
+  }
+  .nouveau:hover {
+    color: var(--text-link-hover);
+  }
 
   /* AIDE / TABLEAU DES RÈGLES */
   .help-container {

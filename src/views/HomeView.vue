@@ -50,24 +50,24 @@
       <div class="ctas">
         <RouterLink
           class="btn-grand primaire"
-          to="/regles"
+          to="/premiere-partie"
           ><span
             class="losange"
             aria-hidden="true"
           ></span
-          >Lire les règles<span
+          >Jouer ce soir<span
             class="losange"
             aria-hidden="true"
           ></span
         ></RouterLink>
         <RouterLink
           class="btn-grand secondaire"
-          to="/wiki-monstre"
+          to="/regles"
           ><span
             class="losange"
             aria-hidden="true"
           ></span
-          >Ouvrir le bestiaire<span
+          >Lire les règles<span
             class="losange"
             aria-hidden="true"
           ></span

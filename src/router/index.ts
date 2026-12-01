@@ -138,6 +138,11 @@ const router = createRouter({
       path: '/regles',
       name: 'regles',
       component: () => import('../views/RulesView.vue')
+    },
+    {
+      path: '/premiere-partie',
+      name: 'premiere-partie',
+      component: () => import('../views/PremierePartieView.vue')
     }
     // {
     //   path: '/Map',
