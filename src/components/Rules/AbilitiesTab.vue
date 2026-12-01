@@ -1,7 +1,6 @@
 <template>
   <section class="tab-pane abilities-layout">
     <header class="ab-head">
-      <h2 class="orn-title ab-title">Sorts et compétences</h2>
       <p class="ab-intro">
         Toutes les voies d'Asun : élémentaires, occultes, célestes et martiales. Marquez les
         capacités que votre personnage a mémorisées pour les retrouver d'un coup d'œil.
@@ -383,10 +382,6 @@
   /* Onglet Sorts : même vocabulaire que le wiki (losanges, Cinzel, cartes bordées) */
   .ab-head {
     margin-bottom: var(--spacing-8);
-  }
-  .ab-title {
-    margin: 0 0 var(--spacing-2);
-    font-size: var(--font-size-2xl);
   }
   .ab-intro {
     max-width: 70ch;
