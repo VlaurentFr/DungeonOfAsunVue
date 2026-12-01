@@ -22,7 +22,7 @@ import {
   rangPersonnage,
   rangPourXp
 } from '../usePersonnage'
-import { lireJson, useAventuriers, versJson } from '../useAventuriers'
+import { useAventuriers, versJson } from '../useAventuriers'
 
 describe('calculs', () => {
   it('retrouve les PV, PA et attributs des prétirés validés', () => {
@@ -159,7 +159,8 @@ describe('suivi de campagne', () => {
   })
 })
 
-describe('import', () => {
+// normaliser nettoie aussi ce qui est relu depuis le stockage du navigateur
+describe('données enregistrées', () => {
   it('rejette ce qui n’est pas un aventurier et borne les valeurs', () => {
     expect(normaliser(null)).toBeNull()
     expect(normaliser({ nom: 'Sans attributs' })).toBeNull()
@@ -177,15 +178,9 @@ describe('import', () => {
     expect(a.etat.blessures).toBe(6)
   })
 
-  it('fait l’aller-retour export puis import', () => {
+  it('l’export se relit à l’identique', () => {
     const liste = [depuisPretire('tireuse')!, depuisPretire('soigneuse')!]
-    const { valides, ignores } = lireJson(versJson(liste))
-    expect(ignores).toBe(0)
-    expect(valides).toEqual(liste)
-  })
-
-  it('compte un fichier illisible comme ignoré', () => {
-    expect(lireJson('pas du json')).toEqual({ valides: [], ignores: 1 })
+    expect(JSON.parse(versJson(liste)).aventuriers.map(normaliser)).toEqual(liste)
   })
 })
 
@@ -208,12 +203,4 @@ describe('registre', () => {
     expect(r.liste.value.map((x) => x.id)).toEqual([id])
   })
 
-  it('n’écrase rien à l’import d’un aventurier déjà présent', () => {
-    const r = useAventuriers()
-    const id = r.creer('tireuse')
-    const res = r.importer(r.exporter([id]))
-    expect(res).toEqual({ ajoutes: 1, ignores: 0 })
-    expect(r.liste.value).toHaveLength(2)
-    expect(new Set(r.liste.value.map((a) => a.id)).size).toBe(2)
-  })
 })

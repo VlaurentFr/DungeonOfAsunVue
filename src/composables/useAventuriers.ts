@@ -14,22 +14,7 @@ const horodater = (a: Aventurier) => ({ ...a, modifieLe: new Date().toISOString(
 /** Contenu d'un fichier d'export */
 export const versJson = (liste: Aventurier[]) => JSON.stringify({ format: FORMAT, version: 1, aventuriers: liste }, null, 2)
 
-/** Lit un fichier d'export (ou un aventurier seul, ou une liste) ; ignore ce qui est inutilisable */
-export function lireJson(texte: string): { valides: Aventurier[]; ignores: number } {
-  let brut: unknown
-  try {
-    brut = JSON.parse(texte)
-  } catch {
-    return { valides: [], ignores: 1 }
-  }
-  const elements = Array.isArray(brut)
-    ? brut
-    : brut && typeof brut === 'object' && Array.isArray((brut as any).aventuriers)
-      ? (brut as any).aventuriers
-      : [brut]
-  const valides = elements.slice(0, 500).map(normaliser).filter((a: Aventurier | null): a is Aventurier => !!a)
-  return { valides, ignores: elements.length - valides.length }
-}
+// L'import de fichiers est désactivé (Builder en pause) : aucune donnée extérieure n'entre.
 
 export function useAventuriers() {
   const liste = computed(() => [...registre.value].sort((a, b) => b.modifieLe.localeCompare(a.modifieLe)))
@@ -54,17 +39,7 @@ export function useAventuriers() {
     registre.value = registre.value.map((x) => (x.id === a.id ? horodater(copie(a)) : x))
   }
 
-  /** Importe sans rien écraser : un identifiant déjà pris reçoit un nouvel identifiant */
-  function importer(texte: string) {
-    const { valides, ignores } = lireJson(texte)
-    for (const a of valides) {
-      const libre = !registre.value.some((x) => x.id === a.id)
-      ajouter(libre ? a : { ...a, id: nouvelAventurier().id })
-    }
-    return { ajoutes: valides.length, ignores }
-  }
-
   const exporter = (ids?: string[]) => versJson(ids ? registre.value.filter((a) => ids.includes(a.id)) : registre.value)
 
-  return { liste, trouver, creer, dupliquer, supprimer, enregistrer, importer, exporter }
+  return { liste, trouver, creer, dupliquer, supprimer, enregistrer, exporter }
 }

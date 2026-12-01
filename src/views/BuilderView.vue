@@ -7,7 +7,7 @@
   import { ACTES, resume, type Aventurier } from '@/composables/usePersonnage'
 
   const router = useRouter()
-  const { liste, creer, dupliquer, supprimer, importer, exporter } = useAventuriers()
+  const { liste, creer, dupliquer, supprimer, exporter } = useAventuriers()
 
   const ouvrir = (id: string) => router.push(`/builder/${id}`)
   const nouveau = (pretireId?: string) => ouvrir(creer(pretireId))
@@ -25,7 +25,7 @@
     toast.info(`${a.nom || 'L’aventurier sans nom'} a quitté le registre.`)
   }
 
-  /* ---------- Export et import (fichiers JSON) ---------- */
+  /* ---------- Export (fichiers JSON) ; l'import est désactivé ---------- */
   const slug = (s: string) =>
     s
       .normalize('NFD')
@@ -44,22 +44,6 @@
   const exporterUn = (a: Aventurier) => telecharger(`aventurier-${slug(a.nom)}.json`, exporter([a.id]))
   const exporterTout = () =>
     telecharger(`aventuriers-asun-${new Date().toISOString().slice(0, 10)}.json`, exporter())
-
-  const fichier = ref<HTMLInputElement | null>(null)
-  async function lireFichier(e: Event) {
-    const f = (e.target as HTMLInputElement).files?.[0]
-    if (!f) return
-    // Garde-fou : un export de registre pèse quelques centaines de Ko au plus
-    if (f.size > 5_000_000) {
-      toast.error('Ce fichier est trop lourd pour être un registre d’aventuriers.')
-    } else {
-      const { ajoutes, ignores } = importer(await f.text())
-      if (ajoutes) toast.success(`${ajoutes} aventurier${ajoutes > 1 ? 's' : ''} ajouté${ajoutes > 1 ? 's' : ''} au registre.`)
-      if (ignores) toast.warning(`${ignores} élément${ignores > 1 ? 's' : ''} illisible${ignores > 1 ? 's' : ''} ignoré${ignores > 1 ? 's' : ''}.`)
-      if (!ajoutes && !ignores) toast.info('Ce fichier ne contient aucun aventurier.')
-    }
-    if (fichier.value) fichier.value.value = ''
-  }
 </script>
 
 <template>
@@ -102,16 +86,6 @@
           </div>
         </details>
         <div class="fichiers">
-          <label class="lien">
-            Importer
-            <input
-              ref="fichier"
-              type="file"
-              accept="application/json,.json"
-              class="sr-only"
-              @change="lireFichier"
-            />
-          </label>
           <button
             v-if="liste.length"
             type="button"
@@ -321,11 +295,6 @@
   }
   .lien:hover {
     color: var(--text-link-hover);
-  }
-  /* Le champ fichier est masqué : son libellé montre le focus clavier */
-  .lien:has(:focus-visible) {
-    outline: var(--state-focus-ring-width) solid var(--state-focus-ring);
-    outline-offset: var(--state-focus-ring-offset);
   }
 
   .vide {

@@ -347,14 +347,13 @@
           <p>Peuples, factions, cultes et vieilles histoires.</p>
           <span class="go">Explorer le wiki</span>
         </RouterLink>
-        <RouterLink
-          to="/builder"
-          class="suite framed"
+        <div
+          class="suite framed bientot"
+          aria-disabled="true"
         >
-          <h3>Le Builder</h3>
-          <p>Créer votre propre personnage, en six actes.</p>
-          <span class="go">Inscrire un aventurier</span>
-        </RouterLink>
+          <h3>Le Builder <span class="bientot-badge">Bientôt</span></h3>
+          <p>Créer votre propre personnage, étape par étape.</p>
+        </div>
       </div>
     </section>
 

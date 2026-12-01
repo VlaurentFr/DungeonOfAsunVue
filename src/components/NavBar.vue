@@ -12,7 +12,8 @@
     { url: '/accueil', name: 'Accueil', cacheMobile: true },
     { url: '/wiki', name: 'Wiki' },
     { url: '/regles', name: 'Règles du jeu', court: 'Règles' },
-    { url: '/builder', name: 'Builder' }
+    // En pause : la page /builder reste accessible par son adresse
+    { url: '/builder', name: 'Builder', bientot: true }
   ]
 </script>
 
