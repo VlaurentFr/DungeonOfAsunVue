@@ -137,11 +137,37 @@
       <figure class="portrait-wrap">
         <div class="portrait framed">
           <img
+            v-if="getImageUrl(ARTICLE_BASE.image)"
             :src="getImageUrl(ARTICLE_BASE.image)"
             :alt="ARTICLE_BASE.title"
           />
+          <!-- Pas d'illustration : emplacement orné plutôt qu'une image cassée -->
+          <svg
+            v-else
+            class="sans-croquis"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            aria-hidden="true"
+          >
+            <path d="M12 3l3 9-3 9-3-9z" />
+            <path d="M3 12h4M17 12h4" />
+            <circle
+              cx="12"
+              cy="12"
+              r="1.5"
+              fill="currentColor"
+            />
+          </svg>
         </div>
-        <figcaption>Croquis réalisé à distance prudente.</figcaption>
+        <figcaption>
+          {{
+            getImageUrl(ARTICLE_BASE.image)
+              ? 'Croquis réalisé à distance prudente.'
+              : "Pas encore de croquis : le dessinateur n'est pas revenu."
+          }}
+        </figcaption>
       </figure>
 
       <div class="beast-side">
@@ -349,6 +375,11 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+  .sans-croquis {
+    width: 64px;
+    height: 64px;
+    color: var(--color-secondary-active);
   }
   .portrait-wrap figcaption {
     font-size: var(--font-size-xs);

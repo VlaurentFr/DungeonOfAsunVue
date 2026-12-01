@@ -1,0 +1,162 @@
+{
+  "citation": "Ne le prenez pas dans vos bras. Vraiment.",
+  "citation_author": "Conseil de grand-mère",
+  "tags": [
+    "Bête",
+    "Prairies et collines",
+    "Menace 1"
+  ],
+  "surname": "La Boule qui roule",
+  "image": "",
+  "menace": 1,
+  "role": "Cogneur",
+  "template": "Ordinaire",
+  "pv": 17,
+  "attributs": {
+    "for": 8,
+    "agi": 6,
+    "int": 3,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 4,
+    "degats": "1d8+2"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Prairies, collines, haies"
+    },
+    {
+      "label": "Taille",
+      "value": "Petite"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "Solitaire"
+    },
+    {
+      "label": "Activité",
+      "value": "Crépusculaire"
+    }
+  ],
+  "presentation": [
+    "La piqueboule est une petite boule de poils hérissée de piquants, avec deux yeux noirs et un museau qui renifle tout. Elle a l’air d’un jouet. Elle n’en est pas un.",
+    "Quand elle se sent menacée, elle se roule en boule et fonce sur l’intrus en dévalant tout ce qui est en pente. Les piquants font le reste."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Prairies, collines et haies, de préférence en pente.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Elle se roule en boule et charge en roulant. Si elle rate sa cible, elle remonte la pente et recommence.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Herbe couchée en traînées droites, petits piquants plantés partout, randonneurs qui marchent bizarrement.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Le terrain plat et mou : sans pente, elle roule mal.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Attaque",
+          "title": "Boule de piquants",
+          "content": "Elle roule sur sa cible, piquants en avant. Inflige 1d8+2 dégâts.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Passive",
+          "title": "Hérissée",
+          "content": "Roulée en boule, la piqueboule est très difficile à saisir à mains nues.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 1 dégâts supplémentaires.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Piquants",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Matériau",
+          "rate": "Fréquent",
+          "content": "Des piquants solides, parfaits pour les fléchettes et les pièges.",
+          "link_article": null
+        },
+        {
+          "title": "Petit cuir hérissé",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Matériau",
+          "rate": "Occasionnel",
+          "content": "Une peau couverte de piquants, idéale pour un bouclier que personne n’ose toucher.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Combattez-la en haut de la pente, jamais en bas."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Une piqueboule n’attaque presque jamais sans raison. Si elles se mettent à charger les voyageurs, c’est que quelque chose a chassé les nids de la colline."
+    }
+  ]
+}

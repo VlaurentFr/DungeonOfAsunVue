@@ -1,0 +1,162 @@
+{
+  "citation": "Une voltigeuse, c’est joli. Vingt voltigeuses, c’est la météo.",
+  "citation_author": "Dicton de paysans",
+  "tags": [
+    "Aberration",
+    "Plaines et landes",
+    "Menace 2"
+  ],
+  "surname": "L’Orage qui flotte",
+  "image": "",
+  "menace": 2,
+  "role": "Cracheur",
+  "template": "Menu Fretin",
+  "pv": 15,
+  "attributs": {
+    "for": 4,
+    "agi": 5,
+    "int": 4,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 4,
+    "degats": "1d6+4 (foudre)"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Aberrations"
+    },
+    {
+      "label": "Habitat",
+      "value": "Plaines, landes, hauts plateaux"
+    },
+    {
+      "label": "Taille",
+      "value": "Petite"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En essaim"
+    },
+    {
+      "label": "Activité",
+      "value": "Avant les orages"
+    }
+  ],
+  "presentation": [
+    "La voltigeuse est une méduse terrestre qui flotte à hauteur d’homme, translucide et bleutée, ses longs filaments crépitant d’électricité. Elle dérive au gré du vent, comme une bulle, en grésillant doucement.",
+    "Seule, elle pique. En groupe, les voltigeuses forment de véritables orages ambulants qui traversent les plaines en foudroyant tout ce qui dépasse."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Plaines, landes et hauts plateaux, surtout avant les orages.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Elle dérive avec le vent et lance des arcs électriques sur tout ce qui s’approche, sans jamais se poser.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Odeur d’orage par beau temps, cheveux qui se dressent, arbres foudroyés en ligne droite, bétail figé.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "L’eau et la terre : un seau d’eau ou une poignée de terre la court-circuite.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "La foudre.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Attaque",
+          "title": "Arc électrique",
+          "content": "Un éclair crépitant, lancé à distance. Inflige 1d6+4 dégâts de foudre.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Passive",
+          "title": "Dérive",
+          "content": "La voltigeuse flotte au-dessus du sol et suit le vent sans jamais toucher terre.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Crachat longue portée",
+          "content": "Attaque à 18 m. Si un ennemi se trouve au corps à corps avec elle, son attaque à distance est faite avec désavantage.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Filament électrique",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Ingrédient",
+          "rate": "Fréquent",
+          "content": "Un filament qui crépite encore. Ne pas le tenir pendant un orage.",
+          "link_article": null
+        },
+        {
+          "title": "Gelée d’orage",
+          "rarity": "Rare",
+          "color": "#b07fd8",
+          "kind": "Ingrédient",
+          "rate": "Occasionnel",
+          "content": "Une gelée bleutée qui contient un éclair en réserve. Les alchimistes paient très cher.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Restez au ras du sol et loin des objets en métal. Et ne portez pas d’armure de plates."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Les essaims de voltigeuses ne suivent pas les orages : ce sont eux qui les créent. Certains mages ont appris à les rassembler, et à les envoyer sur les récoltes de leurs ennemis."
+    }
+  ]
+}

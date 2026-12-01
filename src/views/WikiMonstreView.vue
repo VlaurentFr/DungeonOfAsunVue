@@ -89,6 +89,7 @@
         >
           <RouterLink :to="{ path: (monstre.url ?? '/wiki-monstre') + '/' + monstre.id }">
             <img
+              v-if="getImageUrl(monstre.image)"
               :src="getImageUrl(monstre.image)"
               alt=""
             />

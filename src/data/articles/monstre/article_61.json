@@ -1,0 +1,162 @@
+{
+  "citation": "Ils marchent en file indienne. On ne sait pas où ils vont. Eux non plus.",
+  "citation_author": "Journal d’un cueilleur",
+  "tags": [
+    "Plante",
+    "Sous-bois humides",
+    "Menace 1"
+  ],
+  "surname": "Le Promeneur des sous-bois",
+  "image": "",
+  "menace": 1,
+  "role": "Embrouilleur",
+  "template": "Menu Fretin",
+  "pv": 9,
+  "attributs": {
+    "for": 4,
+    "agi": 6,
+    "int": 5,
+    "cha": 5
+  },
+  "attaque": {
+    "bonus": 3,
+    "degats": "1d6"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Plantes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Sous-bois humides, souches, caves"
+    },
+    {
+      "label": "Taille",
+      "value": "Petite"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En groupe"
+    },
+    {
+      "label": "Activité",
+      "value": "Nocturne"
+    }
+  ],
+  "presentation": [
+    "Le fongusard est un champignon ambulant, sur deux petites pattes en racines, coiffé d’un chapeau brun et l’air toujours un peu ahuri. Ils se déplacent en groupe, lentement, dans une direction que personne n’a jamais comprise.",
+    "Quand on les dérange, ils lâchent des nuages de spores qui piquent les yeux et brouillent l’esprit. Ce n’est pas méchant. C’est juste très efficace."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Sous-bois humides, souches pourries et caves oubliées.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il avance en groupe et libère ses spores dès qu’on le touche ou qu’on le bouscule.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Petites traces de pas en file, cercles de spores sur les feuilles, voyageurs qui toussent et tournent en rond.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Le feu et le vent : ses spores se dispersent.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Attaque",
+          "title": "Coup de chapeau",
+          "content": "Un coup de tête mou mais insistant. Inflige 1d6 dégâts.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Passive",
+          "title": "Nuage de spores",
+          "content": "Quand on le dérange, le fongusard libère un nuage de spores qui pique les yeux de ceux qui sont juste à côté.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Collant",
+          "content": "La cible touchée fait un jet de FOR : en cas d'échec, elle subit un désavantage jusqu'à la fin de son prochain tour.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Chapeau de fongusard",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Ingrédient",
+          "rate": "Fréquent",
+          "content": "Un chapeau brun comestible, à condition de bien le cuire. Très bien.",
+          "link_article": null
+        },
+        {
+          "title": "Spores en sachet",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Consommable",
+          "rate": "Occasionnel",
+          "content": "Une poignée de spores, de quoi aveugler un garde le temps de passer.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Retenez votre souffle et frappez fort : ils sont fragiles, mais ils sont nombreux."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Les fongusards ne marchent pas au hasard. Ils vont tous vers le même endroit, au fond de la forêt, où pousse quelque chose de beaucoup plus gros qui les appelle."
+    }
+  ]
+}

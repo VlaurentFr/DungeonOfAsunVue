@@ -813,8 +813,101 @@
     "title": "Porcodrake",
     "description": "Le porcodrake est un hybride improbable entre un dragon et un cochon, doté d'écailles, de petites ailes inutiles et d'un appétit sans limite. Il fouille la terre à la recherche de tout ce qui se mange.",
     "image": "Porcodrake.webp"
+  },
+  {
+    "id": 55,
+    "type": "monstre",
+    "title": "Corbwack",
+    "description": "Le corbwack est un jeune corbeau noir et luisant, curieux de tout et propriétaire de rien. Il croasse « wack ! » en volant, chaparde ce qui brille et se moque ouvertement de ceux qui le poursuivent.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 56,
+    "type": "monstre",
+    "title": "Corkwack",
+    "description": "Le corkwack est un corbwack qui a grandi, beaucoup, et qui a eu le temps de devenir rancunier. Ses ailes noires font deux mètres d’envergure, et son croassement grave fait taire tout un bois.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 57,
+    "type": "monstre",
+    "title": "Noixreuil",
+    "description": "Le noixreuil est un tout petit écureuil roux, aux joues pleines et à la queue plus grosse que lui. Il passe ses journées à ramasser des noix et ses soirées à les lancer sur les passants.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 58,
+    "type": "monstre",
+    "title": "Noigoureuil",
+    "description": "Le noigoureuil est un écureuil roux devenu énorme, grand comme un chien, avec des joues capables de contenir un sac de noix entier. Il est le noixreuil qui a survécu, et il en est fier.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 59,
+    "type": "monstre",
+    "title": "Egoureuil",
+    "description": "L’egoureuil est le cousin citadin du noigoureuil : même taille, mêmes joues, mais un pelage gris pelé, des yeux rouges et une odeur qui le précède de trois rues. Il a troqué les noix contre tout ce que la ville jette.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 60,
+    "type": "monstre",
+    "title": "Crôapule",
+    "description": "Le crôapule est un gros amphibien pustuleux, couvert de mousse, au teint de vieille soupe. Quand on l’approche, il se gonfle jusqu’à doubler de volume, en espérant que ça suffise à vous faire partir.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 61,
+    "type": "monstre",
+    "title": "Fongusard",
+    "description": "Le fongusard est un champignon ambulant, sur deux petites pattes en racines, coiffé d’un chapeau brun et l’air toujours un peu ahuri. Ils se déplacent en groupe, lentement, dans une direction que personne n’a jamais comprise.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 62,
+    "type": "monstre",
+    "title": "Piqueboule",
+    "description": "La piqueboule est une petite boule de poils hérissée de piquants, avec deux yeux noirs et un museau qui renifle tout. Elle a l’air d’un jouet. Elle n’en est pas un.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 63,
+    "type": "monstre",
+    "title": "Carapoulet",
+    "description": "Le carapoulet est un petit quadrupède à carapace ronde et bombée, avec une tête de poule et des pattes ridiculement courtes. Il picore, il caquette, il a l’air parfaitement inoffensif.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 64,
+    "type": "monstre",
+    "title": "Voltigeuse",
+    "description": "La voltigeuse est une méduse terrestre qui flotte à hauteur d’homme, translucide et bleutée, ses longs filaments crépitant d’électricité. Elle dérive au gré du vent, comme une bulle, en grésillant doucement.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 65,
+    "type": "monstre",
+    "title": "Troncognon",
+    "description": "Le troncognon est un petit arbre grand comme un enfant, au tronc noueux et à la mine renfrognée. Ses deux branches maîtresses se terminent par de grosses excroissances rondes et dures, qui ressemblent à s’y méprendre à des gants de boxe.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
+    "id": 66,
+    "type": "monstre",
+    "title": "Champignol",
+    "description": "Le champignol est un petit champignon rose et rond, cousin du rigolignon, qui a l’air de sourire en permanence. Contrairement à son cousin, il ne fait pas rire : il soigne.",
+    "image": "",
+    "url": "/wiki-monstre"
   }
-
-
-
 ]

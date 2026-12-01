@@ -1,0 +1,162 @@
+{
+  "citation": "Il est mignon. Il vise bien. Ces deux choses sont vraies en même temps.",
+  "citation_author": "Dicton de forestiers",
+  "tags": [
+    "Bête",
+    "Forêts",
+    "Menace 1"
+  ],
+  "surname": "Le Petit Lanceur de noisettes",
+  "image": "",
+  "menace": 1,
+  "role": "Cracheur",
+  "template": "Menu Fretin",
+  "pv": 7,
+  "attributs": {
+    "for": 4,
+    "agi": 5,
+    "int": 4,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 3,
+    "degats": "1d6+2"
+  },
+  "infos": [
+    {
+      "label": "Famille",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Habitat",
+      "value": "Forêts de feuillus, noyers, noisetiers"
+    },
+    {
+      "label": "Taille",
+      "value": "Très petite"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En famille"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "presentation": [
+    "Le noixreuil est un tout petit écureuil roux, aux joues pleines et à la queue plus grosse que lui. Il passe ses journées à ramasser des noix et ses soirées à les lancer sur les passants.",
+    "Pris seul, il est presque attendrissant. Mais il n’est jamais seul, et ses noix arrivent toujours en même temps."
+  ],
+  "link_articles": [],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Forêts de feuillus, noyers et noisetiers, toujours en hauteur.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Il bombarde les intrus depuis les branches et file se cacher dès qu’on lève les yeux.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Coques vides au pied des arbres, petits rires dans le feuillage, bosses sur le front des bûcherons.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Le combat rapproché : au sol, il ne sait plus quoi faire.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Attaque",
+          "title": "Noix lancée",
+          "content": "Une noix dure lancée avec une précision vexante. Inflige 1d6+2 dégâts.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Passive",
+          "title": "Petit grimpeur",
+          "content": "Le noixreuil grimpe aux arbres sans effort et s’y cache en un instant.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Crachat longue portée",
+          "content": "Attaque à 18 m. Si un ennemi se trouve au corps à corps avec elle, son attaque à distance est faite avec désavantage.",
+          "color": "#e8553d"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Réserve de noix",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Une poignée de noix, de noisettes et de glands. Quelques-unes sont même comestibles.",
+          "link_article": null
+        },
+        {
+          "title": "Queue touffue",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Trophée",
+          "rate": "Occasionnel",
+          "content": "Une petite queue rousse et soyeuse. On se sent un peu coupable en la gardant.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Battez-vous à découvert, loin des arbres : sans branches, il n’a plus d’abri ni de munitions."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "Un noixreuil qui grandit en forêt devient un noigoureuil. Celui qui tombe dans une bouche d’égout devient autre chose."
+    }
+  ]
+}
