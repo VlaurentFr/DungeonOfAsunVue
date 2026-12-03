@@ -5,11 +5,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { convertir, lireFrontmatter, TYPES } from './obsidian/convertir.mjs'
+import { convertirLivre } from './obsidian/livre.mjs'
 
 const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const COFFRE = path.join(RACINE, 'data_sources/asun_universe')
 const ARTICLES = path.join(RACINE, 'src/data/articles')
 const INDEX = path.join(RACINE, 'src/data/articles_index.json')
+const LIVRES = path.join(RACINE, 'src/data/livres')
+const LIVRES_INDEX = path.join(RACINE, 'src/data/livres_index.json')
 const IMAGES = path.join(RACINE, 'src/assets/images')
 const ESSAI = process.argv.includes('--essai')
 const IGNORES = ['_archives', '.obsidian', '08 - Campagnes']
@@ -75,12 +78,33 @@ for (const n of publiables) {
   bilan.push({ n, avertissements })
 }
 
+// 3 bis. Bibliothèque d'Eone : les livres (type: livre) ont leur propre dossier et leur propre index
+const livres = notes.filter((n) => n.fm.type === 'livre' && n.fm.publier === true)
+{
+  const pris = new Set()
+  for (const n of livres) if (Number.isInteger(n.fm['site-id']) && !pris.has(n.fm['site-id'])) pris.add((n.id = n.fm['site-id']))
+  let suivant = Math.max(0, ...pris) + 1
+  for (const n of livres.filter((x) => x.id === undefined)) {
+    n.id = suivant++
+    nouveauxIds.push(n)
+  }
+}
+const indexLivres = []
+for (const n of livres) {
+  const { livre, resume, avertissements } = convertirLivre(n.md, { lien })
+  fichiers.set(path.join(LIVRES, `livre_${n.id}.json`), livre)
+  indexLivres.push({ id: n.id, titre: livre.titre, auteur: livre.auteur.nom, date: livre.date, lieu: livre.lieu, fiabilite: livre.fiabilite, resume })
+  bilan.push({ n, avertissements })
+}
+
 // 4. Anciens JSON des types gérés qui ne correspondent plus à aucune note
 const obsoletes = Object.values(TYPES).flatMap((t) => {
   const dir = path.join(ARTICLES, t.dossier)
   if (!fs.existsSync(dir)) return []
   return fs.readdirSync(dir).filter((f) => /^article_.*\.json$/.test(f)).map((f) => path.join(dir, f)).filter((p) => !fichiers.has(p))
 })
+if (fs.existsSync(LIVRES))
+  obsoletes.push(...fs.readdirSync(LIVRES).filter((f) => /^livre_.*\.json$/.test(f)).map((f) => path.join(LIVRES, f)).filter((p) => !fichiers.has(p)))
 
 // 5. Écriture
 const ordre = (a, b) => a.type.localeCompare(b.type) || a.id - b.id
@@ -91,6 +115,7 @@ if (!ESSAI) {
   }
   for (const p of obsoletes) fs.rmSync(p)
   fs.writeFileSync(INDEX, JSON.stringify(entrees.sort(ordre), null, 2) + '\n')
+  fs.writeFileSync(LIVRES_INDEX, JSON.stringify(indexLivres.sort((a, b) => a.id - b.id), null, 2) + '\n')
   // L'identifiant attribué est noté dans la note, pour que l'adresse de l'article ne change plus
   for (const n of nouveauxIds) {
     const md = n.md.replace(/^(---\r?\n[\s\S]*?)(\r?\n---)/, `$1\nsite-id: ${n.id}$2`)
@@ -100,10 +125,10 @@ if (!ESSAI) {
 
 // 6. Bilan
 const parType = {}
-for (const { n } of bilan) parType[n.type.site] = (parType[n.type.site] ?? 0) + 1
+for (const { n } of bilan) parType[n.type?.site ?? 'livre'] = (parType[n.type?.site ?? 'livre'] ?? 0) + 1
 console.log(`${ESSAI ? '[ESSAI] ' : ''}${bilan.length} articles : ${Object.entries(parType).map(([t, c]) => `${t} ${c}`).join(', ')}`)
-if (nouveauxIds.length) console.log(`Nouveaux identifiants : ${nouveauxIds.map((n) => `${n.nom} → ${n.type.site} ${n.id}`).join(' ; ')}`)
-if (obsoletes.length) console.log(`Supprimés (plus de note correspondante) : ${obsoletes.map((p) => path.relative(ARTICLES, p)).join(', ')}`)
+if (nouveauxIds.length) console.log(`Nouveaux identifiants : ${nouveauxIds.map((n) => `${n.nom} → ${n.type?.site ?? 'livre'} ${n.id}`).join(' ; ')}`)
+if (obsoletes.length) console.log(`Supprimés (plus de note correspondante) : ${obsoletes.map((p) => path.relative(path.join(RACINE, 'src/data'), p)).join(', ')}`)
 for (const { n, avertissements } of bilan) if (avertissements.length) console.log(`⚠ ${n.nom}\n   - ${avertissements.join('\n   - ')}`)
 const ignorees = notes.filter((n) => n.type && !publiables.includes(n))
 if (ignorees.length) console.log(`Non publiées (publier: false ou statut à définir) : ${ignorees.length}`)

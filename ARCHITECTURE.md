@@ -137,7 +137,8 @@ src/
 │   ├── accueil/            wiki-accueil/        wiki-categorie/
 │   ├── wiki-article/       bestiaire/           monstre/
 │   ├── objets/             regles/              premiere-partie/
-│   └── builder/            aventurier/
+│   ├── builder/            aventurier/
+│   └── bibliotheque/       livre/
 ├── widgets/
 │   ├── barre-navigation/   cadre-wiki/          sections-article/
 │   └── articles-lies/
@@ -146,7 +147,7 @@ src/
 │   ├── reveler-secret/     filtrer-articles/    filtrer-bestiaire/
 │   ├── creer-aventurier/   faire-evoluer-aventurier/
 ├── entities/
-│   ├── article/  monstre/  objet/  regle/  rencontre/  aventurier/
+│   ├── article/  monstre/  objet/  regle/  rencontre/  aventurier/  livre/
 ├── shared/
 │   ├── ui/atoms/   lib/          (ui/molecules/ au premier assemblage réutilisé)
 ├── assets/images/  (images)

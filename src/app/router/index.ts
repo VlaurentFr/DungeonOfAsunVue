@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
-import { titreArticle } from './fil-ariane'
+import { titreArticle, titreLivre } from './fil-ariane'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -208,6 +208,22 @@ const router = createRouter({
       component: () => import('@/pages/monstre').then((m) => m.MonstrePage),
       meta: {
         breadcrumb: titreArticle('monstre')
+      }
+    },
+    {
+      path: '/bibliotheque',
+      name: 'bibliotheque',
+      component: () => import('@/pages/bibliotheque').then((m) => m.BibliothequePage),
+      meta: {
+        breadcrumb: "Bibliothèque d'Eone"
+      }
+    },
+    {
+      path: '/bibliotheque/:id',
+      name: 'livre',
+      component: () => import('@/pages/livre').then((m) => m.LivrePage),
+      meta: {
+        breadcrumb: titreLivre
       }
     },
     {

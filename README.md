@@ -21,6 +21,7 @@ npm run deploy       # build puis publication sur GitHub Pages (branche gh-pages
 - [ARCHITECTURE.md](ARCHITECTURE.md) : comment le code est rangé (Feature-Sliced Design + Atomic Design) et où ajouter un fichier.
 - [DESIGN.md](DESIGN.md) : système visuel (couleurs, typographie, ornements, composants).
 - [PRODUCT.md](PRODUCT.md) : public, ton et principes du site.
+- [docs/convention-livres.md](docs/convention-livres.md) : écrire un livre de la Bibliothèque d'Eone dans Obsidian.
 - [docs/archives/](docs/archives/) : plans terminés (refonte visuelle, migration d'architecture).
 
 ## Stack
