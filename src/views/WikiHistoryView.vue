@@ -5,7 +5,7 @@
   import { ARTICLES } from '@/entities/article'
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
-  import { useViewArticle } from '@/composables/useViewArticle'
+  import { useViewArticle } from '@/features/suivre-lecture'
   import { getImageUrl } from '@/shared/lib'
 
   const isDisplayed = ref(true)

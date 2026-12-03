@@ -8,8 +8,8 @@
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import WikiSections from '@/components/WikiSections.vue'
   import WikiRelated from '@/components/WikiRelated.vue'
-  import WikiSaveButton from '@/components/WikiSaveButton.vue'
-  import { useViewArticle } from '@/composables/useViewArticle'
+  import { BoutonMarquePage } from '@/features/marquer-article'
+  import { useViewArticle } from '@/features/suivre-lecture'
   import { getImageUrl } from '@/shared/lib'
   import { malusJoueur } from '@/entities/monstre'
 
@@ -118,10 +118,10 @@
           >
         </p>
         <div class="beast-actions">
-          <WikiSaveButton
+          <BoutonMarquePage
             :article-type="ARTICLE_BASE.type"
             :article-id="ARTICLE_BASE.id"
-          ></WikiSaveButton>
+          ></BoutonMarquePage>
           <RouterLink
             class="rencontre"
             :to="{ path: '/regles', query: { tab: 'tab-rencontres', avec: ARTICLE_BASE.id } }"

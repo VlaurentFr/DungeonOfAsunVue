@@ -78,7 +78,7 @@
   import { useRoute } from 'vue-router'
   import { OnClickOutside } from '@vueuse/components'
   import { ARTICLES } from '@/entities/article'
-  import { useMarkArticle } from '@/composables/useMarkArticle'
+  import { useMarkArticle } from '../api/marquePages'
 
   const route = useRoute()
   const isOpen = ref(false)

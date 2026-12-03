@@ -3,7 +3,7 @@
     :class="{ hasNavbar: hasNavbar }"
     aria-label="Catégories du wiki"
   >
-    <WikiSearch></WikiSearch>
+    <RechercheArticle></RechercheArticle>
     <ul>
       <li>
         <RouterLink
@@ -72,7 +72,7 @@
   import { useRoute } from 'vue-router'
   import { ARTICLES } from '@/entities/article'
   import { hasNavbar } from '@/shared/lib'
-  import WikiSearch from './WikiSearch.vue'
+  import { RechercheArticle } from '@/features/rechercher-article'
   import SPELLS from '@/data/rules/spellsAndAbilities.json'
 
   type Category = {

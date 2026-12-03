@@ -1,8 +1,8 @@
 <script setup lang="ts">
   import { RouterLink, useRoute } from 'vue-router'
   import { hasNavbar } from '@/shared/lib'
-  import WikiSearch from './WikiSearch.vue'
-  import BookmarkList from './BookmarkList.vue'
+  import { RechercheArticle } from '@/features/rechercher-article'
+  import { ListeMarquePages } from '@/features/marquer-article'
 
   const route = useRoute()
 
@@ -65,8 +65,8 @@
         </li>
       </ul>
       <div class="nav-actions">
-        <WikiSearch icon-only></WikiSearch>
-        <BookmarkList></BookmarkList>
+        <RechercheArticle icon-only></RechercheArticle>
+        <ListeMarquePages></ListeMarquePages>
       </div>
     </div>
   </nav>

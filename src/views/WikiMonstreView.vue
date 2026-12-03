@@ -3,7 +3,7 @@
   import { useRoute, useRouter } from 'vue-router'
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
-  import { useViewArticle } from '@/composables/useViewArticle'
+  import { useViewArticle } from '@/features/suivre-lecture'
   import { getImageUrl } from '@/shared/lib'
   import { MONSTRES, TAILLES, plat, trie } from '@/entities/monstre'
 

@@ -89,7 +89,7 @@
   import { OnClickOutside } from '@vueuse/components'
   import { ARTICLES } from '@/entities/article'
   import { useFocusWithin } from '@vueuse/core'
-  import { searchQuery } from '@/composables/useSearch'
+  import { searchQuery } from '../model/recherche'
 
   defineProps({
     iconOnly: {

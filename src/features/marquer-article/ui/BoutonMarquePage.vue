@@ -1,7 +1,7 @@
 <script setup lang="ts">
   // Bouton « Sauvegarder » d'un article (signets), commun au lore et au bestiaire.
   import { computed } from 'vue'
-  import { useMarkArticle } from '@/composables/useMarkArticle'
+  import { useMarkArticle } from '../api/marquePages'
 
   const props = defineProps<{ articleType: string; articleId: number }>()
   const { markedArticle, markArticle, unmarkArticle } = useMarkArticle()

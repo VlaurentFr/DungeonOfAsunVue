@@ -2,7 +2,7 @@
   // Rendu commun des sections d'un article du wiki (lore et bestiaire).
   // Remplace les copies du même gabarit dans chaque vue d'article.
   import { getImageUrl } from '@/shared/lib'
-  import { useShowSecret } from '@/composables/useShowSecret'
+  import { SecretRepliable } from '@/features/reveler-secret'
   import { prixRevente } from '@/entities/rencontre'
   import { decouperTermes, lienArticle } from '@/entities/article'
 
@@ -11,16 +11,6 @@
     articleType: string
     articleId: number
   }>()
-
-  const { isShowed, toggleSecret } = useShowSecret()
-
-  // Garde l'état ouvert/fermé des secrets en mémoire (même comportement qu'avant)
-  const onToggle = (e: Event, index: number) => {
-    const open = (e.target as HTMLDetailsElement).open
-    if (open !== isShowed(props.articleType, props.articleId, index)) {
-      toggleSecret(props.articleType, props.articleId, index)
-    }
-  }
 
   const paragraphes = (content: string | string[]) => ([] as string[]).concat(content)
 
@@ -438,40 +428,20 @@
         </div>
       </div>
 
-      <details
+      <SecretRepliable
         v-else-if="section.type === 'dm-banner'"
-        class="reveal"
-        :open="isShowed(articleType, articleId, sIndex)"
-        @toggle="onToggle($event, sIndex)"
+        :type="articleType"
+        :id="articleId"
+        :index="sIndex"
+        :titre="section.title"
       >
-        <summary>
-          <svg
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <path
-              fill="currentColor"
-              d="M8 .8l1.3 1.1 1.7-.3.7 1.6 1.6.7-.3 1.7L14.1 7l-1.1 1.3.3 1.7-1.6.7-.7 1.6-1.7-.3L8 13.2 6.7 12.1l-1.7.3-.7-1.6-1.6-.7.3-1.7L1.9 7 3 5.6l-.3-1.7 1.6-.7.7-1.6 1.7.3z"
-            />
-            <path
-              fill="var(--bg-app)"
-              d="M8 4.2l.9 1.9 2.1.3-1.5 1.5.4 2.1L8 9l-1.9 1 .4-2.1L5 6.4l2.1-.3z"
-            />
-          </svg>
-          <span class="s-label"
-            >{{ section.title || 'Secrets du MJ' }}<small>Spoilers</small></span
-          >
-          <span class="s-action"
-            ><span class="s-show">Afficher</span><span class="s-hide">Masquer</span></span
-          >
-        </summary>
         <p
           v-for="(paragraph, i) in paragraphes(section.content)"
           :key="i"
         >
           {{ paragraph }}
         </p>
-      </details>
+      </SecretRepliable>
 
       <aside
         v-else-if="section.type === 'banner'"
