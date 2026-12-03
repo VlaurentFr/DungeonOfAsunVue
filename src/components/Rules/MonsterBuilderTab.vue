@@ -18,19 +18,19 @@
     })
   )
 
-  const jsonSquelette = computed(() => JSON.stringify(buildMonsterJson(monstre.value), null, 2))
+  // const jsonSquelette = computed(() => JSON.stringify(buildMonsterJson(monstre.value), null, 2))
 
   const auto = computed(() => monstre.value.seuil >= 20)
 
-  async function copierJson() {
-    try {
-      await navigator.clipboard.writeText(jsonSquelette.value)
-      copie.value = true
-      setTimeout(() => (copie.value = false), 2000)
-    } catch (e) {
-      copie.value = false
-    }
-  }
+  // async function copierJson() {
+  //   try {
+  //     await navigator.clipboard.writeText(jsonSquelette.value)
+  //     copie.value = true
+  //     setTimeout(() => (copie.value = false), 2000)
+  //   } catch (e) {
+  //     copie.value = false
+  //   }
+  // }
 </script>
 
 <template>
@@ -131,7 +131,9 @@
               <span>DEX</span>
               <strong class="text-primary">
                 {{ monstre.agi }}
-                ({{ monstre.malusJoueur === 0 ? 'aucun malus' : monstre.malusJoueur + ' pour toucher' }})
+                ({{
+                  monstre.malusJoueur === 0 ? 'aucun malus' : monstre.malusJoueur + ' pour toucher'
+                }})
               </strong>
             </div>
             <div class="sub-box flex-between">
@@ -173,28 +175,28 @@
         <div class="stack-y">
           <span class="label text-secondary">Base par Menace</span>
           <div class="table-responsive">
-          <table class="data-table text-xs">
-            <thead>
-              <tr>
-                <th>Menace</th>
-                <th>PV</th>
-                <th>Bonus</th>
-                <th>Dégâts moy.</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="(b, n) in BUILDER.menace"
-                :key="n"
-              >
-                <td class="font-bold text-primary">{{ n }}</td>
-                <td>{{ b.pv }}</td>
-                <td>+{{ b.bonus }}</td>
-                <td>{{ b.degats }}</td>
-              </tr>
-            </tbody>
-          </table>
-</div>
+            <table class="data-table text-xs">
+              <thead>
+                <tr>
+                  <th>Menace</th>
+                  <th>PV</th>
+                  <th>Bonus</th>
+                  <th>Dégâts moy.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="(b, n) in BUILDER.menace"
+                  :key="n"
+                >
+                  <td class="font-bold text-primary">{{ n }}</td>
+                  <td>{{ b.pv }}</td>
+                  <td>+{{ b.bonus }}</td>
+                  <td>{{ b.degats }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -203,7 +205,8 @@
           <span class="label text-secondary">Rappels du bestiaire</span>
           <ul class="stack-y text-xs">
             <li class="sub-box">
-              <strong>Pas de PR :</strong> les créatures n'ont ni maîtrise ni PR, leur solidité est dans leurs PV.
+              <strong>Pas de PR :</strong> les créatures n'ont ni maîtrise ni PR, leur solidité est
+              dans leurs PV.
             </li>
             <li class="sub-box">
               <strong>Touche du MJ :</strong> d20 ≤ bonus d'attaque + 10 (20 ou plus = automatique).
@@ -214,11 +217,12 @@
               9-10 : −4.
             </li>
             <li class="sub-box">
-              <strong>Coût de rencontre :</strong> coût de la Menace (1, 2, 5, 10, 25 pour les Menaces 1 à 5) × facteur du
-              rôle (Gros Dur ×0,9, Cogneur ×1,3, Cracheur ×0,95, Embrouilleur ×0,7, Dorloteur ×0,5) × facteur du
-              template (Menu Fretin ×0,7, Vieux Routier ×1,15, Costaud ×2,2, Gros Bonnet ×3, Barbouillé ×1,25). Les
-              capacités des rôles ne sont pas comptées dans ces facteurs. Le budget se calcule dans l'onglet
-              « Situations de combat ».
+              <strong>Coût de rencontre :</strong> coût de la Menace (1, 2, 5, 10, 25 pour les
+              Menaces 1 à 5) × facteur du rôle (Gros Dur ×0,9, Cogneur ×1,3, Cracheur ×0,95,
+              Embrouilleur ×0,7, Dorloteur ×0,5) × facteur du template (Menu Fretin ×0,7, Vieux
+              Routier ×1,15, Costaud ×2,2, Gros Bonnet ×3, Barbouillé ×1,25). Les capacités des
+              rôles ne sont pas comptées dans ces facteurs. Le budget se calcule dans l'onglet «
+              Situations de combat ».
             </li>
           </ul>
         </div>
@@ -226,7 +230,7 @@
     </div>
 
     <!-- Export -->
-    <div class="card card-container card-low">
+    <!-- <div class="card card-container card-low">
       <div class="stack-y">
         <div class="flex-between">
           <span class="label text-primary">Squelette de fiche (JSON)</span>
@@ -238,11 +242,11 @@
           </button>
         </div>
         <p class="text-xs">
-          À coller dans <code>data/articles/monstre/article_N.json</code>, puis à compléter (famille,
-          habitat, texte, butin) et à ajouter à <code>articles_index.json</code>.
+          À coller dans <code>data/articles/monstre/article_N.json</code>, puis à compléter
+          (famille, habitat, texte, butin) et à ajouter à <code>articles_index.json</code>.
         </p>
         <pre class="text-xs">{{ jsonSquelette }}</pre>
       </div>
-    </div>
+    </div> -->
   </section>
 </template>
