@@ -4,24 +4,24 @@ Kit complet du logo, généré depuis le fichier vectoriel d'origine (`_sources/
 
 ## Les trois formes
 
-| Forme | Usage |
-| --- | --- |
+| Forme                               | Usage                                                                        |
+| ----------------------------------- | ---------------------------------------------------------------------------- |
 | `logo-dungeon-of-asun-horizontal-*` | Forme principale : en-tête de site, couverture du livre, affiches, signature |
-| `logo-dungeon-of-asun-vertical-*` | Espaces carrés ou hauts : dos de boîte, kakémono, slide de fin, visuel carré |
-| `symbole-dungeon-of-asun-*` | Emblème de Nein seul : avatar, favicon, dos de cartes, sceau, marque-page |
+| `logo-dungeon-of-asun-vertical-*`   | Espaces carrés ou hauts : dos de boîte, kakémono, slide de fin, visuel carré |
+| `symbole-dungeon-of-asun-*`         | Emblème de Nein seul : avatar, favicon, dos de cartes, sceau, marque-page    |
 
 La forme verticale (emblème au-dessus du nom) n'existait pas dans les fichiers d'origine : elle a été composée pour ce kit.
 
 ## Quelle version utiliser
 
-| Version | Usage |
-| --- | --- |
-| `couleur` | Version principale à l'écran, sur fond sombre (nuit #1d2945 ou #0f141c) : cœur en braise #e5785f, lettres et étoiles en #eef1f6 |
-| `couleur-fond-clair` | Sur fond clair (papier, #f3f5f1) : cœur en braise #a3352a, lettres et étoiles en encre #16202c |
-| `encre` | Monochrome encre #16202c, sur fond clair. Version la plus sûre en petite taille |
-| `blanc` | Monochrome blanc : sur fond sombre, sur illustration ou photo avec un aplat sombre |
-| `braise` | Monochrome braise #a3352a : impression une couleur, tampon, usage décoratif sur fond clair |
-| `noir` | Monochrome noir : gravure, découpe, impression noir et blanc |
+| Version              | Usage                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `couleur`            | Version principale à l'écran, sur fond sombre (nuit #1d2945 ou #0f141c) : cœur en braise #e5785f, lettres et étoiles en #eef1f6 |
+| `couleur-fond-clair` | Sur fond clair (papier, #f3f5f1) : cœur en braise #a3352a, lettres et étoiles en encre #16202c                                  |
+| `encre`              | Monochrome encre #16202c, sur fond clair. Version la plus sûre en petite taille                                                 |
+| `blanc`              | Monochrome blanc : sur fond sombre, sur illustration ou photo avec un aplat sombre                                              |
+| `braise`             | Monochrome braise #a3352a : impression une couleur, tampon, usage décoratif sur fond clair                                      |
+| `noir`               | Monochrome noir : gravure, découpe, impression noir et blanc                                                                    |
 
 Le symbole n'a pas de version `braise` : sa version `couleur-fond-clair` est déjà entièrement en braise.
 
@@ -44,12 +44,12 @@ Les versions `couleur` et `blanc` contiennent du blanc : sur fond blanc elles pa
 
 ### Valeurs CMJN utilisées
 
-| Couleur | RVB | CMJN |
-| --- | --- | --- |
-| Braise (fond clair) | #a3352a | C0 M68 J74 N36 |
+| Couleur                   | RVB     | CMJN           |
+| ------------------------- | ------- | -------------- |
+| Braise (fond clair)       | #a3352a | C0 M68 J74 N36 |
 | Braise nuit (fond sombre) | #e5785f | C0 M48 J58 N10 |
-| Encre | #16202c | C50 M27 J0 N83 |
-| Noir | #000000 | N100 |
+| Encre                     | #16202c | C50 M27 J0 N83 |
+| Noir                      | #000000 | N100           |
 
 Conversion calculée, pas encore validée sur épreuve : demander un BAT papier à l'imprimeur au premier tirage. Si un Pantone est choisi ensuite, mettre à jour ces valeurs.
 
