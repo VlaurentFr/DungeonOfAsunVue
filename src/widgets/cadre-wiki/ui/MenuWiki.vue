@@ -23,6 +23,22 @@
         </RouterLink>
       </li>
     </ul>
+    <!-- Hors des catégories : des livres écrits dans l'univers, pas des articles -->
+    <RouterLink
+      to="/bibliotheque"
+      class="bibliotheque"
+      :class="{ active: dansBibliotheque }"
+      :aria-current="route.name === 'bibliotheque' ? 'page' : undefined"
+    >
+      <i
+        class="fas fa-book-open"
+        aria-hidden="true"
+      ></i>
+      <span class="bibliotheque-texte">
+        <span class="bibliotheque-nom">Bibliothèque d'Eone</span>
+        <span class="bibliotheque-sous">Écrits de l'univers</span>
+      </span>
+    </RouterLink>
     <p class="menu-title orn-title">Catégories</p>
     <ul>
       <li
@@ -69,6 +85,7 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { useRoute } from 'vue-router'
   import { ARTICLES } from '@/entities/article'
   import { hasNavbar } from '@/shared/lib'
@@ -85,6 +102,7 @@
   }
 
   const route = useRoute()
+  const dansBibliotheque = computed(() => route.name === 'bibliotheque' || route.name === 'livre')
   const compte = (...types: string[]) => ARTICLES.filter((a) => types.includes(a.type)).length
 
   // match : segment d'URL qui rend la catégorie active ; bientot : page pas encore créée
@@ -251,6 +269,56 @@
     text-align: center;
   }
 
+  /* Bibliothèque d'Eone : à part des catégories, encadrée de cuivre pour signaler un autre genre de lecture */
+  .bibliotheque {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-4);
+    padding: var(--spacing-2) var(--spacing-3);
+    min-height: 56px;
+    background: var(--bg-surface-container);
+    border: 1px solid var(--color-secondary-active);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+  .bibliotheque i {
+    flex: none;
+    width: 18px;
+    font-size: var(--font-size-lg);
+    text-align: center;
+    color: var(--color-secondary);
+  }
+  .bibliotheque-texte {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .bibliotheque-nom {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+  .bibliotheque-sous {
+    font-size: var(--font-size-xs);
+    font-style: italic;
+    color: var(--text-muted);
+  }
+  .bibliotheque:hover,
+  .bibliotheque.active {
+    background: var(--bg-surface-container-high);
+    border-color: var(--color-secondary);
+    color: var(--text-secondary);
+  }
+  .bibliotheque:hover .bibliotheque-nom {
+    color: var(--text-link-hover);
+  }
+
   /* Sous 1024 px : bande horizontale au-dessus du contenu */
   @media (max-width: 1024px) {
     aside,
@@ -286,6 +354,21 @@
     }
     .menu-link .count {
       display: none;
+    }
+    /* La bibliothèque reste visible : une bande pleine largeur au-dessus des catégories */
+    .bibliotheque {
+      margin: var(--spacing-3) 0 var(--spacing-3);
+      min-height: 48px;
+    }
+    /* En bande, la flèche dit « c'est un lien vers ailleurs » */
+    .bibliotheque::after {
+      content: '→';
+      margin-left: auto;
+      color: var(--text-link);
+      transition: transform var(--transition-fast);
+    }
+    .bibliotheque:hover::after {
+      transform: translateX(3px);
     }
   }
 </style>
