@@ -1,87 +1,10 @@
 <script lang="ts" setup>
-  import { MenuWiki } from '@/widgets/cadre-wiki'
-  import { ARTICLES } from '@/entities/article'
-  import SPELLS from '@/data/rules/spellsAndAbilities.json'
+  // Sommaire du wiki : même découpage que le menu latéral (catégories partagées)
+  import { BIBLIOTHEQUE, GROUPES, MenuWiki } from '@/widgets/cadre-wiki'
 
-  const compte = (...types: string[]) => ARTICLES.filter((a) => types.includes(a.type)).length
-
-  // bientot : page pas encore créée (lien grisé)
-  const CATEGORIES = [
-    {
-      titre: 'Univers',
-      to: '/wiki-univers',
-      icon: 'fas fa-globe-europe',
-      nb: compte('univers', 'divinites'),
-      texte: "Découvrez l'univers de Dungeon of Asun, sa cosmologie et ses divinités."
-    },
-    {
-      titre: 'Histoire',
-      to: '/wiki-histoire',
-      icon: 'fas fa-book',
-      nb: compte('histoire'),
-      texte: "Découvrez l'histoire de Dungeon of Asun, de la création du monde à nos jours."
-    },
-    {
-      titre: 'Géographie',
-      to: '/wiki-geographie',
-      icon: 'fas fa-map-marked-alt',
-      nb: compte('geographie'),
-      bientot: !compte('geographie'),
-      texte: 'Découvrez la géographie de Dungeon of Asun, ses continents et ses régions.'
-    },
-    {
-      titre: 'Peuples',
-      to: '/wiki-peuples',
-      icon: 'fas fa-users',
-      nb: compte('peuple'),
-      texte: 'Découvrez les peuples de Dungeon of Asun, leurs cultures et leurs sociétés.'
-    },
-    {
-      titre: 'Factions',
-      to: '/wiki-factions',
-      icon: 'fas fa-user-shield',
-      nb: compte('faction'),
-      texte: 'Découvrez les factions de Dungeon of Asun, leurs objectifs et leurs relations.'
-    },
-    {
-      titre: 'Cultes et religions',
-      to: '/wiki-cults',
-      icon: 'fas fa-praying-hands',
-      nb: compte('cult'),
-      texte:
-        'Découvrez les cultes et religions de Dungeon of Asun, leurs croyances et leurs pratiques.'
-    },
-    {
-      titre: 'Personnages',
-      to: '/wiki-personnages',
-      icon: 'fas fa-user',
-      nb: compte('personnage'),
-      texte:
-        'Découvrez les personnages de Dungeon of Asun, leurs histoires et leurs caractéristiques.'
-    },
-    {
-      titre: 'Créatures',
-      to: '/wiki-monstre',
-      icon: 'fas fa-skull',
-      nb: compte('monstre'),
-      texte:
-        'Découvrez les monstres et créatures de Dungeon of Asun, leurs habitats et leurs comportements.'
-    },
-    {
-      titre: 'Sorts et compétences',
-      to: '/regles?tab=tab-abilities',
-      icon: 'fas fa-burn',
-      nb: SPELLS.length,
-      texte:
-        'Découvrez les sorts et compétences de Dungeon of Asun, leurs effets et leurs utilisations.'
-    },
-    {
-      titre: 'Objets',
-      to: '/wiki-object',
-      icon: 'fas fa-boxes',
-      texte: 'Découvrez les objets de Dungeon of Asun, leurs propriétés et leurs utilisations.'
-    }
-  ]
+  const INTROS: Record<string, string> = {
+    jeu: 'Le matériel de la table : à garder ouvert pendant la partie.'
+  }
 </script>
 
 <template>
@@ -96,17 +19,58 @@
       </p>
     </header>
 
-    <section aria-labelledby="wiki-categories">
+    <!-- À part des catégories : des livres écrits dans l'univers, pas des articles -->
+    <RouterLink
+      :to="BIBLIOTHEQUE.to"
+      class="bibliotheque"
+    >
+      <i
+        :class="BIBLIOTHEQUE.icon"
+        aria-hidden="true"
+      ></i>
+      <div class="cat-body">
+        <h2>
+          {{ BIBLIOTHEQUE.label }}
+          <span
+            v-if="BIBLIOTHEQUE.count"
+            class="count"
+            >{{ BIBLIOTHEQUE.count }}</span
+          >
+        </h2>
+        <p>
+          {{ BIBLIOTHEQUE.sousTitre }} : chroniques, carnets et pamphlets écrits par les gens
+          d'Asun. Rien n'y est vrai, tout y a été écrit.
+        </p>
+      </div>
+      <span
+        class="go"
+        aria-hidden="true"
+        >→</span
+      >
+    </RouterLink>
+
+    <section
+      v-for="groupe in GROUPES"
+      :key="groupe.id"
+      :class="`groupe-${groupe.id}`"
+      :aria-labelledby="`wiki-${groupe.id}`"
+    >
       <h2
-        id="wiki-categories"
+        :id="`wiki-${groupe.id}`"
         class="orn-title section-title"
       >
-        Catégories
+        {{ groupe.titre }}
       </h2>
+      <p
+        v-if="INTROS[groupe.id]"
+        class="groupe-intro"
+      >
+        {{ INTROS[groupe.id] }}
+      </p>
       <ul class="categories">
         <li
-          v-for="cat in CATEGORIES"
-          :key="cat.titre"
+          v-for="cat in groupe.categories"
+          :key="cat.label"
         >
           <div
             v-if="cat.bientot"
@@ -118,7 +82,7 @@
               aria-hidden="true"
             ></i>
             <div class="cat-body">
-              <h3>{{ cat.titre }} <span class="bientot-badge">Bientôt</span></h3>
+              <h3>{{ cat.label }} <span class="bientot-badge">Bientôt</span></h3>
               <p>{{ cat.texte }}</p>
             </div>
           </div>
@@ -133,11 +97,16 @@
             ></i>
             <div class="cat-body">
               <h3>
-                {{ cat.titre }}
+                {{ cat.label }}
                 <span
-                  v-if="cat.nb != null"
+                  v-if="cat.vers"
+                  class="vers"
+                  >{{ cat.vers }}</span
+                >
+                <span
+                  v-else-if="cat.count != null"
                   class="count"
-                  >{{ cat.nb }}</span
+                  >{{ cat.count }}</span
                 >
               </h3>
               <p>{{ cat.texte }}</p>
@@ -220,6 +189,17 @@
     border-radius: var(--radius-full);
     color: var(--color-secondary);
   }
+  /* « Pour jouer » : cercle et icône cramoisis (le cramoisi agit, le cuivre orne) */
+  .groupe-jeu .cat-card > svg,
+  .groupe-jeu .cat-card > i {
+    border-color: var(--color-primary-active);
+    color: var(--color-primary);
+  }
+  .groupe-intro {
+    margin: calc(-1 * var(--spacing-2)) 0 var(--spacing-4);
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+  }
   .cat-card.bientot > svg,
   .cat-card.bientot > i {
     border-color: var(--border-default);
@@ -244,6 +224,63 @@
   .cat-body p {
     margin: 0;
     font-size: var(--font-size-sm);
+  }
+
+  /* Bibliothèque d'Eone : même encart cuivré que dans le menu */
+  .bibliotheque {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    padding: var(--spacing-4) var(--spacing-5);
+    background: var(--bg-surface-container);
+    border: 1px solid var(--color-secondary-active);
+    border-radius: var(--card-radius);
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .bibliotheque:hover {
+    background: var(--bg-surface-container-high);
+    border-color: var(--color-secondary);
+    color: var(--text-secondary);
+  }
+  .bibliotheque > svg,
+  .bibliotheque > i {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-full);
+    color: var(--color-secondary);
+  }
+  .bibliotheque h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin: 0 0 var(--spacing-1);
+    font-size: var(--font-size-xl);
+    color: var(--text-primary);
+  }
+  .bibliotheque p {
+    margin: 0;
+    font-size: var(--font-size-sm);
+  }
+  .bibliotheque:hover .go {
+    color: var(--text-link-hover);
+    transform: translateX(3px);
+  }
+
+  /* Renvoi hors du wiki (Sorts → Règles), à la place du compteur */
+  .vers {
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-xs);
+    font-style: italic;
+    font-weight: var(--font-weight-regular);
+    color: var(--text-link);
+  }
+  .vers::after {
+    content: ' →';
+    font-style: normal;
   }
 
   .count {

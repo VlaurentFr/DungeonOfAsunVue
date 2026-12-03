@@ -25,18 +25,18 @@
     </ul>
     <!-- Hors des catégories : des livres écrits dans l'univers, pas des articles -->
     <RouterLink
-      to="/bibliotheque"
+      :to="BIBLIOTHEQUE.to"
       class="bibliotheque"
       :class="{ active: dansBibliotheque }"
       :aria-current="route.name === 'bibliotheque' ? 'page' : undefined"
     >
       <i
-        class="fab fa-octopus-deploy"
+        :class="BIBLIOTHEQUE.icon"
         aria-hidden="true"
       ></i>
       <span class="bibliotheque-texte">
-        <span class="bibliotheque-nom">Bibliothèque d'Eone</span>
-        <span class="bibliotheque-sous">Écrits de l'univers</span>
+        <span class="bibliotheque-nom">{{ BIBLIOTHEQUE.label }}</span>
+        <span class="bibliotheque-sous">{{ BIBLIOTHEQUE.sousTitre }}</span>
       </span>
     </RouterLink>
     <!-- Deux groupes : le lore d'un côté, le matériel de jeu de l'autre -->
@@ -103,103 +103,14 @@
   import { computed } from 'vue'
   import { useRoute } from 'vue-router'
   import { ARTICLES } from '@/entities/article'
+  import { BIBLIOTHEQUE, GROUPES, type Categorie } from '../config/categories'
   import { hasNavbar } from '@/shared/lib'
   import { RechercheArticle } from '@/features/rechercher-article'
 
-  type Category = {
-    label: string
-    to: string
-    icon: string
-    match?: string
-    count?: number
-    bientot?: boolean
-    /** « jeu » : bestiaire, sorts, objets (règles) ; sinon le lore */
-    jeu?: boolean
-    /** Page hors du wiki : on l'annonce à la place du compteur */
-    vers?: string
-  }
-
   const route = useRoute()
   const dansBibliotheque = computed(() => route.name === 'bibliotheque' || route.name === 'livre')
-  const compte = (...types: string[]) => ARTICLES.filter((a) => types.includes(a.type)).length
 
-  // match : segment d'URL qui rend la catégorie active ; bientot : page pas encore créée
-  const CATEGORIES: Category[] = [
-    {
-      label: 'Univers',
-      to: '/wiki-univers',
-      match: 'wiki-univers',
-      icon: 'fas fa-globe-europe',
-      count: compte('univers', 'divinites')
-    },
-    {
-      label: 'Histoire',
-      to: '/wiki-histoire',
-      match: 'wiki-histoire',
-      icon: 'fas fa-book',
-      count: compte('histoire')
-    },
-    // Pas encore d'article de lieu : « Bientôt » jusqu'au premier publié
-    {
-      label: 'Géographie',
-      to: '/wiki-geographie',
-      match: 'wiki-geographie',
-      icon: 'fas fa-map-marked-alt',
-      count: compte('geographie'),
-      bientot: !compte('geographie')
-    },
-    {
-      label: 'Peuples',
-      to: '/wiki-peuples',
-      match: 'wiki-peuples',
-      icon: 'fas fa-users',
-      count: compte('peuple')
-    },
-    {
-      label: 'Factions',
-      to: '/wiki-factions',
-      match: 'wiki-factions',
-      icon: 'fas fa-user-shield',
-      count: compte('faction')
-    },
-    {
-      label: 'Cultes et religions',
-      to: '/wiki-cults',
-      match: 'wiki-cults',
-      icon: 'fas fa-praying-hands',
-      count: compte('cult')
-    },
-    {
-      label: 'Personnages',
-      to: '/wiki-personnages',
-      match: 'wiki-personnages',
-      icon: 'fas fa-user',
-      count: compte('personnage')
-    },
-    {
-      label: 'Créatures',
-      to: '/wiki-monstre',
-      match: 'wiki-monstre',
-      icon: 'fas fa-skull',
-      count: compte('monstre'),
-      jeu: true
-    },
-    {
-      label: `Sorts d'Alwu`,
-      to: '/regles?tab=tab-abilities',
-      icon: 'fas fa-burn',
-      vers: 'Règles',
-      jeu: true
-    },
-    { label: 'Objets', to: '/wiki-object', match: 'wiki-object', icon: 'fas fa-boxes', jeu: true }
-  ]
-
-  const GROUPES = [
-    { id: 'monde', titre: 'Le monde', categories: CATEGORIES.filter((c) => !c.jeu) },
-    { id: 'jeu', titre: 'Pour jouer', categories: CATEGORIES.filter((c) => c.jeu) }
-  ]
-
-  const isActive = (cat: Category) => !!cat.match && route.path.includes(cat.match)
+  const isActive = (cat: Categorie) => !!cat.match && route.path.includes(cat.match)
 </script>
 
 <style lang="css" scoped>

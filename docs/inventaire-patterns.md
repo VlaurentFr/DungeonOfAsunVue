@@ -5,7 +5,7 @@
 
 La détection est heuristique : le script lit des indices dans le code (imports, macros, balises, emplacement FSD), il ne comprend pas l’intention. Les patterns « Conteneur » et « Présentation » en particulier sont une estimation : un composant est compté conteneur s’il va chercher lui-même données, route ou état.
 
-159 fichiers analysés dans `src/` (hors tests, données JSON et images).
+160 fichiers analysés dans `src/` (hors tests, données JSON et images).
 
 ## Résumé
 
@@ -17,7 +17,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [Layout](patterns-vue.md#layout) | [1](#layout-fichiers) |
 | [API publique (index.ts)](patterns-vue.md#api-publique) | [34](#api-publique-fichiers) |
 | [API croisée (@x)](patterns-vue.md#api-croisee) | [3](#api-croisee-fichiers) |
-| [Configuration déclarative](patterns-vue.md#config) | [4](#config-fichiers) |
+| [Configuration déclarative](patterns-vue.md#config) | [5](#config-fichiers) |
 | [Routeur et routes paresseuses](patterns-vue.md#routeur) | [2](#routeur-fichiers) |
 
 ### Composants
@@ -54,7 +54,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [État partagé au niveau du module](patterns-vue.md#etat-partage) | [6](#etat-partage-fichiers) |
 | [Adaptateur de persistance (localStorage)](patterns-vue.md#persistance) | [5](#persistance-fichiers) |
 | [Dépôt de données (repository)](patterns-vue.md#depot) | [5](#depot-fichiers) |
-| [Logique pure (fonctions sans Vue)](patterns-vue.md#logique-pure) | [18](#logique-pure-fichiers) |
+| [Logique pure (fonctions sans Vue)](patterns-vue.md#logique-pure) | [19](#logique-pure-fichiers) |
 
 ## Fichiers par pattern
 
@@ -136,6 +136,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [features/filtrer-bestiaire/config/champs.ts](../src/features/filtrer-bestiaire/config/champs.ts)
 - [pages/premiere-partie/config/guide.ts](../src/pages/premiere-partie/config/guide.ts)
 - [pages/regles/config/onglets.ts](../src/pages/regles/config/onglets.ts)
+- [widgets/cadre-wiki/config/categories.ts](../src/widgets/cadre-wiki/config/categories.ts)
 - [widgets/sections-article/config/registre.ts](../src/widgets/sections-article/config/registre.ts)
 
 <a id="routeur-fichiers"></a>
@@ -533,6 +534,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/aventurier/lib/format-nombre.ts](../src/pages/aventurier/lib/format-nombre.ts)
 - [pages/premiere-partie/config/guide.ts](../src/pages/premiere-partie/config/guide.ts)
 - [shared/lib/images.ts](../src/shared/lib/images.ts)
+- [widgets/cadre-wiki/config/categories.ts](../src/widgets/cadre-wiki/config/categories.ts)
 - [widgets/sections-article/lib/figures.ts](../src/widgets/sections-article/lib/figures.ts)
 - [widgets/sections-article/lib/paragraphes.ts](../src/widgets/sections-article/lib/paragraphes.ts)
 
@@ -620,6 +622,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [widgets/articles-lies/ui/ArticlesLies.vue](../src/widgets/articles-lies/ui/ArticlesLies.vue) | Composition API (`<script setup>`), Props (données descendantes), Présentation (dumb component), Valeurs calculées (computed) |
 | [widgets/barre-navigation/index.ts](../src/widgets/barre-navigation/index.ts) | API publique (index.ts) |
 | [widgets/barre-navigation/ui/BarreNavigation.vue](../src/widgets/barre-navigation/ui/BarreNavigation.vue) | Composition API (`<script setup>`), Conteneur (smart component) |
+| [widgets/cadre-wiki/config/categories.ts](../src/widgets/cadre-wiki/config/categories.ts) | Configuration déclarative, Logique pure (fonctions sans Vue) |
 | [widgets/cadre-wiki/index.ts](../src/widgets/cadre-wiki/index.ts) | API publique (index.ts) |
 | [widgets/cadre-wiki/ui/FilAriane.vue](../src/widgets/cadre-wiki/ui/FilAriane.vue) | Composition API (`<script setup>`), Conteneur (smart component), Valeurs calculées (computed) |
 | [widgets/cadre-wiki/ui/MenuWiki.vue](../src/widgets/cadre-wiki/ui/MenuWiki.vue) | Composition API (`<script setup>`), Conteneur (smart component), Valeurs calculées (computed) |
