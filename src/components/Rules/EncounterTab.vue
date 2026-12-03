@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { BoutonGrand } from '@/shared/ui'
   import { computed, onMounted, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import BUILDER from '@/data/rules/monsterBuilder.json'
@@ -303,21 +304,12 @@
             </div>
           </details>
 
-          <button
-            type="button"
-            class="btn-grand primaire large"
+          <BoutonGrand
             @click="composerRencontre"
+            large
           >
-            <span
-              class="losange"
-              aria-hidden="true"
-            ></span
-            >{{ lignes.length ? 'Relancer' : 'Composer la rencontre'
-            }}<span
-              class="losange"
-              aria-hidden="true"
-            ></span>
-          </button>
+            {{ lignes.length ? 'Relancer' : 'Composer la rencontre' }}
+          </BoutonGrand>
           <p
             v-if="lignes.some((l) => l.verrou)"
             class="text-xs"

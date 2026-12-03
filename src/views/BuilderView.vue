@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { BoutonGrand } from '@/shared/ui'
   import { ref } from 'vue'
   import { useRouter } from 'vue-router'
   import { toast } from 'vue3-toastify'
@@ -57,20 +58,11 @@
       </p>
 
       <div class="actions">
-        <button
-          type="button"
-          class="btn-grand primaire"
+        <BoutonGrand
           @click="nouveau()"
         >
-          <span
-            class="losange"
-            aria-hidden="true"
-          ></span
-          >Nouvel aventurier<span
-            class="losange"
-            aria-hidden="true"
-          ></span>
-        </button>
+          Nouvel aventurier
+        </BoutonGrand>
         <details class="pretires">
           <summary class="btn-grand secondaire">Partir d’un prétiré</summary>
           <div class="pretires-liste">

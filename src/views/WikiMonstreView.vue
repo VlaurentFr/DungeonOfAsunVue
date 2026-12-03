@@ -4,7 +4,7 @@
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import { useViewArticle } from '@/composables/useViewArticle'
-  import { getImageUrl } from '@/composables/useImages'
+  import { getImageUrl } from '@/shared/lib'
   import { MONSTRES, TAILLES, plat, trie } from '@/composables/useBestiaire'
 
   const NIVEAUX = [1, 2, 3, 4, 5]

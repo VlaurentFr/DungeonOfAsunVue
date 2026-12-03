@@ -2,7 +2,7 @@
   // Article générique (tout le lore sauf les monstres) : le type vient de route.meta.type.
   // Tout l'affichage est piloté par le JSON (fiche, bandeau, sections).
   import { computed, onBeforeUnmount, ref, watch } from 'vue'
-  import { getImageUrl } from '@/composables/useImages'
+  import { getImageUrl } from '@/shared/lib'
   import { useRoute, useRouter } from 'vue-router'
   import { toast } from 'vue3-toastify'
   import ARTICLES from '@/data/articles_index.json'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { RouterLink, useRoute } from 'vue-router'
-  import { hasNavbar } from '@/composables/useNavbar'
+  import { hasNavbar } from '@/shared/lib'
   import WikiSearch from './WikiSearch.vue'
   import BookmarkList from './BookmarkList.vue'
 

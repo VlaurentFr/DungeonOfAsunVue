@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { BoutonGrand, Fleuron } from '@/shared/ui'
   import ARTICLES from '@/data/articles_index.json'
 
   const nbCreatures = ARTICLES.filter((a) => a.type === 'monstre').length
@@ -48,30 +49,17 @@
       </p>
       <p class="omen">Les dieux protègent le monde. On ne vous a pas dit à quel prix.</p>
       <div class="ctas">
-        <RouterLink
-          class="btn-grand primaire"
+        <BoutonGrand
           to="/premiere-partie"
-          ><span
-            class="losange"
-            aria-hidden="true"
-          ></span
-          >Jouer ce soir<span
-            class="losange"
-            aria-hidden="true"
-          ></span
-        ></RouterLink>
-        <RouterLink
-          class="btn-grand secondaire"
+        >
+          Jouer ce soir
+        </BoutonGrand>
+        <BoutonGrand
           to="/regles"
-          ><span
-            class="losange"
-            aria-hidden="true"
-          ></span
-          >Lire les règles<span
-            class="losange"
-            aria-hidden="true"
-          ></span
-        ></RouterLink>
+          variante="secondaire"
+        >
+          Lire les règles
+        </BoutonGrand>
       </div>
     </section>
 
@@ -103,26 +91,7 @@
       </div>
     </section>
 
-    <div
-      class="fleuron"
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.2"
-      >
-        <path d="M12 3l3 9-3 9-3-9z" />
-        <path d="M3 12h4M17 12h4" />
-        <circle
-          cx="12"
-          cy="12"
-          r="1.5"
-          fill="currentColor"
-        />
-      </svg>
-    </div>
+    <Fleuron />
   </div>
 </template>
 

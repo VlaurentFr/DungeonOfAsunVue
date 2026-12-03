@@ -1,6 +1,6 @@
 <script lang="ts" setup>
   import { computed } from 'vue'
-  import { getImageUrl } from '@/composables/useImages'
+  import { getImageUrl } from '@/shared/lib'
   import { lienArticle, type Lien } from '@/composables/useLienArticle'
 
   // Dans le JSON, « link_articles » accepte :

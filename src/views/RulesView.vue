@@ -1,4 +1,5 @@
 <script setup>
+  import { BoutonGrand, Fleuron } from '@/shared/ui'
   import AbilitiesTab from '@/components/Rules/AbilitiesTab.vue'
   import MonsterBuilderTab from '@/components/Rules/MonsterBuilderTab.vue'
   import SitrepTab from '@/components/Rules/SitrepTab.vue'
@@ -11,8 +12,8 @@
   import EngineTab from '@/components/Rules/EngineTab.vue'
   import GearTab from '@/components/Rules/GearTab.vue'
 
-  import { useRoute, useRouter } from 'vue-router'
-  import { ref, computed, watch } from 'vue'
+  import { computed } from 'vue'
+  import { useOngletUrl } from '@/shared/lib'
 
   // --- Onglets : trois groupes, libellé complet et court (mobile / barre) ---
   const GROUPES = [
@@ -45,24 +46,10 @@
   const IDS = GROUPES.flatMap((g) => g.onglets.map((o) => o.id))
   const ONGLETS = GROUPES.flatMap((g) => g.onglets)
 
-  const route = useRoute()
-  const router = useRouter()
-  const activeTab = ref('tab-engine')
-
-  // ?tab= dans l adresse : lien partageable, bouton Retour, lien « Sorts » du wiki
-  watch(
-    () => route.query.tab,
-    (tab) => {
-      activeTab.value = IDS.includes(tab) ? tab : 'tab-engine'
-    },
-    { immediate: true }
-  )
+  // ?tab= dans l'adresse : lien partageable, bouton Retour, lien « Sorts » du wiki
+  const { actif: activeTab, changer: switchTab } = useOngletUrl(IDS)
 
   const ongletActif = computed(() => ONGLETS.find((o) => o.id === activeTab.value))
-
-  function switchTab(tabId) {
-    if (tabId !== activeTab.value) router.push({ query: { ...route.query, tab: tabId } })
-  }
 </script>
 
 <template>
@@ -86,20 +73,13 @@
             >Nouveau ? Commencez par la Première partie</RouterLink
           >
         </p>
-        <button
-          type="button"
-          class="btn-grand secondaire memo-btn"
+        <BoutonGrand
           @click="switchTab('tab-sheet')"
+          variante="secondaire"
+          class="memo-btn"
         >
-          <span
-            class="losange"
-            aria-hidden="true"
-          ></span
-          >Fiche mémo PJ<span
-            class="losange"
-            aria-hidden="true"
-          ></span>
-        </button>
+          Fiche mémo PJ
+        </BoutonGrand>
       </div>
     </header>
 
@@ -512,26 +492,7 @@
       </div>
     </section>
 
-    <div
-      class="fleuron"
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.2"
-      >
-        <path d="M12 3l3 9-3 9-3-9z" />
-        <path d="M3 12h4M17 12h4" />
-        <circle
-          cx="12"
-          cy="12"
-          r="1.5"
-          fill="currentColor"
-        />
-      </svg>
-    </div>
+    <Fleuron />
   </div>
 </template>
 

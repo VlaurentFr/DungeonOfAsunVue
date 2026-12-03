@@ -1,7 +1,7 @@
 <script setup lang="ts">
   // Rendu commun des sections d'un article du wiki (lore et bestiaire).
   // Remplace les copies du même gabarit dans chaque vue d'article.
-  import { getImageUrl } from '@/composables/useImages'
+  import { getImageUrl } from '@/shared/lib'
   import { useShowSecret } from '@/composables/useShowSecret'
   import { prixRevente } from '@/composables/useButin'
   import { decouperTermes } from '@/composables/useGlossaire'

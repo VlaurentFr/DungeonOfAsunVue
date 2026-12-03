@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { Fleuron } from '@/shared/ui'
   import GUIDE from '@/data/guide/pretires.json'
   import SORTS from '@/data/rules/spellsAndAbilities.json'
 
@@ -357,26 +358,7 @@
       </div>
     </section>
 
-    <div
-      class="fleuron"
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.2"
-      >
-        <path d="M12 3l3 9-3 9-3-9z" />
-        <path d="M3 12h4M17 12h4" />
-        <circle
-          cx="12"
-          cy="12"
-          r="1.5"
-          fill="currentColor"
-        />
-      </svg>
-    </div>
+    <Fleuron />
   </article>
 </template>
 

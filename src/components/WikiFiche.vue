@@ -1,7 +1,7 @@
 <script setup lang="ts">
   // Fiche d'identité générique : portrait, libellés / valeurs groupés, jauges à 5 crans.
   // Remplace les champs codés en dur des anciennes vues pour les nouvelles catégories.
-  import { getImageUrl } from '@/composables/useImages'
+  import { getImageUrl } from '@/shared/lib'
   import { lienArticle, type Lien } from '@/composables/useLienArticle'
 
   export type Fiche = {

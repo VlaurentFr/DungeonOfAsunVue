@@ -2,7 +2,7 @@
   import { RouterView, useRoute } from 'vue-router'
   import DefaultLayout from './layouts/DefaultLayout.vue'
   import { ref, watch } from 'vue'
-  import { useNavbar } from '@/composables/useNavbar.js'
+  import { useNavbar } from '@/shared/lib'
 
   const route = useRoute()
   // Fondu du logo à l'arrivée sur l'accueil : décoratif, ne bloque pas le site

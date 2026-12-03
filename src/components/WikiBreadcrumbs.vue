@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-  import { hasNavbar } from '@/composables/useNavbar'
+  import { hasNavbar } from '@/shared/lib'
   import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { OnClickOutside } from '@vueuse/components'

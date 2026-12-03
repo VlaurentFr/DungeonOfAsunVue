@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { BoutonGrand } from '@/shared/ui'
   // Création en six actes : un récit à gauche, la fiche qui se remplit à droite.
   import { computed, nextTick, ref, watch } from 'vue'
   import { useRouter } from 'vue-router'
@@ -645,38 +646,20 @@
           >
             Acte précédent
           </button>
-          <button
+          <BoutonGrand
             v-if="acte < ACTES.length - 1"
-            type="button"
-            class="btn-grand primaire"
             :disabled="erreurs.length > 0"
             @click="allerA(acte + 1)"
           >
-            <span
-              class="losange"
-              aria-hidden="true"
-            ></span
-            >{{ ACTES[acte + 1] }}<span
-              class="losange"
-              aria-hidden="true"
-            ></span>
-          </button>
-          <button
+            {{ ACTES[acte + 1] }}
+          </BoutonGrand>
+          <BoutonGrand
             v-else
-            type="button"
-            class="btn-grand primaire"
             :disabled="erreurs.length > 0"
             @click="poserLeSceau"
           >
-            <span
-              class="losange"
-              aria-hidden="true"
-            ></span
-            >Poser le sceau<span
-              class="losange"
-              aria-hidden="true"
-            ></span>
-          </button>
+            Poser le sceau
+          </BoutonGrand>
         </div>
       </section>
 

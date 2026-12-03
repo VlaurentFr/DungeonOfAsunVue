@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+  import { Fleuron } from '@/shared/ui'
   import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import ARTICLES from '@/data/articles_index.json'
@@ -9,7 +10,7 @@
   import WikiRelated from '@/components/WikiRelated.vue'
   import WikiSaveButton from '@/components/WikiSaveButton.vue'
   import { useViewArticle } from '@/composables/useViewArticle'
-  import { getImageUrl } from '@/composables/useImages'
+  import { getImageUrl } from '@/shared/lib'
   import { malusJoueur } from '@/composables/useMonsterBuilder.js'
 
   const ARTICLE_TYPE = 'monstre'
@@ -282,26 +283,7 @@
       :id="ARTICLE_BASE.id"
     ></WikiRelated>
 
-    <div
-      class="fleuron"
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.2"
-      >
-        <path d="M12 3l3 9-3 9-3-9z" />
-        <path d="M3 12h4M17 12h4" />
-        <circle
-          cx="12"
-          cy="12"
-          r="1.5"
-          fill="currentColor"
-        />
-      </svg>
-    </div>
+    <Fleuron />
   </div>
 </template>
 
