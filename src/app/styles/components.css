@@ -364,7 +364,8 @@
    le bouton lui-même n'est pas découpé, ses deux .losange peuvent donc sortir sur les côtés. */
 .btn-grand {
   --btn-pointe: 14px;
-  --btn-fil: 22px; /* place réservée de chaque côté pour le fil et son fleuron */
+  --btn-noeud: 16px;
+  --btn-fil: calc(22px + var(--btn-noeud)); /* place réservée de chaque côté pour le fil et son nœud */
   --btn-lisere: transparent;
   --btn-fond: var(--color-primary);
   --btn-forme: polygon(var(--btn-pointe) 0, calc(100% - var(--btn-pointe)) 0, 100% 50%, calc(100% - var(--btn-pointe)) 100%, var(--btn-pointe) 100%, 0 50%);
@@ -396,27 +397,29 @@
 }
 .btn-grand::before { inset: 0; background: var(--btn-lisere); }
 .btn-grand::after { inset: 1px; background: var(--btn-fond); }
-/* Les losanges du balisage deviennent le fil cuivré et son petit fleuron, de part et d'autre */
+/* Les losanges du balisage deviennent le fil cuivré et son nœud, de part et d'autre */
 .btn-grand .losange {
   position: absolute;
   top: 50%;
   width: var(--btn-fil);
   height: 1px;
   border: 0;
-  background: linear-gradient(90deg, transparent, var(--color-secondary) 70%);
+  /* le fil s'arrête avant le nœud au lieu de le traverser */
+  background: linear-gradient(90deg, transparent, var(--color-secondary) 70%) left center / calc(100% - var(--btn-noeud) - 3px) 1px no-repeat;
   transform: none;
   opacity: 1;
 }
-/* Le fleuron se pose sur la pointe du bouton ; le fil s'efface vers l'extérieur */
+/* Nœud en boucle (huit couché, entrelacé) juste à côté de la pointe ; dessin en masque, couleur par le token */
 .btn-grand .losange::before {
   content: "";
   position: absolute;
-  right: -3px;
-  top: -2.5px;
-  width: 5px;
-  height: 5px;
+  right: 1px;
+  top: calc(0.5px - var(--btn-noeud) / 2);
+  width: var(--btn-noeud);
+  height: var(--btn-noeud);
   background: var(--color-secondary);
-  transform: rotate(45deg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cmask id='ml' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='24'%3E%3Crect width='24' height='24' fill='white'/%3E%3Cpath d='M12.78 12.77 L12.65 12.64 L12.52 12.51 L12.39 12.39 L12.26 12.26 L12.13 12.13 L12.00 12.00 L11.87 11.87 L11.74 11.74 L11.61 11.61 L11.48 11.49 L11.35 11.36 L11.22 11.23' fill='none' stroke='black' stroke-width='5.4' stroke-linecap='round'/%3E%3C/mask%3E%3C/defs%3E%3Cpath d='M20.60 12.00 L20.55 12.56 L20.38 13.09 L20.13 13.59 L19.79 14.02 L19.38 14.37 L18.93 14.65 L18.45 14.85 L17.96 14.98 L17.46 15.04 L16.98 15.03 L16.51 14.97 L16.05 14.87 L15.62 14.72 L15.21 14.55 L14.82 14.35 L14.46 14.13 L14.11 13.89 L13.78 13.64 L13.46 13.38 L13.15 13.11 L12.86 12.84 L12.57 12.56 L12.28 12.28 L12.00 12.00 L11.72 11.72 L11.43 11.44 L11.14 11.16 L10.85 10.89 L10.54 10.62 L10.22 10.36 L9.89 10.11 L9.54 9.87 L9.18 9.65 L8.79 9.45 L8.38 9.28 L7.95 9.13 L7.49 9.03 L7.02 8.97 L6.54 8.96 L6.04 9.02 L5.55 9.15 L5.07 9.35 L4.62 9.63 L4.21 9.98 L3.87 10.41 L3.62 10.91 L3.45 11.44 L3.40 12.00 L3.45 12.56 L3.62 13.09 L3.87 13.59 L4.21 14.02 L4.62 14.37 L5.07 14.65 L5.55 14.85 L6.04 14.98 L6.54 15.04 L7.02 15.03 L7.49 14.97 L7.95 14.87 L8.38 14.72 L8.79 14.55 L9.18 14.35 L9.54 14.13 L9.89 13.89 L10.22 13.64 L10.54 13.38 L10.85 13.11 L11.14 12.84 L11.43 12.56 L11.72 12.28 L12.00 12.00 L12.28 11.72 L12.57 11.44 L12.86 11.16 L13.15 10.89 L13.46 10.62 L13.78 10.36 L14.11 10.11 L14.46 9.87 L14.82 9.65 L15.21 9.45 L15.62 9.28 L16.05 9.13 L16.51 9.03 L16.98 8.97 L17.46 8.96 L17.96 9.02 L18.45 9.15 L18.93 9.35 L19.38 9.63 L19.79 9.98 L20.13 10.41 L20.38 10.91 L20.55 11.44 L20.60 12.00' mask='url%28%23ml%29' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.05 13.02 L12.92 12.90 L12.78 12.77 L12.65 12.64 L12.52 12.51 L12.39 12.39 L12.26 12.26 L12.13 12.13 L12.00 12.00 L11.87 11.87 L11.74 11.74 L11.61 11.61 L11.48 11.49 L11.35 11.36 L11.22 11.23 L11.08 11.10 L10.95 10.98' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cmask id='ml' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='24'%3E%3Crect width='24' height='24' fill='white'/%3E%3Cpath d='M12.78 12.77 L12.65 12.64 L12.52 12.51 L12.39 12.39 L12.26 12.26 L12.13 12.13 L12.00 12.00 L11.87 11.87 L11.74 11.74 L11.61 11.61 L11.48 11.49 L11.35 11.36 L11.22 11.23' fill='none' stroke='black' stroke-width='5.4' stroke-linecap='round'/%3E%3C/mask%3E%3C/defs%3E%3Cpath d='M20.60 12.00 L20.55 12.56 L20.38 13.09 L20.13 13.59 L19.79 14.02 L19.38 14.37 L18.93 14.65 L18.45 14.85 L17.96 14.98 L17.46 15.04 L16.98 15.03 L16.51 14.97 L16.05 14.87 L15.62 14.72 L15.21 14.55 L14.82 14.35 L14.46 14.13 L14.11 13.89 L13.78 13.64 L13.46 13.38 L13.15 13.11 L12.86 12.84 L12.57 12.56 L12.28 12.28 L12.00 12.00 L11.72 11.72 L11.43 11.44 L11.14 11.16 L10.85 10.89 L10.54 10.62 L10.22 10.36 L9.89 10.11 L9.54 9.87 L9.18 9.65 L8.79 9.45 L8.38 9.28 L7.95 9.13 L7.49 9.03 L7.02 8.97 L6.54 8.96 L6.04 9.02 L5.55 9.15 L5.07 9.35 L4.62 9.63 L4.21 9.98 L3.87 10.41 L3.62 10.91 L3.45 11.44 L3.40 12.00 L3.45 12.56 L3.62 13.09 L3.87 13.59 L4.21 14.02 L4.62 14.37 L5.07 14.65 L5.55 14.85 L6.04 14.98 L6.54 15.04 L7.02 15.03 L7.49 14.97 L7.95 14.87 L8.38 14.72 L8.79 14.55 L9.18 14.35 L9.54 14.13 L9.89 13.89 L10.22 13.64 L10.54 13.38 L10.85 13.11 L11.14 12.84 L11.43 12.56 L11.72 12.28 L12.00 12.00 L12.28 11.72 L12.57 11.44 L12.86 11.16 L13.15 10.89 L13.46 10.62 L13.78 10.36 L14.11 10.11 L14.46 9.87 L14.82 9.65 L15.21 9.45 L15.62 9.28 L16.05 9.13 L16.51 9.03 L16.98 8.97 L17.46 8.96 L17.96 9.02 L18.45 9.15 L18.93 9.35 L19.38 9.63 L19.79 9.98 L20.13 10.41 L20.38 10.91 L20.55 11.44 L20.60 12.00' mask='url%28%23ml%29' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.05 13.02 L12.92 12.90 L12.78 12.77 L12.65 12.64 L12.52 12.51 L12.39 12.39 L12.26 12.26 L12.13 12.13 L12.00 12.00 L11.87 11.87 L11.74 11.74 L11.61 11.61 L11.48 11.49 L11.35 11.36 L11.22 11.23 L11.08 11.10 L10.95 10.98' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .btn-grand .losange:first-child { right: 100%; }
 .btn-grand .losange:last-child { left: 100%; transform: scaleX(-1); }
@@ -429,7 +432,7 @@
 /* Bouton pleine largeur : il laisse la place des fils ; sur petit écran, le texte passe avant */
 .btn-grand.large { width: calc(100% - 2 * var(--btn-fil)); }
 @media (max-width: 640px) {
-  .btn-grand { --btn-fil: 12px; }
+  .btn-grand { --btn-fil: calc(10px + var(--btn-noeud)); }
   .btn-grand.large { --btn-fil: 0px; font-size: var(--font-size-sm); }
   .btn-grand.large .losange { display: none; }
 }
