@@ -13,6 +13,7 @@
 
   import { useRoute, useRouter } from 'vue-router'
   import { ref, computed, watch } from 'vue'
+  import { malusEsquive, paBase, pvBase } from '@/entities/regle'
 
   // --- Onglets : trois groupes, libellé complet et court (mobile / barre) ---
   const GROUPES = [
@@ -71,22 +72,13 @@
   const inputSag = ref(6)
   const selectRank = ref(20)
 
-  const calcPv = computed(() => {
-    return Number(inputFor.value) + Number(inputDex.value) + 10 + Number(selectRank.value)
-  })
+  const calcPv = computed(() =>
+    pvBase(Number(inputFor.value), Number(inputDex.value), Number(selectRank.value))
+  )
 
-  const calcPe = computed(() => {
-    return (Number(inputInt.value) + Number(inputSag.value)) * 2
-  })
+  const calcPe = computed(() => paBase(Number(inputInt.value), Number(inputSag.value)))
 
-  const calcDodge = computed(() => {
-    const d = Number(inputDex.value)
-    if (d >= 12) return -4
-    if (d >= 10) return -3
-    if (d >= 8) return -2
-    if (d >= 5) return -1
-    return 0
-  })
+  const calcDodge = computed(() => malusEsquive(Number(inputDex.value)))
 
   function resetCalculator() {
     inputFor.value = 6
