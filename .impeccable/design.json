@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Dungeon of Asun",
+  "extensions": {
+    "colorMeta": {
+      "charcoal-app": { "role": "neutral", "displayName": "Charbon de foyer", "canonical": "#111012", "tonalRamp": ["#0C0B0D", "#111012", "#171416", "#201B1D", "#2B2426", "#382D30", "#493A36", "#82736E"] },
+      "crimson": { "role": "primary", "displayName": "Cramoisi de sang", "canonical": "#B43A3D", "tonalRamp": ["#3D2023", "#641D25", "#842630", "#B43A3D", "#C94C4C", "#DD7169", "#ECA49A", "#F6D3CD"] },
+      "copper": { "role": "secondary", "displayName": "Cuivre patiné", "canonical": "#B9855A", "tonalRamp": ["#382C20", "#65452F", "#8C6243", "#B9855A", "#CB9A6C", "#DDB88E", "#EAD2B2", "#F5EADB"] },
+      "parchment": { "role": "neutral", "displayName": "Parchemin", "canonical": "#E8DFD5", "tonalRamp": ["#665A55", "#82736E", "#93847C", "#A99B93", "#C0B3A7", "#D6B994", "#E8DFD5", "#F4EFEA"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Lettrine", "purpose": "Lettrine et guillemet orné des articles uniquement." },
+      "headline": { "displayName": "Titre de page", "purpose": "Titres de page en Cinzel." },
+      "title": { "displayName": "Titre de section", "purpose": "Titres ornés, noms de cartes, grands boutons." },
+      "body": { "displayName": "Texte", "purpose": "Texte courant et règles, en Inter." },
+      "body-long": { "displayName": "Lecture", "purpose": "Lore, interligne 1,75, 70ch maximum." },
+      "label": { "displayName": "Libellé", "purpose": "Métadonnées, types d'article, badges." }
+    },
+    "shadows": [
+      { "name": "shadow-text", "value": "0 2px 8px rgb(0 0 0 / 60%)", "purpose": "Texte posé sur une illustration (accueil)." },
+      { "name": "shadow-md", "value": "0 6px 16px rgb(0 0 0 / 30%)", "purpose": "Exceptionnel : menus flottants, superpositions." }
+    ],
+    "motion": [
+      { "name": "transition-fast", "value": "120ms ease", "purpose": "Survols de liens, boutons, cartes." },
+      { "name": "transition-normal", "value": "200ms ease", "purpose": "Changements d'état plus larges." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Grand bouton primaire",
+      "kind": "button",
+      "refersTo": "button-grand-primary",
+      "description": "Étiquette à pointes cramoisie, nœud en boucle cuivré à côté de chaque pointe et fil qui s'estompe (le snippet montre encore l'ancien losange).",
+      "html": "<a class=\"ds-btn-grand ds-primaire\" href=\"#\"><span class=\"ds-losange\"></span>Jouer ce soir<span class=\"ds-losange\"></span></a>",
+      "css": ".ds-btn-grand{--p:14px;--f:22px;--lis:transparent;--fond:var(--color-primary,#B43A3D);--forme:polygon(var(--p) 0,calc(100% - var(--p)) 0,100% 50%,calc(100% - var(--p)) 100%,var(--p) 100%,0 50%);position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline:var(--f);padding:0 24px;font-family:Cinzel,Georgia,serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:transform 120ms ease}.ds-btn-grand::before,.ds-btn-grand::after{content:\"\";position:absolute;z-index:-1;clip-path:var(--forme)}.ds-btn-grand::before{inset:0;background:var(--lis)}.ds-btn-grand::after{inset:1px;background:var(--fond)}.ds-losange{position:absolute;top:50%;width:var(--f);height:1px;background:linear-gradient(90deg,transparent,var(--color-secondary,#B9855A) 70%)}.ds-losange::before{content:\"\";position:absolute;right:-3px;top:-2.5px;width:5px;height:5px;background:var(--color-secondary,#B9855A);transform:rotate(45deg)}.ds-losange:first-child{right:100%}.ds-losange:last-child{left:100%;transform:scaleX(-1)}.ds-btn-grand:hover{transform:translateY(-1px)}.ds-btn-grand:focus-visible{outline:3px solid #DDB88E;outline-offset:3px}.ds-primaire{color:#fff}.ds-primaire:hover{--fond:var(--color-primary-hover,#C94C4C)}"
+    },
+    {
+      "name": "Grand bouton secondaire",
+      "kind": "button",
+      "refersTo": "button-grand-secondary",
+      "description": "Même étiquette, fond charbon, liseré cuivre éteint, texte cuivre clair.",
+      "html": "<a class=\"ds-btn-grand ds-secondaire\" href=\"#\"><span class=\"ds-losange\"></span>Lire les règles<span class=\"ds-losange\"></span></a>",
+      "css": ".ds-btn-grand{--p:14px;--f:22px;--forme:polygon(var(--p) 0,calc(100% - var(--p)) 0,100% 50%,calc(100% - var(--p)) 100%,var(--p) 100%,0 50%);position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:44px;margin-inline:var(--f);padding:0 24px;font-family:Cinzel,Georgia,serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap}.ds-btn-grand::before,.ds-btn-grand::after{content:\"\";position:absolute;z-index:-1;clip-path:var(--forme)}.ds-btn-grand::before{inset:0;background:var(--lis)}.ds-btn-grand::after{inset:1px;background:var(--fond)}.ds-losange{position:absolute;top:50%;width:var(--f);height:1px;background:linear-gradient(90deg,transparent,#B9855A 70%)}.ds-losange::before{content:\"\";position:absolute;right:-3px;top:-2.5px;width:5px;height:5px;background:#B9855A;transform:rotate(45deg)}.ds-losange:first-child{right:100%}.ds-losange:last-child{left:100%;transform:scaleX(-1)}.ds-secondaire{--lis:#8C6243;--fond:#201B1D;color:#DDB88E}.ds-secondaire:hover{--lis:#B9855A;--fond:#2B2426;color:#EAD2B2}.ds-btn-grand:focus-visible{outline:3px solid #DDB88E;outline-offset:3px}"
+    },
+    {
+      "name": "Filtre à bascule",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Filtre de liste précédé d'un losange, plein quand actif.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\">Peuples</button> <button class=\"ds-chip\" aria-pressed=\"true\">Factions</button>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:transparent;border:1px solid #493A36;border-radius:2px;color:#C0B3A7;font:inherit;cursor:pointer}.ds-chip::before{content:\"\";width:6px;height:6px;border:1px solid #8C6243;transform:rotate(45deg)}.ds-chip:hover{background:rgb(255 255 255 / 5%);color:#E8DFD5}.ds-chip[aria-pressed=\"true\"]{background:#2B2426;color:#E8DFD5;font-weight:600}.ds-chip[aria-pressed=\"true\"]::before{background:#B9855A;border-color:#B9855A}.ds-chip:focus-visible{outline:3px solid #DDB88E;outline-offset:3px}"
+    },
+    {
+      "name": "Carte encadrée",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Carte charbon avec équerres cuivrées aux angles (porte de l'accueil).",
+      "html": "<a class=\"ds-card\" href=\"#\"><h3>Le Bestiaire</h3><p>54 créatures, presque toutes mignonnes.</p></a>",
+      "css": ".ds-card{position:relative;display:block;padding:24px;background:#201B1D;border:1px solid #382D30;border-radius:4px;color:#C0B3A7;text-decoration:none}.ds-card::after{content:\"\";position:absolute;inset:5px;pointer-events:none;--c:#8C6243;background:linear-gradient(var(--c),var(--c)) top left/14px 1px no-repeat,linear-gradient(var(--c),var(--c)) top left/1px 14px no-repeat,linear-gradient(var(--c),var(--c)) top right/14px 1px no-repeat,linear-gradient(var(--c),var(--c)) top right/1px 14px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/14px 1px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/1px 14px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/14px 1px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/1px 14px no-repeat}.ds-card:hover{background:#2B2426;border-color:#493A36}.ds-card h3{margin:0 0 8px;font-family:Cinzel,Georgia,serif;color:#E8DFD5}.ds-card p{margin:0}"
+    },
+    {
+      "name": "Titre orné",
+      "kind": "custom",
+      "description": "Losange cuivré, titre Cinzel, filet qui s'estompe.",
+      "html": "<h2 class=\"ds-orn\">Par où commencer</h2>",
+      "css": ".ds-orn{display:flex;align-items:center;gap:12px;font-family:Cinzel,Georgia,serif;color:#E8DFD5}.ds-orn::before{content:\"\";width:8px;height:8px;border:1px solid #B9855A;transform:rotate(45deg);flex:none}.ds-orn::after{content:\"\";flex:1;height:1px;background:linear-gradient(90deg,#8C6243,transparent)}"
+    },
+    {
+      "name": "Champ de saisie",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ charbon, bordure brun-gris, anneau de focus cuivré.",
+      "html": "<input class=\"ds-input\" placeholder=\"Chercher un monstre…\">",
+      "css": ".ds-input{min-height:44px;padding:0 12px;background:#171416;border:1px solid #493A36;border-radius:4px;color:#E8DFD5;font:inherit}.ds-input::placeholder{color:#A99B93}.ds-input:hover{border-color:#82736E}.ds-input:focus-visible{outline:3px solid #DDB88E;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cendres & Sang",
+    "overview": "Un grimoire qui a vécu, ouvert sur une table de charbon. Le fond est sombre et mat, en plusieurs couches de charbon presque noires. Le cramoisi y marque l'action et le danger, et le cuivre trace les ornements : losanges, filets, équerres, fleurons. Le système est sombre par principe (`color-scheme: dark`). Il n'existe pas de thème clair.\n\nLe ton grim-burlesque du produit vient surtout des textes. Le visuel tient le côté « grim » : il reste sérieux, légèrement médiéval et lisible, pour que les clins d'œil des textes ressortent par contraste. Les ornements sont fins et rares. Ils ponctuent sans encadrer, et ne se collent jamais en bordure pleine sur un bord.\n\nLa densité varie selon l'usage. Le lore se lit en colonnes aérées, en interligne relevé. Les règles et les outils de MJ sont plus serrés, avec des tableaux et des grilles qui se préparent sur ordinateur.",
+    "keyCharacteristics": [
+      "Fond charbon à plusieurs niveaux, aucun blanc pur en surface.",
+      "Le cramoisi pour l'action et le danger, le cuivre pour l'ornement et les liens.",
+      "Des ornements cuivrés fins : losange, filet qui s'estompe, équerres d'angle, fleuron de fin de page.",
+      "Des rayons très réduits (2 à 4 px), presque des angles vifs.",
+      "Cinzel pour les titres, Inter pour le texte."
+    ],
+    "rules": [
+      { "name": "The Palette Rule", "body": "Les composants n'utilisent que les tokens sémantiques (`--color-*`, `--text-*`, `--bg-*`, `--card-*`…). Jamais une couleur codée en dur, jamais un `--palette-*`.", "section": "colors" },
+      { "name": "The Copper Means Ornament Rule", "body": "Le cuivre décore et relie (ornements, liens, focus). Le cramoisi agit (action, danger, MJ). On n'inverse pas ces deux rôles.", "section": "colors" },
+      { "name": "The Cinzel Is For Names Rule", "body": "Cinzel sert aux titres, aux noms et aux grands boutons, jamais à un paragraphe. Un texte de règle se lit toujours en Inter.", "section": "typography" },
+      { "name": "The Charcoal Step Rule", "body": "Pour détacher un élément, on monte d'un cran de charbon, on n'ajoute pas d'ombre.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do utiliser uniquement les tokens sémantiques de `tokens.css` dans les composants.",
+      "Do ponctuer avec les ornements validés : losange, filet qui s'estompe, équerres, fleuron, pointes de bouton.",
+      "Do garder des rayons de 2 à 4 px.",
+      "Do marquer en cramoisi ce qui est réservé au MJ (badge MJ, losange des filtres).",
+      "Do garder des cibles tactiles d'au moins 44 px pour les filtres et les boutons.",
+      "Do écrire DEX et SAG en libellés courts.",
+      "Do signaler un contenu dépliable par un bloc en pointillé, avec un verbe et un chevron."
+    ],
+    "donts": [
+      "Don't coller une bordure pleine sur un seul bord (barre latérale de citation, liseré en haut de carte).",
+      "Don't doubler les contours : les équerres ou un liseré, jamais deux cadres imbriqués.",
+      "Don't utiliser de grands rayons arrondis ou des formes en pilule pour les cartes et les boutons.",
+      "Don't composer un texte de règle ou un paragraphe en Cinzel.",
+      "Don't ajouter d'ombre pour détacher une carte : on monte d'un cran de charbon.",
+      "Don't utiliser un fond clair ou du blanc pur comme surface."
+    ]
+  }
+}

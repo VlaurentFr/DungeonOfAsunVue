@@ -1,63 +1,28 @@
-# Asun
+# Dungeon of Asun
 
-This template should help get you started developing with Vue 3 in Vite.
+Site du JDR Dungeon of Asun : le wiki de l'univers, les règles du jeu, le bestiaire et des outils pour le MJ (générateur de rencontres, Monster Builder, récompenses), avec un guide « Première partie » et un Builder de personnages.
 
-## Recommended IDE Setup
+En ligne : https://vlaurentfr.github.io/DungeonOfAsunVue/
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
-
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
-
-1. Disable the built-in TypeScript Extension
-    1) Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-    2) Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vitejs.dev/config/).
-
-## Project Setup
+## Commandes
 
 ```sh
-npm install
+npm install          # dépendances
+npm run dev          # serveur de développement
+npm run build        # build de production dans dist/
+npm run type-check   # vérification des types (vue-tsc)
+npm run test:unit    # tests Vitest
+npm run articles     # régénère les articles depuis le vault Obsidian (data_sources/)
+npm run deploy       # build puis publication sur GitHub Pages (branche gh-pages)
 ```
 
-### Compile and Hot-Reload for Development
+## Documentation
 
-```sh
-npm run dev
-```
+- [ARCHITECTURE.md](ARCHITECTURE.md) : comment le code est rangé (Feature-Sliced Design + Atomic Design) et où ajouter un fichier.
+- [DESIGN.md](DESIGN.md) : système visuel (couleurs, typographie, ornements, composants).
+- [PRODUCT.md](PRODUCT.md) : public, ton et principes du site.
+- [docs/archives/](docs/archives/) : plans terminés (refonte visuelle, migration d'architecture).
 
-### Type-Check, Compile and Minify for Production
+## Stack
 
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
-### Deploy
-
-```sh
-npm run build
-
-git add dist -f
-
-git commit -m "adding dist"
-
-git subtree push --prefix dist origin gh-pages
-```
+Vue 3, Vite, TypeScript, vue-router (mode hash), Vitest. Le contenu du wiki est écrit dans Obsidian puis converti en JSON dans `src/data/`.

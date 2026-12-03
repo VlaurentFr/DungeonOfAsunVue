@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "work sans",
+        "createdAt": "2026-12-03T00:39:01.349Z",
+        "reason": "Claude: only appears in a commented-out h3 block in src/assets/main.css, not rendered"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-03T18:44:22.825Z",
+        "reason": "Claude: Inter est la police de texte du système existant, consignée dans DESIGN.md (tokens.css --font-family-body)"
+      }
+    ]
+  }
+}
