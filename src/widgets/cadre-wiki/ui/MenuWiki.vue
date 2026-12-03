@@ -31,7 +31,7 @@
       :aria-current="route.name === 'bibliotheque' ? 'page' : undefined"
     >
       <i
-        class="fas fa-book-open"
+        class="fab fa-octopus-deploy"
         aria-hidden="true"
       ></i>
       <span class="bibliotheque-texte">
@@ -185,7 +185,7 @@
       jeu: true
     },
     {
-      label: 'Sorts et compétences',
+      label: `Sorts d'Alwu`,
       to: '/regles?tab=tab-abilities',
       icon: 'fas fa-burn',
       vers: 'Règles',

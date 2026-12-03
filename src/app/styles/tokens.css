@@ -334,7 +334,7 @@
 
   --button-primary-text: var(--color-on-primary);
 
-  --button-primary-border: transparent;
+  --button-primary-border: var(--palette-crimson-400);
 
   /* --------------------------
      Buttons — secondary

@@ -728,9 +728,11 @@
   transform: translateY(0);
 }
 .btn-grand.primaire {
+  --btn-lisere: var(--button-primary-border);
   color: var(--button-primary-text);
 }
 .btn-grand.primaire:hover {
+  --btn-lisere: var(--palette-crimson-200);
   --btn-fond: var(--color-primary-hover);
   color: var(--button-primary-text);
 }
@@ -760,6 +762,7 @@
     display: none;
   }
 }
+
 
 /* Élément pas encore disponible */
 .bientot {
