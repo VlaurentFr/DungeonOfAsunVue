@@ -147,7 +147,7 @@
 
 /* Les colonnes de grille rétrécissent sous leur contenu (sinon un <select> aux longues
    options élargit la page sur mobile) */
-.rules-ui :is(.grid-2, .grid-3, .grid-4, .grid-calc, .grid-5-sm) > * { min-width: 0; }
+.rules-ui :is(.grid-2, .grid-3, .grid-4, .grid-5-sm) > * { min-width: 0; }
 .rules-ui :is(select, input) { max-width: 100%; }
 /* Blocs de code (export JSON) : défilent au lieu d'élargir la page */
 .rules-ui pre { max-width: 100%; overflow-x: auto; }
@@ -158,7 +158,6 @@
 .rules-ui .grid-2,
 .rules-ui .grid-3 { display: grid; grid-template-columns: 1fr; gap: var(--spacing-6); }
 .rules-ui .grid-4 { display: grid; grid-template-columns: 1fr; gap: var(--spacing-4); }
-.rules-ui .grid-calc { display: grid; grid-template-columns: 1fr; gap: var(--spacing-8); }
 .rules-ui .grid-5-sm { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-3); }
 .rules-ui .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--spacing-2); }
 .rules-ui .grid-tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-2); }
@@ -177,7 +176,6 @@
 @media (min-width: 1024px) {
   .rules-ui .hero-main { flex-direction: row; align-items: flex-end; justify-content: space-between; }
   .rules-ui .grid-4 { grid-template-columns: repeat(4, 1fr); }
-  .rules-ui .grid-calc { grid-template-columns: 5fr 7fr; }
 }
 
 /* Cartes et blocs */
@@ -251,37 +249,6 @@
 .rules-ui .data-table tr:nth-child(even) { background-color: var(--bg-surface-container-high); }
 .rules-ui .data-table tr:nth-child(odd) { background-color: var(--bg-surface-container); }
 
-/* Calculateurs */
-.rules-ui .stat-number { font-size: 2rem; font-weight: 800; margin: var(--spacing-1) 0; }
-.rules-ui .range-field { margin-bottom: var(--spacing-3); }
-.rules-ui .range-input {
-  width: 100%;
-  accent-color: var(--color-primary);
-  background: var(--bg-surface-container-highest);
-  height: 0.5rem;
-  border-radius: var(--radius-xs);
-  cursor: pointer;
-}
-.rules-ui .select-input {
-  width: 100%;
-  background-color: var(--input-bg);
-  color: var(--input-text);
-  font-size: var(--font-size-sm);
-  padding: 0.625rem;
-  border: 1px solid var(--input-border);
-  border-radius: var(--radius-sm);
-}
-.rules-ui .wound-btn {
-  padding: var(--spacing-3) 0;
-  background-color: var(--bg-surface-container-lowest);
-  color: var(--text-primary);
-  border: none;
-  border-radius: var(--radius-sm);
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-}
-.rules-ui .wound-btn:hover { background-color: var(--bg-surface-container-high); }
-.rules-ui .wound-btn.active { background-color: var(--color-primary); color: var(--color-on-primary); }
 
 
 /* ==========================================================
@@ -643,8 +610,7 @@
 
 /* Formulaires des calculateurs : libellé au-dessus, champ pleine largeur */
 .rules-ui label { display: block; margin: var(--spacing-3) 0 var(--spacing-1); color: var(--text-muted); }
-.rules-ui :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select).sub-box,
-.rules-ui .select-input {
+.rules-ui :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select).sub-box {
   display: block;
   width: 100%;
   min-height: 44px;
