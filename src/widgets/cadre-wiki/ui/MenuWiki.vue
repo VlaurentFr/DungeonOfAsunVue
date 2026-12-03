@@ -39,48 +39,58 @@
         <span class="bibliotheque-sous">Écrits de l'univers</span>
       </span>
     </RouterLink>
-    <p class="menu-title orn-title">Catégories</p>
-    <ul>
-      <li
-        v-for="cat in CATEGORIES"
-        :key="cat.label"
+    <!-- Deux groupes : le lore d'un côté, le matériel de jeu de l'autre -->
+    <div class="groupes">
+      <div
+        v-for="groupe in GROUPES"
+        :key="groupe.id"
+        class="groupe"
+        :class="`groupe-${groupe.id}`"
       >
-        <span
-          v-if="cat.bientot"
-          class="menu-link bientot"
-          aria-disabled="true"
-        >
-          <span class="menu-label">
-            <i
-              :class="cat.icon"
-              aria-hidden="true"
-            ></i
-            >{{ cat.label }}
-          </span>
-          <span class="bientot-badge">Bientôt</span>
-        </span>
-        <RouterLink
-          v-else
-          :to="cat.to"
-          class="menu-link"
-          :class="{ active: isActive(cat) }"
-          :aria-current="isActive(cat) ? 'page' : undefined"
-        >
-          <span class="menu-label">
-            <i
-              :class="cat.icon"
-              aria-hidden="true"
-            ></i
-            >{{ cat.label }}
-          </span>
-          <span
-            v-if="cat.count != null"
-            class="count"
-            >{{ cat.count }}</span
+        <p class="menu-title orn-title">{{ groupe.titre }}</p>
+        <ul>
+          <li
+            v-for="cat in groupe.categories"
+            :key="cat.label"
           >
-        </RouterLink>
-      </li>
-    </ul>
+            <span
+              v-if="cat.bientot"
+              class="menu-link bientot"
+              aria-disabled="true"
+            >
+              <span class="menu-label">
+                <i
+                  :class="cat.icon"
+                  aria-hidden="true"
+                ></i
+                >{{ cat.label }}
+              </span>
+              <span class="bientot-badge">Bientôt</span>
+            </span>
+            <RouterLink
+              v-else
+              :to="cat.to"
+              class="menu-link"
+              :class="{ active: isActive(cat) }"
+              :aria-current="isActive(cat) ? 'page' : undefined"
+            >
+              <span class="menu-label">
+                <i
+                  :class="cat.icon"
+                  aria-hidden="true"
+                ></i
+                >{{ cat.label }}
+              </span>
+              <span
+                v-if="cat.count != null"
+                class="count"
+                >{{ cat.count }}</span
+              >
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+    </div>
   </aside>
 </template>
 
@@ -99,6 +109,8 @@
     match?: string
     count?: number
     bientot?: boolean
+    /** « jeu » : bestiaire, sorts, objets (règles) ; sinon le lore */
+    jeu?: boolean
   }
 
   const route = useRoute()
@@ -163,15 +175,22 @@
       to: '/wiki-monstre',
       match: 'wiki-monstre',
       icon: 'fas fa-skull',
-      count: compte('monstre')
+      count: compte('monstre'),
+      jeu: true
     },
     {
       label: 'Sorts et compétences',
       to: '/regles?tab=tab-abilities',
       icon: 'fas fa-burn',
-      count: SPELLS.length
+      count: SPELLS.length,
+      jeu: true
     },
-    { label: 'Objets', to: '/wiki-object', match: 'wiki-object', icon: 'fas fa-boxes' }
+    { label: 'Objets', to: '/wiki-object', match: 'wiki-object', icon: 'fas fa-boxes', jeu: true }
+  ]
+
+  const GROUPES = [
+    { id: 'monde', titre: 'Le monde', categories: CATEGORIES.filter((c) => !c.jeu) },
+    { id: 'jeu', titre: 'Pour jouer', categories: CATEGORIES.filter((c) => c.jeu) }
   ]
 
   const isActive = (cat: Category) => !!cat.match && route.path.includes(cat.match)
@@ -237,7 +256,7 @@
     gap: var(--spacing-3);
     min-width: 0;
   }
-  .menu-label i {
+  .menu-label :is(i, svg) {
     width: 16px;
     text-align: center;
     color: var(--text-subtle);
@@ -253,7 +272,11 @@
     color: var(--text-primary);
     font-weight: var(--font-weight-semibold);
   }
-  .menu-link.active .menu-label i {
+  /* Page pas encore ouverte : l'icône reste éteinte comme le texte */
+  .menu-link.bientot .menu-label :is(i, svg) {
+    color: inherit;
+  }
+  .menu-link.active .menu-label :is(i, svg) {
     color: var(--color-secondary);
   }
 
@@ -286,7 +309,7 @@
       background-color var(--transition-fast),
       border-color var(--transition-fast);
   }
-  .bibliotheque i {
+  .bibliotheque :is(i, svg) {
     flex: none;
     width: 18px;
     font-size: var(--font-size-lg);
@@ -319,6 +342,15 @@
     color: var(--text-link-hover);
   }
 
+  /* « Pour jouer » : icônes cramoisies (le cramoisi agit, le cuivre orne) */
+  /* Font Awesome remplace chaque <i> par un <svg> : on vise les deux */
+  .groupe-jeu .menu-label :is(i, svg) {
+    color: var(--color-primary);
+  }
+  .groupe-jeu .menu-link.active .menu-label :is(i, svg) {
+    color: var(--text-accent);
+  }
+
   /* Sous 1024 px : bande horizontale au-dessus du contenu */
   @media (max-width: 1024px) {
     aside,
@@ -337,6 +369,24 @@
       display: none;
     }
     /* Une seule ligne de catégories qui défile à l'horizontale (dans le menu, pas la page) */
+    .groupes {
+      display: flex;
+      gap: var(--spacing-2);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .groupe {
+      display: flex;
+      flex: none;
+    }
+    /* Un filet sépare le lore du matériel de jeu, à la place du titre de groupe */
+    .groupe-jeu {
+      padding-left: var(--spacing-2);
+      border-left: 1px solid var(--border-default);
+    }
+    .groupes ul {
+      overflow-x: visible;
+    }
     ul {
       flex-direction: row;
       gap: var(--spacing-2);
