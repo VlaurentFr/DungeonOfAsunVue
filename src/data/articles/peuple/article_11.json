@@ -1,8 +1,5 @@
 {
-  "tags": [
-    "Peuple & Lignée",
-    "Peuple de la Pierre"
-  ],
+  "tags": ["Peuple & Lignée", "Peuple de la Pierre"],
   "sections": [
     {
       "type": "text",
@@ -187,9 +184,7 @@
         },
         {
           "title": "Ce qu'ils évitent",
-          "items": [
-            "S'étendre, coloniser, se hâter."
-          ]
+          "items": ["S'étendre, coloniser, se hâter."]
         }
       ]
     },

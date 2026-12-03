@@ -1,8 +1,5 @@
 {
-  "tags": [
-    "Peuple & Lignée",
-    "Elfes Maritimes"
-  ],
+  "tags": ["Peuple & Lignée", "Elfes Maritimes"],
   "sections": [
     {
       "type": "text",
@@ -179,9 +176,7 @@
         },
         {
           "title": "Ce qui les fait fermer les ports",
-          "items": [
-            "Une guerre qui menace directement leurs intérêts ou leur sécurité."
-          ]
+          "items": ["Une guerre qui menace directement leurs intérêts ou leur sécurité."]
         }
       ]
     },

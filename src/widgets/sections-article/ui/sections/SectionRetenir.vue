@@ -5,9 +5,7 @@
 </script>
 
 <template>
-  <div
-    class="retenir framed"
-  >
+  <div class="retenir framed">
     <p class="retenir-titre">
       <span
         class="losange plein"

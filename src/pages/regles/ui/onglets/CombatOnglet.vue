@@ -21,7 +21,8 @@
             <li class="sub-box">
               <strong class="block">3. Réaction Automatique</strong>
               <span
-                >L'esquive est automatique : votre DEX réduit le seuil de réussite de l'assaillant.</span
+                >L'esquive est automatique : votre DEX réduit le seuil de réussite de
+                l'assaillant.</span
               >
             </li>
           </ul>
@@ -34,7 +35,12 @@
           <span class="label text-secondary">L'art de ne pas être là</span>
           <h3>Esquive et armure</h3>
           <p class="text-sm">
-            Absorption (PR) : L'armure réduit les dégâts fixes contre tout type de dégâts. Une attaque qui touche inflige toujours au moins 1 dégât, quelle que soit la PR. La PR efficace est plafonnée selon le rang du personnage : 3 + palier (E à C : 3, B : 4, A : 5, S : 6, M : 7, H : 8) ; l'excédent n'a aucun effet. Les créatures n'ont pas de PR : leur solidité est dans leurs PV. Avec un bouclier, la parade est automatique : le bouclier augmente la PR de son porteur.
+            Absorption (PR) : L'armure réduit les dégâts fixes contre tout type de dégâts. Une
+            attaque qui touche inflige toujours au moins 1 dégât, quelle que soit la PR. La PR
+            efficace est plafonnée selon le rang du personnage : 3 + palier (E à C : 3, B : 4, A :
+            5, S : 6, M : 7, H : 8) ; l'excédent n'a aucun effet. Les créatures n'ont pas de PR :
+            leur solidité est dans leurs PV. Avec un bouclier, la parade est automatique : le
+            bouclier augmente la PR de son porteur.
           </p>
           <p class="text-sm">
             Un score élevé de DEX rend le personnage insaisissable en imposant un malus direct aux
@@ -61,7 +67,6 @@
           </div>
         </div>
       </div>
-
     </div>
 
     <!-- Soins, Agonie & Blessures : pleine largeur, deux colonnes -->
@@ -71,7 +76,8 @@
         <div class="stack-y">
           <h3>Soins</h3>
           <p class="text-sm">
-            Un soin (sort, potion ou autre) rend ce nombre de PV, sans jamais dépasser votre maximum : l'excédent est perdu. Soigner un mort ne sert à rien. Ça a été essayé.
+            Un soin (sort, potion ou autre) rend ce nombre de PV, sans jamais dépasser votre maximum
+            : l'excédent est perdu. Soigner un mort ne sert à rien. Ça a été essayé.
           </p>
 
           <h3>À 0 PV : l'Agonie</h3>
@@ -81,8 +87,7 @@
           </p>
           <div class="stack-y text-xs">
             <div class="sub-box">
-              • Vouloir agir ou ramper exige un <strong>jet de FOR</strong> (échec = +1
-              Blessure).
+              • Vouloir agir ou ramper exige un <strong>jet de FOR</strong> (échec = +1 Blessure).
             </div>
             <div class="sub-box">
               • Subir une attaque en agonie = <strong class="text-error">+2 Blessures</strong> (+3
@@ -92,7 +97,6 @@
               6 Blessures : mort définitive. Pas de deuxième chance.
             </div>
           </div>
-
         </div>
         <div class="stack-y">
           <h3>Blessures et paliers</h3>
@@ -109,13 +113,14 @@
               <strong>moitié de ses PV Max</strong> (après PR).
             </div>
             <div class="sub-box">
-              Une même attaque ne donne qu'une seule Blessure à ce titre. En Agonie, seules les Blessures
-              d'Agonie ci-dessus s'appliquent.
+              Une même attaque ne donne qu'une seule Blessure à ce titre. En Agonie, seules les
+              Blessures d'Agonie ci-dessus s'appliquent.
             </div>
           </div>
           <p class="text-sm">
-            Chaque palier atteint retire des points au <strong>seuil</strong> de tous vos jets d'attaque, de
-            sort et d'attribut (y compris le jet de FOR de l'Agonie). L'esquive passive n'est pas modifiée.
+            Chaque palier atteint retire des points au <strong>seuil</strong> de tous vos jets
+            d'attaque, de sort et d'attribut (y compris le jet de FOR de l'Agonie). L'esquive
+            passive n'est pas modifiée.
           </p>
           <div class="stack-y text-xs">
             <div class="sub-box flex-between">
@@ -131,8 +136,8 @@
               <strong class="text-error font-bold">-3 aux seuils</strong>
             </div>
             <div class="sub-box">
-              Au Palier III, chaque Action Principale exige d'abord un <strong>jet de FOR</strong> : en cas
-              d'échec, l'action est perdue.
+              Au Palier III, chaque Action Principale exige d'abord un <strong>jet de FOR</strong> :
+              en cas d'échec, l'action est perdue.
             </div>
           </div>
         </div>
@@ -148,7 +153,11 @@
         <span class="label text-primary">Progression martiale</span>
         <h3 class="title-lg">Les maîtrises d'armes, rang par rang</h3>
         <p class="text-sm">
-          Les PX forment un pot individuel que le joueur dépense immédiatement dans les maîtrises de son choix. Ce tableau donne le rang d'une maîtrise selon l'XP qu'on y place (dé de dégâts, bonus de touche, manœuvres). Le Rang du personnage, qui fixe les PV, le plafond de PR, les bonus d'attribut, les dons et le budget de rencontre, suit l'XP totale de toutes ses maîtrises.
+          Les PX forment un pot individuel que le joueur dépense immédiatement dans les maîtrises de
+          son choix. Ce tableau donne le rang d'une maîtrise selon l'XP qu'on y place (dé de dégâts,
+          bonus de touche, manœuvres). Le Rang du personnage, qui fixe les PV, le plafond de PR, les
+          bonus d'attribut, les dons et le budget de rencontre, suit l'XP totale de toutes ses
+          maîtrises.
         </p>
       </div>
       <div class="table-responsive">

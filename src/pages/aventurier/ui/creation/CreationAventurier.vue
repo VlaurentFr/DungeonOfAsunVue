@@ -49,7 +49,9 @@
   const INTROS = [
     'La naissance. Tout commence par un peuple, et par ce qu’il vous a laissé dans les veines.',
     `L’éveil. ${CREATION.attributs.points} points à répartir entre ce que vous êtes : la force, l’adresse, l’esprit, l’intuition.`,
-    `L’apprentissage. ${CREATION.maitrises.xp_depart.toLocaleString('fr-FR')} XP d’entraînement à placer dans vos maîtrises, et le matériel qui va avec.`,
+    `L’apprentissage. ${CREATION.maitrises.xp_depart.toLocaleString(
+      'fr-FR'
+    )} XP d’entraînement à placer dans vos maîtrises, et le matériel qui va avec.`,
     'L’épreuve. Ce que vous pouvez encaisser, l’Alwu que vous pouvez canaliser, et vos chances de toucher.',
     'Les cicatrices. Un talent pour commencer, et peut-être un défaut qui en paie un second.',
     'Le métier, le nom, et ce qu’on laisse derrière soi. Le scribe attend pour sceller.'
@@ -85,11 +87,14 @@
     const a = b.value
     switch (acte.value) {
       case 0:
-        return peupleDe(a) ? `${peupleDe(a)!.espece}, noté. ${peupleDe(a)!.trait.nom}, ça peut servir.` : 'Le scribe trempe sa plume. Il attend.'
+        return peupleDe(a)
+          ? `${peupleDe(a)!.espece}, noté. ${peupleDe(a)!.trait.nom}, ça peut servir.`
+          : 'Le scribe trempe sa plume. Il attend.'
       case 1: {
         const bas = CLES.find((c) => f.value[c] <= 2)
         if (bas) return `${LIBELLES[bas]} ${f.value[bas]} ? ${REMARQUES_BAS[bas]}`
-        if (CLES.some((c) => f.value[c] >= 10)) return 'Un 10 ? Le scribe lève un sourcil, puis l’écrit quand même.'
+        if (CLES.some((c) => f.value[c] >= 10))
+          return 'Un 10 ? Le scribe lève un sourcil, puis l’écrit quand même.'
         return ''
       }
       case 2:
@@ -123,7 +128,10 @@
         >
           <button
             type="button"
-            :class="{ courant: i === acte, fait: i !== acte && !erreursActe(b, i).length && i < premierIncomplet + 1 }"
+            :class="{
+              courant: i === acte,
+              fait: i !== acte && !erreursActe(b, i).length && i < premierIncomplet + 1
+            }"
             :disabled="i > premierIncomplet"
             :aria-current="i === acte ? 'step' : undefined"
             @click="allerA(i)"
@@ -237,7 +245,7 @@
     gap: var(--spacing-6);
     scroll-margin-top: calc(var(--header-height) + var(--spacing-4));
   }
-  
+
   .frise ol {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -294,7 +302,7 @@
     border-color: var(--color-secondary);
     color: var(--color-on-secondary);
   }
-  
+
   .corps {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -333,7 +341,7 @@
     color: var(--text-secondary);
     font-size: var(--font-size-lg);
   }
-  
+
   .scribe {
     margin: 0;
     padding-left: var(--spacing-4);

@@ -49,7 +49,9 @@ export const grouper = <T extends Filtrable>(monstres: T[]) =>
         famille,
         monstres: membres
           .filter((m) => m.famille === famille)
-          .sort((a, b) => (a.menace as number) - (b.menace as number) || a.title.localeCompare(b.title))
+          .sort(
+            (a, b) => (a.menace as number) - (b.menace as number) || a.title.localeCompare(b.title)
+          )
       }))
     }
   })

@@ -34,7 +34,8 @@
         :key="c!.id"
       >
         <div>
-          <strong>{{ c!.name }}</strong> <small>{{ c!.cost }} · {{ c!.range }} · jet sur {{ jet(c!) }}</small>
+          <strong>{{ c!.name }}</strong
+          >{{ ' ' }}<small>{{ c!.cost }} · {{ c!.range }} · jet sur {{ jet(c!) }}</small>
           <p>{{ c!.desc }}</p>
         </div>
         <button

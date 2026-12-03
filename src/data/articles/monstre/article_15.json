@@ -1,11 +1,7 @@
 {
   "citation": "Il ne dort pas. Il n'a plus de raison de se fatiguer.",
   "citation_author": "Notes d'un érudit",
-  "tags": [
-    "Mort-vivant",
-    "Cryptes et cimetières",
-    "Menace 1"
-  ],
+  "tags": ["Mort-vivant", "Cryptes et cimetières", "Menace 1"],
   "surname": "L'Ossature obéissante",
   "image": "Squelette.webp",
   "menace": 1,
@@ -48,10 +44,7 @@
       "value": "Constante"
     }
   ],
-  "habitats": [
-    "Ruines et donjons",
-    "Cryptes et cimetières"
-  ],
+  "habitats": ["Ruines et donjons", "Cryptes et cimetières"],
   "presentation": [
     "L'osquelette est un mort réduit à ses os et remis debout par une magie funeste. Il claque des dents en marchant, se démonte quand il tombe et obéit sans discuter à celui qui l'a relevé.",
     "Pour les fidèles de Fauscht, chaque osquelette est un mort empêché de trouver son repos. Pour les autres, c'est surtout quelqu'un qui ne sent plus rien et qui tient une épée."

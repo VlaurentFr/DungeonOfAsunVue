@@ -1,11 +1,7 @@
 {
   "citation": "J’ai demandé mon chemin à un arbuste. Il m’a répondu avec un crochet du gauche.",
   "citation_author": "Témoignage d’un colporteur",
-  "tags": [
-    "Plante",
-    "Forêts et clairières",
-    "Menace 2"
-  ],
+  "tags": ["Plante", "Forêts et clairières", "Menace 2"],
   "surname": "Le Petit Arbre qui cogne",
   "image": "",
   "menace": 2,
@@ -48,9 +44,7 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Forêts"
-  ],
+  "habitats": ["Forêts"],
   "presentation": [
     "Le troncognon est un petit arbre grand comme un enfant, au tronc noueux et à la mine renfrognée. Ses deux branches maîtresses se terminent par de grosses excroissances rondes et dures, qui ressemblent à s’y méprendre à des gants de boxe.",
     "Il passe ses journées planté dans une clairière, immobile et boudeur. Mais il a le sang chaud, ou plutôt la sève, et il cogne tout ce qui s’approche trop près de ses racines."

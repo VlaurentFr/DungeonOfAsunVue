@@ -5,7 +5,10 @@
 <template>
   <MenuWiki></MenuWiki>
 
-  <article id="wiki_container" class="rules-ui objets">
+  <article
+    id="wiki_container"
+    class="rules-ui objets"
+  >
     <FilAriane></FilAriane>
     <h1 class="orn-title page-title">Objets</h1>
     <details

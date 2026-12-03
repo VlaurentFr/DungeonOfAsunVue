@@ -11,7 +11,14 @@ import {
   type Creature
 } from '../lib/rencontre'
 
-const m = (id: number, menace: number, role: string, template: string, famille = 'F', groupe = 'G'): Creature => ({
+const m = (
+  id: number,
+  menace: number,
+  role: string,
+  template: string,
+  famille = 'F',
+  groupe = 'G'
+): Creature => ({
   id,
   menace,
   role,
@@ -26,7 +33,9 @@ describe('budget', () => {
   it('reprend le barème des Situations', () => {
     expect(budgetRencontre({ nbPj: 4, rangId: 'debutant', difficulteId: 'standard' })).toBe(6.8)
     expect(budgetRencontre({ nbPj: 4, rangId: 'B', difficulteId: 'standard', modif: 0.9 })).toBe(14)
-    expect(budgetRencontre({ nbPj: 4, rangId: 'debutant', difficulteId: 'standard', potionsId: 'une' })).toBe(8.2)
+    expect(
+      budgetRencontre({ nbPj: 4, rangId: 'debutant', difficulteId: 'standard', potionsId: 'une' })
+    ).toBe(8.2)
   })
 })
 

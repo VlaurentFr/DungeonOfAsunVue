@@ -42,7 +42,9 @@
           :style="{ '--accent': entry.color }"
         >
           <th scope="row">{{ entry.title }}</th>
-          <td><span class="pastille">{{ entry.headline }}</span></td>
+          <td>
+            <span class="pastille">{{ entry.headline }}</span>
+          </td>
           <td>{{ entry.content }}</td>
         </tr>
       </tbody>

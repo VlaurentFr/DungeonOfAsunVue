@@ -1,11 +1,7 @@
 {
   "citation": "Elle avait l'air si innocente. C'est ce qu'elle voulait.",
   "citation_author": "Journal d'un jardinier",
-  "tags": [
-    "Plante",
-    "Champs et jardins",
-    "Menace 1"
-  ],
+  "tags": ["Plante", "Champs et jardins", "Menace 1"],
   "surname": "Le Jardin qui mord",
   "image": "Plante_vicieuse.webp",
   "menace": 1,
@@ -48,18 +44,12 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Plaines et prairies",
-    "Villes et campagnes"
-  ],
+  "habitats": ["Plaines et prairies", "Villes et campagnes"],
   "presentation": [
     "La pétardelle désigne toutes les fleurs devenues carnivores : tournesols gloutons, pissenlits sournois, roses maudites. Elles ont l’air parfaitement ordinaires, et elles en sont très fières.",
     "Chacune attaque à sa manière, mais toutes comptent sur la même chose : qu’un passant s’arrête pour la cueillir."
   ],
-  "link_articles": [
-    48,
-    53
-  ],
+  "link_articles": [48, 53],
   "sections": [
     {
       "title": "Habitat et comportement",

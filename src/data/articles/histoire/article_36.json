@@ -1,9 +1,5 @@
 {
-  "tags": [
-    "Histoire",
-    "Ère des Royaumes",
-    "Vieux Monde"
-  ],
+  "tags": ["Histoire", "Ère des Royaumes", "Vieux Monde"],
   "sections": [
     {
       "type": "text",

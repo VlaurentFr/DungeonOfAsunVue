@@ -1,11 +1,7 @@
 {
   "citation": "Les royaumes naissent et tombent. Le dragon, lui, compte son or.",
   "citation_author": "Dicton de vieux conteurs",
-  "tags": [
-    "Dragon",
-    "Montagnes volcaniques",
-    "Menace 5"
-  ],
+  "tags": ["Dragon", "Montagnes volcaniques", "Menace 5"],
   "surname": "Le Roi de la braise",
   "image": "Dragon_rouge_ancien.webp",
   "menace": 5,
@@ -48,20 +44,12 @@
       "value": "Vigilant, surtout quand on approche de son or"
     }
   ],
-  "habitats": [
-    "Montagnes et collines",
-    "Souterrains",
-    "Terres brûlées"
-  ],
+  "habitats": ["Montagnes et collines", "Souterrains", "Terres brûlées"],
   "presentation": [
     "Le dragon rouge ancien est une créature presque légendaire. Il a vu des royaumes naître et tomber, et il se souvient de leurs rois surtout pour ce qu'ils avaient dans leurs coffres.",
     "Sa puissance, son trésor et son orgueil sont tels qu'il se considère au-dessus des mortels, et même de certains dieux. Il n'a jamais rencontré personne pour le contredire deux fois."
   ],
-  "link_articles": [
-    4,
-    5,
-    6
-  ],
+  "link_articles": [4, 5, 6],
   "sections": [
     {
       "title": "Habitat et comportement",

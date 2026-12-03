@@ -15,7 +15,9 @@
   const date = (iso: string) =>
     new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
   const statut = (a: Aventurier) =>
-    a.acte === null ? 'Sceau posé' : `En création · acte ${a.acte + 1} sur ${ACTES.length} : ${ACTES[a.acte]}`
+    a.acte === null
+      ? 'Sceau posé'
+      : `En création · acte ${a.acte + 1} sur ${ACTES.length} : ${ACTES[a.acte]}`
 
   /* ---------- Suppression : confirmée sur la carte elle-même ---------- */
   const aSupprimer = ref<string | null>(null)
@@ -41,7 +43,8 @@
     lien.click()
     URL.revokeObjectURL(url)
   }
-  const exporterUn = (a: Aventurier) => telecharger(`aventurier-${slug(a.nom)}.json`, exporter([a.id]))
+  const exporterUn = (a: Aventurier) =>
+    telecharger(`aventurier-${slug(a.nom)}.json`, exporter([a.id]))
   const exporterTout = () =>
     telecharger(`aventuriers-asun-${new Date().toISOString().slice(0, 10)}.json`, exporter())
 </script>
@@ -52,16 +55,12 @@
       <p class="sur-titre">Le registre de la guilde</p>
       <h1 class="orn-title page-title">Mes aventuriers</h1>
       <p class="page-intro">
-        Chaque aventurier inscrit ici est gardé dans ce navigateur. Le scribe ne fait pas de double : exportez vos
-        personnages pour les emporter ou les mettre à l’abri.
+        Chaque aventurier inscrit ici est gardé dans ce navigateur. Le scribe ne fait pas de double
+        : exportez vos personnages pour les emporter ou les mettre à l’abri.
       </p>
 
       <div class="actions">
-        <BoutonGrand
-          @click="nouveau()"
-        >
-          Nouvel aventurier
-        </BoutonGrand>
+        <BoutonGrand @click="nouveau()"> Nouvel aventurier </BoutonGrand>
         <details class="pretires">
           <summary class="btn-grand secondaire">Partir d’un prétiré</summary>
           <div class="pretires-liste">
@@ -117,7 +116,8 @@
             >{{ a.nom || 'Sans nom' }}</span
           >
           <span class="meta">
-            <template v-if="resume(a).peuple">{{ resume(a).peuple }} · </template>Rang {{ resume(a).rang
+            <template v-if="resume(a).peuple">{{ resume(a).peuple }} · </template>Rang
+            {{ resume(a).rang
             }}<template v-if="resume(a).principale"> · {{ resume(a).principale }}</template>
           </span>
           <span class="jauges">

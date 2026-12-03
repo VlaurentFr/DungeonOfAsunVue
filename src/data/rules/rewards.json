@@ -15,9 +15,24 @@
       { "rang": "H", "xp": 130000 }
     ],
     "sessions": [
-      { "id": "calme", "label": "Session calme (jeu de rôle, voyage, préparation)", "socle": 1600, "total_typique": 1775 },
-      { "id": "standard", "label": "Session standard (exploration et un défi)", "socle": 1500, "total_typique": 2450 },
-      { "id": "epique", "label": "Session épique (boss, fin de donjon, tournant majeur)", "socle": 1400, "total_typique": 3300 }
+      {
+        "id": "calme",
+        "label": "Session calme (jeu de rôle, voyage, préparation)",
+        "socle": 1600,
+        "total_typique": 1775
+      },
+      {
+        "id": "standard",
+        "label": "Session standard (exploration et un défi)",
+        "socle": 1500,
+        "total_typique": 2450
+      },
+      {
+        "id": "epique",
+        "label": "Session épique (boss, fin de donjon, tournant majeur)",
+        "socle": 1400,
+        "total_typique": 3300
+      }
     ],
     "defis": [
       { "id": "facile", "label": "Facile", "xp": 300 },

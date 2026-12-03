@@ -22,7 +22,8 @@ const fr = (n: number) => n.toLocaleString('fr-FR')
 export const capacitesDeDepart = (type: 'pc' | 'pm') =>
   SORTS.filter((s) => s.req === 'Aucun' && (s.category === MARTIAL) === (type === 'pc'))
 
-export const xpMaxDepart = () => CREATION.rangs.find((r) => r.rang === CREATION.maitrises.rang_max_depart)!.xp
+export const xpMaxDepart = () =>
+  CREATION.rangs.find((r) => r.rang === CREATION.maitrises.rang_max_depart)!.xp
 
 /** Ce qui manque pour terminer un acte (liste vide : l'acte est complet) */
 export function erreursActe(a: Aventurier, acte: number): string[] {
@@ -31,7 +32,8 @@ export function erreursActe(a: Aventurier, acte: number): string[] {
   if (acte === 0) {
     const p = peupleDe(a)
     if (!p) e.push('Choisissez un peuple.')
-    else if (p.bonus_sang === 'choix' && !a.sangChoix) e.push('Choisissez l’attribut qui reçoit le +1 du Sang.')
+    else if (p.bonus_sang === 'choix' && !a.sangChoix)
+      e.push('Choisissez l’attribut qui reçoit le +1 du Sang.')
   }
   if (acte === 1) {
     const total = CLES.reduce((t, c) => t + a.attributs[c], 0)
@@ -50,14 +52,24 @@ export function erreursActe(a: Aventurier, acte: number): string[] {
     const { pc, pm } = pointsCapacites(a)
     const nbPc = a.capacites.filter(estMartiale).length
     const nbPm = a.capacites.length - nbPc
-    if (nbPc !== pc) e.push(`Choisissez ${pluriel(pc, 'compétence')} martiale${pc > 1 ? 's' : ''} (${nbPc} choisie${nbPc > 1 ? 's' : ''}).`)
-    if (nbPm !== pm) e.push(`Choisissez ${pluriel(pm, 'sort')} (${nbPm} choisi${nbPm > 1 ? 's' : ''}).`)
+    if (nbPc !== pc)
+      e.push(
+        `Choisissez ${pluriel(pc, 'compétence')} martiale${pc > 1 ? 's' : ''} (${nbPc} choisie${
+          nbPc > 1 ? 's' : ''
+        }).`
+      )
+    if (nbPm !== pm)
+      e.push(`Choisissez ${pluriel(pm, 'sort')} (${nbPm} choisi${nbPm > 1 ? 's' : ''}).`)
     if (!a.set) e.push('Choisissez un set de départ.')
   }
   if (acte === 4) {
     const n = nbDons(a)
-    if (a.dons.length !== n) e.push(`Choisissez ${pluriel(n, 'don')} (${a.dons.length} choisi${a.dons.length > 1 ? 's' : ''}).`)
-    if (a.dons.some((d) => manqueDon(a, d).length)) e.push('Un don choisi demande un attribut plus élevé.')
+    if (a.dons.length !== n)
+      e.push(
+        `Choisissez ${pluriel(n, 'don')} (${a.dons.length} choisi${a.dons.length > 1 ? 's' : ''}).`
+      )
+    if (a.dons.some((d) => manqueDon(a, d).length))
+      e.push('Un don choisi demande un attribut plus élevé.')
   }
   if (acte === 5) {
     if (!a.metier.trim()) e.push('Choisissez un métier.')

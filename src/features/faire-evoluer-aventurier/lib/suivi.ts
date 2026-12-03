@@ -16,12 +16,14 @@ import {
   type Cle
 } from '@/entities/aventurier'
 
-const rangAtteint = (a: Aventurier, r: string) => rangPersonnage(a).xp >= (CREATION.rangs.find((x) => x.rang === r)?.xp ?? Infinity)
+const rangAtteint = (a: Aventurier, r: string) =>
+  rangPersonnage(a).xp >= (CREATION.rangs.find((x) => x.rang === r)?.xp ?? Infinity)
 const somme = (o: Record<string, number>) => Object.values(o).reduce((t, v) => t + v, 0)
 
 /** Points d'attribut libres gagnés (rangs B, S, H) et pas encore placés */
 export const pointsLibresRestants = (a: Aventurier) =>
-  CREATION.attributs.point_libre_aux_rangs.filter((r) => rangAtteint(a, r)).length - somme(a.pointsLibres)
+  CREATION.attributs.point_libre_aux_rangs.filter((r) => rangAtteint(a, r)).length -
+  somme(a.pointsLibres)
 
 /** Un point libre ne fait dépasser ni le plafond brut ni le plafond absolu */
 export const peutMonter = (a: Aventurier, c: Cle) =>
@@ -40,12 +42,7 @@ export function prerequisRemplis(req: string, connues: string[]) {
   if (req.includes(' / ')) return req.split(' / ').some(sait)
   return req.split(' & ').every(sait)
 }
-const plat = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .trim()
+const plat = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 
 export const nomsCapacites = (a: Aventurier) =>
   a.capacites.map((id) => SORTS.find((s) => s.id === id)?.name ?? '').filter(Boolean)
@@ -83,7 +80,14 @@ export function reposCourt(a: Aventurier, alea = Math.random) {
   const pa = lancer(CREATION.repos.court.pa, alea)
   return {
     gain: { pv, pa },
-    aventurier: { ...a, etat: { ...a.etat, pv: Math.min(pvMax(a), pvActuels(a) + pv), pa: Math.min(paMax(a), paActuels(a) + pa) } }
+    aventurier: {
+      ...a,
+      etat: {
+        ...a.etat,
+        pv: Math.min(pvMax(a), pvActuels(a) + pv),
+        pa: Math.min(paMax(a), paActuels(a) + pa)
+      }
+    }
   }
 }
 
@@ -96,4 +100,3 @@ export const reposLong = (a: Aventurier): Aventurier => ({
     pa: paMax(a)
   }
 })
-

@@ -25,7 +25,8 @@
       <p class="page-subtitle">Le codex complet, du premier jet de dé au dernier soupir</p>
       <div class="rules-head-row">
         <p class="page-intro">
-          Tout ce qu'il faut pour créer un aventurier, le lancer au combat et le ramener vivant. Ou presque. Avec, en prime, la corruption de Neien et un aide-mémoire pour la table.
+          Tout ce qu'il faut pour créer un aventurier, le lancer au combat et le ramener vivant. Ou
+          presque. Avec, en prime, la corruption de Neien et un aide-mémoire pour la table.
           <RouterLink
             to="/premiere-partie"
             class="nouveau"

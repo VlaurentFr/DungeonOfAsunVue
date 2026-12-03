@@ -6,7 +6,11 @@
 
   const entrees = computed(() =>
     props.sections
-      .map((s, i) => ({ titre: s.title, id: s.title || `section-${i}`, mj: s.type === 'dm-banner' }))
+      .map((s, i) => ({
+        titre: s.title,
+        id: s.title || `section-${i}`,
+        mj: s.type === 'dm-banner'
+      }))
       .filter((e) => e.titre)
   )
 

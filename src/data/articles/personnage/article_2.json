@@ -1,9 +1,5 @@
 {
-  "tags": [
-    "Personnage",
-    "Liche",
-    "Valm"
-  ],
+  "tags": ["Personnage", "Liche", "Valm"],
   "sections": [
     {
       "type": "text",
@@ -163,9 +159,7 @@
         },
         {
           "title": "Ce qu'il cherche encore",
-          "items": [
-            "À définir : personne, à commencer par ses voisins, ne le sait."
-          ]
+          "items": ["À définir : personne, à commencer par ses voisins, ne le sait."]
         }
       ]
     },

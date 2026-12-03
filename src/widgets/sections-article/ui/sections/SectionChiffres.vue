@@ -5,9 +5,7 @@
 </script>
 
 <template>
-  <div
-    class="kpis"
-  >
+  <div class="kpis">
     <div
       v-for="(k, i) in section.content"
       :key="i"

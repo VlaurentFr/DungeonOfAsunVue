@@ -1,8 +1,5 @@
 {
-  "tags": [
-    "Peuple & Lignée",
-    "Origine Hybride / Mutée"
-  ],
+  "tags": ["Peuple & Lignée", "Origine Hybride / Mutée"],
   "sections": [
     {
       "type": "text",
@@ -217,9 +214,7 @@
         },
         {
           "title": "Ce qu'ils cherchent",
-          "items": [
-            "D'où ils viennent, et si cela peut se défaire."
-          ]
+          "items": ["D'où ils viennent, et si cela peut se défaire."]
         }
       ]
     },

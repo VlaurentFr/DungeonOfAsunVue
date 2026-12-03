@@ -1,11 +1,7 @@
 {
   "citation": "Il n'a plus de pensée. Il lui reste seulement de la faim.",
   "citation_author": "Journal d'un fossoyeur",
-  "tags": [
-    "Mort-vivant",
-    "Cimetières et marais",
-    "Menace 1"
-  ],
+  "tags": ["Mort-vivant", "Cimetières et marais", "Menace 1"],
   "surname": "Le Cadavre persistant",
   "image": "Zombie.webp",
   "menace": 1,
@@ -48,11 +44,7 @@
       "value": "Constante"
     }
   ],
-  "habitats": [
-    "Marais et rivages",
-    "Cryptes et cimetières",
-    "Villes et campagnes"
-  ],
+  "habitats": ["Marais et rivages", "Cryptes et cimetières", "Villes et campagnes"],
   "presentation": [
     "Le zombidon est un cadavre ranimé par la nécromancie : lent, vorace et têtu. Il avance sans se soucier des coups, des obstacles ni de la bienséance, et perd parfois un morceau en route.",
     "Il n'a plus de volonté propre : il obéit à celui qui l'a relevé, ou se contente de marcher vers le vivant le plus proche. Il finit toujours par arriver."

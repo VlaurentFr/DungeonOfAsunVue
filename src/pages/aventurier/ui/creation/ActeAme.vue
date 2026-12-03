@@ -1,7 +1,14 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import CREATION from '@/data/rules/creation.json'
-  import { CLES, LIBELLES, attributsFinaux, bonusSang, type Aventurier, type Cle } from '@/entities/aventurier'
+  import {
+    CLES,
+    LIBELLES,
+    attributsFinaux,
+    bonusSang,
+    type Aventurier,
+    type Cle
+  } from '@/entities/aventurier'
 
   // L'acte édite l'aventurier en place, exprès : c'est le même objet que le conteneur enregistre
   const props = defineProps<{ aventurier: Aventurier }>()
@@ -66,7 +73,7 @@
   .compteur strong {
     color: var(--text-primary);
   }
-  
+
   .attributs,
   .maitrises {
     display: flex;

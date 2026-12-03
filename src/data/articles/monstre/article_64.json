@@ -1,11 +1,7 @@
 {
   "citation": "Une voltigeuse, c’est joli. Vingt voltigeuses, c’est la météo.",
   "citation_author": "Dicton de paysans",
-  "tags": [
-    "Aberration",
-    "Plaines et landes",
-    "Menace 2"
-  ],
+  "tags": ["Aberration", "Plaines et landes", "Menace 2"],
   "surname": "L’Orage qui flotte",
   "image": "",
   "menace": 2,
@@ -48,10 +44,7 @@
       "value": "Avant les orages"
     }
   ],
-  "habitats": [
-    "Plaines et prairies",
-    "Montagnes et collines"
-  ],
+  "habitats": ["Plaines et prairies", "Montagnes et collines"],
   "presentation": [
     "La voltigeuse est une méduse terrestre qui flotte à hauteur d’homme, translucide et bleutée, ses longs filaments crépitant d’électricité. Elle dérive au gré du vent, comme une bulle, en grésillant doucement.",
     "Seule, elle pique. En groupe, les voltigeuses forment de véritables orages ambulants qui traversent les plaines en foudroyant tout ce qui dépasse."

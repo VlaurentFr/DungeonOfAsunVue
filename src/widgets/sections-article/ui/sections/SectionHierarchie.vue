@@ -5,9 +5,7 @@
 </script>
 
 <template>
-  <div
-    class="orga"
-  >
+  <div class="orga">
     <div
       v-for="(niveau, i) in section.content"
       :key="i"

@@ -5,9 +5,7 @@
 </script>
 
 <template>
-  <div
-    class="cards"
-  >
+  <div class="cards">
     <div
       v-for="(card, i) in section.content"
       :key="i"
@@ -19,7 +17,9 @@
         v-if="section.style === 'emblem'"
         class="emblem-ico"
         aria-hidden="true"
-        ><span>{{ (card.title || card.headline || '?').replace(/^(L[ae] |L'|Les )/, '')[0] }}</span></span
+        ><span>{{
+          (card.title || card.headline || '?').replace(/^(L[ae] |L'|Les )/, '')[0]
+        }}</span></span
       >
       <h3 class="mini-card-head">{{ card.headline }}</h3>
       <p

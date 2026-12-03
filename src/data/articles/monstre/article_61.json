@@ -1,11 +1,7 @@
 {
   "citation": "Ils marchent en file indienne. On ne sait pas où ils vont. Eux non plus.",
   "citation_author": "Journal d’un cueilleur",
-  "tags": [
-    "Plante",
-    "Sous-bois humides",
-    "Menace 1"
-  ],
+  "tags": ["Plante", "Sous-bois humides", "Menace 1"],
   "surname": "Le Promeneur des sous-bois",
   "image": "",
   "menace": 1,
@@ -48,10 +44,7 @@
       "value": "Nocturne"
     }
   ],
-  "habitats": [
-    "Forêts",
-    "Souterrains"
-  ],
+  "habitats": ["Forêts", "Souterrains"],
   "presentation": [
     "Le fongusard est un champignon ambulant, sur deux petites pattes en racines, coiffé d’un chapeau brun et l’air toujours un peu ahuri. Ils se déplacent en groupe, lentement, dans une direction que personne n’a jamais comprise.",
     "Quand on les dérange, ils lâchent des nuages de spores qui piquent les yeux et brouillent l’esprit. Ce n’est pas méchant. C’est juste très efficace."

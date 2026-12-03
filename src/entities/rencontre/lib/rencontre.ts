@@ -35,7 +35,14 @@ const parNom = <T extends { nom: string }>(o: Record<string, T>) =>
 export const ROLES = parNom(BUILDER.roles)
 export const TEMPLATES = parNom(BUILDER.templates)
 
-export type Creature = { id: number; menace: number; role: string; template: string; famille: string; groupe: string }
+export type Creature = {
+  id: number
+  menace: number
+  role: string
+  template: string
+  famille: string
+  groupe: string
+}
 
 /** Coût = coût de la Menace × coût du rôle × coût du template */
 export const cout = (m: Creature) =>
@@ -96,7 +103,11 @@ export function composer<M extends Creature>({
     const base = sousSoixante.length ? sousSoixante : libres.filter((m) => cout(m) <= plafond)
     if (!base.length) return []
     const plusFort = Math.max(...base.map(cout))
-    lignes.push({ monstre: pioche(base.filter((m) => cout(m) >= plusFort * 0.5)), qte: 1, verrou: false })
+    lignes.push({
+      monstre: pioche(base.filter((m) => cout(m) >= plusFort * 0.5)),
+      qte: 1,
+      verrou: false
+    })
   }
   const tete = lignes[0].monstre
 
@@ -108,11 +119,15 @@ export function composer<M extends Creature>({
     if (!options.length) break
     const preferees = melange
       ? options
-      : [options.filter((m) => m.famille === tete.famille), options.filter((m) => m.groupe === tete.groupe), options].find(
-          (l) => l.length
-        )!
+      : [
+          options.filter((m) => m.famille === tete.famille),
+          options.filter((m) => m.groupe === tete.groupe),
+          options
+        ].find((l) => l.length)!
     // Une fois sur deux, on renforce une espèce déjà présente : des bandes plutôt qu'un zoo
-    const presentes = preferees.filter((m) => lignes.some((l) => !l.verrou && l.monstre.id === m.id))
+    const presentes = preferees.filter((m) =>
+      lignes.some((l) => !l.verrou && l.monstre.id === m.id)
+    )
     const choix = presentes.length && alea() < 0.5 ? pioche(presentes) : pioche(preferees)
     const ligne = lignes.find((l) => !l.verrou && l.monstre.id === choix.id)
     if (ligne) ligne.qte++
@@ -122,7 +137,8 @@ export function composer<M extends Creature>({
 }
 
 /** Lien partageable : « 12x3.5x1 » (id x quantité) */
-export const encoder = <M extends Creature>(lignes: Ligne<M>[]) => lignes.map((l) => `${l.monstre.id}x${l.qte}`).join('.')
+export const encoder = <M extends Creature>(lignes: Ligne<M>[]) =>
+  lignes.map((l) => `${l.monstre.id}x${l.qte}`).join('.')
 export function decoder<M extends Creature>(texte: string, monstres: M[]): Ligne<M>[] {
   const lignes: Ligne<M>[] = []
   for (const [id, qte] of texte.split('.').map((bout) => bout.split('x').map(Number))) {

@@ -7,9 +7,7 @@
 </script>
 
 <template>
-  <ol
-    class="frise"
-  >
+  <ol class="frise">
     <template
       v-for="(e, i) in section.content"
       :key="i"

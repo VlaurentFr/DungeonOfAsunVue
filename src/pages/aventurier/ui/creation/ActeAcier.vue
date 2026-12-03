@@ -16,6 +16,8 @@
   // L'acte édite l'aventurier en place, exprès : c'est le même objet que le conteneur enregistre
   const props = defineProps<{ aventurier: Aventurier; setChoisiALaMain: boolean }>()
   const emit = defineEmits<{ 'update:setChoisiALaMain': [value: boolean] }>()
+  // Dans le script plutôt que dans le template : Prettier y casse « ([…] as const) »
+  const TYPES_CAPACITE = ['pc', 'pm'] as const
 
   const xpDepart = CREATION.maitrises.xp_depart
   const xpPlacee = computed(() => xpTotale(props.aventurier))
@@ -35,7 +37,9 @@
       : 'INT'
   const CREATION_ECOLES = ECOLES.martial as Record<string, string>
   const choisies = (type: 'pc' | 'pm') =>
-    props.aventurier.capacites.filter((id) => (type === 'pc' ? OPTIONS_PC : OPTIONS_PM).some((s) => s.id === id))
+    props.aventurier.capacites.filter((id) =>
+      (type === 'pc' ? OPTIONS_PC : OPTIONS_PM).some((s) => s.id === id)
+    )
   function basculerCapacite(id: string, type: 'pc' | 'pm') {
     const liste = props.aventurier.capacites
     if (liste.includes(id)) props.aventurier.capacites = liste.filter((x) => x !== id)
@@ -46,7 +50,8 @@
     for (const type of ['pc', 'pm'] as const) {
       const garde = choisies(type).slice(0, points.value[type])
       props.aventurier.capacites = props.aventurier.capacites.filter(
-        (id) => garde.includes(id) || !(type === 'pc' ? OPTIONS_PC : OPTIONS_PM).some((s) => s.id === id)
+        (id) =>
+          garde.includes(id) || !(type === 'pc' ? OPTIONS_PC : OPTIONS_PM).some((s) => s.id === id)
       )
     }
   }
@@ -57,18 +62,29 @@
     const s = CREATION.sets_depart.find((x) => x.id === id)
     if (!s) return
     props.aventurier.set = id
-    props.aventurier.equipement = s.objets.map((o) => ({ nom: o.nom, detail: o.detail, qte: o.qte }))
+    props.aventurier.equipement = s.objets.map((o) => ({
+      nom: o.nom,
+      detail: o.detail,
+      qte: o.qte
+    }))
   }
   // Tant que le joueur n'a rien choisi, le set suit sa maîtrise principale
+  // Choix explicite du joueur : le set cesse de suivre la maîtrise principale
+  function choisirSetALaMain(id: string) {
+    emit('update:setChoisiALaMain', true)
+    choisirSet(id)
+  }
   function proposerSet() {
     if (!props.setChoisiALaMain && setConseille.value) choisirSet(setConseille.value.id)
   }
-  const valeurSet = (s: (typeof CREATION.sets_depart)[number]) => s.objets.reduce((t, o) => t + o.qte * o.prix, 0)
+  const valeurSet = (s: (typeof CREATION.sets_depart)[number]) =>
+    s.objets.reduce((t, o) => t + o.qte * o.prix, 0)
 </script>
 
 <template>
   <p class="compteur">
-    XP placée : <strong>{{ xpPlacee.toLocaleString('fr-FR') }}</strong> / {{ xpDepart.toLocaleString('fr-FR') }}
+    XP placée : <strong>{{ xpPlacee.toLocaleString('fr-FR') }}</strong> /
+    {{ xpDepart.toLocaleString('fr-FR') }}
     · rang C au plus par maîtrise
   </p>
   <ul class="maitrises">
@@ -115,7 +131,7 @@
   </ul>
 
   <template
-    v-for="type in (['pc', 'pm'] as const)"
+    v-for="type in TYPES_CAPACITE"
     :key="type"
   >
     <div
@@ -141,7 +157,9 @@
             <strong>{{ s.name }}</strong>
             <span class="pastille">{{ s.cost }}</span>
           </span>
-          <span class="option-sous">{{ s.subCategory }} · jet sur {{ ATTR_ECOLE(s) }} · {{ s.range }}</span>
+          <span class="option-sous"
+            >{{ s.subCategory }} · jet sur {{ ATTR_ECOLE(s) }} · {{ s.range }}</span
+          >
           <span class="option-texte">{{ s.desc }}</span>
         </button>
       </div>
@@ -158,10 +176,7 @@
         class="option option-bouton framed"
         :class="{ choisi: aventurier.set === s.id }"
         :aria-pressed="aventurier.set === s.id"
-        @click="
-          emit('update:setChoisiALaMain', true);
-          choisirSet(s.id)
-        "
+        @click="choisirSetALaMain(s.id)"
       >
         <span class="option-tete">
           <strong>{{ s.nom }}</strong>
@@ -214,7 +229,7 @@
     font-size: var(--font-size-sm);
     margin: 0;
   }
-  
+
   .choix-grille {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -318,7 +333,7 @@
     color: var(--text-primary);
     font-weight: var(--font-weight-semibold);
   }
-  
+
   .attributs,
   .maitrises {
     display: flex;

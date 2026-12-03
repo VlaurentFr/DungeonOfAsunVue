@@ -1,11 +1,7 @@
 {
   "citation": "Quand elle porte sa couronne, les autres lui obéissent. Quand elle la penche, ils tremblent.",
   "citation_author": "Dicton d'aventuriers",
-  "tags": [
-    "Gelée",
-    "Clairières et plaines",
-    "Menace 3"
-  ],
+  "tags": ["Gelée", "Clairières et plaines", "Menace 3"],
   "surname": "La Souveraine des gelées",
   "image": "Gelee_royale.webp",
   "menace": 3,
@@ -48,20 +44,12 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Forêts",
-    "Plaines et prairies"
-  ],
+  "habitats": ["Forêts", "Plaines et prairies"],
   "presentation": [
     "La gélajesté est une gelée énorme et très consciente de sa propre importance, coiffée d’un halo coloré qui change avec son humeur. Les autres gelées lui obéissent, lui apportent des fruits et ne la contredisent jamais.",
     "Elle apparaît quand plusieurs gelées se rassemblent pour défendre un territoire. À partir de là, ce n’est plus un rassemblement : c’est une cour."
   ],
-  "link_articles": [
-    35,
-    36,
-    37,
-    38
-  ],
+  "link_articles": [35, 36, 37, 38],
   "sections": [
     {
       "title": "Habitat et comportement",

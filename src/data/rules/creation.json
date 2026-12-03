@@ -8,7 +8,10 @@
       "devise": "Ceux des terres habitées",
       "espece": "Humains",
       "bonus_sang": "choix",
-      "trait": { "nom": "Conquérant", "texte": "Avantage aux jets de résistance contre la Corruption de Neien." },
+      "trait": {
+        "nom": "Conquérant",
+        "texte": "Avantage aux jets de résistance contre la Corruption de Neien."
+      },
       "article": { "type": "peuple", "id": 1 }
     },
     {
@@ -17,7 +20,10 @@
       "devise": "Enfants d'Uriel",
       "espece": "Hauts-Elfes",
       "bonus_sang": "int",
-      "trait": { "nom": "Éloquence", "texte": "Avantage lors de toute tentative de persuasion, diplomatie ou négociation." },
+      "trait": {
+        "nom": "Éloquence",
+        "texte": "Avantage lors de toute tentative de persuasion, diplomatie ou négociation."
+      },
       "article": { "type": "peuple", "id": 9 }
     },
     {
@@ -26,7 +32,10 @@
       "devise": "Peuple des feuilles portées par le vent",
       "espece": "Elfes des Bois",
       "bonus_sang": "agi",
-      "trait": { "nom": "Œil de Faucon", "texte": "Avantage permanent sur tous les jets de Perception visuelle et pistage." },
+      "trait": {
+        "nom": "Œil de Faucon",
+        "texte": "Avantage permanent sur tous les jets de Perception visuelle et pistage."
+      },
       "article": { "type": "peuple", "id": 6 }
     },
     {
@@ -35,7 +44,10 @@
       "devise": "Peuple de la pierre obscure",
       "espece": "Elfes Noirs",
       "bonus_sang": "for",
-      "trait": { "nom": "Nyctalope", "texte": "Vision parfaite dans le noir absolu sans source de lumière requise." },
+      "trait": {
+        "nom": "Nyctalope",
+        "texte": "Vision parfaite dans le noir absolu sans source de lumière requise."
+      },
       "article": { "type": "peuple", "id": 7 }
     },
     {
@@ -44,7 +56,10 @@
       "devise": "Lys des Mers",
       "espece": "Elfes des Mers",
       "bonus_sang": "agi",
-      "trait": { "nom": "Souffle des Marées", "texte": "Temps d'apnée multiplié par 2 et aisance aquatique totale." },
+      "trait": {
+        "nom": "Souffle des Marées",
+        "texte": "Temps d'apnée multiplié par 2 et aisance aquatique totale."
+      },
       "article": { "type": "peuple", "id": 8 }
     },
     {
@@ -65,7 +80,10 @@
       "devise": "Les Rats de Métal",
       "espece": "Gnomes",
       "bonus_sang": "cha",
-      "trait": { "nom": "Réparation", "texte": "Les kits de réparation restaurent 2 fois plus de Points de Qualité (PQ)." },
+      "trait": {
+        "nom": "Réparation",
+        "texte": "Les kits de réparation restaurent 2 fois plus de Points de Qualité (PQ)."
+      },
       "article": { "type": "faction", "id": 14 }
     },
     {
@@ -110,7 +128,10 @@
       "devise": "Singe du Vent",
       "espece": "Hommes-Singes",
       "bonus_sang": "agi",
-      "trait": { "nom": "Escalade Agile", "texte": "Avantage sur tous les jets d'acrobatie, varappe et équilibre précaire." },
+      "trait": {
+        "nom": "Escalade Agile",
+        "texte": "Avantage sur tous les jets d'acrobatie, varappe et équilibre précaire."
+      },
       "article": { "type": "peuple", "id": 13 }
     }
   ],
@@ -145,9 +166,17 @@
   },
   "corruption": [
     { "min": 0, "stade": "Pur", "effet": "Aura intacte. Le repos récupère tous les PV et PA." },
-    { "min": 6, "stade": "Entaché", "effet": "Désavantage aux jets de résistance mentale contre les créatures du néant." },
+    {
+      "min": 6,
+      "stade": "Entaché",
+      "effet": "Désavantage aux jets de résistance mentale contre les créatures du néant."
+    },
     { "min": 16, "stade": "Sombre", "effet": "Impossible de soigner ses PV lors des repos." },
-    { "min": 20, "stade": "Perdu", "effet": "L'aventurier devient un PNJ monstrueux hostile, sous le contrôle du MJ." }
+    {
+      "min": 20,
+      "stade": "Perdu",
+      "effet": "L'aventurier devient un PNJ monstrueux hostile, sous le contrôle du MJ."
+    }
   ],
   "repos": {
     "court": { "pv": "1d6", "pa": "1d4" },
@@ -176,14 +205,26 @@
     "sans_handicap_aux_rangs": ["A", "M"],
     "liste": [
       { "nom": "Robustesse Épique", "texte": "+10 PV Max permanents.", "requis": null },
-      { "nom": "Bras de Fer", "texte": "+2 aux dégâts de corps-à-corps utilisant FOR.", "requis": { "for": 6 } },
-      { "nom": "Indomptable", "texte": "1 fois par combat, ignore une attaque fatale et reste à 1 PV.", "requis": { "for": 6 } },
+      {
+        "nom": "Bras de Fer",
+        "texte": "+2 aux dégâts de corps-à-corps utilisant FOR.",
+        "requis": { "for": 6 }
+      },
+      {
+        "nom": "Indomptable",
+        "texte": "1 fois par combat, ignore une attaque fatale et reste à 1 PV.",
+        "requis": { "for": 6 }
+      },
       {
         "nom": "Porteur de Tourmente",
         "texte": "Permet de manier une arme lourde à deux mains avec une seule main, permettant de porter un bouclier.",
         "requis": { "for": 8 }
       },
-      { "nom": "Esprit Analytique", "texte": "Avantage sur la détection des pièges et mécanismes d'Asun.", "requis": { "int": 6 } },
+      {
+        "nom": "Esprit Analytique",
+        "texte": "Avantage sur la détection des pièges et mécanismes d'Asun.",
+        "requis": { "int": 6 }
+      },
       {
         "nom": "Surchauffe Runique",
         "texte": "Sacrifier 5 PV pour ajouter +1d6 de dégâts magiques à ton prochain sort.",
@@ -194,21 +235,41 @@
         "texte": "Utilise ton action pour tenter de dissiper ou dévier un sortilège lancé par un ennemi à vue.",
         "requis": { "int": 8 }
       },
-      { "nom": "Attaque en Puissance", "texte": "Subit -2 au toucher pour infliger +4 aux dégâts physiques.", "requis": null },
+      {
+        "nom": "Attaque en Puissance",
+        "texte": "Subit -2 au toucher pour infliger +4 aux dégâts physiques.",
+        "requis": null
+      },
       {
         "nom": "Volonté de Fer",
         "texte": "Bonus de +3 pour résister aux effets de peur, de folie ou de possession.",
         "requis": { "cha": 6 }
       },
-      { "nom": "Sixième Sens", "texte": "Jet de Perception se fait automatiquement avec un bonus de +2.", "requis": { "cha": 7 } },
+      {
+        "nom": "Sixième Sens",
+        "texte": "Jet de Perception se fait automatiquement avec un bonus de +2.",
+        "requis": { "cha": 7 }
+      },
       {
         "nom": "Guérisseur Pragmatique",
         "texte": "Lorsque vous utilisez n'importe quel soin (sauf repos), vous lancez deux fois l'effet.",
         "requis": { "cha": 7 }
       },
-      { "nom": "Pas de Chat", "texte": "Avantage sur le déplacement silencieux et l'escalade légère.", "requis": { "agi": 6 } },
-      { "nom": "Aisance des mouvements", "texte": "Suppression des malus de Dextérité des Armures.", "requis": { "agi": 8 } },
-      { "nom": "Chanceux", "texte": "Un 2 au d20 est aussi compté comme une Réussite Héroïque.", "requis": { "agi": 9 } }
+      {
+        "nom": "Pas de Chat",
+        "texte": "Avantage sur le déplacement silencieux et l'escalade légère.",
+        "requis": { "agi": 6 }
+      },
+      {
+        "nom": "Aisance des mouvements",
+        "texte": "Suppression des malus de Dextérité des Armures.",
+        "requis": { "agi": 8 }
+      },
+      {
+        "nom": "Chanceux",
+        "texte": "Un 2 au d20 est aussi compté comme une Réussite Héroïque.",
+        "requis": { "agi": 9 }
+      }
     ]
   },
   "handicaps": [
@@ -216,10 +277,16 @@
     { "nom": "Lent d'esprit", "texte": "-4 PA Max et désavantage aux énigmes." },
     { "nom": "Boiteux", "texte": "Vitesse réduite de moitié, fuite difficile." },
     { "nom": "Téméraire", "texte": "Ne peut pas refuser un défi en duel." },
-    { "nom": "Phobique", "texte": "Désavantage en présence de son angoisse (araignées, feu, sang)." },
+    {
+      "nom": "Phobique",
+      "texte": "Désavantage en présence de son angoisse (araignées, feu, sang)."
+    },
     { "nom": "Maladroit", "texte": "Un 19 au d20 est aussi compté comme Échec Sombre." },
     { "nom": "Esprit Poreux", "texte": "+1 point de corruption supplémentaire subi." },
-    { "nom": "Arrogant", "texte": "Désavantage lors des tentatives d'apaisement ou de diplomatie humble." }
+    {
+      "nom": "Arrogant",
+      "texte": "Désavantage lors des tentatives d'apaisement ou de diplomatie humble."
+    }
   ],
   "metiers": [
     { "nom": "Chasseur", "texte": "Pistage & piégeage en milieu hostile" },
@@ -239,7 +306,12 @@
       "maitrise": "Épée",
       "nom": "Le Veilleur",
       "objets": [
-        { "nom": "Épée Longue des Veilleurs", "detail": "1d8 · FOR · Polyvalente", "qte": 1, "prix": 40 },
+        {
+          "nom": "Épée Longue des Veilleurs",
+          "detail": "1d8 · FOR · Polyvalente",
+          "qte": 1,
+          "prix": 40
+        },
         { "nom": "Cuir Souple", "detail": "PR 1", "qte": 1, "prix": 20 },
         { "nom": "Bouclier léger", "detail": "PR +1", "qte": 1, "prix": 35 },
         { "nom": "Bandages", "detail": "Soigne 1d4 PV", "qte": 1, "prix": 5 }
@@ -250,7 +322,12 @@
       "maitrise": "Hache",
       "nom": "Le Fendeur",
       "objets": [
-        { "nom": "Hache de Brèche Morndal", "detail": "1d10 · FOR · Lourde, 2 mains", "qte": 1, "prix": 60 },
+        {
+          "nom": "Hache de Brèche Morndal",
+          "detail": "1d10 · FOR · Lourde, 2 mains",
+          "qte": 1,
+          "prix": 60
+        },
         { "nom": "Cuir Souple", "detail": "PR 1", "qte": 1, "prix": 20 },
         { "nom": "Bandages", "detail": "Soigne 1d4 PV", "qte": 3, "prix": 5 },
         { "nom": "Ration de survie / Torche", "detail": "", "qte": 2, "prix": 2 }
@@ -281,7 +358,12 @@
       "maitrise": "Arc",
       "nom": "Le Guetteur",
       "objets": [
-        { "nom": "Arc Composite Lythari", "detail": "1d8 · DEX · Portée 20 m, 2 mains", "qte": 1, "prix": 30 },
+        {
+          "nom": "Arc Composite Lythari",
+          "detail": "1d8 · DEX · Portée 20 m, 2 mains",
+          "qte": 1,
+          "prix": 30
+        },
         { "nom": "Dague d'Obsidienne", "detail": "1d4 · DEX · Dissimulable", "qte": 1, "prix": 10 },
         { "nom": "Cuir Souple", "detail": "PR 1", "qte": 1, "prix": 20 },
         { "nom": "Élixir des Héros", "detail": "Régénère 1d6+3 PA", "qte": 1, "prix": 25 },
@@ -305,7 +387,12 @@
       "maitrise": "Poing",
       "nom": "Le Pugiliste",
       "objets": [
-        { "nom": "Cestes de pugiliste", "detail": "1d4 · DEX · Dissimulable", "qte": 1, "prix": 10 },
+        {
+          "nom": "Cestes de pugiliste",
+          "detail": "1d4 · DEX · Dissimulable",
+          "qte": 1,
+          "prix": 10
+        },
         { "nom": "Cuir Souple", "detail": "PR 1", "qte": 1, "prix": 20 },
         { "nom": "Élixir des Héros", "detail": "Régénère 1d6+3 PA", "qte": 2, "prix": 25 },
         { "nom": "Bandages", "detail": "Soigne 1d4 PV", "qte": 4, "prix": 5 }

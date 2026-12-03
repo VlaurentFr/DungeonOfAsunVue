@@ -31,7 +31,9 @@
         ...m,
         seuil: total[m.attribut as Cle] + BONUS_RANG[m.rang]
       })),
-      capacites: p.capacites.map((id) => SORTS.find((s) => s.id === id)).filter((s): s is NonNullable<typeof s> => s !== undefined)
+      capacites: p.capacites
+        .map((id) => SORTS.find((s) => s.id === id))
+        .filter((s): s is NonNullable<typeof s> => s !== undefined)
     }
   })
 
@@ -46,7 +48,8 @@
       <h1 class="orn-title page-title">Première partie</h1>
       <p class="page-subtitle">Jouer ce soir, sans avoir tout lu</p>
       <p class="page-intro">
-        Un monde en une minute, les règles en cinq, et quatre héros prêts à mourir pour vous. De préférence pas tout de suite.
+        Un monde en une minute, les règles en cinq, et quatre héros prêts à mourir pour vous. De
+        préférence pas tout de suite.
       </p>
       <nav
         class="sommaire"
@@ -57,7 +60,8 @@
           :key="s.id"
           :href="'#' + s.id"
           @click.prevent="aller(s.id)"
-          ><span class="num">{{ i + 1 }}</span>{{ s.titre }}</a
+          ><span class="num">{{ i + 1 }}</span
+          >{{ s.titre }}</a
         >
       </nav>
     </header>
@@ -72,18 +76,18 @@
       <div class="texte lettrine">
         <p>Asun est un monde que les dieux protègent. Personne ne vous a dit à quel prix.</p>
         <p>
-          Sous ses royaumes s’ouvrent des failles et des gouffres, où la Corruption de Neien ronge la chair et
-          l’esprit de ceux qui s’y attardent. C’est pourtant là que tout se joue : on y trouve les Éclats de Cristal,
-          la seule monnaie qui vaille encore quelque chose, et des créatures qui n’ont pas lu le même livre de
-          contes que vous.
+          Sous ses royaumes s’ouvrent des failles et des gouffres, où la Corruption de Neien ronge
+          la chair et l’esprit de ceux qui s’y attardent. C’est pourtant là que tout se joue : on y
+          trouve les Éclats de Cristal, la seule monnaie qui vaille encore quelque chose, et des
+          créatures qui n’ont pas lu le même livre de contes que vous.
         </p>
         <p>
-          Vous incarnez des aventuriers issus de l’un des onze peuples d’Asun. Certains frappent, d’autres visent,
-          d’autres encore canalisent l’Alwu, la force qui permet les exploits.
+          Vous incarnez des aventuriers issus de l’un des onze peuples d’Asun. Certains frappent,
+          d’autres visent, d’autres encore canalisent l’Alwu, la force qui permet les exploits.
         </p>
         <p>
-          Le ton ? Un JDR tactique où les gobelins volent tes bottes et les gelées sentent la fraise. Et où l’on
-          meurt quand même, si l’on n’y prend pas garde.
+          Le ton ? Un JDR tactique où les gobelins volent tes bottes et les gelées sentent la
+          fraise. Et où l’on meurt quand même, si l’on n’y prend pas garde.
         </p>
       </div>
     </section>
@@ -133,7 +137,8 @@
       <p class="sur-titre">choisissez, jouez</p>
       <h2 class="orn-title section-title">Quatre personnages prêts à jouer</h2>
       <p class="aide">
-        Rang C, 25 points d’attributs et 20 000 XP de maîtrise : ils sortent tout droit de l’onglet Création.
+        Rang C, 25 points d’attributs et 20 000 XP de maîtrise : ils sortent tout droit de l’onglet
+        Création.
       </p>
 
       <div class="fiches">
@@ -250,8 +255,8 @@
         L’aventure d’initiation <span class="bientot-badge">Bientôt</span>
       </h2>
       <p class="vide">
-        Une aventure d’une heure et demie, prête à jouer avec les quatre personnages ci-dessus. Elle est encore
-        dans les failles. On envoie quelqu’un la chercher.
+        Une aventure d’une heure et demie, prête à jouer avec les quatre personnages ci-dessus. Elle
+        est encore dans les failles. On envoie quelqu’un la chercher.
       </p>
     </section>
 

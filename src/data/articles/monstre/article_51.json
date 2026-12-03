@@ -1,11 +1,7 @@
 {
   "citation": "Ce n'est pas parce qu'on est petit qu'on a tort.",
   "citation_author": "Devise du Roi plumeron",
-  "tags": [
-    "Bête",
-    "Prairies et sous-bois",
-    "Menace 1"
-  ],
+  "tags": ["Bête", "Prairies et sous-bois", "Menace 1"],
   "surname": "Le Sujet du Roi minuscule",
   "image": "Plumeron.webp",
   "menace": 1,
@@ -48,18 +44,12 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Forêts",
-    "Plaines et prairies",
-    "Villes et campagnes"
-  ],
+  "habitats": ["Forêts", "Plaines et prairies", "Villes et campagnes"],
   "presentation": [
     "Le plumeron est un tout petit oiseau aux plumes ébouriffées, d'une agressivité sans rapport avec sa taille. Il vit en volée organisée en véritable monarchie.",
     "Son roi, couronné de brindilles, appelle d'autres plumerons à la rescousse et frappe en zone avec une dignité parfaitement sérieuse."
   ],
-  "link_articles": [
-    50
-  ],
+  "link_articles": [50],
   "sections": [
     {
       "title": "Habitat et comportement",

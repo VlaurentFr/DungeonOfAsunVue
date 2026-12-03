@@ -26,7 +26,9 @@
       <dd>
         <strong>{{ pvMax(aventurier) }}</strong>
         <small
-          >FOR {{ f.for }} + DEX {{ f.agi }} + 10<template v-if="aventurier.dons.includes('Robustesse Épique')">
+          >FOR {{ f.for }} + DEX {{ f.agi }} + 10<template
+            v-if="aventurier.dons.includes('Robustesse Épique')"
+          >
             + 10 (Robustesse Épique)</template
           ><template v-if="aventurier.handicaps.includes('Chétif')"> − 10 (Chétif)</template></small
         >
@@ -37,7 +39,9 @@
       <dd>
         <strong>{{ paMax(aventurier) }}</strong>
         <small
-          >(INT {{ f.int }} + SAG {{ f.cha }}) × 2<template v-if="aventurier.handicaps.includes('Lent d\'esprit')">
+          >(INT {{ f.int }} + SAG {{ f.cha }}) × 2<template
+            v-if="aventurier.handicaps.includes('Lent d\'esprit')"
+          >
             − 4 (Lent d’esprit)</template
           ></small
         >
@@ -58,8 +62,8 @@
       <dd>
         <strong>d20 ≤ {{ f[ATTR_MAITRISE[m.nom] ?? 'for'] + m.touche }}</strong>
         <small
-          >{{ LIBELLES[ATTR_MAITRISE[m.nom] ?? 'for'] }} {{ f[ATTR_MAITRISE[m.nom] ?? 'for'] }} + {{ m.touche }}
-          de maîtrise<template v-if="m.de"> · dégâts +{{ m.de }}</template></small
+          >{{ LIBELLES[ATTR_MAITRISE[m.nom] ?? 'for'] }} {{ f[ATTR_MAITRISE[m.nom] ?? 'for'] }} +
+          {{ m.touche }} de maîtrise<template v-if="m.de"> · dégâts +{{ m.de }}</template></small
         >
       </dd>
     </div>
@@ -67,7 +71,6 @@
 </template>
 
 <style scoped>
-  
   .mesures {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

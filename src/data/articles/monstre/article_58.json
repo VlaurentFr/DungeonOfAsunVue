@@ -1,11 +1,7 @@
 {
   "citation": "Il ne défend pas la forêt. Il défend ses noix. Ça revient au même.",
   "citation_author": "Dicton de forestiers",
-  "tags": [
-    "Bête",
-    "Forêts",
-    "Menace 2"
-  ],
+  "tags": ["Bête", "Forêts", "Menace 2"],
   "surname": "Le Gardien des noyers",
   "image": "",
   "menace": 2,
@@ -48,9 +44,7 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Forêts"
-  ],
+  "habitats": ["Forêts"],
   "presentation": [
     "Le noigoureuil est un écureuil roux devenu énorme, grand comme un chien, avec des joues capables de contenir un sac de noix entier. Il est le noixreuil qui a survécu, et il en est fier.",
     "Il règne sur un noyer, parfois sur tout un bosquet, et considère chaque noix tombée comme une propriété privée. Ceux qui en ramassent apprennent vite à quelle vitesse il peut les rendre."

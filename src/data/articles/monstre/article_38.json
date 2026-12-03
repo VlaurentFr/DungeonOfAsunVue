@@ -1,11 +1,7 @@
 {
   "citation": "Jaune, acide et pas si gentille.",
   "citation_author": "Dicton d'aventuriers débutants",
-  "tags": [
-    "Gelée",
-    "Vergers et ruines de fermes",
-    "Menace 1"
-  ],
+  "tags": ["Gelée", "Vergers et ruines de fermes", "Menace 1"],
   "surname": "L'Acide",
   "image": "Gelee_citron.webp",
   "menace": 1,
@@ -48,21 +44,12 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Plaines et prairies",
-    "Ruines et donjons",
-    "Villes et campagnes"
-  ],
+  "habitats": ["Plaines et prairies", "Ruines et donjons", "Villes et campagnes"],
   "presentation": [
     "La citronouille est une gelée jaune qui sent l’agrume et pique les yeux. Elle asperge les intrus de giclées acides et ronge le métal avec un plaisir évident.",
     "Elle adore les vieux outils, les clous rouillés et les boucles de ceinture. Elle n’est pas difficile."
   ],
-  "link_articles": [
-    35,
-    36,
-    37,
-    39
-  ],
+  "link_articles": [35, 36, 37, 39],
   "sections": [
     {
       "title": "Habitat et comportement",

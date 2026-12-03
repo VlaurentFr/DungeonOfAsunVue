@@ -1,10 +1,5 @@
 {
-  "tags": [
-    "Histoire",
-    "Neien",
-    "Aelys",
-    "Mystère"
-  ],
+  "tags": ["Histoire", "Neien", "Aelys", "Mystère"],
   "sections": [
     {
       "type": "text",

@@ -49,14 +49,11 @@ export const TAILLES = ['Très petite', 'Petite', 'Moyenne', 'Grande', 'Très gr
 // « Très petite » avant « Petite » : la plus longue correspondance gagne
 const tailleDe = (texte = '') =>
   [...TAILLES].reverse().find((t) => texte.toLowerCase().startsWith(t.toLowerCase())) ?? ''
-const info = (infos: Info[] = [], label: string) => infos.find((i) => i.label === label)?.value ?? ''
+const info = (infos: Info[] = [], label: string) =>
+  infos.find((i) => i.label === label)?.value ?? ''
 
 // Recherche insensible à la casse et aux accents
-export const plat = (s = '') =>
-  s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
+export const plat = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 export const trie = (valeurs: string[]) =>
   [...new Set(valeurs.filter(Boolean))].sort((a, b) => a.localeCompare(b))
 

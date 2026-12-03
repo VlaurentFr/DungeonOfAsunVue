@@ -45,7 +45,11 @@
           />
           <div class="texte">
             <p class="meta">
-              <span class="losange" aria-hidden="true"></span>{{ a.nomType }}
+              <span
+                class="losange"
+                aria-hidden="true"
+              ></span
+              >{{ a.nomType }}
               <span
                 v-if="a.mj"
                 class="mj"

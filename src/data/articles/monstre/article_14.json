@@ -1,11 +1,7 @@
 {
   "citation": "Si vous entendez un chant, n'avancez pas. Si le chant est faux, courez.",
   "citation_author": "Avertissement de marins",
-  "tags": [
-    "Humanoïde",
-    "Falaises et ruines",
-    "Menace 2"
-  ],
+  "tags": ["Humanoïde", "Falaises et ruines", "Menace 2"],
   "surname": "La Chanteuse de malheur",
   "image": "Harpie.webp",
   "menace": 2,
@@ -48,11 +44,7 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Montagnes et collines",
-    "Marais et rivages",
-    "Ruines et donjons"
-  ],
+  "habitats": ["Montagnes et collines", "Marais et rivages", "Ruines et donjons"],
   "presentation": [
     "La harpignasse est mi-femme, mi-oiseau, et entièrement de mauvais caractère. Elle chante divinement, se dispute avec tout le monde et ne digère que la viande fraîche.",
     "Perchée en hauteur, elle repère les voyageurs isolés et les attire avec sa voix. Ceux qui arrivent jusqu'à elle découvrent qu'elle chantait pour le dîner, pas pour eux."

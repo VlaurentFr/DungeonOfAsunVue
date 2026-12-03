@@ -1,10 +1,5 @@
 {
-  "tags": [
-    "Divinité",
-    "Grand dieu",
-    "Justice",
-    "Roi de Lorus"
-  ],
+  "tags": ["Divinité", "Grand dieu", "Justice", "Roi de Lorus"],
   "sections": [
     {
       "type": "text",
@@ -28,9 +23,7 @@
     },
     {
       "type": "text",
-      "content": [
-        "Les maximes de Lorus citent volontiers les deux premiers."
-      ]
+      "content": ["Les maximes de Lorus citent volontiers les deux premiers."]
     },
     {
       "type": "text",

@@ -27,9 +27,15 @@
       :key="d.nom"
       type="button"
       class="option option-bouton framed"
-      :class="{ choisi: aventurier.dons.includes(d.nom), verrouille: manqueDon(aventurier, d.nom).length }"
+      :class="{
+        choisi: aventurier.dons.includes(d.nom),
+        verrouille: manqueDon(aventurier, d.nom).length
+      }"
       :aria-pressed="aventurier.dons.includes(d.nom)"
-      :disabled="!aventurier.dons.includes(d.nom) && (manqueDon(aventurier, d.nom).length > 0 || aventurier.dons.length >= nbDons(aventurier))"
+      :disabled="
+        !aventurier.dons.includes(d.nom) &&
+        (manqueDon(aventurier, d.nom).length > 0 || aventurier.dons.length >= nbDons(aventurier))
+      "
       @click="basculerDon(d.nom)"
     >
       <span class="option-tete"
@@ -95,7 +101,7 @@
     font-size: var(--font-size-sm);
     margin: 0;
   }
-  
+
   .choix-grille {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));

@@ -1,11 +1,7 @@
 {
   "citation": "Quand le dragon rouge parle de ce qui est à lui, il parle de tout ce qu'il voit.",
   "citation_author": "Proverbe de marchands",
-  "tags": [
-    "Dragon",
-    "Montagnes volcaniques",
-    "Menace 5"
-  ],
+  "tags": ["Dragon", "Montagnes volcaniques", "Menace 5"],
   "surname": "Le Maître de la montagne",
   "image": "Dragon_rouge_adulte.webp",
   "menace": 5,
@@ -48,20 +44,12 @@
       "value": "Vigilant, surtout quand on approche de son or"
     }
   ],
-  "habitats": [
-    "Montagnes et collines",
-    "Souterrains",
-    "Terres brûlées"
-  ],
+  "habitats": ["Montagnes et collines", "Souterrains", "Terres brûlées"],
   "presentation": [
     "Le dragon rouge adulte est l'un des prédateurs les plus redoutés du monde. Sa taille, sa puissance et son souffle peuvent détruire une armée, et il est assez intelligent pour ne pas avoir à le faire souvent.",
     "Il règne sur un territoire qu'il considère comme sa propriété, et sur tout ce qui s'y trouve. Les villages du coin le savent ; ils paient, et ils sourient."
   ],
-  "link_articles": [
-    4,
-    5,
-    7
-  ],
+  "link_articles": [4, 5, 7],
   "sections": [
     {
       "title": "Habitat et comportement",

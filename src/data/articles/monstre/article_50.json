@@ -1,11 +1,7 @@
 {
   "citation": "Un mouflard ne recule pas. Il n'a jamais appris comment.",
   "citation_author": "Dicton de bergers",
-  "tags": [
-    "Bête",
-    "Prés et collines",
-    "Menace 1"
-  ],
+  "tags": ["Bête", "Prés et collines", "Menace 1"],
   "surname": "Le Bélier têtu",
   "image": "Mouflard.webp",
   "menace": 1,
@@ -48,18 +44,12 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Plaines et prairies",
-    "Montagnes et collines",
-    "Villes et campagnes"
-  ],
+  "habitats": ["Plaines et prairies", "Montagnes et collines", "Villes et campagnes"],
   "presentation": [
     "Le mouflard est un mouton cornu et carnassier, au regard borné et aux cornes redoutables. Il charge sans réfléchir et sans jamais se demander pourquoi.",
     "Un troupeau compte parfois un roi mouflard, plus gros et plus couronné de laine que les autres, qui soigne ses voisins."
   ],
-  "link_articles": [
-    51
-  ],
+  "link_articles": [51],
   "sections": [
     {
       "title": "Habitat et comportement",

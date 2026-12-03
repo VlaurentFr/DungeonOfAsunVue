@@ -1,11 +1,7 @@
 {
   "citation": "Il a obéi toute sa vie. Il lui reste simplement l'habitude.",
   "citation_author": "Notes d'un érudit",
-  "tags": [
-    "Mort-vivant",
-    "Ruines et citadelles d'Azgùl",
-    "Menace 2"
-  ],
+  "tags": ["Mort-vivant", "Ruines et citadelles d'Azgùl", "Menace 2"],
   "surname": "Le Soldat qui ne rentre jamais",
   "image": "Legionnaire_dos.webp",
   "menace": 2,
@@ -48,18 +44,12 @@
       "value": "Constante"
     }
   ],
-  "habitats": [
-    "Ruines et donjons",
-    "Cryptes et cimetières"
-  ],
+  "habitats": ["Ruines et donjons", "Cryptes et cimetières"],
   "presentation": [
     "L'ossoldat est un squelette discipliné, encore sanglé dans les restes de son armure, relevé pour servir dans une armée de morts. Contrairement à un osquelette ordinaire, il marche au pas, salue ses supérieurs et garde sa lance bien droite.",
     "On le rencontre en archers, en élites et en éclaireurs presque invisibles. Les fidèles de Fauscht les pourchassent sans relâche, car chacun d’eux est un mort qui n’a pas pu rentrer chez lui."
   ],
-  "link_articles": [
-    15,
-    49
-  ],
+  "link_articles": [15, 49],
   "sections": [
     {
       "title": "Habitat et comportement",

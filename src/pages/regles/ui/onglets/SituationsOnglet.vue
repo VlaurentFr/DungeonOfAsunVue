@@ -14,10 +14,18 @@
 
   const sitrep = computed(() => SITREPS.sitreps.find((s) => s.id === sitrepId.value))
   const rang = computed(() => BUILDER.budget.rangs.find((r) => r.id === rangId.value))
-  const difficulte = computed(() => BUILDER.budget.difficultes.find((d) => d.id === difficulteId.value))
-  const pressionUsage = computed(() => BUILDER.budget.pression_usage.find((p) => p.id === pressionId.value))
-  const potionsUsage = computed(() => BUILDER.budget.potions_usage.find((p) => p.id === potionsId.value))
-  const groupe = computed(() => BUILDER.budget.composition_groupe.find((g) => g.id === groupeId.value))
+  const difficulte = computed(() =>
+    BUILDER.budget.difficultes.find((d) => d.id === difficulteId.value)
+  )
+  const pressionUsage = computed(() =>
+    BUILDER.budget.pression_usage.find((p) => p.id === pressionId.value)
+  )
+  const potionsUsage = computed(() =>
+    BUILDER.budget.potions_usage.find((p) => p.id === potionsId.value)
+  )
+  const groupe = computed(() =>
+    BUILDER.budget.composition_groupe.find((g) => g.id === groupeId.value)
+  )
 
   const budgetParPj = computed(() => rang.value.budgets[difficulteId.value])
   const victoireVisee = computed(() =>
@@ -50,7 +58,9 @@
     return Math.round(base * role * tpl * (Number(l.qte) || 0) * 100) / 100
   }
 
-  const total = computed(() => Math.round(lignes.value.reduce((s, l) => s + coutLigne(l), 0) * 100) / 100)
+  const total = computed(
+    () => Math.round(lignes.value.reduce((s, l) => s + coutLigne(l), 0) * 100) / 100
+  )
   const ecart = computed(() => (budget.value > 0 ? (total.value - budget.value) / budget.value : 0))
   const verdict = computed(() => verdictRencontre(total.value, budget.value).texte)
 
@@ -75,8 +85,8 @@
           <span class="label text-primary">Outil MJ</span>
           <h3>Budget de rencontre</h3>
           <p class="text-sm">
-            Le budget se calcule à partir du nombre de PJ, du rang du personnage, de la
-            difficulté voulue et de la situation choisie.
+            Le budget se calcule à partir du nombre de PJ, du rang du personnage, de la difficulté
+            voulue et de la situation choisie.
           </p>
 
           <label class="text-xs">Nombre de PJ</label>
@@ -174,8 +184,8 @@
           </select>
 
           <p class="text-xs text-outline">
-            Rangs M et H non calibrés. Le budget repose sur des simulations sans capacités ni
-            soins, avec la PR plafonnée selon le rang : en jeu, il est juste à environ 15 % près.
+            Rangs M et H non calibrés. Le budget repose sur des simulations sans capacités ni soins,
+            avec la PR plafonnée selon le rang : en jeu, il est juste à environ 15 % près.
           </p>
         </div>
       </div>
@@ -189,8 +199,9 @@
           </div>
           <p class="text-xs">
             = {{ nbPj }} PJ × {{ budgetParPj }} ({{ rang.label }}, {{ difficulte.label }}) ×
-            {{ sitrep.modif_budget }} (situation, {{ sitrep.calibrage }}) × {{ pressionUsage.mult }}
-            (Pression) × {{ potionsUsage.mult }} (potions) × {{ groupe.mult }} (groupe)
+            {{ sitrep.modif_budget }} (situation, {{ sitrep.calibrage }}) ×
+            {{ pressionUsage.mult }} (Pression) × {{ potionsUsage.mult }} (potions) ×
+            {{ groupe.mult }} (groupe)
           </p>
           <span class="label text-secondary">Coût de la Menace</span>
           <div class="grid-2 text-xs">
@@ -199,7 +210,8 @@
               :key="n"
               class="sub-box flex-between"
             >
-              <span>Menace {{ n }}</span><strong class="text-primary">{{ c }}</strong>
+              <span>Menace {{ n }}</span
+              ><strong class="text-primary">{{ c }}</strong>
             </div>
           </div>
           <p class="text-xs">
@@ -219,15 +231,11 @@
         <p class="text-sm">{{ sitrep.resume }}</p>
 
         <div class="grid-2 text-xs">
-          <div class="sub-box">
-            <strong>Objectif des PJ :</strong> {{ sitrep.objectif_pj }}
-          </div>
-          <div class="sub-box">
-            <strong>Défaite :</strong> {{ sitrep.defaite }}
-          </div>
+          <div class="sub-box"><strong>Objectif des PJ :</strong> {{ sitrep.objectif_pj }}</div>
+          <div class="sub-box"><strong>Défaite :</strong> {{ sitrep.defaite }}</div>
           <div class="sub-box">
             <strong>Durée :</strong>
-            {{ sitrep.duree_tours ? sitrep.duree_tours + ' tours' : 'Jusqu\'à l\'objectif' }}
+            {{ sitrep.duree_tours ? sitrep.duree_tours + ' tours' : "Jusqu'à l'objectif" }}
           </div>
           <div class="sub-box">
             <strong>Composition conseillée :</strong> {{ sitrep.composition_conseillee }}
@@ -253,7 +261,9 @@
               :key="r.tour"
               class="sub-box flex-between"
             >
-              <span><strong>Tour {{ r.tour }} :</strong> {{ r.texte }}</span>
+              <span
+                ><strong>Tour {{ r.tour }} :</strong> {{ r.texte }}</span
+              >
               <strong class="text-primary">{{ points(r.part) }} pts</strong>
             </li>
           </ul>
@@ -385,9 +395,7 @@
               Tirer
             </button>
           </div>
-          <p class="text-xs">
-            À lancer au début des tours 3 et 5, ou quand le combat s'enlise.
-          </p>
+          <p class="text-xs">À lancer au début des tours 3 et 5, ou quand le combat s'enlise.</p>
           <div
             v-if="twistTire"
             class="sub-box text-xs"

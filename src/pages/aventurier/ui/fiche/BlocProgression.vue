@@ -18,6 +18,8 @@
     ajouterDon: (nom: string) => void
   }>()
 
+  // Dans le script plutôt que dans le template : Prettier y casse « ([…] as const) »
+  const TYPES_CAPACITE = ['pc', 'pm'] as const
   const ajoutXp = ref<Record<string, number | null>>({})
   function ajouterXp(m: string) {
     const n = Number(ajoutXp.value[m]) || 0
@@ -66,7 +68,8 @@
         :key="m"
       >
         <span class="m-nom"
-          ><strong>{{ m }}</strong> <span class="rang">{{ rangPourXp(aventurier.maitrises[m]).rang }}</span></span
+          ><strong>{{ m }}</strong
+          >{{ ' ' }}<span class="rang">{{ rangPourXp(aventurier.maitrises[m]).rang }}</span></span
         >
         <span class="m-xp">{{ fr(aventurier.maitrises[m]) }} XP</span>
         <form
@@ -116,7 +119,7 @@
         </div>
       </template>
       <template
-        v-for="type in ['pc', 'pm'] as const"
+        v-for="type in TYPES_CAPACITE"
         :key="type"
       >
         <template v-if="restantsCapacites[type] > 0">

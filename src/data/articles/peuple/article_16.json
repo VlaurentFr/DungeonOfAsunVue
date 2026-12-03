@@ -1,8 +1,5 @@
 {
-  "tags": [
-    "Peuple & Lignée",
-    "Peuple de Tangfall"
-  ],
+  "tags": ["Peuple & Lignée", "Peuple de Tangfall"],
   "sections": [
     {
       "type": "banner",
@@ -174,9 +171,7 @@
         },
         {
           "title": "Ce qu'ils gardent pour eux",
-          "items": [
-            "Les traditions les plus anciennes, qu'on ne consulte pas librement."
-          ]
+          "items": ["Les traditions les plus anciennes, qu'on ne consulte pas librement."]
         }
       ]
     },

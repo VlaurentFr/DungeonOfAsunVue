@@ -19,7 +19,8 @@
       :alt="section.caption ?? ''"
     />
     <figcaption v-if="section.caption">
-      <b>Fig. {{ numFigure(sections, index) }}</b>{{ section.caption }}
+      <b>Fig. {{ numFigure(sections, index) }}</b
+      >{{ section.caption }}
     </figcaption>
   </figure>
 </template>

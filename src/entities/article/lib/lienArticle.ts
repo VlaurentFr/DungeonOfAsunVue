@@ -20,5 +20,9 @@ export const lienArticle = (l?: Lien | null) => {
   if (!l) return null
   const a = ARTICLES.find((x) => x.type === l.type && x.id === l.id)
   if (!a) return null
-  return { ...a, nomType: TYPES[a.type]?.nom ?? a.type, lien: `${a.url ?? TYPES[a.type]?.url ?? '/wiki'}/${a.id}` }
+  return {
+    ...a,
+    nomType: TYPES[a.type]?.nom ?? a.type,
+    lien: `${a.url ?? TYPES[a.type]?.url ?? '/wiki'}/${a.id}`
+  }
 }

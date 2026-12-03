@@ -1,15 +1,9 @@
 {
-  "tags": [
-    "Univers",
-    "Aelys",
-    "Neien"
-  ],
+  "tags": ["Univers", "Aelys", "Neien"],
   "sections": [
     {
       "type": "text",
-      "content": [
-        "Leurs formes originelles, connues de ceux qui savent, sont :"
-      ],
+      "content": ["Leurs formes originelles, connues de ceux qui savent, sont :"],
       "title": "Les cinq formes originelles"
     },
     {
@@ -45,9 +39,7 @@
     },
     {
       "type": "text",
-      "content": [
-        "Leurs véritables noms sont connus de ceux qui connaissent leur existence."
-      ]
+      "content": ["Leurs véritables noms sont connus de ceux qui connaissent leur existence."]
     },
     {
       "type": "text",

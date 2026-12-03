@@ -2,6 +2,11 @@
 // « classes » donne la classe d'affichage de chaque colonne
 import OBJETS_BRUTS from '@/data/rules/objets.json'
 
-export type TableObjets = { titre: string; colonnes: string[]; classes: string[]; lignes: string[][] }
+export type TableObjets = {
+  titre: string
+  colonnes: string[]
+  classes: string[]
+  lignes: string[][]
+}
 
 export const OBJETS: TableObjets[] = OBJETS_BRUTS

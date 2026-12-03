@@ -14,7 +14,6 @@
    08. Accessibility preferences
    ========================================================== */
 
-
 /* ==========================================================
    01. COLOR PRIMITIVES
    Couleurs brutes : ne jamais les utiliser directement
@@ -22,69 +21,66 @@
    ========================================================== */
 
 :root {
-
   /* --------------------------
      Charcoal — surfaces
      -------------------------- */
 
-  --palette-charcoal-950: #0C0B0D;
+  --palette-charcoal-950: #0c0b0d;
   --palette-charcoal-925: #111012;
   --palette-charcoal-900: #171416;
-  --palette-charcoal-850: #201B1D;
-  --palette-charcoal-800: #2B2426;
-  --palette-charcoal-750: #382D30;
+  --palette-charcoal-850: #201b1d;
+  --palette-charcoal-800: #2b2426;
+  --palette-charcoal-750: #382d30;
 
   /* --------------------------
      Crimson — primary
      -------------------------- */
 
-  --palette-crimson-950: #641D25;
+  --palette-crimson-950: #641d25;
   --palette-crimson-900: #842630;
-  --palette-crimson-700: #B43A3D;
-  --palette-crimson-600: #C94C4C;
-  --palette-crimson-400: #DD7169;
-  --palette-crimson-200: #ECA49A;
+  --palette-crimson-700: #b43a3d;
+  --palette-crimson-600: #c94c4c;
+  --palette-crimson-400: #dd7169;
+  --palette-crimson-200: #eca49a;
 
   /* --------------------------
      Copper — secondary
      -------------------------- */
 
-  --palette-copper-950: #65452F;
-  --palette-copper-900: #8C6243;
-  --palette-copper-700: #B9855A;
-  --palette-copper-600: #CB9A6C;
-  --palette-copper-400: #DDB88E;
-  --palette-copper-200: #EAD2B2;
+  --palette-copper-950: #65452f;
+  --palette-copper-900: #8c6243;
+  --palette-copper-700: #b9855a;
+  --palette-copper-600: #cb9a6c;
+  --palette-copper-400: #ddb88e;
+  --palette-copper-200: #ead2b2;
 
   /* --------------------------
      Parchment — typography
      -------------------------- */
 
-  --palette-parchment-950: #665A55;
-  --palette-parchment-700: #93847C;
-  --palette-parchment-600: #A99B93;
-  --palette-parchment-500: #C0B3A7;
-  --palette-parchment-300: #D6B994;
-  --palette-parchment-100: #E8DFD5;
+  --palette-parchment-950: #665a55;
+  --palette-parchment-700: #93847c;
+  --palette-parchment-600: #a99b93;
+  --palette-parchment-500: #c0b3a7;
+  --palette-parchment-300: #d6b994;
+  --palette-parchment-100: #e8dfd5;
 
   /* --------------------------
      Semantic functional colors
      -------------------------- */
 
-  --palette-success: #81977D;
-  --palette-success-light: #A8BEA0;
+  --palette-success: #81977d;
+  --palette-success-light: #a8bea0;
 
-  --palette-warning: #C69A5C;
-  --palette-warning-light: #E0BB80;
+  --palette-warning: #c69a5c;
+  --palette-warning-light: #e0bb80;
 
-  --palette-danger: #C95A58;
-  --palette-danger-light: #E28A83;
+  --palette-danger: #c95a58;
+  --palette-danger-light: #e28a83;
 
-  --palette-info: #8295A0;
-  --palette-info-light: #A8BDC8;
-
+  --palette-info: #8295a0;
+  --palette-info-light: #a8bdc8;
 }
-
 
 /* ==========================================================
    02. SEMANTIC COLORS
@@ -92,7 +88,6 @@
    ========================================================== */
 
 :root {
-
   /* --------------------------
      Backgrounds
      -------------------------- */
@@ -101,25 +96,19 @@
 
   --bg-surface: var(--palette-charcoal-900);
 
-  --bg-surface-container-lowest:
-    var(--palette-charcoal-950);
+  --bg-surface-container-lowest: var(--palette-charcoal-950);
 
-  --bg-surface-container-low:
-    var(--palette-charcoal-900);
+  --bg-surface-container-low: var(--palette-charcoal-900);
 
-  --bg-surface-container:
-    var(--palette-charcoal-850);
+  --bg-surface-container: var(--palette-charcoal-850);
 
-  --bg-surface-container-high:
-    var(--palette-charcoal-800);
+  --bg-surface-container-high: var(--palette-charcoal-800);
 
-  --bg-surface-container-highest:
-    var(--palette-charcoal-750);
+  --bg-surface-container-highest: var(--palette-charcoal-750);
 
   --bg-overlay: rgb(8 6 8 / 78%);
 
   --bg-inverse: var(--palette-parchment-100);
-
 
   /* --------------------------
      Primary — crimson
@@ -133,11 +122,9 @@
 
   --color-primary-container: var(--palette-crimson-950);
 
-  --color-on-primary: #FFFFFF;
+  --color-on-primary: #ffffff;
 
-  --color-on-primary-container:
-    var(--palette-crimson-200);
-
+  --color-on-primary-container: var(--palette-crimson-200);
 
   /* --------------------------
      Secondary — copper
@@ -151,11 +138,9 @@
 
   --color-secondary-container: var(--palette-copper-950);
 
-  --color-on-secondary: #21191A;
+  --color-on-secondary: #21191a;
 
-  --color-on-secondary-container:
-    var(--palette-copper-200);
-
+  --color-on-secondary-container: var(--palette-copper-200);
 
   /* --------------------------
      Text colors
@@ -171,12 +156,11 @@
 
   --text-disabled: var(--palette-parchment-950);
 
-  --text-inverse: #21191A;
+  --text-inverse: #21191a;
 
   --text-link: var(--palette-copper-400);
 
   --text-link-hover: var(--palette-copper-200);
-
 
   /* --------------------------
      Functional colors
@@ -192,41 +176,33 @@
 
   --color-warning-text: var(--palette-warning-light);
 
-  --color-warning-container: #382C20;
+  --color-warning-container: #382c20;
 
   --color-danger: var(--palette-danger);
 
   --color-danger-text: var(--palette-danger-light);
 
-  --color-danger-container: #3D2023;
+  --color-danger-container: #3d2023;
 
   --color-info: var(--palette-info);
 
   --color-info-text: var(--palette-info-light);
 
-  --color-info-container: #222D34;
-
+  --color-info-container: #222d34;
 }
-
 
 /* ==========================================================
    03. TYPOGRAPHY
    ========================================================== */
 
 :root {
+  --font-family-body: 'Inter', 'Segoe UI', sans-serif;
 
-  --font-family-body:
-    "Inter", "Segoe UI", sans-serif;
+  --font-family-heading: 'Cinzel', 'Georgia', serif;
 
-  --font-family-heading:
-    "Cinzel", "Georgia", serif;
+  --font-family-decorative: 'Cinzel Decorative', 'Georgia', serif;
 
-  --font-family-decorative:
-    "Cinzel Decorative", "Georgia", serif;
-
-  --font-family-mono:
-    "JetBrains Mono", monospace;
-
+  --font-family-mono: 'JetBrains Mono', monospace;
 
   /* Font sizes */
 
@@ -239,14 +215,12 @@
   --font-size-3xl: 1.875rem;
   --font-size-4xl: 2.25rem;
 
-
   /* Font weights */
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-
 
   /* Line heights */
 
@@ -257,35 +231,30 @@
   --letter-spacing-normal: 0;
   --letter-spacing-wide: 0.04em;
   --letter-spacing-wider: 0.08em;
-
 }
-
 
 /* ==========================================================
    04. BORDERS & ELEVATION
    ========================================================== */
 
 :root {
-
   /* Borders */
 
-  --border-subtle: #382D30;
+  --border-subtle: #382d30;
 
-  --border-default: #493A36;
+  --border-default: #493a36;
 
-  --border-strong: #82736E;
+  --border-strong: #82736e;
 
   --border-interactive: var(--palette-copper-700);
 
   --border-primary: var(--color-primary);
-
 
   /* Border widths */
 
   --border-width-thin: 1px;
   --border-width-default: 1px;
   --border-width-strong: 2px;
-
 
   /* Radius */
 
@@ -297,58 +266,43 @@
   --radius-2xl: 0.5rem;
   --radius-full: 9999px;
 
-
   /* Elevation */
 
-  --shadow-sm:
-    0 2px 6px rgb(0 0 0 / 20%);
+  --shadow-sm: 0 2px 6px rgb(0 0 0 / 20%);
 
-  --shadow-md:
-    0 6px 16px rgb(0 0 0 / 30%);
+  --shadow-md: 0 6px 16px rgb(0 0 0 / 30%);
 
-  --shadow-lg:
-    0 12px 32px rgb(0 0 0 / 40%);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 40%);
 
-  --shadow-xl:
-    0 20px 48px rgb(0 0 0 / 50%);
+  --shadow-xl: 0 20px 48px rgb(0 0 0 / 50%);
 
-  --shadow-inset:
-    inset 0 1px 3px rgb(0 0 0 / 35%);
-
+  --shadow-inset: inset 0 1px 3px rgb(0 0 0 / 35%);
 }
-
 
 /* ==========================================================
    05. INTERACTIVE STATES
    ========================================================== */
 
 :root {
-
   /* Hover */
 
   --state-hover-opacity: 0.92;
 
-  --state-hover-overlay:
-    rgb(255 255 255 / 5%);
-
+  --state-hover-overlay: rgb(255 255 255 / 5%);
 
   /* Active */
 
   --state-active-opacity: 0.84;
 
-  --state-active-overlay:
-    rgb(0 0 0 / 16%);
-
+  --state-active-overlay: rgb(0 0 0 / 16%);
 
   /* Focus */
 
-  --state-focus-ring:
-    var(--palette-copper-400);
+  --state-focus-ring: var(--palette-copper-400);
 
   --state-focus-ring-width: 3px;
 
   --state-focus-ring-offset: 3px;
-
 
   /* Disabled */
 
@@ -356,24 +310,18 @@
 
   --state-disabled-cursor: not-allowed;
 
-
   /* Selected */
 
-  --state-selected-bg:
-    var(--palette-crimson-950);
+  --state-selected-bg: var(--palette-crimson-950);
 
-  --state-selected-border:
-    var(--palette-crimson-400);
-
+  --state-selected-border: var(--palette-crimson-400);
 }
-
 
 /* ==========================================================
    06. COMPONENT TOKENS
    ========================================================== */
 
 :root {
-
   /* --------------------------
      Buttons — primary
      -------------------------- */
@@ -388,23 +336,17 @@
 
   --button-primary-border: transparent;
 
-
   /* --------------------------
      Buttons — secondary
      -------------------------- */
 
-  --button-secondary-bg:
-    var(--bg-surface-container-high);
+  --button-secondary-bg: var(--bg-surface-container-high);
 
-  --button-secondary-bg-hover:
-    var(--bg-surface-container-highest);
+  --button-secondary-bg-hover: var(--bg-surface-container-highest);
 
-  --button-secondary-text:
-    var(--text-primary);
+  --button-secondary-text: var(--text-primary);
 
-  --button-secondary-border:
-    var(--border-default);
-
+  --button-secondary-border: var(--border-default);
 
   /* --------------------------
      Buttons — ghost
@@ -412,12 +354,9 @@
 
   --button-ghost-bg: transparent;
 
-  --button-ghost-bg-hover:
-    var(--state-hover-overlay);
+  --button-ghost-bg-hover: var(--state-hover-overlay);
 
-  --button-ghost-text:
-    var(--text-secondary);
-
+  --button-ghost-text: var(--text-secondary);
 
   /* --------------------------
      Cards
@@ -425,8 +364,7 @@
 
   --card-bg: var(--bg-surface-container);
 
-  --card-bg-hover:
-    var(--bg-surface-container-high);
+  --card-bg-hover: var(--bg-surface-container-high);
 
   --card-border: var(--border-subtle);
 
@@ -435,7 +373,6 @@
   --card-radius: var(--radius-lg);
 
   --card-shadow: var(--shadow-sm);
-
 
   /* --------------------------
      Inputs
@@ -455,7 +392,6 @@
 
   --input-radius: var(--radius-md);
 
-
   /* --------------------------
      Navigation
      -------------------------- */
@@ -472,23 +408,19 @@
 
   --navigation-active-border: var(--color-primary);
 
-
   /* --------------------------
      Tables
      -------------------------- */
 
   --table-bg: var(--bg-surface);
 
-  --table-header-bg:
-    var(--bg-surface-container-high);
+  --table-header-bg: var(--bg-surface-container-high);
 
-  --table-row-hover:
-    var(--bg-surface-container);
+  --table-row-hover: var(--bg-surface-container);
 
   --table-border: var(--border-subtle);
 
   --table-text: var(--text-secondary);
-
 
   /* --------------------------
      Badges
@@ -518,25 +450,20 @@
 
   --badge-info-text: var(--color-info-text);
 
-
   /* --------------------------
      Dividers
      -------------------------- */
 
   --divider-color: var(--border-subtle);
 
-  --divider-ornamental:
-    var(--palette-copper-900);
-
+  --divider-ornamental: var(--palette-copper-900);
 }
-
 
 /* ==========================================================
    07. EFFECTS & LAYOUT
    ========================================================== */
 
 :root {
-
   /* Transitions */
 
   --transition-fast: 120ms ease;
@@ -544,7 +471,6 @@
   --transition-normal: 200ms ease;
 
   --transition-slow: 300ms ease;
-
 
   /* Spacing — 4px base */
 
@@ -560,7 +486,6 @@
   --spacing-12: 3rem;
   --spacing-16: 4rem;
 
-
   /* Layout */
 
   --content-max-width: 1440px;
@@ -568,9 +493,7 @@
   --sidebar-width: 260px;
 
   --header-height: 68px;
-
 }
-
 
 /* ==========================================================
    08. BASE STYLES & INTERACTION
@@ -620,8 +543,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: var(--state-focus-ring-width) solid
-    var(--state-focus-ring);
+  outline: var(--state-focus-ring-width) solid var(--state-focus-ring);
 
   outline-offset: var(--state-focus-ring-offset);
 }
@@ -647,7 +569,6 @@ button {
   color: var(--palette-parchment-100);
 }
 
-
 /* ==========================================================
    09. ACCESSIBILITY PREFERENCES
    ========================================================== */
@@ -665,23 +586,21 @@ button {
   }
 }
 
-
 /* High contrast preference */
 
 @media (prefers-contrast: more) {
   :root {
-    --text-primary: #FFFFFF;
-    --text-secondary: #E8DFD5;
-    --text-muted: #D6B994;
+    --text-primary: #ffffff;
+    --text-secondary: #e8dfd5;
+    --text-muted: #d6b994;
 
-    --border-subtle: #82736E;
-    --border-default: #A99B93;
-    --border-strong: #E8DFD5;
+    --border-subtle: #82736e;
+    --border-default: #a99b93;
+    --border-strong: #e8dfd5;
 
     --state-focus-ring-width: 4px;
   }
 }
-
 
 /* ==========================================================
    09b. EXTENSIONS PROJET

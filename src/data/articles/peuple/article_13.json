@@ -1,8 +1,5 @@
 {
-  "tags": [
-    "Peuple & Lignée",
-    "Ancien Peuple de Tangfall"
-  ],
+  "tags": ["Peuple & Lignée", "Ancien Peuple de Tangfall"],
   "sections": [
     {
       "type": "text",
@@ -165,16 +162,11 @@
       "content": [
         {
           "title": "Ce qu'ils respectent",
-          "items": [
-            "Le récit transmis, même incomplet.",
-            "L'avertissement du passé."
-          ]
+          "items": ["Le récit transmis, même incomplet.", "L'avertissement du passé."]
         },
         {
           "title": "Ce qu'ils ne livrent pas",
-          "items": [
-            "Leurs traditions les plus anciennes, qu'on ne consulte pas librement."
-          ]
+          "items": ["Leurs traditions les plus anciennes, qu'on ne consulte pas librement."]
         }
       ]
     },

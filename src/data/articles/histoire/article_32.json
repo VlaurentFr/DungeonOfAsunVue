@@ -1,9 +1,5 @@
 {
-  "tags": [
-    "Histoire",
-    "Âge des Explorations",
-    "Unification"
-  ],
+  "tags": ["Histoire", "Âge des Explorations", "Unification"],
   "sections": [
     {
       "type": "exergue",

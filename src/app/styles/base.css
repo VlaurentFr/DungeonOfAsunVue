@@ -9,7 +9,7 @@
   transition: all 300ms ease-in-out;
 }
 
-html{
+html {
   scroll-behavior: smooth;
   scroll-padding-top: 300px;
 }
@@ -28,14 +28,17 @@ body {
 }
 
 table {
-	border-collapse: collapse;
-	border-spacing: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
   border-radius: 8px;
   border: var(--border-default) 1px solid;
   overflow: hidden;
 }
 
-table, td, th, tr {
+table,
+td,
+th,
+tr {
   border-bottom: var(--border-default) 1px solid;
   padding: 16px;
   margin-bottom: 16px;

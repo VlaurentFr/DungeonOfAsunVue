@@ -1,11 +1,7 @@
 {
   "citation": "Il n'a rien à craindre. C'est ce qui le rend dangereux.",
   "citation_author": "Dicton des terres froides",
-  "tags": [
-    "Bête",
-    "Banquises et côtes glacées",
-    "Menace 3"
-  ],
+  "tags": ["Bête", "Banquises et côtes glacées", "Menace 3"],
   "surname": "Le Roi des glaces",
   "image": "Ours_polaire.webp",
   "menace": 3,
@@ -48,11 +44,7 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Montagnes et collines",
-    "Marais et rivages",
-    "Terres glacées"
-  ],
+  "habitats": ["Montagnes et collines", "Marais et rivages", "Terres glacées"],
   "presentation": [
     "L'ourskimo est un ours blanc énorme, emmitouflé dans une fourrure si épaisse qu'on le dirait habillé pour l'hiver toute l'année. Il a l'air doux. Il ne l'est pas.",
     "Il traque sa proie sur des lieues de banquise sans se presser. Il n’a rien à craindre, et il le sait."

@@ -1,11 +1,7 @@
 {
   "citation": "Ne le prenez pas dans vos bras. Vraiment.",
   "citation_author": "Conseil de grand-mère",
-  "tags": [
-    "Bête",
-    "Prairies et collines",
-    "Menace 1"
-  ],
+  "tags": ["Bête", "Prairies et collines", "Menace 1"],
   "surname": "La Boule qui roule",
   "image": "",
   "menace": 1,
@@ -48,10 +44,7 @@
       "value": "Crépusculaire"
     }
   ],
-  "habitats": [
-    "Plaines et prairies",
-    "Montagnes et collines"
-  ],
+  "habitats": ["Plaines et prairies", "Montagnes et collines"],
   "presentation": [
     "La piqueboule est une petite boule de poils hérissée de piquants, avec deux yeux noirs et un museau qui renifle tout. Elle a l’air d’un jouet. Elle n’en est pas un.",
     "Quand elle se sent menacée, elle se roule en boule et fonce sur l’intrus en dévalant tout ce qui est en pente. Les piquants font le reste."

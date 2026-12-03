@@ -49,11 +49,7 @@
       </p>
       <p class="omen">Les dieux protègent le monde. On ne vous a pas dit à quel prix.</p>
       <div class="ctas">
-        <BoutonGrand
-          to="/premiere-partie"
-        >
-          Jouer ce soir
-        </BoutonGrand>
+        <BoutonGrand to="/premiere-partie"> Jouer ce soir </BoutonGrand>
         <BoutonGrand
           to="/regles"
           variante="secondaire"

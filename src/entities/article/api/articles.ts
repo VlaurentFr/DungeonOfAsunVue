@@ -12,6 +12,8 @@ const FICHES = import.meta.glob<any>('@/data/articles/**/article_*.json', { impo
 
 /** Fiche complète d'un article ; le chemin est cherché par sa fin (les divinités vivent dans univers/divinites) */
 export const chargerArticle = (type: string, id: number | string): Promise<any> => {
-  const charger = Object.entries(FICHES).find(([k]) => k.endsWith(`/${type}/article_${id}.json`))?.[1]
+  const charger = Object.entries(FICHES).find(([k]) =>
+    k.endsWith(`/${type}/article_${id}.json`)
+  )?.[1]
   return charger ? charger() : Promise.reject(new Error(`Article introuvable : ${type} ${id}`))
 }

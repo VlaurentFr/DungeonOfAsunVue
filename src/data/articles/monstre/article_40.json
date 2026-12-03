@@ -1,11 +1,7 @@
 {
   "citation": "Ils ont été conçus pour obéir. C'est la seule chose qu'ils n'ont pas apprise.",
   "citation_author": "Rumeur des galeries",
-  "tags": [
-    "Bête",
-    "Souterrains d'Asun",
-    "Menace 2"
-  ],
+  "tags": ["Bête", "Souterrains d'Asun", "Menace 2"],
   "surname": "Le Cobaye rebelle",
   "image": "Rakthar.webp",
   "menace": 2,
@@ -48,10 +44,7 @@
       "value": "Sans cycle de jour : la vie sous terre"
     }
   ],
-  "habitats": [
-    "Souterrains",
-    "Ruines et donjons"
-  ],
+  "habitats": ["Souterrains", "Ruines et donjons"],
   "presentation": [
     "Les Rakthar sont des créatures mi-rat, mi-humanoïdes, créées dans les laboratoires des gnomes chercheurs de Tirwar, qui voulaient une main-d'œuvre et des cobayes peu coûteux.",
     "Ils ont fini par se rebeller. Aujourd'hui, ils vivent sous les terres d'Asun, comme leurs anciens créateurs."

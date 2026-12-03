@@ -1,11 +1,7 @@
 {
   "citation": "Il ne veut pas votre trésor. Il veut votre déjeuner.",
   "citation_author": "Dicton de chasseurs",
-  "tags": [
-    "Humanoïde",
-    "Cavernes et collines",
-    "Menace 3"
-  ],
+  "tags": ["Humanoïde", "Cavernes et collines", "Menace 3"],
   "surname": "Le Géant famélique",
   "image": "Ogre.webp",
   "menace": 3,
@@ -48,11 +44,7 @@
       "value": "Surtout nocturne"
     }
   ],
-  "habitats": [
-    "Forêts",
-    "Montagnes et collines",
-    "Souterrains"
-  ],
+  "habitats": ["Forêts", "Montagnes et collines", "Souterrains"],
   "presentation": [
     "L'ogrignoteur est un géant lourdaud, goinfre et d'une force considérable. Il vit pour manger, dort pour digérer et se réveille pour manger encore. Entre les deux, il ne pense pas beaucoup.",
     "Il est surtout dangereux pour les voyageurs et les villages en lisière de forêt. Il n'est pas méchant : il a simplement faim, tout le temps, et il n'est pas très regardant sur le menu."

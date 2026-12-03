@@ -1,11 +1,7 @@
 {
   "citation": "Un gobelin court. Un hobgobelin marche en rang. Et il revient.",
   "citation_author": "Dicton de mercenaires",
-  "tags": [
-    "Humanoïde",
-    "Forts et camps de guerre",
-    "Menace 2"
-  ],
+  "tags": ["Humanoïde", "Forts et camps de guerre", "Menace 2"],
   "surname": "Le Soldat des gobelinoïdes",
   "image": "Hobgobelin.webp",
   "menace": 2,
@@ -48,9 +44,7 @@
       "value": "Veille organisée"
     }
   ],
-  "habitats": [
-    "Ruines et donjons"
-  ],
+  "habitats": ["Ruines et donjons"],
   "presentation": [
     "Le hobgobelin est le cousin sérieux du gobelutin : discipliné, belliqueux et terriblement ponctuel. Il combat en formation, obéit à une hiérarchie stricte et range ses armes par taille.",
     "Il voit la guerre comme un métier et la défaite comme une humiliation. Il ne pardonne ni l'une ni l'autre."

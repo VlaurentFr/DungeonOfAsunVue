@@ -22,7 +22,9 @@ export const useFiltresBestiaire = () => {
   // Aussi quand on revient sur la page avec d'autres filtres (lien, précédent)
   watch(() => route.query, lireUrl, { immediate: true })
   const basculer = (n: number) => {
-    menaces.value = menaces.value.includes(n) ? menaces.value.filter((m) => m !== n) : [...menaces.value, n]
+    menaces.value = menaces.value.includes(n)
+      ? menaces.value.filter((m) => m !== n)
+      : [...menaces.value, n]
   }
 
   const options = computed(() => optionsFiltres(MONSTRES, TAILLES, f.groupe))

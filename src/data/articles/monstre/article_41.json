@@ -1,11 +1,7 @@
 {
   "citation": "Il rougit quand il a peur. Il rougit aussi quand il a faim.",
   "citation_author": "Dicton de cueilleurs",
-  "tags": [
-    "Blop",
-    "Vergers sauvages et lisières",
-    "Menace 2"
-  ],
+  "tags": ["Blop", "Vergers sauvages et lisières", "Menace 2"],
   "surname": "Le Brasillant",
   "image": "Blop_cerise.webp",
   "menace": 2,
@@ -48,21 +44,12 @@
       "value": "Diurne, surtout au crépuscule"
     }
   ],
-  "habitats": [
-    "Forêts",
-    "Villes et campagnes"
-  ],
+  "habitats": ["Forêts", "Villes et campagnes"],
   "presentation": [
     "Le Blopcerise est une boule de gelée rouge sombre, surmontée d’une petite cerise luisante. Il vit dans les sous-bois et les vergers sauvages, se nourrit de fruits tombés et rougit pour un rien.",
     "Il est lié à l’élément feu, et sa sève en garde la chaleur. Il ne vit presque jamais seul : il bourgeonne de petits Biblops pour défendre son territoire."
   ],
-  "link_articles": [
-    42,
-    43,
-    44,
-    45,
-    46
-  ],
+  "link_articles": [42, 43, 44, 45, 46],
   "sections": [
     {
       "title": "Habitat et comportement",

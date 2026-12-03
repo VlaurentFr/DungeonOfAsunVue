@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { CHAMPS, type Filtres } from '../config/champs'
 import { ancre, filtrer, grouper, type Filtrable } from '../lib/filtres'
 
-const m = (title: string, groupe: string, famille: string, menace: number, extra: Partial<Filtrable> = {}): Filtrable => ({
+const m = (
+  title: string,
+  groupe: string,
+  famille: string,
+  menace: number,
+  extra: Partial<Filtrable> = {}
+): Filtrable => ({
   title,
   surnom: '',
   groupe,
@@ -27,13 +33,17 @@ describe('filtrer', () => {
     expect(filtrer(LISTE, vide(), [])).toHaveLength(3)
   })
   it('filtre par un champ', () => {
-    expect(filtrer(LISTE, { ...vide(), habitat: 'Caverne' }, []).map((x) => x.title)).toEqual(['Gélatine'])
+    expect(filtrer(LISTE, { ...vide(), habitat: 'Caverne' }, []).map((x) => x.title)).toEqual([
+      'Gélatine'
+    ])
   })
   it('filtre par menace', () => {
     expect(filtrer(LISTE, vide(), [1]).map((x) => x.title)).toEqual(['Gélatine', 'Brutalin'])
   })
   it('cherche sans tenir compte des accents ni de la casse', () => {
-    expect(filtrer(LISTE, { ...vide(), q: ' GELATINE ' }, []).map((x) => x.title)).toEqual(['Gélatine'])
+    expect(filtrer(LISTE, { ...vide(), q: ' GELATINE ' }, []).map((x) => x.title)).toEqual([
+      'Gélatine'
+    ])
     expect(filtrer(LISTE, { ...vide(), q: 'chapardeur' }, [])).toHaveLength(1)
   })
 })

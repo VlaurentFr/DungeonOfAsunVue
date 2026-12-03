@@ -4,7 +4,16 @@
   import { ancre, FiltresBestiaire, useFiltresBestiaire } from '@/features/filtrer-bestiaire'
   import { MONSTRES, CarteMonstre } from '@/entities/monstre'
 
-  const { f, menaces, options, actifs, effacer, basculer, visibles, groupes: GROUPES } = useFiltresBestiaire()
+  const {
+    f,
+    menaces,
+    options,
+    actifs,
+    effacer,
+    basculer,
+    visibles,
+    groupes: GROUPES
+  } = useFiltresBestiaire()
 
   // Le routeur est en mode hash : un vrai lien #ancre changerait de route
   const aller = (groupe: string) => document.getElementById(ancre(groupe))?.scrollIntoView()

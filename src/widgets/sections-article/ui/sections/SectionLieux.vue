@@ -16,9 +16,7 @@
 </script>
 
 <template>
-  <div
-    class="lieux"
-  >
+  <div class="lieux">
     <div
       v-for="(l, i) in section.content"
       :key="i"

@@ -1,127 +1,37 @@
 [
   {
     "titre": "Consommables",
-    "colonnes": [
-      "Nom",
-      "Propriétés",
-      "Prix",
-      "Rareté"
-    ],
-    "classes": [
-      "font-semibold",
-      "",
-      "text-outline",
-      "text-outline"
-    ],
+    "colonnes": ["Nom", "Propriétés", "Prix", "Rareté"],
+    "classes": ["font-semibold", "", "text-outline", "text-outline"],
     "lignes": [
-      [
-        "Sels de Purge",
-        "Réduit la jauge de Corruption de 1d4 points.",
-        "120 EC",
-        "Très rare"
-      ],
-      [
-        "Bandages",
-        "Soigne 1d4 PV.",
-        "5 EC",
-        "Commun"
-      ],
-      [
-        "Potion de soin diluée",
-        "Soigne 1d6+6 PV.",
-        "25 EC",
-        "Rare"
-      ],
-      [
-        "Potion de soin",
-        "Soigne 2d6+12 PV.",
-        "50 EC",
-        "Rare"
-      ],
-      [
-        "Potion de soin Vital",
-        "Soigne 4d6+24 PV.",
-        "100 EC",
-        "Très rare"
-      ],
-      [
-        "Élixir des Héros",
-        "Régénère 1d6+3 PA.",
-        "25 EC",
-        "Rare"
-      ],
-      [
-        "Tonique des Héros",
-        "Régénère 2d6+6 PA.",
-        "50 EC",
-        "Rare"
-      ],
-      [
-        "Ambroisie des Héros",
-        "Régénère 4d6+12 PA.",
-        "100 EC",
-        "Très rare"
-      ],
+      ["Sels de Purge", "Réduit la jauge de Corruption de 1d4 points.", "120 EC", "Très rare"],
+      ["Bandages", "Soigne 1d4 PV.", "5 EC", "Commun"],
+      ["Potion de soin diluée", "Soigne 1d6+6 PV.", "25 EC", "Rare"],
+      ["Potion de soin", "Soigne 2d6+12 PV.", "50 EC", "Rare"],
+      ["Potion de soin Vital", "Soigne 4d6+24 PV.", "100 EC", "Très rare"],
+      ["Élixir des Héros", "Régénère 1d6+3 PA.", "25 EC", "Rare"],
+      ["Tonique des Héros", "Régénère 2d6+6 PA.", "50 EC", "Rare"],
+      ["Ambroisie des Héros", "Régénère 4d6+12 PA.", "100 EC", "Très rare"],
       [
         "Feu grégeois",
         "Liquide collant enflammé : 2d6 dégâts de feu de zone, puis brûle pendant 2 tours.",
         "50 EC",
         "Rare"
       ],
-      [
-        "Antidote",
-        "Soigne empoisonnement.",
-        "25 EC",
-        "Commun"
-      ],
-      [
-        "Acide",
-        "Inflige 2d6 dégâts d'acide.",
-        "50 EC",
-        "Rare"
-      ],
-      [
-        "Poison (Fiole)",
-        "Liquide empoisonnant (1d4 / tours, dégâts de poison).",
-        "50 EC",
-        "Rare"
-      ],
+      ["Antidote", "Soigne empoisonnement.", "25 EC", "Commun"],
+      ["Acide", "Inflige 2d6 dégâts d'acide.", "50 EC", "Rare"],
+      ["Poison (Fiole)", "Liquide empoisonnant (1d4 / tours, dégâts de poison).", "50 EC", "Rare"],
       [
         "Poison (Huile)",
         "Huile pour armes, empoisonnant (1d4 / tours, dégâts de poison).",
         "100 EC",
         "Très rare"
       ],
-      [
-        "Kit crochetage",
-        "Permet de crocheter une serrure - Jet de DEX.",
-        "50 EC",
-        "Rare"
-      ],
-      [
-        "Kit de Réparation",
-        "Permet de réparer de 1d4 PQ un équipement.",
-        "20 EC",
-        "Commun"
-      ],
-      [
-        "Chaînes",
-        "Chaînes en fer de 2m.",
-        "10 EC",
-        "Commun"
-      ],
-      [
-        "Cordes en chanvre",
-        "Corde en chanvre de 2m.",
-        "5 EC",
-        "Commun"
-      ],
-      [
-        "Livre de sort (lvl 1)",
-        "Permet d'apprendre un sort de niveau 1.",
-        "500 EC",
-        "Rare"
-      ],
+      ["Kit crochetage", "Permet de crocheter une serrure - Jet de DEX.", "50 EC", "Rare"],
+      ["Kit de Réparation", "Permet de réparer de 1d4 PQ un équipement.", "20 EC", "Commun"],
+      ["Chaînes", "Chaînes en fer de 2m.", "10 EC", "Commun"],
+      ["Cordes en chanvre", "Corde en chanvre de 2m.", "5 EC", "Commun"],
+      ["Livre de sort (lvl 1)", "Permet d'apprendre un sort de niveau 1.", "500 EC", "Rare"],
       [
         "Livre de sort (lvl 2)",
         "Permet d'apprendre un sort de niveau 2 (nécessite les autres avant).",
@@ -162,143 +72,41 @@
   },
   {
     "titre": "Arsenal d'armes",
-    "colonnes": [
-      "Arme",
-      "Dégâts de Base",
-      "Attribut",
-      "Propriétés & Atouts",
-      "Prix"
-    ],
-    "classes": [
-      "font-semibold",
-      "text-primary font-bold",
-      "",
-      "",
-      "text-outline"
-    ],
+    "colonnes": ["Arme", "Dégâts de Base", "Attribut", "Propriétés & Atouts", "Prix"],
+    "classes": ["font-semibold", "text-primary font-bold", "", "", "text-outline"],
     "lignes": [
-      [
-        "Dague d'Obsidienne",
-        "1d4",
-        "DEX",
-        "Dissimulable",
-        "10 EC"
-      ],
-      [
-        "Cestes de pugiliste",
-        "1d4",
-        "DEX",
-        "Dissimulable",
-        "10 EC"
-      ],
-      [
-        "Épée Courte Impériale",
-        "1d6",
-        "FOR",
-        "",
-        "25 EC"
-      ],
-      [
-        "Épée Longue des Veilleurs",
-        "1d8",
-        "FOR",
-        "Polyvalente (1 ou 2 mains)",
-        "40 EC"
-      ],
-      [
-        "Lance d'Obsidienne",
-        "1d8",
-        "DEX",
-        "Polyvalente (1 ou 2 mains)",
-        "40 EC"
-      ],
-      [
-        "Hache Courte Skurf",
-        "1d6",
-        "FOR",
-        "Lançable",
-        "25 EC"
-      ],
-      [
-        "Hache de Brèche Morndal",
-        "1d10",
-        "FOR",
-        "Lourde: Requiert FOR 6+ (2 mains)",
-        "60 EC"
-      ],
-      [
-        "Masse Brise-Os",
-        "1d6",
-        "FOR",
-        "",
-        "25 EC"
-      ],
-      [
-        "Marteau Brise-Crâne",
-        "1d10",
-        "FOR",
-        "Lourde: Requiert FOR 6+ (2 mains)",
-        "60 EC"
-      ],
-      [
-        "Arc Composite Lythari",
-        "1d8",
-        "DEX",
-        "Portée 20m, Tir précis, 2 mains",
-        "30 EC"
-      ],
-      [
-        "Arc Long Umiyori",
-        "1d10",
-        "DEX",
-        "Portée 50m, Requiert FOR 5+",
-        "70 EC"
-      ]
+      ["Dague d'Obsidienne", "1d4", "DEX", "Dissimulable", "10 EC"],
+      ["Cestes de pugiliste", "1d4", "DEX", "Dissimulable", "10 EC"],
+      ["Épée Courte Impériale", "1d6", "FOR", "", "25 EC"],
+      ["Épée Longue des Veilleurs", "1d8", "FOR", "Polyvalente (1 ou 2 mains)", "40 EC"],
+      ["Lance d'Obsidienne", "1d8", "DEX", "Polyvalente (1 ou 2 mains)", "40 EC"],
+      ["Hache Courte Skurf", "1d6", "FOR", "Lançable", "25 EC"],
+      ["Hache de Brèche Morndal", "1d10", "FOR", "Lourde: Requiert FOR 6+ (2 mains)", "60 EC"],
+      ["Masse Brise-Os", "1d6", "FOR", "", "25 EC"],
+      ["Marteau Brise-Crâne", "1d10", "FOR", "Lourde: Requiert FOR 6+ (2 mains)", "60 EC"],
+      ["Arc Composite Lythari", "1d8", "DEX", "Portée 20m, Tir précis, 2 mains", "30 EC"],
+      ["Arc Long Umiyori", "1d10", "DEX", "Portée 50m, Requiert FOR 5+", "70 EC"]
     ]
   },
   {
     "titre": "Focalisateurs arcaniques",
-    "colonnes": [
-      "Focalisateur",
-      "Propriétés",
-      "Prix"
-    ],
-    "classes": [
-      "font-semibold",
-      "",
-      "text-outline"
-    ],
+    "colonnes": ["Focalisateur", "Propriétés", "Prix"],
+    "classes": ["font-semibold", "", "text-outline"],
     "lignes": [
       [
         "Fétiche de Sang",
         "Sacrifice : Perdez 2 PV pour transformer un échec en réussite (1x par combat).",
         "120 EC"
       ],
-      [
-        "Baguette en Bois-Fiel",
-        "Légère : Se cache facilement dans une manche.",
-        "60 EC"
-      ],
-      [
-        "Baguette en Cristal",
-        "Précision : +1 au jet de toucher magique.",
-        "150 EC"
-      ],
+      ["Baguette en Bois-Fiel", "Légère : Se cache facilement dans une manche.", "60 EC"],
+      ["Baguette en Cristal", "Précision : +1 au jet de toucher magique.", "150 EC"],
       [
         "Sphère de pouvoir",
         "Surcharge : Ajoutez +1d8 aux dégâts, mais gagnez +1 Corruption.",
         "350 EC"
       ],
-      [
-        "Sceptre de fer",
-        "Canalisation : -1 au coût en Alwu (1x par Combat).",
-        "100 EC"
-      ],
-      [
-        "Grimoire de cuir",
-        "Mémoire : Relancez un jet d'INT raté (1x par jour).",
-        "150 EC"
-      ],
+      ["Sceptre de fer", "Canalisation : -1 au coût en Alwu (1x par Combat).", "100 EC"],
+      ["Grimoire de cuir", "Mémoire : Relancez un jet d'INT raté (1x par jour).", "150 EC"],
       [
         "Grimoire Scellé d'Asun",
         "Savoir : 1x par repos long, permet de doubler (relancer immédiatement) un sort lancé.",
@@ -308,61 +116,16 @@
   },
   {
     "titre": "Arsenal d'équipement",
-    "colonnes": [
-      "Armure / Protection",
-      "Protection (PR)",
-      "Malus DEX",
-      "Prix"
-    ],
-    "classes": [
-      "font-semibold",
-      "text-primary font-bold",
-      "",
-      "text-outline"
-    ],
+    "colonnes": ["Armure / Protection", "Protection (PR)", "Malus DEX", "Prix"],
+    "classes": ["font-semibold", "text-primary font-bold", "", "text-outline"],
     "lignes": [
-      [
-        "Vêtements épais",
-        "PR 0",
-        "0",
-        "2 EC"
-      ],
-      [
-        "Cuir Souple",
-        "PR 1",
-        "0",
-        "20 EC"
-      ],
-      [
-        "Armure Matelassée",
-        "PR 2",
-        "0",
-        "45 EC"
-      ],
-      [
-        "Cotte de Mailles",
-        "PR 4",
-        "-1",
-        "150 EC"
-      ],
-      [
-        "Plates de Fer",
-        "PR 7",
-        "-2",
-        "250 EC"
-      ],
-      [
-        "Bouclier léger",
-        "PR +1",
-        "0",
-        "35 EC"
-      ],
-      [
-        "Pavois (lourd)",
-        "PR +3",
-        "-1",
-        "50 EC"
-      ]
+      ["Vêtements épais", "PR 0", "0", "2 EC"],
+      ["Cuir Souple", "PR 1", "0", "20 EC"],
+      ["Armure Matelassée", "PR 2", "0", "45 EC"],
+      ["Cotte de Mailles", "PR 4", "-1", "150 EC"],
+      ["Plates de Fer", "PR 7", "-2", "250 EC"],
+      ["Bouclier léger", "PR +1", "0", "35 EC"],
+      ["Pavois (lourd)", "PR +3", "-1", "50 EC"]
     ]
   }
 ]

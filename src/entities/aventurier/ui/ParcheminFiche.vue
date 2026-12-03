@@ -3,13 +3,23 @@
   import { computed } from 'vue'
   import SORTS from '@/data/rules/spellsAndAbilities.json'
   import { CLES, LIBELLES, type Aventurier } from '../model/types'
-  import { attributsFinaux, bonusSang, maitrisesActives, paMax, peupleDe, pvMax, rangPersonnage } from '../lib/calculs'
+  import {
+    attributsFinaux,
+    bonusSang,
+    maitrisesActives,
+    paMax,
+    peupleDe,
+    pvMax,
+    rangPersonnage
+  } from '../lib/calculs'
 
   const props = defineProps<{ aventurier: Aventurier }>()
   const a = computed(() => props.aventurier)
   const f = computed(() => attributsFinaux(a.value))
   const sang = computed(() => bonusSang(a.value))
-  const capacites = computed(() => a.value.capacites.map((id) => SORTS.find((s) => s.id === id)).filter((s) => !!s))
+  const capacites = computed(() =>
+    a.value.capacites.map((id) => SORTS.find((s) => s.id === id)).filter((s) => !!s)
+  )
 </script>
 
 <template>
@@ -70,7 +80,9 @@
       </div>
       <div>
         <dt>Capacités</dt>
-        <dd :class="{ vide: !capacites.length }">{{ capacites.map((c) => c!.name).join(', ') || '…' }}</dd>
+        <dd :class="{ vide: !capacites.length }">
+          {{ capacites.map((c) => c!.name).join(', ') || '…' }}
+        </dd>
       </div>
       <div>
         <dt>Dons</dt>
@@ -87,7 +99,9 @@
       <div>
         <dt>Équipement</dt>
         <dd :class="{ vide: !a.equipement.length }">
-          {{ a.equipement.map((e) => (e.qte > 1 ? `${e.qte} × ${e.nom}` : e.nom)).join(', ') || '…' }}
+          {{
+            a.equipement.map((e) => (e.qte > 1 ? `${e.qte} × ${e.nom}` : e.nom)).join(', ') || '…'
+          }}
         </dd>
       </div>
     </dl>

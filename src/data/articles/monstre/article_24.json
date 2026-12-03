@@ -1,11 +1,7 @@
 {
   "citation": "On ne dérange pas un ours qui dort. Encore moins s'il a des petits. Encore moins s'il a faim.",
   "citation_author": "Dicton de montagnards",
-  "tags": [
-    "Bête",
-    "Grottes et montagnes",
-    "Menace 2"
-  ],
+  "tags": ["Bête", "Grottes et montagnes", "Menace 2"],
   "surname": "Le Gardien de la grotte",
   "image": "Ours_des_cavernes.webp",
   "menace": 2,
@@ -48,11 +44,7 @@
       "value": "Surtout crépusculaire"
     }
   ],
-  "habitats": [
-    "Forêts",
-    "Montagnes et collines",
-    "Souterrains"
-  ],
+  "habitats": ["Forêts", "Montagnes et collines", "Souterrains"],
   "presentation": [
     "L'ours des cavernes est un grand prédateur massif qui passe l'hiver à ronfler au fond d'une grotte. Il est puissant, territorial, et d'une humeur exécrable au réveil.",
     "Il ne cherche pas la bagarre. Mais il ne recule devant personne, et il a un avis très tranché sur les visiteurs."

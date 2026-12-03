@@ -74,7 +74,11 @@ export function buildMonster(
   if (!base || !r || !t) throw new Error('Menace, rôle ou template inconnu')
 
   const pv = Math.max(1, Math.round(base.pv * r.pv_mult * (t.pv_mult ?? 1)))
-  const bonus = bornes(base.bonus + r.bonus_mod + (t.bonus_mod ?? 0), 0, cfg.plafonds.bonus_attaque_max)
+  const bonus = bornes(
+    base.bonus + r.bonus_mod + (t.bonus_mod ?? 0),
+    0,
+    cfg.plafonds.bonus_attaque_max
+  )
   const cible = base.degats * r.degats_mult * (t.degats_mult ?? 1)
   const degats = formatDegats(cible)
   const agi = bornes(r.agi, 1, cfg.plafonds.agi_max)
@@ -86,7 +90,8 @@ export function buildMonster(
     cha: bornes(r.attributs.cha, 1, cfg.plafonds.attribut_max)
   }
 
-  const remplace = (txt: string) => txt.replace('{menace}', String(menace)).replace('{soin}', String(menace * 3))
+  const remplace = (txt: string) =>
+    txt.replace('{menace}', String(menace)).replace('{soin}', String(menace * 3))
 
   const capacites: { headline: string; title: string; content: string }[] = [
     {
@@ -162,7 +167,12 @@ export function buildMonsterJson(m: MonstreCalcule) {
         content: [
           { headline: 'Où', title: 'Habitat', content: 'À écrire.', color: '#e8553d' },
           { headline: 'Comment', title: 'Comportement', content: 'À écrire.', color: '#c2660a' },
-          { headline: 'Indices', title: 'Signes de présence', content: 'À écrire.', color: '#6f9fd8' }
+          {
+            headline: 'Indices',
+            title: 'Signes de présence',
+            content: 'À écrire.',
+            color: '#6f9fd8'
+          }
         ]
       },
       {
@@ -170,8 +180,18 @@ export function buildMonsterJson(m: MonstreCalcule) {
         type: 'cards',
         content: [
           { headline: 'Faiblesses', title: '', content: 'À écrire.', color: '#c2660a' },
-          { headline: 'Résistances', title: '', content: 'Aucune résistance notable.', color: '#6f9fd8' },
-          { headline: 'Immunités', title: '', content: 'Aucune immunité notable.', color: '#a3a9b1' }
+          {
+            headline: 'Résistances',
+            title: '',
+            content: 'Aucune résistance notable.',
+            color: '#6f9fd8'
+          },
+          {
+            headline: 'Immunités',
+            title: '',
+            content: 'Aucune immunité notable.',
+            color: '#a3a9b1'
+          }
         ]
       },
       {

@@ -4,7 +4,12 @@
   import type { ArticleIndex } from '../api/articles'
 
   withDefaults(
-    defineProps<{ article: ArticleIndex; etiquette?: string; dejaVu?: boolean; description?: boolean }>(),
+    defineProps<{
+      article: ArticleIndex
+      etiquette?: string
+      dejaVu?: boolean
+      description?: boolean
+    }>(),
     { etiquette: undefined, dejaVu: false, description: true }
   )
 </script>
@@ -27,10 +32,13 @@
       v-if="dejaVu"
       class="consulted"
     >
-      <span><i
+      <span
+        ><i
           class="far fa-eye"
           aria-hidden="true"
-        ></i> Déjà vu</span>
+        ></i>
+        Déjà vu</span
+      >
     </p>
     <h5>{{ article.title }}</h5>
     <p v-if="description">{{ article.description }}</p>

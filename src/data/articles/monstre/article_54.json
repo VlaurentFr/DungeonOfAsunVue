@@ -1,11 +1,7 @@
 {
   "citation": "On dit qu'il crache du feu. On oublie de dire qu'il ne sait pas où le diriger.",
   "citation_author": "Dicton de fermiers",
-  "tags": [
-    "Dragonoïde",
-    "Prés, fermes et marais",
-    "Menace 3"
-  ],
+  "tags": ["Dragonoïde", "Prés, fermes et marais", "Menace 3"],
   "surname": "Le Dragon qui sent le jambon",
   "image": "Porcodrake.webp",
   "menace": 3,
@@ -48,19 +44,12 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Plaines et prairies",
-    "Marais et rivages",
-    "Villes et campagnes"
-  ],
+  "habitats": ["Plaines et prairies", "Marais et rivages", "Villes et campagnes"],
   "presentation": [
     "Le porcodrake est un hybride improbable entre un dragon et un cochon, doté d'écailles, de petites ailes inutiles et d'un appétit sans limite. Il fouille la terre à la recherche de tout ce qui se mange.",
     "Il crache du feu, ce qui rend la chose sérieuse, mais le jet sent immanquablement le lard grillé."
   ],
-  "link_articles": [
-    33,
-    32
-  ],
+  "link_articles": [33, 32],
   "sections": [
     {
       "title": "Habitat et comportement",

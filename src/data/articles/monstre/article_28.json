@@ -1,11 +1,7 @@
 {
   "citation": "Ce n'est pas un tronc. Ne marchez pas dessus.",
   "citation_author": "Dicton de bateliers",
-  "tags": [
-    "Bête",
-    "Rivières et marais",
-    "Menace 1"
-  ],
+  "tags": ["Bête", "Rivières et marais", "Menace 1"],
   "surname": "Le Tronc qui mord",
   "image": "Crocodile.webp",
   "menace": 1,
@@ -48,9 +44,7 @@
       "value": "Crépusculaire"
     }
   ],
-  "habitats": [
-    "Marais et rivages"
-  ],
+  "habitats": ["Marais et rivages"],
   "presentation": [
     "Le krocodalle est un prédateur d'eau douce, lent, plat et parfaitement immobile. Il passe ses journées à ressembler à un tronc, et il est très doué pour ça.",
     "Il attaque les imprudents qui s'approchent des berges, les saisit et les entraîne sous l'eau. Il ne lâche pas : il n'a jamais appris comment."

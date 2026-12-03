@@ -55,7 +55,7 @@
   cursor: pointer;
 }
 .wiki-list .chip::before {
-  content: "";
+  content: '';
   width: 11px;
   height: 11px;
   background: var(--color-secondary-active);
@@ -67,17 +67,21 @@
   color: var(--text-primary);
 }
 /* Actif : surface claire + losange plein, comme les onglets */
-.wiki-list .chip[aria-pressed="true"] {
+.wiki-list .chip[aria-pressed='true'] {
   background: var(--bg-surface-container-high);
   color: var(--text-primary);
   font-weight: var(--font-weight-semibold);
 }
-.wiki-list .chip[aria-pressed="true"]::before {
+.wiki-list .chip[aria-pressed='true']::before {
   background: var(--color-secondary);
 }
 /* Filtre réservé au MJ : losange cramoisi */
-.wiki-list .chip.mj::before { background: var(--color-primary-active); }
-.wiki-list .chip.mj[aria-pressed="true"]::before { background: var(--color-primary); }
+.wiki-list .chip.mj::before {
+  background: var(--color-primary-active);
+}
+.wiki-list .chip.mj[aria-pressed='true']::before {
+  background: var(--color-primary);
+}
 
 /* ---------- Grille de cartes (colonnes façon mosaïque) ---------- */
 .wiki-list .grid-container {
@@ -87,9 +91,21 @@
   padding: 0;
   list-style: none;
 }
-@media (min-width: 640px) { .wiki-list .grid-container { columns: 2; } }
-@media (min-width: 1024px) { .wiki-list .grid-container { columns: 4; } }
-@media (min-width: 1024px) { .wiki-list.cols-3 .grid-container { columns: 3; } }
+@media (min-width: 640px) {
+  .wiki-list .grid-container {
+    columns: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .wiki-list .grid-container {
+    columns: 4;
+  }
+}
+@media (min-width: 1024px) {
+  .wiki-list.cols-3 .grid-container {
+    columns: 3;
+  }
+}
 
 .wiki-list .grid-item {
   break-inside: avoid;
@@ -149,7 +165,11 @@
   background: var(--badge-danger-bg);
   color: var(--badge-danger-text);
 }
-.wiki-list .card-tag p { margin: 0; -webkit-line-clamp: unset; display: inline; }
+.wiki-list .card-tag p {
+  margin: 0;
+  -webkit-line-clamp: unset;
+  display: inline;
+}
 
 /* « Déjà vu » : pastille discrète posée sur l'image */
 .wiki-list .consulted {
@@ -166,7 +186,6 @@
   font-size: var(--font-size-xs);
   -webkit-line-clamp: unset;
 }
-
 
 /* ==========================================================
    Articles du wiki
@@ -217,7 +236,7 @@
   max-width: 70ch;
 }
 .wiki-article .citation::before {
-  content: "“";
+  content: '“';
   position: absolute;
   top: -0.15em;
   left: 0;
@@ -239,7 +258,7 @@
   color: var(--text-muted);
 }
 .wiki-article .citation-author::before {
-  content: "— ";
+  content: '— ';
 }
 
 /* ---------- Présentation ---------- */
@@ -276,7 +295,11 @@
   border: 1px solid var(--color-secondary);
   outline: 1px solid var(--color-secondary-active);
   outline-offset: 5px;
-  background: radial-gradient(circle at 50% 40%, var(--bg-surface-container-high), var(--bg-surface-container-lowest) 75%);
+  background: radial-gradient(
+    circle at 50% 40%,
+    var(--bg-surface-container-high),
+    var(--bg-surface-container-lowest) 75%
+  );
 }
 .wiki-article .fiche-head {
   display: flex;

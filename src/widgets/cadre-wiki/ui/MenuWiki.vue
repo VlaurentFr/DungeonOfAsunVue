@@ -89,16 +89,70 @@
 
   // match : segment d'URL qui rend la catégorie active ; bientot : page pas encore créée
   const CATEGORIES: Category[] = [
-    { label: 'Univers', to: '/wiki-univers', match: 'wiki-univers', icon: 'fas fa-globe-europe', count: compte('univers', 'divinites') },
-    { label: 'Histoire', to: '/wiki-histoire', match: 'wiki-histoire', icon: 'fas fa-book', count: compte('histoire') },
+    {
+      label: 'Univers',
+      to: '/wiki-univers',
+      match: 'wiki-univers',
+      icon: 'fas fa-globe-europe',
+      count: compte('univers', 'divinites')
+    },
+    {
+      label: 'Histoire',
+      to: '/wiki-histoire',
+      match: 'wiki-histoire',
+      icon: 'fas fa-book',
+      count: compte('histoire')
+    },
     // Pas encore d'article de lieu : « Bientôt » jusqu'au premier publié
-    { label: 'Géographie', to: '/wiki-geographie', match: 'wiki-geographie', icon: 'fas fa-map-marked-alt', count: compte('geographie'), bientot: !compte('geographie') },
-    { label: 'Peuples', to: '/wiki-peuples', match: 'wiki-peuples', icon: 'fas fa-users', count: compte('peuple') },
-    { label: 'Factions', to: '/wiki-factions', match: 'wiki-factions', icon: 'fas fa-user-shield', count: compte('faction') },
-    { label: 'Cultes et religions', to: '/wiki-cults', match: 'wiki-cults', icon: 'fas fa-praying-hands', count: compte('cult') },
-    { label: 'Personnages', to: '/wiki-personnages', match: 'wiki-personnages', icon: 'fas fa-user', count: compte('personnage') },
-    { label: 'Créatures', to: '/wiki-monstre', match: 'wiki-monstre', icon: 'fas fa-skull', count: compte('monstre') },
-    { label: 'Sorts et compétences', to: '/regles?tab=tab-abilities', icon: 'fas fa-burn', count: SPELLS.length },
+    {
+      label: 'Géographie',
+      to: '/wiki-geographie',
+      match: 'wiki-geographie',
+      icon: 'fas fa-map-marked-alt',
+      count: compte('geographie'),
+      bientot: !compte('geographie')
+    },
+    {
+      label: 'Peuples',
+      to: '/wiki-peuples',
+      match: 'wiki-peuples',
+      icon: 'fas fa-users',
+      count: compte('peuple')
+    },
+    {
+      label: 'Factions',
+      to: '/wiki-factions',
+      match: 'wiki-factions',
+      icon: 'fas fa-user-shield',
+      count: compte('faction')
+    },
+    {
+      label: 'Cultes et religions',
+      to: '/wiki-cults',
+      match: 'wiki-cults',
+      icon: 'fas fa-praying-hands',
+      count: compte('cult')
+    },
+    {
+      label: 'Personnages',
+      to: '/wiki-personnages',
+      match: 'wiki-personnages',
+      icon: 'fas fa-user',
+      count: compte('personnage')
+    },
+    {
+      label: 'Créatures',
+      to: '/wiki-monstre',
+      match: 'wiki-monstre',
+      icon: 'fas fa-skull',
+      count: compte('monstre')
+    },
+    {
+      label: 'Sorts et compétences',
+      to: '/regles?tab=tab-abilities',
+      icon: 'fas fa-burn',
+      count: SPELLS.length
+    },
     { label: 'Objets', to: '/wiki-object', match: 'wiki-object', icon: 'fas fa-boxes' }
   ]
 
@@ -130,6 +184,11 @@
     font-size: var(--font-size-sm);
     letter-spacing: var(--letter-spacing-wide);
     color: var(--text-muted);
+  }
+
+  .menu-title.orn-title::before {
+    width: 16px;
+    height: 16px;
   }
 
   ul {

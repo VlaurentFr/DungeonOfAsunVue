@@ -1,11 +1,7 @@
 {
   "citation": "Un koboulot ne gagne jamais seul. C'est pour ça qu'il ne vient jamais seul.",
   "citation_author": "Dicton de chasseurs",
-  "tags": [
-    "Humanoïde",
-    "Galeries et mines",
-    "Menace 1"
-  ],
+  "tags": ["Humanoïde", "Galeries et mines", "Menace 1"],
   "surname": "Le Petit Rusé",
   "image": "Kobold.webp",
   "menace": 1,
@@ -48,10 +44,7 @@
       "value": "Surtout nocturne"
     }
   ],
-  "habitats": [
-    "Souterrains",
-    "Ruines et donjons"
-  ],
+  "habitats": ["Souterrains", "Ruines et donjons"],
   "presentation": [
     "Le koboulot est un petit humanoïde à écailles, peureux, fourbe et extraordinairement travailleur. Seul, il s’enfuit. À vingt, il a creusé un labyrinthe, posé quarante pièges et oublié où se trouve la sortie.",
     "Il sert presque toujours un maître plus grand que lui, dragon ou pire, avec un zèle qui ressemble beaucoup à de la terreur."

@@ -6,12 +6,13 @@
         capacités que votre personnage a mémorisées pour les retrouver d'un coup d'œil.
       </p>
       <p class="ab-intro ab-regle">
-        <strong>Toucher</strong> : d20 ≤ attribut + bonus de la maîtrise. Les sorts magiques se lancent sur
-        l'INT, voie sacrée comprise. Les compétences martiales se jettent sur la FOR (Berserker, Impact,
-        Tactique) ou sur la DEX (Archerie, Assassinat, Finesse, Danse de combat, Arts Martiaux).
-        <strong>« Arme »</strong> dans les dégâts : pour une compétence martiale, le dé de l'arme plus le dé
-        bonus de la maîtrise ; pour un sort, le dé bonus de la maîtrise Magie seul, les focalisateurs n'ayant
-        pas de dé. On y ajoute le dé du sort ou de la compétence.
+        <strong>Toucher</strong> : d20 ≤ attribut + bonus de la maîtrise. Les sorts magiques se
+        lancent sur l'INT, voie sacrée comprise. Les compétences martiales se jettent sur la FOR
+        (Berserker, Impact, Tactique) ou sur la DEX (Archerie, Assassinat, Finesse, Danse de combat,
+        Arts Martiaux). <strong>« Arme »</strong> dans les dégâts : pour une compétence martiale, le
+        dé de l'arme plus le dé bonus de la maîtrise ; pour un sort, le dé bonus de la maîtrise
+        Magie seul, les focalisateurs n'ayant pas de dé. On y ajoute le dé du sort ou de la
+        compétence.
       </p>
 
       <div
@@ -73,7 +74,9 @@
           aria-live="polite"
         >
           {{ totalResults }} capacité{{ totalResults > 1 ? 's' : '' }}
-          <span v-if="learnedSpells.length"> · {{ learnedSpells.length }} mémorisée{{ learnedSpells.length > 1 ? 's' : '' }}</span>
+          <span v-if="learnedSpells.length">
+            · {{ learnedSpells.length }} mémorisée{{ learnedSpells.length > 1 ? 's' : '' }}</span
+          >
         </p>
       </div>
     </header>
@@ -114,7 +117,9 @@
             class="ab-badge"
             >{{ subCat.badge }}</span
           >
-          <span class="ab-voie-count">{{ subCat.spells.length }} formule{{ subCat.spells.length > 1 ? 's' : '' }}</span>
+          <span class="ab-voie-count"
+            >{{ subCat.spells.length }} formule{{ subCat.spells.length > 1 ? 's' : '' }}</span
+          >
         </div>
 
         <div class="ab-grid">
@@ -214,9 +219,11 @@
           <p class="ab-desc">{{ currentSpell.desc }}</p>
 
           <div class="ab-modal-foot">
-            <span class="ab-state" :class="{ on: isLearned(currentSpell.id) }">{{
-              isLearned(currentSpell.id) ? 'Mémorisé' : 'Non mémorisé'
-            }}</span>
+            <span
+              class="ab-state"
+              :class="{ on: isLearned(currentSpell.id) }"
+              >{{ isLearned(currentSpell.id) ? 'Mémorisé' : 'Non mémorisé' }}</span
+            >
             <button
               type="button"
               class="ab-learn"
@@ -241,7 +248,8 @@
   // Attribut du jet : INT pour les sorts, FOR ou DEX selon l'école martiale
   const LIBELLES = { for: 'FOR', agi: 'DEX', int: 'INT', cha: 'SAG' }
   const jetDe = (s) =>
-    LIBELLES[s.category === 'Compétence Martiale' ? ECOLES.martial[s.subCategory] : ECOLES.sorts] ?? '—'
+    LIBELLES[s.category === 'Compétence Martiale' ? ECOLES.martial[s.subCategory] : ECOLES.sorts] ??
+    '—'
 
   // Structure des sections (libellés et méta inchangés)
   const SECTIONS_DEF = [

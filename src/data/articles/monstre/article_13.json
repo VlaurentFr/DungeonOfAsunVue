@@ -1,11 +1,7 @@
 {
   "citation": "Ce que le feu n'achève pas, le troll le répare.",
   "citation_author": "Proverbe de chasseurs",
-  "tags": [
-    "Humanoïde",
-    "Marais et ruines",
-    "Menace 4"
-  ],
+  "tags": ["Humanoïde", "Marais et ruines", "Menace 4"],
   "surname": "Le Régénérant",
   "image": "Troll.webp",
   "menace": 4,
@@ -48,11 +44,7 @@
       "value": "Surtout nocturne"
     }
   ],
-  "habitats": [
-    "Marais et rivages",
-    "Souterrains",
-    "Ruines et donjons"
-  ],
+  "habitats": ["Marais et rivages", "Souterrains", "Ruines et donjons"],
   "presentation": [
     "Le troll est un géant sauvage et vorace, dont le corps se répare à une vitesse effrayante. Coupez-lui un bras, il en fait repousser un. Coupez-lui la tête, il cherche où vous l'avez mise.",
     "Il ne craint que le feu et l'acide, qui empêchent ses blessures de se refermer. Tout le reste, il le prend comme une gêne passagère."

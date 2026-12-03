@@ -69,7 +69,8 @@ describe('création en six actes', () => {
   it('un prétiré remplit toutes les exigences', () => {
     for (const id of ['combattant', 'tireuse', 'canaliseur', 'soigneuse']) {
       const a = depuisPretire(id)!
-      for (let acte = 0; acte < 6; acte++) expect(erreursActe(a, acte), `${id} acte ${acte}`).toEqual([])
+      for (let acte = 0; acte < 6; acte++)
+        expect(erreursActe(a, acte), `${id} acte ${acte}`).toEqual([])
     }
   })
 
@@ -96,7 +97,9 @@ describe('création en six actes', () => {
     a.maitrises.Dague = 4000
     expect(pointsCapacites(a)).toEqual({ pc: 0, pm: 0 })
     a.maitrises.Arc = 28000
-    expect(erreursActe({ ...a, set: 'guetteur' }, 2)).toContain('Aucune maîtrise ne dépasse le rang C au départ.')
+    expect(erreursActe({ ...a, set: 'guetteur' }, 2)).toContain(
+      'Aucune maîtrise ne dépasse le rang C au départ.'
+    )
   })
 
   it('signale les prérequis manquants d’un don', () => {
@@ -148,7 +151,10 @@ describe('suivi de campagne', () => {
   })
 
   it('les repos respectent la Corruption Sombre', () => {
-    const a = { ...depuisPretire('combattant')!, etat: { pv: 5, pa: 2, corruption: 0, blessures: 0 } }
+    const a = {
+      ...depuisPretire('combattant')!,
+      etat: { pv: 5, pa: 2, corruption: 0, blessures: 0 }
+    }
     const court = reposCourt(a, () => 0.99)
     expect(court.gain).toEqual({ pv: 6, pa: 4 })
     expect(court.aventurier.etat).toMatchObject({ pv: 11, pa: 6 })
@@ -204,5 +210,4 @@ describe('registre', () => {
     r.supprimer(copieId)
     expect(r.liste.value.map((x) => x.id)).toEqual([id])
   })
-
 })

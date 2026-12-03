@@ -21,27 +21,89 @@ export const GROUPES: Groupe[] = [
   {
     nom: 'Joueurs',
     onglets: [
-      { id: 'tab-engine', court: 'I. Moteur', long: 'I. Moteur de jeu et attributs', composant: MoteurOnglet },
-      { id: 'tab-creation', court: 'II. Création', long: 'II. Création (étapes 1 à 6)', composant: CreationOnglet },
-      { id: 'tab-combat', court: 'III. Combat', long: 'III. Combat, dégâts et survie', composant: CombatOnglet },
-      { id: 'tab-corruption', court: 'IV. Corruption', long: 'IV. Corruption et économie', composant: CorruptionOnglet },
-      { id: 'tab-gear', court: 'V. Arsenal', long: 'V. Arsenal et consommables', composant: EquipementOnglet },
-      { id: 'tab-abilities', court: 'VI. Sorts', long: 'VI. Sorts et compétences', composant: CapacitesOnglet }
+      {
+        id: 'tab-engine',
+        court: 'I. Moteur',
+        long: 'I. Moteur de jeu et attributs',
+        composant: MoteurOnglet
+      },
+      {
+        id: 'tab-creation',
+        court: 'II. Création',
+        long: 'II. Création (étapes 1 à 6)',
+        composant: CreationOnglet
+      },
+      {
+        id: 'tab-combat',
+        court: 'III. Combat',
+        long: 'III. Combat, dégâts et survie',
+        composant: CombatOnglet
+      },
+      {
+        id: 'tab-corruption',
+        court: 'IV. Corruption',
+        long: 'IV. Corruption et économie',
+        composant: CorruptionOnglet
+      },
+      {
+        id: 'tab-gear',
+        court: 'V. Arsenal',
+        long: 'V. Arsenal et consommables',
+        composant: EquipementOnglet
+      },
+      {
+        id: 'tab-abilities',
+        court: 'VI. Sorts',
+        long: 'VI. Sorts et compétences',
+        composant: CapacitesOnglet
+      }
     ]
   },
   {
     nom: 'MJ',
     onglets: [
-      { id: 'tab-monsters', court: 'VII. Monstres', long: 'VII. Créer un monstre', composant: MonsterBuilderOnglet },
-      { id: 'tab-sitreps', court: 'VIII. Situations', long: 'VIII. Situations de combat', composant: SituationsOnglet },
-      { id: 'tab-rencontres', court: 'IX. Rencontres', long: 'IX. Générateur de rencontres', composant: RencontresOnglet },
-      { id: 'tab-pressure', court: 'X. Pression', long: 'X. La Pression (optionnel)', composant: PressionOnglet },
-      { id: 'tab-rewards', court: 'XI. Récompenses', long: 'XI. Récompenses et XP', composant: RecompensesOnglet }
+      {
+        id: 'tab-monsters',
+        court: 'VII. Monstres',
+        long: 'VII. Créer un monstre',
+        composant: MonsterBuilderOnglet
+      },
+      {
+        id: 'tab-sitreps',
+        court: 'VIII. Situations',
+        long: 'VIII. Situations de combat',
+        composant: SituationsOnglet
+      },
+      {
+        id: 'tab-rencontres',
+        court: 'IX. Rencontres',
+        long: 'IX. Générateur de rencontres',
+        composant: RencontresOnglet
+      },
+      {
+        id: 'tab-pressure',
+        court: 'X. Pression',
+        long: 'X. La Pression (optionnel)',
+        composant: PressionOnglet
+      },
+      {
+        id: 'tab-rewards',
+        court: 'XI. Récompenses',
+        long: 'XI. Récompenses et XP',
+        composant: RecompensesOnglet
+      }
     ]
   },
   {
     nom: 'Mémo',
-    onglets: [{ id: 'tab-sheet', court: 'Fiche récap', long: 'Fiche récap et mémento', composant: FicheRecapOnglet }]
+    onglets: [
+      {
+        id: 'tab-sheet',
+        court: 'Fiche récap',
+        long: 'Fiche récap et mémento',
+        composant: FicheRecapOnglet
+      }
+    ]
   }
 ]
 

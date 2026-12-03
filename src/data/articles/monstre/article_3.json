@@ -1,11 +1,7 @@
 {
   "citation": "Elle a vaincu la mort. Il ne lui reste plus qu'à comprendre ce qu'elle a perdu.",
   "citation_author": "Notes d'un érudit anonyme",
-  "tags": [
-    "Mort-vivant",
-    "Citadelles et cryptes",
-    "Menace 5"
-  ],
+  "tags": ["Mort-vivant", "Citadelles et cryptes", "Menace 5"],
   "surname": "Le Mage qui refusa de mourir",
   "image": "Liche.webp",
   "menace": 5,
@@ -48,11 +44,7 @@
       "value": "Constante : elle ne dort jamais"
     }
   ],
-  "habitats": [
-    "Souterrains",
-    "Ruines et donjons",
-    "Cryptes et cimetières"
-  ],
+  "habitats": ["Souterrains", "Ruines et donjons", "Cryptes et cimetières"],
   "presentation": [
     "Une liche est un mage qui a refusé de mourir, avec beaucoup d'obstination et un sens discutable des priorités. Pour échapper à la Mort, elle a transformé son corps et son existence : elle n'est plus tout à fait vivante, ni simplement morte.",
     "Sa puissance repose sur la magie et sur ses serviteurs morts. Son vrai danger tient moins à sa force qu'à sa patience : elle a tout le temps devant elle, et elle compte bien s'en servir.",

@@ -1,19 +1,16 @@
 <template>
-  <section
-    class="tab-pane"
-  >
+  <section class="tab-pane">
     <div>
       <div class="grid-2 align-start mb-6">
         <div class="card card-container">
           <div class="stack-y">
             <span class="title-md">Points de Vie (PV)</span>
             <div class="code-box">
-              <code class="text-primary font-bold"
-                >PV = [FOR + DEX] + 10 + bonus de Rang</code
-              >
+              <code class="text-primary font-bold">PV = [FOR + DEX] + 10 + bonus de Rang</code>
             </div>
             <p class="text-sm">
-              Le <strong>bonus de Rang</strong> dépend du Rang du personnage (XP totale de toutes ses maîtrises). Il est nul jusqu'au rang C :
+              Le <strong>bonus de Rang</strong> dépend du Rang du personnage (XP totale de toutes
+              ses maîtrises). Il est nul jusqu'au rang C :
             </p>
             <div class="grid-5-sm text-center text-xs">
               <div class="sub-box"><strong>B</strong><br />+20 PV</div>
@@ -31,9 +28,9 @@
               <code class="text-secondary font-bold">PA = [INT + SAG] × 2</code>
             </div>
             <p class="text-sm">
-              Les PA mesurent l'Alwu que le personnage peut canaliser, la force qui alimente ses exploits : sorts,
-              techniques de combat martiales et manœuvres extraordinaires. Sans PA, le personnage est épuisé et ne peut plus
-              incanter.
+              Les PA mesurent l'Alwu que le personnage peut canaliser, la force qui alimente ses
+              exploits : sorts, techniques de combat martiales et manœuvres extraordinaires. Sans
+              PA, le personnage est épuisé et ne peut plus incanter.
             </p>
           </div>
         </div>
@@ -41,7 +38,10 @@
       <div class="card card-container card-low mb-6">
         <h4 class="title-md text-error mb-2">Les maîtrises, rang par rang</h4>
         <p class="text-sm">
-          Récapitulatif des bonus selon le rang. L'XP forme un pot que le joueur dépense immédiatement dans ses maîtrises : le rang d'une maîtrise donne le dé et la touche ; le Rang du personnage (XP totale) donne les PV, le plafond de PR, l'attribut, les dons et le budget.
+          Récapitulatif des bonus selon le rang. L'XP forme un pot que le joueur dépense
+          immédiatement dans ses maîtrises : le rang d'une maîtrise donne le dé et la touche ; le
+          Rang du personnage (XP totale) donne les PV, le plafond de PR, l'attribut, les dons et le
+          budget.
         </p>
 
         <div class="table-wrapper">
@@ -150,7 +150,12 @@
           <span class="label text-secondary">L'art de ne pas être là</span>
           <h3>Esquive et armure</h3>
           <p class="text-sm">
-            Absorption (PR) : L'armure réduit les dégâts fixes contre tout type de dégâts. Une attaque qui touche inflige toujours au moins 1 dégât, quelle que soit la PR. La PR efficace est plafonnée selon le rang du personnage : 3 + palier (E à C : 3, B : 4, A : 5, S : 6, M : 7, H : 8) ; l'excédent n'a aucun effet. Les créatures n'ont pas de PR : leur solidité est dans leurs PV. Avec un bouclier, la parade est automatique : le bouclier augmente la PR de son porteur.
+            Absorption (PR) : L'armure réduit les dégâts fixes contre tout type de dégâts. Une
+            attaque qui touche inflige toujours au moins 1 dégât, quelle que soit la PR. La PR
+            efficace est plafonnée selon le rang du personnage : 3 + palier (E à C : 3, B : 4, A :
+            5, S : 6, M : 7, H : 8) ; l'excédent n'a aucun effet. Les créatures n'ont pas de PR :
+            leur solidité est dans leurs PV. Avec un bouclier, la parade est automatique : le
+            bouclier augmente la PR de son porteur.
           </p>
           <p class="text-sm">
             Un score élevé de DEX rend le personnage insaisissable en imposant un malus direct aux
@@ -182,7 +187,8 @@
           <span class="label text-error">Ça va laisser des traces</span>
           <h3>Soins</h3>
           <p class="text-sm">
-            Un soin (sort, potion ou autre) rend ce nombre de PV, sans jamais dépasser votre maximum : l'excédent est perdu. Soigner un mort ne sert à rien. Ça a été essayé.
+            Un soin (sort, potion ou autre) rend ce nombre de PV, sans jamais dépasser votre maximum
+            : l'excédent est perdu. Soigner un mort ne sert à rien. Ça a été essayé.
           </p>
 
           <h3>À 0 PV : l'Agonie</h3>
@@ -192,8 +198,7 @@
           </p>
           <div class="stack-y text-xs">
             <div class="sub-box">
-              • Vouloir agir ou ramper exige un <strong>jet de FOR</strong> (échec = +1
-              Blessure).
+              • Vouloir agir ou ramper exige un <strong>jet de FOR</strong> (échec = +1 Blessure).
             </div>
             <div class="sub-box">
               • Subir une attaque en agonie = <strong class="text-error">+2 Blessures</strong> (+3
@@ -203,7 +208,6 @@
               6 Blessures : mort définitive. Pas de deuxième chance.
             </div>
           </div>
-
         </div>
       </div>
     </div>
@@ -227,15 +231,16 @@
               <strong>moitié de ses PV Max</strong> (après PR).
             </div>
             <div class="sub-box">
-              Une même attaque ne donne qu'une seule Blessure à ce titre. En Agonie, seules les Blessures
-              d'Agonie ci-dessus s'appliquent.
+              Une même attaque ne donne qu'une seule Blessure à ce titre. En Agonie, seules les
+              Blessures d'Agonie ci-dessus s'appliquent.
             </div>
           </div>
         </div>
         <div class="stack-y">
           <p class="text-sm">
-            Chaque palier atteint retire des points au <strong>seuil</strong> de tous vos jets d'attaque, de
-            sort et d'attribut (y compris le jet de FOR de l'Agonie). L'esquive passive n'est pas modifiée.
+            Chaque palier atteint retire des points au <strong>seuil</strong> de tous vos jets
+            d'attaque, de sort et d'attribut (y compris le jet de FOR de l'Agonie). L'esquive
+            passive n'est pas modifiée.
           </p>
           <div class="stack-y text-xs">
             <div class="sub-box flex-between">
@@ -251,8 +256,8 @@
               <strong class="text-error font-bold">-3 aux seuils</strong>
             </div>
             <div class="sub-box">
-              Au Palier III, chaque Action Principale exige d'abord un <strong>jet de FOR</strong> : en cas
-              d'échec, l'action est perdue.
+              Au Palier III, chaque Action Principale exige d'abord un <strong>jet de FOR</strong> :
+              en cas d'échec, l'action est perdue.
             </div>
           </div>
         </div>
@@ -276,8 +281,8 @@
           </div>
           <h4 class="title-md mb-2">Aura Intacte</h4>
           <p class="text-sm">
-            L'esprit est limpide. Aucun signe d'altération visible. Le repos permet la
-            récupération normale de tous les PV et PA.
+            L'esprit est limpide. Aucun signe d'altération visible. Le repos permet la récupération
+            normale de tous les PV et PA.
           </p>
         </div>
         <div class="card card-container">
@@ -287,8 +292,8 @@
           </div>
           <h4 class="title-md text-secondary mb-2">Marques Noires</h4>
           <p class="text-sm">
-            Veines noircies, cauchemars récurrents, frissons. Désavantage sur les jets de
-            résistance mentale contre les créatures du néant.
+            Veines noircies, cauchemars récurrents, frissons. Désavantage sur les jets de résistance
+            mentale contre les créatures du néant.
           </p>
         </div>
         <div class="card card-container">
@@ -312,8 +317,8 @@
           <h4 class="title-md text-primary mb-2">Damnation</h4>
           <p class="text-sm">
             Perte totale de contrôle. L'aventurier se transforme immédiatement en
-            <strong class="text-primary">PNJ monstrueux</strong> hostile au groupe sous contrôle
-            du MJ.
+            <strong class="text-primary">PNJ monstrueux</strong> hostile au groupe sous contrôle du
+            MJ.
           </p>
         </div>
       </div>
@@ -368,12 +373,38 @@
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-bold);
   }
-  .rank-e { background: var(--bg-surface-container-highest); color: var(--text-secondary); }
-  .rank-d { background: var(--badge-info-bg); color: var(--badge-info-text); }
-  .rank-c { background: var(--badge-success-bg); color: var(--badge-success-text); }
-  .rank-b { background: var(--badge-warning-bg); color: var(--badge-warning-text); }
-  .rank-a { background: var(--badge-secondary-bg); color: var(--badge-secondary-text); }
-  .rank-s { background: var(--badge-primary-bg); color: var(--badge-primary-text); }
-  .rank-m { background: var(--badge-danger-bg); color: var(--badge-danger-text); border-color: var(--color-primary-active); }
-  .rank-h { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--text-accent); }
+  .rank-e {
+    background: var(--bg-surface-container-highest);
+    color: var(--text-secondary);
+  }
+  .rank-d {
+    background: var(--badge-info-bg);
+    color: var(--badge-info-text);
+  }
+  .rank-c {
+    background: var(--badge-success-bg);
+    color: var(--badge-success-text);
+  }
+  .rank-b {
+    background: var(--badge-warning-bg);
+    color: var(--badge-warning-text);
+  }
+  .rank-a {
+    background: var(--badge-secondary-bg);
+    color: var(--badge-secondary-text);
+  }
+  .rank-s {
+    background: var(--badge-primary-bg);
+    color: var(--badge-primary-text);
+  }
+  .rank-m {
+    background: var(--badge-danger-bg);
+    color: var(--badge-danger-text);
+    border-color: var(--color-primary-active);
+  }
+  .rank-h {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: var(--text-accent);
+  }
 </style>

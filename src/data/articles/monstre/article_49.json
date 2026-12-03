@@ -1,11 +1,7 @@
 {
   "citation": "On n'entre pas. On ne sort pas. C'est le contrat.",
   "citation_author": "Inscription sur un seuil",
-  "tags": [
-    "Construction",
-    "Ruines et sanctuaires",
-    "Menace 3"
-  ],
+  "tags": ["Construction", "Ruines et sanctuaires", "Menace 3"],
   "surname": "Le Veilleur qui ne dort pas",
   "image": "Gardien_de_pierre.webp",
   "menace": 3,
@@ -48,16 +44,12 @@
       "value": "Constante"
     }
   ],
-  "habitats": [
-    "Ruines et donjons"
-  ],
+  "habitats": ["Ruines et donjons"],
   "presentation": [
     "Le gardien de pierre est une sentinelle de roche taillée, éveillée pour garder un lieu, un objet ou un secret. Il ne cherche pas à tuer : il empêche de passer, avec la patience d’un mur et la conviction d’un douanier.",
     "Beaucoup de ces gardiens veillent depuis si longtemps que plus personne ne sait ce qu'ils protègent, ni qui leur a donné cet ordre. Eux non plus, peut-être. Ils continuent quand même."
   ],
-  "link_articles": [
-    47
-  ],
+  "link_articles": [47],
   "sections": [
     {
       "title": "Habitat et comportement",

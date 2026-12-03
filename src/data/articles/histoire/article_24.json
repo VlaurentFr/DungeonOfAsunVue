@@ -1,9 +1,5 @@
 {
-  "tags": [
-    "Histoire",
-    "Âge des Explorations",
-    "Expédition"
-  ],
+  "tags": ["Histoire", "Âge des Explorations", "Expédition"],
   "sections": [
     {
       "type": "text",
@@ -17,9 +13,7 @@
     },
     {
       "type": "text",
-      "content": [
-        "Les explorateurs quittent les territoires connus avec trois objectifs précis :"
-      ],
+      "content": ["Les explorateurs quittent les territoires connus avec trois objectifs précis :"],
       "title": "Ce qu'ils cherchaient"
     },
     {

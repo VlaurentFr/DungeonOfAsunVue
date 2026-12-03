@@ -2,9 +2,19 @@
   // Textes et valeurs : data/rules/creation.json, source partagée avec le Builder
   import CREATION from '@/data/rules/creation.json'
 
-  const { peuples, attributs: A, maitrises, rangs, dons, handicaps, metiers, sets_depart } = CREATION
+  const {
+    peuples,
+    attributs: A,
+    maitrises,
+    rangs,
+    dons,
+    handicaps,
+    metiers,
+    sets_depart
+  } = CREATION
   const LIBELLES = { for: 'FOR', agi: 'DEX', int: 'INT', cha: 'SAG' }
-  const bonusSang = (p) => (p.bonus_sang === 'choix' ? '+1 au choix' : `+1 ${LIBELLES[p.bonus_sang]}`)
+  const bonusSang = (p) =>
+    p.bonus_sang === 'choix' ? '+1 au choix' : `+1 ${LIBELLES[p.bonus_sang]}`
   // Même couleur de pastille qu'avant : DEX et SAG en secondaire
   const pastilleSecondaire = (p) => ['agi', 'cha'].includes(p.bonus_sang)
   const requis = (d) =>
@@ -69,20 +79,30 @@
           <span class="label text-primary block mb-1">Comment répartir</span>
           <ul class="stack-y text-sm">
             <li>
-              • Répartissez exactement <strong>{{ A.points }} points</strong> entre les 4 caractéristiques.
+              • Répartissez exactement <strong>{{ A.points }} points</strong> entre les 4
+              caractéristiques.
             </li>
             <li>• Puis ajoutez votre bonus de Sang (Raciale)</li>
-            <li>• Score initial minimum : <strong>{{ A.min }}</strong> par attribut.</li>
             <li>
-              • Score initial maximum à la création : <strong>{{ A.max_creation }}</strong>. (hors bonus de Sang)
+              • Score initial minimum : <strong>{{ A.min }}</strong> par attribut.
+            </li>
+            <li>
+              • Score initial maximum à la création : <strong>{{ A.max_creation }}</strong
+              >. (hors bonus de Sang)
             </li>
           </ul>
         </div>
         <div class="card card-container">
           <span class="label text-secondary block mb-1">Les plafonds</span>
           <ul class="stack-y text-sm">
-            <li>• Plafond brut absolu : <strong>{{ A.plafond_brut }}</strong> (sans modificateur magique).</li>
-            <li>• Plafond absolu tout bonus confondu : <strong>{{ A.plafond_absolu }}</strong>.</li>
+            <li>
+              • Plafond brut absolu : <strong>{{ A.plafond_brut }}</strong> (sans modificateur
+              magique).
+            </li>
+            <li>
+              • Plafond absolu tout bonus confondu : <strong>{{ A.plafond_absolu }}</strong
+              >.
+            </li>
           </ul>
         </div>
         <div class="card card-container">
@@ -90,8 +110,8 @@
           <p class="text-sm">
             Vous gagnez <strong class="text-primary">+1 point d'Attribut libre</strong> à chaque
             passage du <strong>Rang du personnage</strong> aux rangs
-            <strong>{{ liste(A.point_libre_aux_rangs) }}</strong> (le rang du personnage suit l'XP totale de toutes
-            ses maîtrises).
+            <strong>{{ liste(A.point_libre_aux_rangs) }}</strong> (le rang du personnage suit l'XP
+            totale de toutes ses maîtrises).
           </p>
         </div>
       </div>
@@ -105,11 +125,15 @@
           <h3>Étape 3 : L'Acier (Sélection des Maîtrises)</h3>
           <p class="text-sm">
             À la création, le personnage dispose de
-            <strong class="text-primary">{{ maitrises.xp_depart.toLocaleString('fr-FR') }} XP à répartir</strong>
-            entre ses maîtrises, et doit tout dépenser : {{ rangDe('D').xp.toLocaleString('fr-FR') }} XP donnent le
-            Rang D, {{ rangDe('C').xp.toLocaleString('fr-FR') }} XP le Rang C. Le personnage démarre au
-            <strong class="text-primary">Rang {{ maitrises.rang_max_depart }}</strong> et aucune maîtrise ne peut
-            dépasser le Rang {{ maitrises.rang_max_depart }} au départ. Une maîtrise sans XP est au Rang E.
+            <strong class="text-primary"
+              >{{ maitrises.xp_depart.toLocaleString('fr-FR') }} XP à répartir</strong
+            >
+            entre ses maîtrises, et doit tout dépenser :
+            {{ rangDe('D').xp.toLocaleString('fr-FR') }} XP donnent le Rang D,
+            {{ rangDe('C').xp.toLocaleString('fr-FR') }} XP le Rang C. Le personnage démarre au
+            <strong class="text-primary">Rang {{ maitrises.rang_max_depart }}</strong> et aucune
+            maîtrise ne peut dépasser le Rang {{ maitrises.rang_max_depart }} au départ. Une
+            maîtrise sans XP est au Rang E.
           </p>
         </div>
       </div>
@@ -123,9 +147,10 @@
         </div>
       </div>
       <div class="text-sm mt-8">
-        Chaque maîtrise donne <strong class="text-primary">1 point par rang atteint à partir du rang C</strong> (2 au
-        rang M) : des Points de Compétence (PC) à dépenser dans l'arbre de compétences de votre choix, ou des Points
-        de Magie (PM) dans les arbres de magie si la maîtrise est Magie.
+        Chaque maîtrise donne
+        <strong class="text-primary">1 point par rang atteint à partir du rang C</strong> (2 au rang
+        M) : des Points de Compétence (PC) à dépenser dans l'arbre de compétences de votre choix, ou
+        des Points de Magie (PM) dans les arbres de magie si la maîtrise est Magie.
       </div>
 
       <h4 class="title-md text-primary mt-8 mb-4">Les sets de départ</h4>
@@ -147,7 +172,8 @@
               v-for="o in s.objets"
               :key="o.nom"
             >
-              {{ o.qte > 1 ? `${o.qte} × ` : '' }}{{ o.nom }}<span v-if="o.detail"> ({{ o.detail }})</span>
+              {{ o.qte > 1 ? `${o.qte} × ` : '' }}{{ o.nom
+              }}<span v-if="o.detail"> ({{ o.detail }})</span>
             </li>
           </ul>
           <span class="text-xs text-outline">Valeur : {{ totalSet(s) }} EC</span>
@@ -172,8 +198,8 @@
               <code class="text-primary font-bold">PV = [FOR + DEX] + 10 + bonus de Rang</code>
             </div>
             <p class="text-sm">
-              Le <strong>bonus de Rang</strong> dépend du Rang du personnage (XP totale de toutes ses maîtrises). Il
-              est nul jusqu'au rang C :
+              Le <strong>bonus de Rang</strong> dépend du Rang du personnage (XP totale de toutes
+              ses maîtrises). Il est nul jusqu'au rang C :
             </p>
             <div class="grid-5-sm text-center text-xs">
               <div
@@ -182,7 +208,8 @@
                 class="sub-box"
                 :class="{ 'text-primary': i === rangsBonusPv.length - 1 }"
               >
-                <strong>{{ r.rang }}</strong><br />+{{ r.bonus_pv }} PV
+                <strong>{{ r.rang }}</strong
+                ><br />+{{ r.bonus_pv }} PV
               </div>
             </div>
           </div>
@@ -194,9 +221,9 @@
               <code class="text-secondary font-bold">PA = [INT + SAG] × 2</code>
             </div>
             <p class="text-sm">
-              Les PA mesurent l'Alwu que le personnage peut canaliser, la force qui alimente ses exploits : sorts,
-              techniques de combat martiales et manœuvres extraordinaires. Sans PA, le personnage est épuisé et ne
-              peut plus incanter.
+              Les PA mesurent l'Alwu que le personnage peut canaliser, la force qui alimente ses
+              exploits : sorts, techniques de combat martiales et manœuvres extraordinaires. Sans
+              PA, le personnage est épuisé et ne peut plus incanter.
             </p>
           </div>
         </div>
@@ -208,10 +235,13 @@
       <div class="step-header">
         <span class="step-num">5</span>
         <div>
-          <h3>Étape 5 : La Vie ({{ dons.liste.length }} Dons &amp; {{ handicaps.length }} Handicaps)</h3>
+          <h3>
+            Étape 5 : La Vie ({{ dons.liste.length }} Dons &amp; {{ handicaps.length }} Handicaps)
+          </h3>
           <p class="text-sm">
-            Personnalisez votre aventurier avec {{ dons.initiaux }} Don initial. Choisir un Handicap donne droit à un
-            Don supplémentaire. Aux rangs {{ liste(dons.sans_handicap_aux_rangs) }} du personnage, vous obtenez 1 Don
+            Personnalisez votre aventurier avec {{ dons.initiaux }} Don initial. Choisir un Handicap
+            donne droit à un Don supplémentaire. Aux rangs
+            {{ liste(dons.sans_handicap_aux_rangs) }} du personnage, vous obtenez 1 Don
             supplémentaire sans Handicap.
           </p>
         </div>
@@ -254,7 +284,8 @@
           <h3>Étape 6 : Le Passé (Métiers &amp; Antécédents)</h3>
           <p class="text-sm">
             Chaque métier dote l'aventurier d'une compétence d'expertise.<br />
-            Libre à vous de proposer d'autres métiers et de négocier avec votre MJ l'avantage qu'ils donnent.
+            Libre à vous de proposer d'autres métiers et de négocier avec votre MJ l'avantage qu'ils
+            donnent.
           </p>
         </div>
       </div>

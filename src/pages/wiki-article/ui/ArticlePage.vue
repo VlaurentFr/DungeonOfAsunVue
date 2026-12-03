@@ -84,7 +84,9 @@
         v-if="ARTICLE_BASE.area"
         class="article-meta"
       >
-        <span>Zone : <strong>{{ ARTICLE_BASE.area }}</strong></span>
+        <span
+          >Zone : <strong>{{ ARTICLE_BASE.area }}</strong></span
+        >
       </p>
       <blockquote
         v-if="ARTICLE.citation"

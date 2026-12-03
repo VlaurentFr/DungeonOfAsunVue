@@ -12,6 +12,12 @@
     get: () => props.metierLibre,
     set: (v: string) => emit('update:metierLibre', v)
   })
+  // Un métier de la liste remplace le métier libre (code ici : Prettier casse les clics sur plusieurs lignes)
+  function choisirMetier(nom: string) {
+    libre.value = ''
+    // le métier est modifié en place, comme dans le reste de l'acte
+    props.aventurier.metier = nom
+  }
   const QUESTIONS = [
     'Qu’avez-vous laissé derrière vous ?',
     'Qui vous doit de l’argent, ou à qui en devez-vous ?',
@@ -28,10 +34,7 @@
       class="option option-bouton framed"
       :class="{ choisi: aventurier.metier === m.nom }"
       :aria-pressed="aventurier.metier === m.nom"
-      @click="
-        libre = '';
-        aventurier.metier = m.nom
-      "
+      @click="choisirMetier(m.nom)"
     >
       <span class="option-tete"
         ><strong>{{ m.nom }}</strong></span
@@ -98,7 +101,7 @@
     font-size: var(--font-size-sm);
     margin: 0;
   }
-  
+
   .choix-grille {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -159,7 +162,7 @@
     background: var(--color-secondary);
     transform: translateY(-2px) rotate(45deg);
   }
-  
+
   .champ {
     display: flex;
     flex-direction: column;

@@ -5,9 +5,7 @@
 </script>
 
 <template>
-  <ul
-    class="section-list"
-  >
+  <ul class="section-list">
     <li
       v-for="(item, i) in section.content"
       :key="i"

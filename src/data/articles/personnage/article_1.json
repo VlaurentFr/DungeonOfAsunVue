@@ -1,9 +1,5 @@
 {
-  "tags": [
-    "Personnage",
-    "Ancien elfe noir",
-    "Érudit"
-  ],
+  "tags": ["Personnage", "Ancien elfe noir", "Érudit"],
   "sections": [
     {
       "type": "text",

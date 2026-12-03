@@ -1,11 +1,7 @@
 {
   "citation": "On riait. Puis on a arrêté de pouvoir s'arrêter.",
   "citation_author": "Témoignage d'un survivant",
-  "tags": [
-    "Plante",
-    "Sous-bois humides et caves",
-    "Menace 2"
-  ],
+  "tags": ["Plante", "Sous-bois humides et caves", "Menace 2"],
   "surname": "Le Rieur des sous-bois",
   "image": "Champignon_hilare.webp",
   "menace": 2,
@@ -48,18 +44,12 @@
       "value": "Nocturne"
     }
   ],
-  "habitats": [
-    "Forêts",
-    "Souterrains"
-  ],
+  "habitats": ["Forêts", "Souterrains"],
   "presentation": [
     "Le rigolignon est un champignon au chapeau rond et au teint de bonne humeur. Quand on s’approche, il libère des spores qui déclenchent un fou rire impossible à retenir. C’est d’abord très drôle.",
     "Puis on rit trop fort pour respirer. Beaucoup de voyageurs l’ont pris pour une plaisanterie ; leurs compagnons, eux, ont arrêté de rire avant eux."
   ],
-  "link_articles": [
-    48,
-    52
-  ],
+  "link_articles": [48, 52],
   "sections": [
     {
       "title": "Habitat et comportement",

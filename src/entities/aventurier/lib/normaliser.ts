@@ -34,13 +34,17 @@ export function nouvelAventurier(): Aventurier {
   }
 }
 
-
-const estObjet = (v: unknown): v is Record<string, any> => typeof v === 'object' && v !== null && !Array.isArray(v)
+const estObjet = (v: unknown): v is Record<string, any> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v)
 const entier = (v: unknown, min: number, max: number, defaut: number) =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : defaut
 const texte = (v: unknown, max = 2000) => (typeof v === 'string' ? v.slice(0, max) : '')
 const textes = (v: unknown, permis?: string[]) =>
-  Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && (!permis || permis.includes(x))).slice(0, 50) : []
+  Array.isArray(v)
+    ? v
+        .filter((x): x is string => typeof x === 'string' && (!permis || permis.includes(x)))
+        .slice(0, 50)
+    : []
 
 /** Rend un aventurier propre à partir de n'importe quel objet, ou null s'il est inutilisable */
 export function normaliser(brut: unknown): Aventurier | null {
@@ -48,7 +52,9 @@ export function normaliser(brut: unknown): Aventurier | null {
   const base = nouvelAventurier()
   const A = CREATION.attributs
   const attrs = (src: unknown, min: number, max: number, defaut: number) =>
-    Object.fromEntries(CLES.map((c) => [c, entier(estObjet(src) ? src[c] : undefined, min, max, defaut)])) as Attributs
+    Object.fromEntries(
+      CLES.map((c) => [c, entier(estObjet(src) ? src[c] : undefined, min, max, defaut)])
+    ) as Attributs
   const peuples = CREATION.peuples.map((p) => p.id)
   return {
     ...base,
@@ -62,24 +68,43 @@ export function normaliser(brut: unknown): Aventurier | null {
     attributs: attrs(brut.attributs, A.min, A.plafond_brut, A.min),
     pointsLibres: attrs(brut.pointsLibres, 0, A.plafond_absolu, 0),
     maitrises: Object.fromEntries(
-      CREATION.maitrises.liste.map((m) => [m, entier(estObjet(brut.maitrises) ? brut.maitrises[m] : 0, 0, 1_000_000, 0)])
+      CREATION.maitrises.liste.map((m) => [
+        m,
+        entier(estObjet(brut.maitrises) ? brut.maitrises[m] : 0, 0, 1_000_000, 0)
+      ])
     ),
     capacites: textes(brut.capacites),
-    dons: textes(brut.dons, CREATION.dons.liste.map((d) => d.nom)),
-    handicaps: textes(brut.handicaps, CREATION.handicaps.map((h) => h.nom)),
+    dons: textes(
+      brut.dons,
+      CREATION.dons.liste.map((d) => d.nom)
+    ),
+    handicaps: textes(
+      brut.handicaps,
+      CREATION.handicaps.map((h) => h.nom)
+    ),
     metier: texte(brut.metier, 80),
     set: texte(brut.set, 40),
     equipement: Array.isArray(brut.equipement)
       ? brut.equipement
           .filter(estObjet)
           .slice(0, 200)
-          .map((e) => ({ nom: texte(e.nom, 120), detail: texte(e.detail, 200), qte: entier(e.qte, 1, 999, 1) }))
+          .map((e) => ({
+            nom: texte(e.nom, 120),
+            detail: texte(e.detail, 200),
+            qte: entier(e.qte, 1, 999, 1)
+          }))
           .filter((e) => e.nom)
       : [],
     ec: entier(brut.ec, 0, 10_000_000, 0),
     etat: {
-      pv: estObjet(brut.etat) && typeof brut.etat.pv === 'number' ? entier(brut.etat.pv, -999, 9999, 0) : null,
-      pa: estObjet(brut.etat) && typeof brut.etat.pa === 'number' ? entier(brut.etat.pa, -999, 9999, 0) : null,
+      pv:
+        estObjet(brut.etat) && typeof brut.etat.pv === 'number'
+          ? entier(brut.etat.pv, -999, 9999, 0)
+          : null,
+      pa:
+        estObjet(brut.etat) && typeof brut.etat.pa === 'number'
+          ? entier(brut.etat.pa, -999, 9999, 0)
+          : null,
       corruption: entier(estObjet(brut.etat) ? brut.etat.corruption : 0, 0, 99, 0),
       blessures: entier(estObjet(brut.etat) ? brut.etat.blessures : 0, 0, 6, 0)
     },

@@ -24,19 +24,32 @@
   const { isConsulted } = useViewArticle()
   const meta = computed(() => route.meta as unknown as Meta)
 
-  const groupes = computed(() => meta.value.groupes ?? [{ titre: 'Articles', type: meta.value.type }])
+  const groupes = computed(
+    () => meta.value.groupes ?? [{ titre: 'Articles', type: meta.value.type }]
+  )
   const types = computed(() => groupes.value.map((g) => g.type))
   // Tous les articles n'ont pas « tag » : on lit le champ sans le typer
   const valeur = (a: (typeof ARTICLES)[number]) =>
-    meta.value.champ ? ((a as Record<string, unknown>)[meta.value.champ] as string | undefined) : undefined
+    meta.value.champ
+      ? ((a as Record<string, unknown>)[meta.value.champ] as string | undefined)
+      : undefined
 
   // Les filtres sont les valeurs présentes dans les articles, dans leur ordre d'apparition
   const options = computed(
     () =>
-      [...new Set(ARTICLES.filter((a) => types.value.includes(a.type)).map(valeur).filter(Boolean))] as string[]
+      [
+        ...new Set(
+          ARTICLES.filter((a) => types.value.includes(a.type))
+            .map(valeur)
+            .filter(Boolean)
+        )
+      ] as string[]
   )
   const filtres = ref<string[]>([])
-  watch(() => route.path, () => (filtres.value = []))
+  watch(
+    () => route.path,
+    () => (filtres.value = [])
+  )
 
   const visibles = (type: string) =>
     ARTICLES.filter(

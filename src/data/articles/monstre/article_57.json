@@ -1,11 +1,7 @@
 {
   "citation": "Il est mignon. Il vise bien. Ces deux choses sont vraies en même temps.",
   "citation_author": "Dicton de forestiers",
-  "tags": [
-    "Bête",
-    "Forêts",
-    "Menace 1"
-  ],
+  "tags": ["Bête", "Forêts", "Menace 1"],
   "surname": "Le Petit Lanceur de noisettes",
   "image": "",
   "menace": 1,
@@ -48,9 +44,7 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Forêts"
-  ],
+  "habitats": ["Forêts"],
   "presentation": [
     "Le noixreuil est un tout petit écureuil roux, aux joues pleines et à la queue plus grosse que lui. Il passe ses journées à ramasser des noix et ses soirées à les lancer sur les passants.",
     "Pris seul, il est presque attendrissant. Mais il n’est jamais seul, et ses noix arrivent toujours en même temps."

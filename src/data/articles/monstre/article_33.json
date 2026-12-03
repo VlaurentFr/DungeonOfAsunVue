@@ -1,11 +1,7 @@
 {
   "citation": "Un drake ne vole pas. Il court, et il cogne.",
   "citation_author": "Dicton de chasseurs",
-  "tags": [
-    "Dragonoïde",
-    "Plaines rocailleuses et collines",
-    "Menace 3"
-  ],
+  "tags": ["Dragonoïde", "Plaines rocailleuses et collines", "Menace 3"],
   "surname": "Le Dragon de terre",
   "image": "Drake.webp",
   "menace": 3,

@@ -8,7 +8,8 @@
 
   const onToggle = (e: Event) => {
     const open = (e.target as HTMLDetailsElement).open
-    if (open !== isShowed(props.type, props.id, props.index)) toggleSecret(props.type, props.id, props.index)
+    if (open !== isShowed(props.type, props.id, props.index))
+      toggleSecret(props.type, props.id, props.index)
   }
 </script>
 
@@ -32,9 +33,7 @@
           d="M8 4.2l.9 1.9 2.1.3-1.5 1.5.4 2.1L8 9l-1.9 1 .4-2.1L5 6.4l2.1-.3z"
         />
       </svg>
-      <span class="s-label"
-        >{{ titre || 'Secrets du MJ' }}<small>Spoilers</small></span
-      >
+      <span class="s-label">{{ titre || 'Secrets du MJ' }}<small>Spoilers</small></span>
       <span class="s-action"
         ><span class="s-show">Afficher</span><span class="s-hide">Masquer</span></span
       >

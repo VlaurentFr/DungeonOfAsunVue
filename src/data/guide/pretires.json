@@ -19,7 +19,10 @@
       "capacites": ["lourd-01"],
       "dons": [
         { "nom": "Bras de Fer", "texte": "+2 aux dégâts de corps-à-corps utilisant FOR." },
-        { "nom": "Indomptable", "texte": "1 fois par combat, ignore une attaque fatale et reste à 1 PV." }
+        {
+          "nom": "Indomptable",
+          "texte": "1 fois par combat, ignore une attaque fatale et reste à 1 PV."
+        }
       ],
       "handicaps": [{ "nom": "Téméraire", "texte": "Ne peut pas refuser un défi en duel." }],
       "metier": { "nom": "Mercenaire", "texte": "Connaissance des tactiques de guerre." },
@@ -44,7 +47,10 @@
       "maitrises": [{ "nom": "Arc", "xp": 20000, "rang": "C", "attribut": "agi" }],
       "capacites": ["tir-01"],
       "dons": [
-        { "nom": "Pas de Chat", "texte": "Avantage sur le déplacement silencieux et l'escalade légère." }
+        {
+          "nom": "Pas de Chat",
+          "texte": "Avantage sur le déplacement silencieux et l'escalade légère."
+        }
       ],
       "handicaps": [],
       "metier": { "nom": "Chasseuse", "texte": "Pistage et piégeage en milieu hostile." },
@@ -78,7 +84,10 @@
       "handicaps": [],
       "metier": { "nom": "Érudit", "texte": "Déchiffrage d'anciens parchemins d'Asun." },
       "equipement": [
-        { "nom": "Baguette en Bois-Fiel", "detail": "Focalisateur · Légère : se cache facilement dans une manche" },
+        {
+          "nom": "Baguette en Bois-Fiel",
+          "detail": "Focalisateur · Légère : se cache facilement dans une manche"
+        },
         { "nom": "Vêtements épais", "detail": "PR 0" },
         { "nom": "Élixir des Héros", "detail": "Régénère 1d6+3 PA" }
       ]

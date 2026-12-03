@@ -26,7 +26,8 @@ export function attributsFinaux(a: Aventurier): Attributs {
   ) as Attributs
 }
 
-export const xpTotale = (a: Aventurier) => Object.values(a.maitrises).reduce((t, x) => t + (x || 0), 0)
+export const xpTotale = (a: Aventurier) =>
+  Object.values(a.maitrises).reduce((t, x) => t + (x || 0), 0)
 /** Le Rang du personnage suit l'XP totale de toutes ses maîtrises */
 export const rangPersonnage = (a: Aventurier) => rangPourXp(xpTotale(a))
 
@@ -75,12 +76,15 @@ export function manqueDon(a: Aventurier, nom: string) {
     .filter(([cle, min]) => f[cle as Cle] < (min ?? 0))
     .map(([cle, min]) => `${LIBELLES[cle as Cle]} ${min}`)
 }
-export const nbDons = (a: Aventurier) => CREATION.dons.initiaux + a.handicaps.length * CREATION.dons.par_handicap
-export const maitrisePrincipale = (a: Aventurier) => maitrisesActives(a).sort((x, y) => y.xp - x.xp)[0]?.nom ?? ''
+export const nbDons = (a: Aventurier) =>
+  CREATION.dons.initiaux + a.handicaps.length * CREATION.dons.par_handicap
+export const maitrisePrincipale = (a: Aventurier) =>
+  maitrisesActives(a).sort((x, y) => y.xp - x.xp)[0]?.nom ?? ''
 
 export const prMax = (a: Aventurier) => rangPersonnage(a).pr_max
 
-export const stadeCorruption = (n: number) => [...CREATION.corruption].reverse().find((s) => n >= s.min)!
+export const stadeCorruption = (n: number) =>
+  [...CREATION.corruption].reverse().find((s) => n >= s.min)!
 
 /** PV et PA actuels (au maximum tant que rien n'a été noté) */
 export const pvActuels = (a: Aventurier) => Math.min(a.etat.pv ?? pvMax(a), pvMax(a))

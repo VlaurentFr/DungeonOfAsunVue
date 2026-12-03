@@ -52,7 +52,9 @@
   )
   const candidats = computed(() =>
     MONSTRES.filter(
-      (m) => (!habitat.value || m.habitats.includes(habitat.value)) && (!groupe.value || m.groupe === groupe.value)
+      (m) =>
+        (!habitat.value || m.habitats.includes(habitat.value)) &&
+        (!groupe.value || m.groupe === groupe.value)
     )
   )
 
@@ -69,7 +71,8 @@
   const arrondi = (n: number) => Math.round(n * 100) / 100
 
   const pioche = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)]
-  const d6 = <T extends { d6: number }>(table: T[]) => table.find((t) => t.d6 === 1 + Math.floor(Math.random() * 6)) ?? null
+  const d6 = <T extends { d6: number }>(table: T[]) =>
+    table.find((t) => t.d6 === 1 + Math.floor(Math.random() * 6)) ?? null
 
   function tirerAmbiance() {
     const h = habitat.value || pioche(lignes.value[0]?.monstre.habitats ?? HABITATS)
@@ -91,7 +94,9 @@
 
   // Une espèce a au plus une ligne verrouillée et une libre : on fusionne si besoin
   const verrouiller = (l: Ligne<Monstre>) => {
-    const jumelle = lignes.value.find((x) => x !== l && x.monstre.id === l.monstre.id && x.verrou === !l.verrou)
+    const jumelle = lignes.value.find(
+      (x) => x !== l && x.monstre.id === l.monstre.id && x.verrou === !l.verrou
+    )
     if (!jumelle) return (l.verrou = !l.verrou)
     jumelle.qte += l.qte
     lignes.value.splice(lignes.value.indexOf(l), 1)
@@ -103,7 +108,10 @@
 
   /* ---------- Tactique : une ligne par rôle présent ---------- */
   const tactiques = computed(() =>
-    trie(lignes.value.map((l) => l.monstre.role)).map((nom) => ({ nom, texte: ROLES[nom]?.description ?? '' }))
+    trie(lignes.value.map((l) => l.monstre.role)).map((nom) => ({
+      nom,
+      texte: ROLES[nom]?.description ?? ''
+    }))
   )
 
   /* ---------- Butin : chargé à la demande depuis les fiches ---------- */
@@ -115,14 +123,20 @@
       for (const { monstre } of lignes.value) {
         if (butins.value[monstre.id]) continue
         const sections = await chargerSections(monstre.id)
-        butins.value[monstre.id] = sections.filter((s) => s.type === 'loot').flatMap((s) => s.content)
+        butins.value[monstre.id] = sections
+          .filter((s) => s.type === 'loot')
+          .flatMap((s) => s.content)
       }
     },
     { immediate: true }
   )
   const butin = computed(() =>
     lignes.value.flatMap((l) =>
-      (butins.value[l.monstre.id] ?? []).map((o) => ({ ...o, de: l.monstre.title, prix: prixRevente(o.rarity) }))
+      (butins.value[l.monstre.id] ?? []).map((o) => ({
+        ...o,
+        de: l.monstre.title,
+        prix: prixRevente(o.rarity)
+      }))
     )
   )
 
@@ -155,15 +169,24 @@
       composerRencontre()
     }
   })
-  watch([nbPj, rangId, difficulteId, habitat, groupe, sitrepId, melange, lignes], () => {
-    const query: Record<string, string> = { tab: 'tab-rencontres', pj: String(nbPj.value), rang: rangId.value, diff: difficulteId.value }
-    if (habitat.value) query.hab = habitat.value
-    if (groupe.value) query.grp = groupe.value
-    if (sitrepId.value) query.sit = sitrepId.value
-    if (melange.value) query.mix = '1'
-    if (lignes.value.length) query.r = encoder(lignes.value)
-    if (route.query.tab === 'tab-rencontres') router.replace({ query })
-  }, { deep: true })
+  watch(
+    [nbPj, rangId, difficulteId, habitat, groupe, sitrepId, melange, lignes],
+    () => {
+      const query: Record<string, string> = {
+        tab: 'tab-rencontres',
+        pj: String(nbPj.value),
+        rang: rangId.value,
+        diff: difficulteId.value
+      }
+      if (habitat.value) query.hab = habitat.value
+      if (groupe.value) query.grp = groupe.value
+      if (sitrepId.value) query.sit = sitrepId.value
+      if (melange.value) query.mix = '1'
+      if (lignes.value.length) query.r = encoder(lignes.value)
+      if (route.query.tab === 'tab-rencontres') router.replace({ query })
+    },
+    { deep: true }
+  )
 </script>
 
 <template>
@@ -175,8 +198,8 @@
           <span class="label text-primary">Outil MJ</span>
           <h3>Préparer la rencontre</h3>
           <p class="text-sm">
-            Le budget est celui de l’onglet Situations. Le générateur pioche dans le bestiaire de quoi le
-            dépenser, en formant une bande crédible plutôt qu’un zoo.
+            Le budget est celui de l’onglet Situations. Le générateur pioche dans le bestiaire de
+            quoi le dépenser, en formant une bande crédible plutôt qu’un zoo.
           </p>
 
           <div class="champs">
@@ -344,8 +367,8 @@
           </div>
           <p class="text-xs">
             Budget = {{ nbPj }} PJ × budget par PJ selon le rang et la difficulté
-            <template v-if="sitrep"> × {{ sitrep.modif_budget }} (situation)</template>.
-            Coût d’une créature = Menace × rôle × template.
+            <template v-if="sitrep"> × {{ sitrep.modif_budget }} (situation)</template>. Coût d’une
+            créature = Menace × rôle × template.
           </p>
 
           <blockquote
@@ -364,9 +387,10 @@
       class="card card-container card-low mb-6"
     >
       <p class="vide">
-        Rien dans {{ habitat ? `« ${habitat} »` : 'le bestiaire' }}{{ groupe ? ` (${groupe})` : '' }} ne tient
-        dans ce budget. Élargissez l’habitat ou le groupe, ou montez la difficulté : ces créatures-là sont
-        trop grosses pour ce groupe. Pour l’instant.
+        Rien dans {{ habitat ? `« ${habitat} »` : 'le bestiaire'
+        }}{{ groupe ? ` (${groupe})` : '' }} ne tient dans ce budget. Élargissez l’habitat ou le
+        groupe, ou montez la difficulté : ces créatures-là sont trop grosses pour ce groupe. Pour
+        l’instant.
       </p>
     </div>
 
@@ -396,7 +420,9 @@
                 :key="`${l.monstre.id}-${l.verrou}`"
               >
                 <td class="nom">
-                  <RouterLink :to="`/wiki-monstre/${l.monstre.id}`">{{ l.monstre.title }}</RouterLink>
+                  <RouterLink :to="`/wiki-monstre/${l.monstre.id}`">{{
+                    l.monstre.title
+                  }}</RouterLink>
                   <small>{{ l.monstre.famille }}</small>
                 </td>
                 <td>
@@ -432,7 +458,9 @@
                       type="button"
                       :aria-pressed="l.verrou"
                       :title="l.verrou ? 'Déverrouiller' : 'Garder à la relance'"
-                      :aria-label="`${l.verrou ? 'Déverrouiller' : 'Verrouiller'} ${l.monstre.title}`"
+                      :aria-label="`${l.verrou ? 'Déverrouiller' : 'Verrouiller'} ${
+                        l.monstre.title
+                      }`"
                       @click="verrouiller(l)"
                     >
                       <svg
@@ -449,7 +477,9 @@
                           height="10"
                           rx="1"
                         />
-                        <path :d="l.verrou ? 'M8 11V7a4 4 0 0 1 8 0v4' : 'M8 11V7a4 4 0 0 1 7.5-2'" />
+                        <path
+                          :d="l.verrou ? 'M8 11V7a4 4 0 0 1 8 0v4' : 'M8 11V7a4 4 0 0 1 7.5-2'"
+                        />
                       </svg>
                     </button>
                     <button
@@ -514,13 +544,15 @@
             v-if="terrain"
             class="sub-box"
           >
-            <strong>Terrain (d6 = {{ terrain.d6 }}) · {{ terrain.titre }} :</strong> {{ terrain.texte }}
+            <strong>Terrain (d6 = {{ terrain.d6 }}) · {{ terrain.titre }} :</strong>
+            {{ terrain.texte }}
           </div>
           <div
             v-if="twist"
             class="sub-box"
           >
-            <strong>Retournement (d6 = {{ twist.d6 }}) · {{ twist.titre }} :</strong> {{ twist.texte }}
+            <strong>Retournement (d6 = {{ twist.d6 }}) · {{ twist.titre }} :</strong>
+            {{ twist.texte }}
           </div>
         </div>
       </div>

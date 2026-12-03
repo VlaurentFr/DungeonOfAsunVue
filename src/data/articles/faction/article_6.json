@@ -1,8 +1,5 @@
 {
-  "tags": [
-    "Faction",
-    "Théocratie"
-  ],
+  "tags": ["Faction", "Théocratie"],
   "sections": [
     {
       "type": "text",

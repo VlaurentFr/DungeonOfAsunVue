@@ -1,11 +1,7 @@
 {
   "citation": "On entend leur rire avant de voir leurs dents.",
   "citation_author": "Dicton de caravaniers",
-  "tags": [
-    "Humanoïde",
-    "Plaines et savanes",
-    "Menace 2"
-  ],
+  "tags": ["Humanoïde", "Plaines et savanes", "Menace 2"],
   "surname": "L'Affamé",
   "image": "Gnoll.webp",
   "menace": 2,
@@ -48,10 +44,7 @@
       "value": "Active surtout au crépuscule"
     }
   ],
-  "habitats": [
-    "Plaines et prairies",
-    "Ruines et donjons"
-  ],
+  "habitats": ["Plaines et prairies", "Ruines et donjons"],
   "presentation": [
     "Le gnoll est un humanoïde à tête de hyène, toujours affamé et toujours en train de ricaner. On ne sait jamais de quoi il rit. Il vaut mieux ne pas le savoir.",
     "Il vit en bande et pille voyageurs, villages isolés et caravanes. Pour beaucoup de gnolls, la chasse est autant un rite qu'un repas."

@@ -25,7 +25,9 @@
   const xpDefis = computed(() =>
     R.xp.defis.reduce((s, d) => s + d.xp * (Number(defis.value[d.id]) || 0), 0)
   )
-  const xpEclats = computed(() => eclats.value.reduce((s, n) => s + n * R.xp.eclat.valeur_par_point, 0))
+  const xpEclats = computed(() =>
+    eclats.value.reduce((s, n) => s + n * R.xp.eclat.valeur_par_point, 0)
+  )
   const xpBrut = computed(() => session.value.socle + xpDefis.value + xpEclats.value)
   const xp = computed(() => Math.min(xpBrut.value, R.xp.plafond_session))
   const plafonne = computed(() => xpBrut.value > R.xp.plafond_session)
@@ -36,7 +38,9 @@
     R.butin.reduce((s, b) => s + b.valeur * (Number(butin.value[b.rarete]) || 0), 0)
   )
   const ecAVerser = computed(() => Math.max(0, ecGroupe.value - valeurButin.value))
-  const ecAVerserParPj = computed(() => Math.round(ecAVerser.value / Math.max(1, Number(nbPj.value) || 1)))
+  const ecAVerserParPj = computed(() =>
+    Math.round(ecAVerser.value / Math.max(1, Number(nbPj.value) || 1))
+  )
 
   // Rang d'après l'XP totale
   const rangDeXp = computed(() => {
@@ -80,48 +84,49 @@
         <div class="stack-y">
           <span class="label text-secondary">XP gagnée par session</span>
           <div class="table-responsive">
-          <table class="data-table text-xs">
-            <thead>
-              <tr>
-                <th>Type de session</th>
-                <th>Socle</th>
-                <th>Total typique</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="s in R.xp.sessions"
-                :key="s.id"
-              >
-                <td>{{ s.label }}</td>
-                <td class="font-bold text-primary">{{ fmt(s.socle) }}</td>
-                <td>{{ fmt(s.total_typique) }}</td>
-              </tr>
-            </tbody>
-          </table>
-</div>
+            <table class="data-table text-xs">
+              <thead>
+                <tr>
+                  <th>Type de session</th>
+                  <th>Socle</th>
+                  <th>Total typique</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="s in R.xp.sessions"
+                  :key="s.id"
+                >
+                  <td>{{ s.label }}</td>
+                  <td class="font-bold text-primary">{{ fmt(s.socle) }}</td>
+                  <td>{{ fmt(s.total_typique) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <div class="table-responsive">
-          <table class="data-table text-xs">
-            <thead>
-              <tr>
-                <th>Défi</th>
-                <th>XP</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="d in R.xp.defis"
-                :key="d.id"
-              >
-                <td>{{ d.label }}</td>
-                <td class="font-bold text-primary">{{ fmt(d.xp) }}</td>
-              </tr>
-            </tbody>
-          </table>
-</div>
+            <table class="data-table text-xs">
+              <thead>
+                <tr>
+                  <th>Défi</th>
+                  <th>XP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="d in R.xp.defis"
+                  :key="d.id"
+                >
+                  <td>{{ d.label }}</td>
+                  <td class="font-bold text-primary">{{ fmt(d.xp) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p class="text-xs">
-            Coup d'éclat : D6 × {{ R.xp.eclat.valeur_par_point }} XP, {{ R.xp.eclat.max_par_session }} au
-            maximum par session. XP de session plafonnée à {{ fmt(R.xp.plafond_session) }}.
+            Coup d'éclat : D6 × {{ R.xp.eclat.valeur_par_point }} XP,
+            {{ R.xp.eclat.max_par_session }} au maximum par session. XP de session plafonnée à
+            {{ fmt(R.xp.plafond_session) }}.
           </p>
         </div>
       </div>
@@ -131,29 +136,29 @@
         <div class="stack-y">
           <span class="label text-secondary">Rang du personnage et rythme</span>
           <div class="table-responsive">
-          <table class="data-table text-xs">
-            <thead>
-              <tr>
-                <th>Rang</th>
-                <th>XP cumulée</th>
-                <th>Sessions depuis le rang précédent</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="(s, i) in R.xp.seuils"
-                :key="s.rang"
-              >
-                <td class="font-bold text-primary">{{ s.rang }}</td>
-                <td>{{ fmt(s.xp) }}</td>
-                <td>{{ sessionsPourRang(i) ?? '—' }}</td>
-              </tr>
-            </tbody>
-          </table>
-</div>
+            <table class="data-table text-xs">
+              <thead>
+                <tr>
+                  <th>Rang</th>
+                  <th>XP cumulée</th>
+                  <th>Sessions depuis le rang précédent</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="(s, i) in R.xp.seuils"
+                  :key="s.rang"
+                >
+                  <td class="font-bold text-primary">{{ s.rang }}</td>
+                  <td>{{ fmt(s.xp) }}</td>
+                  <td>{{ sessionsPourRang(i) ?? '—' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p class="text-xs">
-            Sessions calculées avec {{ fmt(R.xp.xp_moyenne_session) }} XP par session en moyenne. La campagne
-            démarre au rang C ({{ fmt(R.xp.depart) }} XP).
+            Sessions calculées avec {{ fmt(R.xp.xp_moyenne_session) }} XP par session en moyenne. La
+            campagne démarre au rang C ({{ fmt(R.xp.depart) }} XP).
           </p>
           <label class="text-xs">XP totale du personnage (toutes ses maîtrises)</label>
           <input
@@ -271,7 +276,8 @@
             <strong class="text-primary">{{ fmt(xp) }}</strong>
           </div>
           <p class="text-xs">
-            = socle {{ fmt(session.socle) }} + défis {{ fmt(xpDefis) }} + coups d'éclat {{ fmt(xpEclats) }}
+            = socle {{ fmt(session.socle) }} + défis {{ fmt(xpDefis) }} + coups d'éclat
+            {{ fmt(xpEclats) }}
             <span v-if="plafonne"> (plafonné à {{ fmt(R.xp.plafond_session) }})</span>
           </p>
           <div class="sub-box flex-between">

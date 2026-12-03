@@ -51,8 +51,8 @@
       v-else
       class="bientot-note"
     >
-      Cet aventurier n’est pas dans le registre de ce navigateur. Il a peut-être été supprimé, ou créé ailleurs :
-      importez son fichier depuis Mes aventuriers.
+      Cet aventurier n’est pas dans le registre de ce navigateur. Il a peut-être été supprimé, ou
+      créé ailleurs : importez son fichier depuis Mes aventuriers.
     </p>
   </article>
 </template>

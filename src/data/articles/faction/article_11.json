@@ -1,8 +1,5 @@
 {
-  "tags": [
-    "Faction",
-    "Guilde"
-  ],
+  "tags": ["Faction", "Guilde"],
   "sections": [
     {
       "type": "text",

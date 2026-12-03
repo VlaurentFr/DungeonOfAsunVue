@@ -13,9 +13,13 @@
   const capacite = computed(() => (Number(sag.value) || 0) + PRESSION.capacite.base)
   const seuilZone = computed(() => Math.ceil(capacite.value * PRESSION.zone_ratio))
   const enZone = computed(() => pression.value >= seuilZone.value)
-  const pourcent = computed(() => Math.min(100, Math.round((pression.value / capacite.value) * 100)))
+  const pourcent = computed(() =>
+    Math.min(100, Math.round((pression.value / capacite.value) * 100))
+  )
   // Coût du prochain Gonflé à bloc (la piste ne redescend qu au repos long)
-  const prochainCout = computed(() => PRESSION.piste[Math.min(usages.value, PRESSION.piste.length - 1)].texte)
+  const prochainCout = computed(
+    () => PRESSION.piste[Math.min(usages.value, PRESSION.piste.length - 1)].texte
+  )
   const etat = computed(() => (enZone.value ? PRESSION.zone.nom : 'Au calme'))
 
   function d(faces) {
@@ -112,8 +116,8 @@
             <div class="sub-box text-xs">
               <strong class="text-primary">{{ PRESSION.zone.nom }}</strong> : dès que la Pression
               atteint la moitié de la capacité (arrondie au supérieur), vous gagnez
-              <strong>+{{ PRESSION.zone.bonus_seuil }} au seuil</strong> de tous vos jets d'attaque et
-              de sort.
+              <strong>+{{ PRESSION.zone.bonus_seuil }} au seuil</strong> de tous vos jets d'attaque
+              et de sort.
             </div>
           </div>
         </div>
@@ -123,31 +127,31 @@
             <span class="label text-error">{{ PRESSION.eclatement.nom }}</span>
             <p class="text-xs">
               Quand la Pression atteint la capacité, c'est l'{{ PRESSION.eclatement.nom }} : la
-              Pression retombe à 0, vous perdez votre <strong>prochaine Action Principale</strong>, et
-              vous lancez 1d6. Un Éclatement déjà subi dans le même combat ajoute
+              Pression retombe à 0, vous perdez votre <strong>prochaine Action Principale</strong>,
+              et vous lancez 1d6. Un Éclatement déjà subi dans le même combat ajoute
               {{ PRESSION.eclatement.escalade }} au jet par Éclatement précédent (maximum 6).
             </p>
             <div class="table-responsive">
-            <table class="data-table text-xs">
-              <thead>
-                <tr>
-                  <th>d6</th>
-                  <th>Nom</th>
-                  <th>Effet</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="e in PRESSION.eclatement.table"
-                  :key="e.d6"
-                >
-                  <td class="font-bold text-primary">{{ e.d6 }}</td>
-                  <td class="font-bold">{{ e.nom }}</td>
-                  <td>{{ e.texte }}</td>
-                </tr>
-              </tbody>
-            </table>
-  </div>
+              <table class="data-table text-xs">
+                <thead>
+                  <tr>
+                    <th>d6</th>
+                    <th>Nom</th>
+                    <th>Effet</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="e in PRESSION.eclatement.table"
+                    :key="e.d6"
+                  >
+                    <td class="font-bold text-primary">{{ e.d6 }}</td>
+                    <td class="font-bold">{{ e.nom }}</td>
+                    <td>{{ e.texte }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -157,30 +161,30 @@
           <div class="stack-y">
             <span class="label text-secondary">Gonflé à bloc</span>
             <p class="text-xs">
-              Une fois par tour, vous gagnez une <strong>Action Principale supplémentaire</strong>
-              (sans déplacement). En échange, vous gagnez de la Pression selon la piste ci-dessous. La
-              piste ne se remet à zéro qu'au <strong>repos long</strong> : plus on gonfle de fois dans
-              la journée, plus ça coûte.
+              Une fois par tour, vous gagnez une
+              <strong>Action Principale supplémentaire</strong> (sans déplacement). En échange, vous
+              gagnez de la Pression selon la piste ci-dessous. La piste ne se remet à zéro qu'au
+              <strong>repos long</strong> : plus on gonfle de fois dans la journée, plus ça coûte.
             </p>
             <div class="table-responsive">
-            <table class="data-table text-xs">
-              <thead>
-                <tr>
-                  <th>Utilisation</th>
-                  <th>Pression gagnée</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="p in PRESSION.piste"
-                  :key="p.rang"
-                >
-                  <td>{{ p.rang }}</td>
-                  <td class="font-bold text-primary">{{ p.texte }}</td>
-                </tr>
-              </tbody>
-            </table>
-  </div>
+              <table class="data-table text-xs">
+                <thead>
+                  <tr>
+                    <th>Utilisation</th>
+                    <th>Pression gagnée</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="p in PRESSION.piste"
+                    :key="p.rang"
+                  >
+                    <td>{{ p.rang }}</td>
+                    <td class="font-bold text-primary">{{ p.texte }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
         <!-- Décompresser et MJ -->
@@ -188,8 +192,8 @@
           <div class="stack-y">
             <span class="label text-secondary">{{ PRESSION.decompresser.nom }}</span>
             <p class="text-xs">
-              <strong>Action Principale :</strong> vous retirez la moitié de votre Pression (arrondie
-              au supérieur). Le meilleur moyen d'éviter l'Éclatement.
+              <strong>Action Principale :</strong> vous retirez la moitié de votre Pression
+              (arrondie au supérieur). Le meilleur moyen d'éviter l'Éclatement.
             </p>
             <span class="label text-secondary">Pour le MJ</span>
             <div class="sub-box text-xs">{{ PRESSION.mj.usage_budget }}</div>
@@ -245,7 +249,9 @@
             v-if="enZone || actionPerdue"
             class="alerte"
           >
-            <span v-if="enZone">+{{ PRESSION.zone.bonus_seuil }} au seuil de vos attaques et sorts.</span>
+            <span v-if="enZone"
+              >+{{ PRESSION.zone.bonus_seuil }} au seuil de vos attaques et sorts.</span
+            >
             <strong v-if="actionPerdue"> Prochaine Action Principale perdue.</strong>
           </p>
         </div>

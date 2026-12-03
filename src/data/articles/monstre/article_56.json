@@ -1,11 +1,7 @@
 {
   "citation": "Un corkwack sur ton toit, c’est un voisin qui épie. Deux, c’est un conseil de guerre.",
   "citation_author": "Dicton de villageois",
-  "tags": [
-    "Bête",
-    "Forêts et villages",
-    "Menace 2"
-  ],
+  "tags": ["Bête", "Forêts et villages", "Menace 2"],
   "surname": "Le Vieux Croasseur",
   "image": "",
   "menace": 2,
@@ -48,11 +44,7 @@
       "value": "Diurne"
     }
   ],
-  "habitats": [
-    "Forêts",
-    "Ruines et donjons",
-    "Cryptes et cimetières"
-  ],
+  "habitats": ["Forêts", "Ruines et donjons", "Cryptes et cimetières"],
   "presentation": [
     "Le corkwack est un corbwack qui a grandi, beaucoup, et qui a eu le temps de devenir rancunier. Ses ailes noires font deux mètres d’envergure, et son croassement grave fait taire tout un bois.",
     "Il est malin, patient et extraordinairement mesquin. Il n’attaque pas toujours tout de suite : il attend que vous soyez fatigué, blessé ou occupé."
