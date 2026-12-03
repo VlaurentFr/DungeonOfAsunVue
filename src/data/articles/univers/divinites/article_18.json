@@ -1,0 +1,236 @@
+{
+  "tags": [
+    "Divinité",
+    "Grand dieu",
+    "Vampires",
+    "Nuit"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "La nuit est au cœur de l'image d'Archombre : ce que les mortels ne voient pas, ce qui se cache quand le monde cesse d'être éclairé. Mais pour ses fidèles, la nuit n'est pas le mal. Elle peut être un refuge, un moment de silence, un endroit où ceux qui ne trouvent pas leur place dans le monde diurne peuvent exister. C'est cette vision qui attire la plupart de ceux qui prononcent son nom."
+      ],
+      "title": "La nuit"
+    },
+    {
+      "type": "cards",
+      "title": "La lune noire",
+      "style": "emblem",
+      "content": [
+        {
+          "headline": "Symbole",
+          "title": "La lune noire",
+          "content": "son emblème le plus courant. Une lumière qui existe encore, mais que quelque chose empêche de voir."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les vampires tiennent généralement Archombre pour leur dieu, ou pour leur ancêtre spirituel. Pour le reste, chaque clan a sa version, et aucune ne s'accorde avec celle du voisin."
+      ],
+      "title": "Les vampires"
+    },
+    {
+      "type": "versions",
+      "title": "D'où viennent les vampires ?",
+      "content": [
+        {
+          "title": "L'œuvre du dieu",
+          "who": "la plupart des clans",
+          "content": "Archombre a créé les premiers vampires."
+        },
+        {
+          "title": "Le premier d'entre eux",
+          "who": "certains clans",
+          "content": "Archombre aurait été lui-même le premier vampire, devenu dieu."
+        },
+        {
+          "title": "Une lecture après coup",
+          "who": "quelques théologiens",
+          "content": "la transformation existait avant lui, et Archombre n'en serait que l'interprétation divine."
+        }
+      ],
+      "footer": "La deuxième version est fausse : Archombre est un dieu, né de deux dieux. Les clans qui y tiennent ne veulent pas l'entendre."
+    },
+    {
+      "type": "text",
+      "content": [
+        "La relation entre Archombre et Fauscht est l'une des plus anciennes oppositions religieuses connues : Fauscht, c'est l'acceptation de la mort, Archombre, son refus. Cela ne veut pas dire qu'Archombre veut abattre Fauscht. Même un dieu ne décide pas que la mort n'existe plus ; Archombre représente plutôt ceux qui veulent repousser cette limite aussi longtemps que possible.",
+        "Ce que les fidèles de Fauscht lui reprochent n'est donc pas de tuer : c'est de retenir. Le Passeur et son fils se disputent les mêmes voyageurs, et le fils ne rend pas ceux qu'il garde."
+      ],
+      "title": "Le refus de la fin"
+    },
+    {
+      "type": "text",
+      "content": [
+        "L'immortalité n'est presque jamais présentée comme un cadeau dans les traditions d'Archombre. Elle a toujours un prix. Le corps change. Les proches disparaissent. Les siècles passent, le monde se transforme, et celui qui ne meurt pas doit continuer à vivre quand tout ce qu'il connaissait a disparu."
+      ],
+      "title": "Le prix de l'éternité"
+    },
+    {
+      "type": "exergue",
+      "content": "Celui qui ne meurt pas assiste à tous les enterrements.",
+      "author": "Ce que se disent les vieux vampires"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Certains vampires tiennent cette éternité pour une bénédiction. D'autres pour une condamnation. Les plus vieux ne répondent plus à la question."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le culte d'Archombre est rarement accepté par les grandes religions. Dans bien des régions, ses prêtres mortels passent pour suspects, voire dangereux, et les cultes de Fauscht leur sont franchement hostiles. Les vrais sanctuaires sont difficiles à trouver : certains seraient cachés dans des cryptes, des ruines ou des lieux abandonnés, d'autres ne seraient accessibles qu'après le coucher du soleil."
+      ],
+      "title": "Le culte"
+    },
+    {
+      "type": "banner",
+      "subtitle": "Les portes du soir",
+      "content": "On raconte que certains sanctuaires d'Archombre n'existent tout simplement pas le jour : on y entre au crépuscule, et il vaut mieux en être sorti avant l'aube.",
+      "tone": "rumeur"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Des théologiens ont rapproché Archombre de son autre parent, Neien. Tous deux sont associés au refus d'une réalité qu'ils jugent injuste, mais leurs domaines n'ont rien à voir. Neien s'est opposé au sacrifice au nom de la Miséricorde ; Archombre représente ceux qui refusent leur propre fin. Le premier contestait le prix payé par les autres. Le second conteste celui qu'il devrait payer lui-même.",
+        "Dans son domaine, la miséricorde de Neien est devenue autre chose : refuser la mort aux siens."
+      ],
+      "title": "Archombre et Neien"
+    },
+    {
+      "type": "relations",
+      "title": "Autour du fils de la nuit",
+      "content": [
+        {
+          "title": "Fauscht",
+          "level": 2,
+          "headline": "Ne lui pardonne pas",
+          "content": "son parent. Il ne pardonne pas à son fils de retenir les morts.",
+          "link": {
+            "type": "divinites",
+            "id": 1
+          }
+        },
+        {
+          "title": "Neien",
+          "level": 4,
+          "headline": "Fidèle",
+          "content": "son autre parent, emprisonné. Archombre lui reste attaché.",
+          "link": {
+            "type": "divinites",
+            "id": 10
+          }
+        },
+        {
+          "title": "Cione et Cirana",
+          "level": 2,
+          "headline": "Méfiantes",
+          "content": "ses demi-sœurs, nées de Fauscht et Metona. L'aube est la seule chose que ses fidèles craignent vraiment.",
+          "link": {
+            "type": "divinites",
+            "id": 11
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Archombre reste une figure profondément controversée. Pour ses ennemis, il incarne la corruption de l'ordre naturel. Pour certains vampires, il est au contraire la liberté ultime : ne plus être soumis au temps, à la vieillesse et à la mort. Entre les deux, une foule de traditions, et aucune ne permet de savoir ce qu'Archombre pense vraiment de ceux qui prononcent son nom."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Le fils qui n'a pas trahi",
+      "content": [
+        "Archombre n'a pas participé à la trahison de Neien. Il a pris le parti de son parent emprisonné, et les autres dieux le traitent depuis en paria. Fauscht, qui lui non plus n'en était pas, ne lui pardonne pas pour autant : ce qui les sépare n'est pas la trahison, c'est le cycle. Le Passeur a refusé la trahison par fidélité au cycle ; son fils, lui, refuse le cycle tout court.",
+        "Archombre est ainsi le seul dieu qui garde une fidélité ouverte au prisonnier du Donjon. Ce que cette fidélité pourrait lui faire faire, si la prison faiblit, reste à écrire."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Ceux qu'il retient",
+      "content": [
+        "Fauscht reproche à son fils de retenir les morts. Retourner une âme est une affaire divine : un mortel ne peut toucher à la sienne par l'Alwu qu'en devenant Liche. L'âme d'un vampire reste dans son corps : Archombre la retient. Ses vampires ne sont donc pas des coquilles vides comme les morts d'Azgùl : quelque chose les retient de ce côté de la porte, et ce quelque chose est un dieu."
+      ]
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "Archombre, grand dieu des Vampires et de la Nuit éternelle, est né de Neien et de Fauscht.",
+        "Il incarne le refus de la fin, et l'éternité qu'il offre a toujours un prix.",
+        "Son culte est suspect presque partout ; ses sanctuaires se cachent.",
+        "Il n'a pas trahi Neien et les autres dieux le traitent en paria (secret MJ)."
+      ]
+    }
+  ],
+  "citation": "La nuit ne promet pas l'éternité. Elle promet seulement que l'aube n'est pas encore arrivée.",
+  "citation_author": "Maxime des clans",
+  "fiche": {
+    "surname": "« Le Couche-Tard »",
+    "infos": [
+      {
+        "group": "Divinité",
+        "label": "Domaines",
+        "value": "les Vampires, la Nuit éternelle"
+      },
+      {
+        "label": "Rang",
+        "value": "grand dieu"
+      },
+      {
+        "label": "Parents",
+        "value": "Neien et Fauscht"
+      },
+      {
+        "group": "Représentation",
+        "label": "Figuré",
+        "value": "au masculin"
+      },
+      {
+        "label": "Symboles",
+        "value": "une lune noire, une chauve-souris, une rose sombre, un œil rouge, une silhouette encapuchonnée, un croc, une tombe ouverte"
+      },
+      {
+        "group": "Culte",
+        "label": "Fidèles",
+        "value": "les vampires, et quelques mortels qui n'ont pas envie de finir"
+      },
+      {
+        "label": "Sanctuaires",
+        "value": "cachés, et souvent ouverts seulement la nuit"
+      }
+    ],
+    "jauges": [
+      {
+        "label": "Réputation",
+        "value": 1,
+        "text": "Suspect presque partout"
+      }
+    ],
+    "image": "Archombre.png"
+  },
+  "presentation": [
+    "Archombre est le grand dieu des Vampires et de la Nuit éternelle. Là où Fauscht présente la mort comme une étape naturelle, Archombre est lié à ceux qui cherchent à échapper à cette limite : son domaine, c'est la nuit, la survie, la transformation et le refus de la fin. Le plus gênant, pour les théologiens, c'est sa famille : Archombre est né de Neien et de Fauscht. Le dieu qu'on ne nomme pas à table et le dieu qui ne manque aucun rendez-vous ont eu un enfant, et cet enfant a décidé de ne plus mourir.",
+    "Comme tous les dieux, il est asexué ; les mortels le figurent au masculin, et en général de loin."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 10
+    },
+    {
+      "type": "divinites",
+      "id": 1
+    },
+    {
+      "type": "divinites",
+      "id": 11
+    }
+  ]
+}

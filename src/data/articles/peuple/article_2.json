@@ -1,16 +1,324 @@
 {
-  "citation": "Ils nous ont appris à survivre. Nous avons appris à ne plus nous soumettre.",
-  "citation_author": "Encyclopédie des explorateurs",
-  "tags": ["Peuple & Lignée","Origine Orcs", "Codex #PEU-002"],
-  "link_articles": [],
-  "class": "Orcs",
-  "repart": "Vieux Monde, Nouveau Monde",
-  "trait": "Force Surdéveloppé",
-  "height": "160cm - 210cm",
-  "age": "75",
-  "surname": "« Les Guerriers Koven »",
-  "image": "symbole-dungeon-of-asun-blanc.svg",
-  "statut": "Commun",
+  "tags": [
+    "Peuple & Lignée",
+    "Orcs / Kovraks"
+  ],
   "sections": [
-  
-]}
+    {
+      "type": "text",
+      "content": [
+        "L'origine des Kovraks appartient aux Histoires Perdues. Leurs premières civilisations connues sont anciennes, mais les traces conservées ne permettent pas de dater leur apparition. Une chose est sûre : certaines de ces cultures anciennes étaient très éloignées des sociétés guerrières qu'on leur prête aujourd'hui. Les Kovraks n'ont pas toujours eu besoin d'une armée. On leur en a donné l'occasion."
+      ],
+      "title": "Origines"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Après la chute des Dragons, une grande partie des Valm se regroupe autour de Lorus, et le royaume né pour que « nul ne règne par la seule force » commence à s'étendre sur ses voisins. De ~90 à ~520 A.L., les Kovraks comptent parmi les peuples les plus durement soumis : lois imposées, surveillance, et une idée de la justice qui leur arrive toute faite, sans qu'on leur ait demandé leur avis.",
+        "Pendant plus de quatre siècles, Lorus protège les Kovraks d'à peu près tout, sauf de Lorus."
+      ],
+      "title": "La domination de Lorus"
+    },
+    {
+      "type": "text",
+      "content": [
+        "De ~430 à 611, les révoltes s'enchaînent, sur des générations. Chaque défaite enseigne quelque chose. Les Kovraks apprennent à s'organiser, à coordonner leurs forces, à se servir du terrain, à transmettre ce qu'ils savent, à tenir ensemble face à un adversaire plus organisé et mieux équipé. Ils développent leur force physique, leur discipline militaire et leurs stratégies de guerre.",
+        "Rien de tout cela n'est naturel ni instinctif. C'est un apprentissage, payé au prix fort, génération après génération. La résistance finit par devenir une culture.",
+        "En 612, les Kovraks obtiennent enfin un vaste territoire où vivre selon leurs propres règles : Koven. Ils comptent depuis le temps à leur façon, en « hivers depuis la Révolte », et ne voient aucune raison d'adopter le calendrier de ceux qui les ont tenus en laisse."
+      ],
+      "title": "La naissance de Koven"
+    },
+    {
+      "type": "exergue",
+      "content": "Lorus est né d'un peuple qui voulait être libre des Dragons. Koven est né d'un peuple qui voulait être libre de Lorus.",
+      "author": "Dicton qu'on entend des deux côtés de la frontière, pas sur le même ton"
+    },
+    {
+      "type": "text",
+      "content": [
+        "La naissance de Koven ouvre un conflit chronique avec Lorus, ponctué de trêves. Une génération plus tard, vers 640, Lorus proclame sa troisième maxime : « Une menace doit être neutralisée avant qu'elle n'agisse. » À Koven, personne n'a eu besoin qu'on lui explique à qui elle pensait."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Il n'existe pas une culture kovrak unique. Les peuples de Koven partagent pourtant une forte culture de la discipline, de la solidarité et de la préparation : on ne sait jamais quand la prochaine trêve se terminera. La capacité à protéger son groupe est la valeur cardinale.",
+        "La force est respectée, mais elle n'est pas synonyme de brutalité. Un chef incapable de protéger les siens perd sa légitimité, et vite. Un Kovrak qui abandonne son groupe dans le danger perd la confiance de sa communauté, ce qui, pour un peuple qui a survécu grâce à elle, est à peu près la pire chose qui puisse arriver.",
+        "Et tous les Kovraks ne sont pas soldats. Koven compte des artisans, des commerçants, des agriculteurs, des érudits. La guerre est une réalité de leur histoire, pas l'intégralité de leur identité ; ils aimeraient que les étrangers s'en souviennent avant de dégainer."
+      ],
+      "title": "Culture"
+    },
+    {
+      "type": "caractere",
+      "title": "Un peuple qui a appris la guerre pour ne plus la subir",
+      "traits": [
+        {
+          "label": "Disciplinés"
+        },
+        {
+          "label": "Solidaires"
+        },
+        {
+          "label": "Pragmatiques"
+        },
+        {
+          "label": "Méfiants",
+          "neg": true
+        },
+        {
+          "label": "Rancuniers",
+          "neg": true
+        }
+      ],
+      "content": [
+        {
+          "title": "Ce qu'ils respectent",
+          "items": [
+            "Celui qui protège les siens, quel que soit son rang.",
+            "La parole tenue, et le travail bien fait."
+          ]
+        },
+        {
+          "title": "Ce qu'ils ne pardonnent pas",
+          "items": [
+            "L'abandon d'un compagnon dans le danger.",
+            "Qu'on décide à leur place de ce qui est juste pour eux."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Tous les Kovraks ne vivent pas à Koven. Des Kovraks prennent part à La Première Traversée en 912, et d'autres arrivent au Nouveau Monde avec les colons, pendant les colonies (975 – 1090). Certains s'installent dans les régions qui deviendront Les Badlands.",
+        "En 1093, la catastrophe isole ou détruit des colonies entières. Les Kovraks qui restent dans cet environnement profondément altéré changent, lentement, au fil des générations : ils deviennent ce que les autres peuples appellent aujourd'hui les orcs verts. Leur apparence, leur culture et leur mode de vie se sont éloignés de ceux de Koven, mais ils restent issus du même peuple. Leur histoire, elle, s'écrit à part."
+      ],
+      "title": "Les Kovraks des Badlands"
+    },
+    {
+      "type": "banner",
+      "subtitle": "La couleur des Badlands",
+      "content": "On raconte au Nouveau Monde que les orcs verts « ont pris la couleur du pays ». C'est dit comme une plaisanterie. Personne ne sait vraiment ce que le pays leur a donné d'autre.",
+      "tone": "rumeur"
+    },
+    {
+      "type": "chronologie",
+      "title": "Les Kovraks dans l'histoire",
+      "content": [
+        {
+          "date": "~90 – 520",
+          "title": "Domination de Lorus sur les Kovraks.",
+          "weight": "sombre"
+        },
+        {
+          "date": "~430 – 611",
+          "title": "Révoltes kovraks, sur des générations."
+        },
+        {
+          "date": "612",
+          "title": "Naissance de Koven ; début d'un conflit chronique avec Lorus, ponctué de trêves.",
+          "weight": "majeur"
+        },
+        {
+          "date": "~640",
+          "title": "Troisième maxime de Lorus",
+          "content": "neutraliser la menace avant qu'elle n'agisse.",
+          "weight": "sombre"
+        },
+        {
+          "date": "912",
+          "title": "Des Kovraks prennent part à la Première Traversée."
+        },
+        {
+          "date": "975 – 1090",
+          "title": "Des Kovraks arrivent au Nouveau Monde avec les colons."
+        },
+        {
+          "date": "1093",
+          "title": "Catastrophe des Badlands.",
+          "weight": "sombre"
+        },
+        {
+          "date": "1093 – 1177",
+          "title": "Au fil des générations, des Kovraks des Badlands deviennent verts."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Pour les étrangers, la principale difficulté consiste à dépasser l'image de « l'orc » brutal héritée des récits de guerre. Pour les Kovraks, la principale difficulté consiste à ne pas leur en vouloir."
+      ],
+      "title": "Relations avec les autres peuples"
+    },
+    {
+      "type": "relations",
+      "title": "Les Kovraks et les autres peuples",
+      "content": [
+        {
+          "title": "Les Valm",
+          "level": 3,
+          "headline": "Complexe",
+          "content": "Lorus n'est pas tous les Valm. Ailleurs, échanges, alliances locales et périodes de paix existent ; la méfiance reste forte là où l'on se souvient des guerres.",
+          "link": {
+            "type": "peuple",
+            "id": 1
+          }
+        },
+        {
+          "title": "Les Lythari",
+          "level": 4,
+          "headline": "Partenaires",
+          "content": "ils ont parfois été des partenaires commerciaux ou militaires. Leurs forêts de Trésabia séparent les zones d'influence de Koven et de Lorus, et Koven respecte en général leur refus de choisir un camp.",
+          "link": {
+            "type": "peuple",
+            "id": 6
+          }
+        },
+        {
+          "title": "Les Virelith",
+          "level": 4,
+          "headline": "Partenaires",
+          "content": "eux aussi, à l'occasion, partenaires de commerce ou d'armes.",
+          "link": {
+            "type": "peuple",
+            "id": 7
+          }
+        },
+        {
+          "title": "Les Vhaerith",
+          "level": 4,
+          "headline": "Curieux",
+          "content": "les Kovraks les ont abordés avec plus de curiosité que de peur, comme un phénomène à comprendre plutôt qu'à condamner.",
+          "link": {
+            "type": "peuple",
+            "id": 10
+          }
+        },
+        {
+          "title": "Les Morndal",
+          "level": 3,
+          "headline": "À construire",
+          "content": "les Morndal et les peuples de Nordheim ont développé leurs propres relations avec des communautés kovraks. Les Kovraks de la Première Traversée comptent parmi les premiers à avoir commercé avec les Morndal : deux peuples qui respectent le travail bien fait et se méfient des discours.",
+          "link": {
+            "type": "peuple",
+            "id": 11
+          }
+        }
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Avec les puissances",
+      "display": "liste",
+      "content": [
+        {
+          "title": "Le Royaume de Lorus",
+          "level": 1,
+          "headline": "Ennemi historique",
+          "content": "des siècles de domination, puis de révoltes, puis un conflit chronique. Trêves, commerce et négociations existent, mais la paix reste fragile et la méfiance profonde.",
+          "link": {
+            "type": "faction",
+            "id": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Koven est l'une des principales puissances militaires du Vieux Monde, et son face-à-face avec Lorus reste l'une des grandes tensions de la région. Mais Koven n'est pas seulement une nation guerrière : c'est le résultat de générations de peuples qui ont voulu une société où personne ne déciderait plus à leur place. Ils n'ont pas oublié pourquoi leurs ancêtres ont commencé à se battre. Ils savent aussi qu'on ne peut pas vivre éternellement pour la guerre, et c'est peut-être ce qui inquiète le plus Lorus."
+      ],
+      "title": "Les Kovraks aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Deux mémoires de la même révolte",
+      "content": [
+        "Les archives de Koven sur les premières révoltes sont parfois très différentes des récits conservés à Lorus. Certaines anciennes communautés kovraks auraient possédé, sur les Dragons, des informations qui ne figurent dans aucune chronique humaine. Une partie de cette mémoire a pu se perdre au fil des siècles ; une autre est peut-être seulement gardée par des gens qui n'ont aucune raison de la confier à un Valm."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Ce que les orcs verts ont traversé",
+      "content": [
+        "Les Badlands ne sont pas une catastrophe naturelle : c'est un second sacrifice, plus petit, accompli par les dieux pendant l'ère coloniale (cause à définir, voir La Catastrophe des Badlands). Les Kovraks verts sont donc les descendants de survivants d'un acte divin, transformés par un pays que les dieux ont consumé. Ils ne le savent pas. Les dieux, eux, le savent, et ne leur en ont rien dit."
+      ]
+    }
+  ],
+  "citation": "Ils nous ont appris à survivre. Nous avons appris à ne plus nous soumettre.",
+  "citation_author": "Précepte de Koven",
+  "fiche": {
+    "infos": [
+      {
+        "label": "Classification",
+        "value": "Kovrak, dit « orc » dans le langage courant"
+      },
+      {
+        "label": "Répartition",
+        "value": "Vieux Monde (Koven), Nouveau Monde (Les Badlands)"
+      },
+      {
+        "label": "Taille",
+        "value": "180 à 220 cm"
+      },
+      {
+        "label": "Âge maximal",
+        "value": "75 ans"
+      },
+      {
+        "label": "Traits principaux",
+        "value": "Discipline, endurance, force d'entraînement, solidarité, sens du groupe"
+      },
+      {
+        "label": "Calendrier",
+        "value": "les hivers depuis la Révolte"
+      }
+    ],
+    "jauges": [
+      {
+        "label": "Présence",
+        "value": 3,
+        "text": "Partout où on a essayé de les tenir en laisse, et un peu au-delà"
+      }
+    ],
+    "image": "Kovraks.png"
+  },
+  "presentation": [
+    "Les Kovraks sont un peuple ancien de Milleforme que presque tout le monde appelle aujourd'hui « orcs », ce qui est plus court à crier sur un champ de bataille. Leur réputation de brutes guerrières vient des récits de guerre, et les récits de guerre ont surtout été écrits à Lorus. Comme les Valm, les Kovraks vivent dans plusieurs régions et n'ont pas une culture, mais plusieurs. Ce qui les relie, c'est une mémoire : celle d'avoir été dominés, et d'avoir décidé que cela ne se reproduirait pas."
+  ],
+  "link_articles": [
+    {
+      "type": "faction",
+      "id": 2
+    },
+    {
+      "type": "peuple",
+      "id": 1
+    },
+    {
+      "type": "histoire",
+      "id": 29
+    },
+    {
+      "type": "peuple",
+      "id": 14
+    },
+    {
+      "type": "faction",
+      "id": 3
+    },
+    {
+      "type": "histoire",
+      "id": 24
+    },
+    {
+      "type": "histoire",
+      "id": 28
+    },
+    {
+      "type": "histoire",
+      "id": 17
+    }
+  ]
+}

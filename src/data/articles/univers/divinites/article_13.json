@@ -1,0 +1,199 @@
+{
+  "tags": [
+    "Divinité",
+    "Grand dieu",
+    "Destruction",
+    "Feu"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Pour ses fidèles, toute chose a une limite. Les constructions, les royaumes, les traditions et jusqu'aux civilisations peuvent devenir incapables d'évoluer, et la destruction brise alors ce qui ne peut plus changer.",
+        "Rhabus ne prétend pas pour autant que toute destruction soit nécessaire. Détruire peut libérer, détruire peut condamner, et la différence appartient aux mortels qui choisissent de frapper. Le dieu fournit l'allumette. Il ne dit pas où la poser."
+      ],
+      "title": "Ce qui ne peut plus changer"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le feu est son élément, et sa meilleure illustration. Il détruit vite, transforme ce qu'il touche et laisse des traces qu'on ne peut pas ignorer. Mais il réchauffe aussi, il éclaire, et il permet de reconstruire. Cette dualité est au cœur de son culte."
+      ],
+      "title": "Le feu"
+    },
+    {
+      "type": "cards",
+      "title": "Le symbole le plus courant",
+      "style": "emblem",
+      "content": [
+        {
+          "headline": "Emblème",
+          "title": "Une flamme qui traverse un cercle",
+          "content": "quelque chose qui disparaît pour laisser la place à autre chose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les fidèles de Rhabus varient beaucoup selon les régions. Certains sont des canalisateurs du feu, que le public appelle pyromanciens, fascinés par les flammes ; d'autres sont des artisans qui travaillent avec elles, forgerons, verriers ou métallurgistes ; d'autres encore sont des guerriers qui voient dans la destruction une forme de libération.",
+        "Les cultes les plus extrêmes tournent au dangereux. Il y a une frontière, difficile à tracer, entre détruire ce qui doit disparaître et détruire simplement parce qu'on en est capable. Les prêtres de Rhabus en sont conscients, et c'est même la raison pour laquelle leur maxime tient en une phrase : détruire est facile, savoir quoi détruire est une autre affaire."
+      ],
+      "title": "Un culte pour tous les goûts"
+    },
+    {
+      "type": "text",
+      "content": [
+        "La Nature détruit autant qu'elle crée : les arbres tombent, les montagnes s'érodent, les forêts brûlent, les espèces disparaissent. La destruction n'est donc pas étrangère à Quaara. Certains de ses fidèles voient pourtant en Rhabus sa version déchaînée, celle qui apparaît quand les mortels s'en mêlent."
+      ],
+      "title": "Rhabus et Quaara"
+    },
+    {
+      "type": "text",
+      "content": [
+        "L'opposition avec Metona est d'une autre nature. La Vie transforme constamment ce qui existe, la destruction aussi, et ils ne sont donc pas des ennemis absolus. Leur conflit n'est pas celui de la création contre la destruction : il porte sur ce qui mérite de continuer à exister sous sa forme actuelle. Metona dit « laissez pousser », Rhabus « pas ça »."
+      ],
+      "title": "Rhabus et Metona"
+    },
+    {
+      "type": "relations",
+      "title": "Autour du brasier",
+      "content": [
+        {
+          "title": "Riannedos",
+          "level": 3,
+          "headline": "Son parent",
+          "content": "le Temps, qui use tout à son rythme. Rhabus est la version accélérée.",
+          "link": {
+            "type": "divinites",
+            "id": 3
+          }
+        },
+        {
+          "title": "Fauscht",
+          "level": 3,
+          "headline": "Son parent",
+          "content": "la Mort, qui accompagne. Rhabus, lui, ne le fait pas poliment.",
+          "link": {
+            "type": "divinites",
+            "id": 1
+          }
+        },
+        {
+          "title": "Metona",
+          "level": 2,
+          "headline": "S'oppose",
+          "content": "la Vie contre ce qui met fin aux formes existantes.",
+          "link": {
+            "type": "divinites",
+            "id": 2
+          }
+        },
+        {
+          "title": "Quaara",
+          "level": 3,
+          "headline": "Lien étroit",
+          "content": "la Nature détruit autant qu'elle crée ; Rhabus en est le côté sans frein.",
+          "link": {
+            "type": "divinites",
+            "id": 5
+          }
+        },
+        {
+          "title": "Archombre",
+          "level": 3,
+          "headline": "Demi-fratrie",
+          "content": "Archombre est le fils de Fauscht, Rhabus aussi : l'un refuse la fin, l'autre la provoque.",
+          "link": {
+            "type": "divinites",
+            "id": 18
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le culte de Rhabus reste marginal dans bien des régions, et son influence est pourtant impossible à ignorer. Les guerres, les incendies, les catastrophes naturelles et les grandes chutes de royaumes sont souvent lus à travers son image. Ses prêtres rappellent alors une vérité moins spectaculaire : détruire est facile, et savoir quoi détruire est une autre affaire."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Rhabus et la trahison",
+      "content": [
+        "Rhabus a participé à la trahison de Neien, contre l'exemple de ses deux parents : Riannedos savait que cela finirait ainsi et a refusé d'y prendre part, et Fauscht a refusé par fidélité au cycle. Ses fidèles l'ignorent, et s'en tiennent à leur maxime. Voir Généalogie divine."
+      ]
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "Rhabus, grand dieu de la Destruction et du Feu, est le fils de Riannedos et de Fauscht.",
+        "Il n'est pas le dieu du Mal : la destruction peut libérer comme condamner, et c'est aux mortels de choisir.",
+        "Ses fidèles sont canalisateurs du feu, artisans ou guerriers ; les plus extrêmes sont dangereux.",
+        "Il s'oppose à Metona, sans en faire une guerre de la création contre la destruction."
+      ]
+    }
+  ],
+  "citation": "Détruire est facile. Savoir quoi détruire est une autre affaire.",
+  "citation_author": "Maxime des prêtres de Rhabus",
+  "fiche": {
+    "surname": "« Le Boutefeu »",
+    "infos": [
+      {
+        "group": "Divinité",
+        "label": "Domaines",
+        "value": "la Destruction, le Feu"
+      },
+      {
+        "label": "Rang",
+        "value": "grand dieu"
+      },
+      {
+        "label": "Parents",
+        "value": "Riannedos et Fauscht"
+      },
+      {
+        "group": "Représentation",
+        "label": "Figuré",
+        "value": "au masculin"
+      },
+      {
+        "label": "Attributs",
+        "value": "une flamme, un volcan, une pierre brisée, un bâtiment en ruines, un marteau, un cercle consumé par le feu"
+      },
+      {
+        "group": "Culte",
+        "label": "Clergé",
+        "value": "canalisateurs du feu (qu'on appelle volontiers pyromanciens), forgerons, verriers, métallurgistes, guerriers"
+      }
+    ],
+    "image": "Rhabus.png"
+  },
+  "presentation": [
+    "Rhabus est le grand dieu de la Destruction et du Feu. Ce n'est pas le dieu du Mal, et ses fidèles tiennent à le dire, ce qui ne suffit pas toujours à rassurer les voisins. La destruction peut être monstrueuse, mais elle peut aussi être nécessaire : une forêt brûle et renaît, une vieille cité s'effondre, un empire disparaît, une arme est détruite avant d'avoir pu tuer. Rhabus incarne le moment où quelque chose cesse d'exister sous sa forme actuelle.",
+    "Il est le fils de Riannedos, le Temps, et de Fauscht, la Mort : l'usure du temps et la fin, en un seul brasier. Comme tous les dieux, il est asexué ; les mortels le figurent au masculin. On l'appelle « le Boutefeu » : c'est celui qu'on accuse en premier, et il a rarement l'alibi."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 3
+    },
+    {
+      "type": "divinites",
+      "id": 1
+    },
+    {
+      "type": "divinites",
+      "id": 5
+    },
+    {
+      "type": "divinites",
+      "id": 2
+    },
+    {
+      "type": "divinites",
+      "id": 18
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "tags": [
+    "Histoire",
+    "Âge des Explorations",
+    "Ère"
+  ],
+  "sections": [
+    {
+      "type": "exergue",
+      "content": "Ils étaient partis pour comprendre le monde. Leurs petits-enfants partirent pour savoir ce qu'on pourrait en faire.",
+      "author": "Le Déclin, résumé par un vieux cartographe"
+    },
+    {
+      "type": "text",
+      "content": [
+        "L'ère s'ouvre dans un Vieux Monde inquiet. En 861 A.L., la catastrophe de la Tour de Magters fait apparaître les premiers Vhaerith connus, et Magters se ferme sans un mot d'explication. À Lorus, la Justice d'Edes glisse doucement de la protection vers la surveillance : vers 900, sa cinquième maxime proclame que « la sécurité du royaume passe avant la liberté individuelle ». Entre Le Royaume de Lorus et La Nation de Koven, le conflit est chronique depuis 612, ponctué de trêves.",
+        "C'est dans ce monde que des érudits, des marins et des curieux commencent à regarder au-delà des cartes. Les Vhaerith ne sont pas la seule raison du départ, mais ils en sont la question la plus brûlante : s'ils sont apparus ailleurs, quelque chose de plus vaste qu'un accident local a touché le monde."
+      ],
+      "title": "Un monde qui a changé"
+    },
+    {
+      "type": "versions",
+      "title": "Pourquoi sont-ils partis ?",
+      "content": [
+        {
+          "title": "Pour comprendre les Vhaerith",
+          "who": "érudits elfiques, cultes d'Eone",
+          "content": "la question posée par la catastrophe de 861 dépassait les frontières, il fallait aller voir si le phénomène existait ailleurs."
+        },
+        {
+          "title": "Pour savoir ce qu'il y a en face",
+          "who": "les marins umiyori d'Ikawora",
+          "content": "la mer était là, les navires aussi, et personne n'avait jamais prouvé qu'elle finissait."
+        },
+        {
+          "title": "Pour ne pas laisser les autres partir seuls",
+          "who": "les chancelleries du Vieux Monde",
+          "content": "une découverte faite par le voisin est une découverte perdue."
+        }
+      ],
+      "footer": "Les chroniques populaires ne retiennent souvent que la première, ce qui est plus noble et plus simple. L'ère elle-même n'a pas de date de naissance nette : on parle de ~870 A.L. faute de mieux, époque où les navigateurs umiyori d'Ikawora reviennent d'une croisière plus longue que les autres avec la certitude qu'il y a « quelque chose » en face, sans l'avoir vu. On en parle dix ans dans les ports avant que quiconque ose y aller."
+    },
+    {
+      "type": "text",
+      "content": [
+        "La Première Traversée (912). Lythari, Virelith, Umiyori, Kovraks et érudits valm partent ensemble, sans alliance politique, juste avec la même question. Voir La Première Traversée.",
+        "Nordheim (913). Les explorateurs croient découvrir une terre vierge. Ils trouvent des Morndal de pierre, des Skurf, les cités de Glotergan, des Vhaerith, et des Valm à Barkovie, installés là depuis l'Exode des Glaces, qui trouvent leur arrivée bien tardive. Voir La Découverte de Nordheim.",
+        "Le Nouveau Monde (930 – 968). Des décennies de recherches, puis un continent immense, sauvage, débordant de vie… et sans aucun peuple organisé. Pas de royaume, pas de ruine, pas de Vhaerith. Voir La Découverte du Nouveau Monde.",
+        "Les colonies (975 – 1090). Les bases de ravitaillement deviennent des villages, puis des villes, sur cinq générations. Des Kovraks arrivent avec les colons ; vers 1010, des mercenaires coloniaux fondent La Lance Noire. Voir Les Colonies du Nouveau Monde.",
+        "Les Badlands (1093). Une catastrophe ravage une partie du Nouveau Monde ; des colonies sont isolées ou détruites, et le continent se morcelle pour des générations. Vers 1105, une Liche s'empare d'une colonie et la renomme Azgùl. Voir La Catastrophe des Badlands.",
+        "L'Empire (1160 – 1196). Tiberian Valcior unifie les territoires valm, est couronné en 1178 (An 1 A.U.), échoue devant Azgùl en 1184, et l'Empire établit en 1196 le premier contact avec Elogos et Le Royaume d’Uriel. Voir L’Ascension de Tiberian Valcior et La Fondation de Cytanique.",
+        "Tangfall et Neien (1214 – 1251). Les Cytaniens découvrent Tangfall, ses Tangto, ses Fenghou et leurs récits d'un dieu trahi. En 1251, les érudits en tirent un nom : Neien. Voir La Découverte de Tangfall et La Découverte de Neien.",
+        "Le Déclin (~1260). Les grandes expéditions communes s'éteignent, l'exploration devient un instrument de puissance, et les recherches les plus importantes deviennent secrètes. Voir Le Déclin de l’Âge des Explorations."
+      ],
+      "title": "Les grandes étapes"
+    },
+    {
+      "type": "chronologie",
+      "title": "Quatre siècles de grand large",
+      "content": [
+        {
+          "era": "Avant le départ"
+        },
+        {
+          "date": "861 A.L.",
+          "title": "Catastrophe de la Tour de Magters",
+          "content": "premiers Vhaerith connus, Magters se ferme.",
+          "weight": "sombre"
+        },
+        {
+          "date": "~870 A.L.",
+          "title": "Début conventionnel de l'Âge des Explorations."
+        },
+        {
+          "date": "~900 A.L.",
+          "title": "Cinquième maxime de Lorus",
+          "content": "« La sécurité du royaume passe avant la liberté individuelle. »",
+          "weight": "sombre"
+        },
+        {
+          "era": "Les découvertes"
+        },
+        {
+          "date": "912 A.L.",
+          "title": "La Première Traversée.",
+          "weight": "majeur"
+        },
+        {
+          "date": "913 A.L.",
+          "title": "Découverte de Nordheim",
+          "content": "Barkovie y était déjà.",
+          "weight": "majeur"
+        },
+        {
+          "date": "930 – 968 A.L.",
+          "title": "Des décennies de recherches, puis découverte du Nouveau Monde.",
+          "weight": "majeur"
+        },
+        {
+          "era": "Le temps des colonies"
+        },
+        {
+          "date": "975 – 1090 A.L.",
+          "title": "Les colonies du Nouveau Monde, sur cinq générations ; des Kovraks arrivent avec les colons."
+        },
+        {
+          "date": "~1010 A.L.",
+          "title": "Des mercenaires coloniaux fondent la Lance Noire."
+        },
+        {
+          "date": "1093 A.L.",
+          "title": "La catastrophe des Badlands.",
+          "weight": "sombre"
+        },
+        {
+          "date": "1093 – 1177 A.L.",
+          "title": "Le Nouveau Monde se morcelle ; des Kovraks des Badlands deviennent verts."
+        },
+        {
+          "date": "~1105 A.L.",
+          "title": "Une Liche s'empare d'une colonie et la renomme Azgùl.",
+          "weight": "sombre"
+        },
+        {
+          "era": "L'Empire et la piste"
+        },
+        {
+          "date": "1160 – 1177 A.L.",
+          "title": "Tiberian Valcior unifie les territoires valm."
+        },
+        {
+          "date": "1178 A.L.",
+          "title": "Fondation de l'Empire Cytanique (An 1 A.U.).",
+          "weight": "majeur"
+        },
+        {
+          "date": "1184 A.L.",
+          "title": "Échec de Tiberian face à Azgùl.",
+          "weight": "sombre"
+        },
+        {
+          "date": "1196 A.L.",
+          "title": "Premier contact avec Elogos et le Royaume d'Uriel."
+        },
+        {
+          "date": "1214 A.L.",
+          "title": "Découverte de Tangfall.",
+          "weight": "majeur"
+        },
+        {
+          "date": "1220 – 1251 A.L.",
+          "title": "Les érudits cytaniens étudient Tangfall ; en 1251, ils découvrent le nom de Neien.",
+          "weight": "sombre"
+        },
+        {
+          "date": "~1260 A.L.",
+          "title": "Déclin de l'Âge des Explorations, sans fin nette."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Avant elle, le Vieux Monde se croyait le centre de Milleforme. Après elle, il sait qu'il en est un coin, et pas le plus ancien : Barkovie existait avant Lorus. Des peuples isolés se connaissent, des routes relient les continents, et une puissance née de l'autre côté de l'océan regarde désormais Lorus et Koven dans les yeux.",
+        "L'ère a aussi changé la nature des questions. Les premiers explorateurs voulaient savoir pourquoi le monde avait changé. Leurs descendants ont surtout appris qu'il avait changé plusieurs fois, et que certains changements avaient été voulus par quelqu'un."
+      ],
+      "title": "Ce que l'ère a changé"
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "L'ère va de ~870 à ~1260 A.L. et n'a ni début ni fin nets.",
+        "Nordheim était habité ; le Nouveau Monde ne l'était pas ; Tangfall et Elogos l'étaient.",
+        "On a trouvé des Vhaerith à Nordheim et à Tangfall, jamais au Nouveau Monde.",
+        "Les Badlands (1093) brisent les colonies ; l'Empire Cytanique (1178) en recolle une grande partie.",
+        "L'ère s'achève sur un secret d'État : le nom de Neien (1251)."
+      ]
+    },
+    {
+      "type": "questions",
+      "content": [
+        {
+          "q": "Pourquoi aucun Vhaerith au Nouveau Monde ?",
+          "a": "Personne ne le sait. Les explorateurs l'ont cherché pendant des générations, et l'absence est devenue un mystère à part entière."
+        },
+        {
+          "q": "Qui a fini l'Âge des Explorations ?",
+          "a": "Personne : les grandes expéditions communes se sont raréfiées jusqu'à ce qu'on s'aperçoive qu'il n'y en avait plus."
+        },
+        {
+          "q": "L'exploration est-elle terminée ?",
+          "a": "Pas pour les Umiyori, qui trouvent qu'il reste beaucoup trop de mer à traverser."
+        }
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Ce que l'ère a vraiment découvert",
+      "content": [
+        "Les explorateurs cherchaient pourquoi le monde avait changé ; ils sont passés à côté de la réponse plusieurs fois. La catastrophe des Badlands n'est pas un accident : c'est un second sacrifice, plus petit et plus récent que celui qui enferma Neien, accompli par les dieux pendant l'ère coloniale. Sa cause reste à définir. L'hypothèse cytanique de 1251, jugée fausse, l'est pour de mauvaises raisons : Neien est bien lié à l'affaire, mais pas comme les érudits le croient.",
+        "L'origine des Vhaerith reste disputée entre plusieurs versions (Magters, Tangto, Lorus) ; la vérité n'est pas encore fixée.",
+        "Enfin, l'ère ne s'est pas tant achevée qu'enterrée : en 1274, l'empereur confie en secret à la Lance Noire la recherche des Reliques de Neien. Les recherches durent des décennies et usent deux générations de membres."
+      ]
+    }
+  ],
+  "citation": "Les terres inconnues n'étaient pas des terres nouvelles. C'étaient des terres que le Vieux Monde avait oubliées.",
+  "citation_author": "Dicton d'explorateurs",
+  "bandeau": [
+    {
+      "label": "Époque",
+      "value": "~870 – ~1260 A.L."
+    },
+    {
+      "label": "Lieux",
+      "value": "le Vieux Monde, Nordheim, le Nouveau Monde, Tangfall, Elogos"
+    },
+    {
+      "label": "Avant",
+      "value": "l'Ère des Royaumes"
+    },
+    {
+      "label": "Après",
+      "value": "aujourd'hui"
+    }
+  ],
+  "presentation": [
+    "L'Âge des Explorations est l'ère pendant laquelle le Vieux Monde découvre que Milleforme ne s'arrête pas à ses côtes, puis que le reste du monde s'en était très bien passé. Pendant près de quatre siècles, de ~870 à ~1260 A.L., des peuples qui se méfiaient les uns des autres montent sur les mêmes navires, atteignent Nordheim, le Nouveau Monde, Tangfall et Elogos, fondent des colonies, en perdent une partie dans la catastrophe des Badlands et voient naître L’Empire Cytanique. Dans les tavernes du Vieux Monde, on l'appelle « le Grand Large » ; chez les Cytaniens, « l'Avant », comme si l'histoire sérieuse commençait en 1178. L'ère commence comme une enquête sur un monde qui a changé ; elle finit comme une course entre puissances, avec un nom qu'on aurait mieux fait de ne pas déterrer : Neien."
+  ],
+  "link_articles": [
+    {
+      "type": "histoire",
+      "id": 24
+    },
+    {
+      "type": "histoire",
+      "id": 19
+    },
+    {
+      "type": "histoire",
+      "id": 21
+    },
+    {
+      "type": "histoire",
+      "id": 28
+    },
+    {
+      "type": "histoire",
+      "id": 17
+    },
+    {
+      "type": "histoire",
+      "id": 32
+    },
+    {
+      "type": "histoire",
+      "id": 15
+    },
+    {
+      "type": "histoire",
+      "id": 20
+    }
+  ]
+}

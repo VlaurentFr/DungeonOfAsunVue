@@ -1,0 +1,308 @@
+{
+  "tags": [
+    "Faction",
+    "Royaume"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Après La Rébellion des Valm, les communautés humaines victorieuses doivent décider quoi faire de leur liberté toute neuve. Elles choisissent de s'unir et fondent le Royaume Saint de Lorus, sur un principe simple : nul ne doit régner par la seule force. La Loi remplace la domination, et aucun dirigeant ne doit pouvoir devenir un nouveau Dragon.",
+        "Edes, dieu de la Justice, fils de Quaara et de Théomis, a mené la Rébellion aux côtés des Valm. Il reste auprès d'eux après la victoire et devient leur premier roi. Puis leur deuxième, leur troisième, et tous les suivants : il n'a jamais eu de successeur. Le plus long règne de l'histoire est aussi le seul qui n'ait jamais connu de régence, de querelle d'héritiers ni de funérailles nationales."
+      ],
+      "title": "Un dieu sur le trône"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Lorus se gouverne par maximes. Chacune ne remplace pas la précédente : elle s'y ajoute, et en change le sens."
+      ],
+      "title": "La dérive des cinq maximes"
+    },
+    {
+      "type": "chronologie",
+      "title": "De la promesse à la surveillance",
+      "content": [
+        {
+          "era": "L'Âge des Dragons"
+        },
+        {
+          "date": "35 av. L. – An 0",
+          "title": "La Rébellion des Valm",
+          "content": "les Valm, menés avec Edes, brisent la domination des Dragons.",
+          "weight": "majeur"
+        },
+        {
+          "era": "L'Ère des Royaumes"
+        },
+        {
+          "date": "An 1 A.L.",
+          "title": "Couronnement d'Edes, première maxime",
+          "content": "« Nul ne doit régner par la seule force. »",
+          "weight": "majeur"
+        },
+        {
+          "date": "~90 – 520 A.L.",
+          "title": "Domination de Lorus sur les Kovraks.",
+          "weight": "sombre",
+          "link": {
+            "type": "peuple",
+            "id": 2
+          }
+        },
+        {
+          "date": "~300 A.L.",
+          "title": "Deuxième maxime",
+          "content": "« Protéger celui qui ne peut pas se défendre. Punir celui qui abuse de son pouvoir. Et reconnaître ses propres erreurs. »"
+        },
+        {
+          "date": "~430 – 611 A.L.",
+          "title": "Révoltes kovraks, sur des générations."
+        },
+        {
+          "date": "612 A.L.",
+          "title": "Naissance de Koven",
+          "content": "début d'un conflit chronique, ponctué de trêves.",
+          "weight": "majeur",
+          "link": {
+            "type": "faction",
+            "id": 3
+          }
+        },
+        {
+          "date": "~640 A.L.",
+          "title": "Troisième maxime, une génération après Koven",
+          "content": "« Une menace doit être neutralisée avant qu'elle n'agisse. »",
+          "weight": "sombre"
+        },
+        {
+          "date": "~790 A.L.",
+          "title": "Quatrième maxime",
+          "content": "« Ceux qui pourraient devenir dangereux doivent être surveillés. »",
+          "weight": "sombre"
+        },
+        {
+          "date": "861 A.L.",
+          "title": "Catastrophe de la Tour de Magters",
+          "content": "les premiers Vhaerith connus apparaissent.",
+          "link": {
+            "type": "faction",
+            "id": 8
+          }
+        },
+        {
+          "era": "L'Âge des Explorations"
+        },
+        {
+          "date": "~900 A.L.",
+          "title": "Cinquième maxime",
+          "content": "« La sécurité du royaume passe avant la liberté individuelle. »",
+          "weight": "sombre"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Officiellement, rien n'a été renié : le royaume protège toujours les faibles et punit toujours les abus. Il a seulement appris à le faire un peu plus tôt. Puis beaucoup plus tôt. Les Lorusiens l'expliquent par la peur de voir surgir un nouvel oppresseur, et la plupart trouvent l'explication rassurante.",
+        "Depuis la quatrième maxime, tout sujet de Lorus peut recevoir un « avis de pré-culpabilité » : un formulaire en trois exemplaires qui recense les crimes qu'il serait susceptible de commettre. Un exemplaire pour lui, un pour la Lame, un pour les archives royales. Le contester est permis ; c'est d'ailleurs noté dans le dossier."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "La religion officielle est le Culte de la Lame Radieuse, centré sur Edes et la Justice. La lame tranche le mensonge, la corruption et l'abus de pouvoir ; la lumière révèle ce qui est caché. Le symbole est devenu aussi politique que religieux. Ses prêtres et ses guerriers consacrés ne se voient pas comme des geôliers : la plupart croient sincèrement protéger leur communauté, et c'est précisément ce qui rend le culte si solidement ancré.",
+        "Le culte n'a pas besoin d'interpréter les volontés d'un dieu lointain. Le sien est sur le trône."
+      ],
+      "title": "La Lame Radieuse"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Lorus n'est pas une dystopie de carton-pâte. Ses institutions assurent la sécurité des routes, la protection des villes, l'application des lois, des refuges pour les plus vulnérables, des structures de soins et une armée capable de défendre le territoire. Pour une grande partie de la population, vivre à Lorus, c'est vivre dans un endroit stable et relativement sûr.",
+        "C'est cette efficacité qui rend la dérive si difficile à contester : on ne proteste pas contre la patrouille qui vous a ramené votre enfant. On remarque à peine qu'elle connaît son nom."
+      ],
+      "title": "Une société sûre"
+    },
+    {
+      "type": "exergue",
+      "content": "Lorus est né d'un peuple qui voulait être libre des Dragons. Koven est né d'un peuple qui voulait être libre de Lorus.",
+      "title": "Voisins et rivaux"
+    },
+    {
+      "type": "relations",
+      "title": "Lorus et ses voisins",
+      "content": [
+        {
+          "title": "Koven",
+          "level": 2,
+          "headline": "Conflit chronique",
+          "content": "né de siècles de domination et de révoltes kovraks. La guerre n'est pas permanente : trêves, commerce et négociations alternent avec les affrontements, mais la paix reste fragile.",
+          "link": {
+            "type": "faction",
+            "id": 3
+          }
+        },
+        {
+          "title": "Trésabia",
+          "level": 3,
+          "headline": "Méfiance",
+          "content": "les forêts des Lythari servent de zone tampon avec Koven. Lorus y voit un obstacle stratégique ; les Lythari, un foyer à défendre, et se méfient de ses ambitions. Les fidèles de Quaara refusent que la Nature soit soumise à la loi lorusienne.",
+          "link": {
+            "type": "faction",
+            "id": 4
+          }
+        },
+        {
+          "title": "Magters",
+          "level": 3,
+          "headline": "Courtois",
+          "content": "un centre de savoir respecté, des relations diplomatiques et académiques, et une méfiance tenace envers des pratiques qui échappent au contrôle royal.",
+          "link": {
+            "type": "faction",
+            "id": 8
+          }
+        },
+        {
+          "title": "L’Empire Cytanique",
+          "level": 3,
+          "headline": "Observé",
+          "content": "Lorus surveille avec attention cet empire du Nouveau Monde, dont la conception de l'ordre et du pouvoir diffère profondément de la sienne.",
+          "link": {
+            "type": "faction",
+            "id": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Avec les peuples",
+      "display": "liste",
+      "content": [
+        {
+          "title": "Les Vhaerith",
+          "level": 2,
+          "headline": "Suspects",
+          "content": "une partie du royaume les tient pour une corruption de l'ordre naturel, et certains groupes religieux réclament leur exclusion ou leur destruction. Des érudits et des membres du clergé cherchent au contraire à comprendre leur origine. Lorus a sa propre version de cette origine.",
+          "link": {
+            "type": "peuple",
+            "id": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Lorus reste une puissance majeure du Vieux Monde : villes organisées, routes surveillées, armée importante, religion omniprésente. Le royaume ne se considère pas comme tyrannique, et ses habitants pensent pour la plupart vivre dans une société juste. Ils n'ont pas tort sur tout. C'est bien ce qui rend la contradiction impossible à trancher, même avec une lame."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Edes n'a pas changé",
+      "content": [
+        "Les dieux ne changent pas ; seuls leurs cultes dérivent. La dérive des maximes n'est donc pas la chute d'un dieu juste : c'est un royaume qui rattrape peu à peu son roi. Avant le temps compté, Edes figurait parmi les conjurés de la trahison de Neien : un dieu qui refusait le sacrifice nécessaire était à ses yeux un danger à neutraliser avant qu'il n'agisse. La troisième maxime, proclamée vers 640 A.L., n'invente rien. Elle met par écrit la toute première « justice préventive », celle qui a jeté Neien dans le Donjon."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "L'histoire officielle",
+      "content": [
+        "Lorus présente la Rébellion des Valm comme une lutte claire entre opprimés et oppresseurs. La réalité est plus complexe : les Dragons n'étaient pas tous des tyrans, les humains pas tous des héros. Le plus grand danger de Lorus n'est pas d'avoir abandonné ses idéaux. C'est de continuer à croire qu'il les respecte, sous un roi qui n'a jamais douté d'avoir raison."
+      ]
+    }
+  ],
+  "citation": "Nul ne doit régner par la seule force.",
+  "citation_author": "Première maxime de Lorus, An 1 A.L.",
+  "fiche": {
+    "surname": "« Le Royaume Saint »",
+    "infos": [
+      {
+        "group": "Pouvoir",
+        "label": "Régime",
+        "value": "Royaume Saint"
+      },
+      {
+        "label": "Souverain",
+        "value": "Edes, dieu de la Justice, en personne depuis l'An 1"
+      },
+      {
+        "label": "Religion",
+        "value": "Culte de la Lame Radieuse",
+        "link": {
+          "type": "cult",
+          "id": 2
+        }
+      },
+      {
+        "label": "Capitale",
+        "value": "Lorus, où siège Edes"
+      },
+      {
+        "group": "Royaume",
+        "label": "Peuple fondateur",
+        "value": "Les Valm",
+        "link": {
+          "type": "peuple",
+          "id": 1
+        }
+      },
+      {
+        "label": "Fondation",
+        "value": "An 1 A.L., après La Rébellion des Valm"
+      },
+      {
+        "label": "Statut",
+        "value": "puissance majeure du Vieux Monde"
+      },
+      {
+        "label": "Rival historique",
+        "value": "Koven",
+        "link": {
+          "type": "faction",
+          "id": 3
+        }
+      }
+    ],
+    "image": "Lorus.png"
+  },
+  "presentation": [
+    "Lorus est le premier grand royaume humain du Vieux Monde, fondé par les Valm au lendemain de la chute des Dragons. Son roi est un dieu : Edes y règne en personne depuis l'An 1 : tout le Vieux Monde compte les années à partir de son couronnement, et en 1318 A.L., il n'a toujours pas l'intention de laisser sa place. Le royaume est né pour que plus personne ne décide à la place des autres. Treize siècles plus tard, il décide pour tout le monde, avec beaucoup de soin et les meilleures intentions."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 9
+    },
+    {
+      "type": "cult",
+      "id": 2
+    },
+    {
+      "type": "peuple",
+      "id": 1
+    },
+    {
+      "type": "histoire",
+      "id": 26
+    },
+    {
+      "type": "faction",
+      "id": 3
+    },
+    {
+      "type": "peuple",
+      "id": 2
+    },
+    {
+      "type": "faction",
+      "id": 8
+    },
+    {
+      "type": "peuple",
+      "id": 10
+    }
+  ]
+}

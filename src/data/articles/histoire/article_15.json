@@ -1,85 +1,254 @@
 {
-  "citation": "Là où les colonies voyaient des frontières. Tiberian Valcior voulut construire un empire.",
-  "citation_author": "Annales de la première cité, registre des couronnes",
-  "tags": ["Chronique majeure", "Codex #ARC-015"],
-  "statut": "Canon Public (Histoire connue)",
-  "era": "Post-Badlands",
-  "link_articles": [1,2,3,4],
+  "tags": [
+    "Histoire",
+    "Âge des Explorations",
+    "Empire Cytanique"
+  ],
   "sections": [
-  {
-    "title": "Un empire né de la catastrophe",
-    "type": "text",
-    "content": "Avant l'unification, la région n'était qu'un agrégat fragile de bastions marchands et de palissades défensives, constamment harcelés par les créatures férales et les résidus d'énergies corrompues émanant du sud. La survie n'était plus une question d'héroïsme isolé, mais d'organisation méthodique."
-  },
-  {
-    "type": "banner",
-    "content": "« L'Empire est donc fondé sur une idée simple : Unis, les peuples peuvent survivre à ce qui les aurait détruits séparément. »"
-  },
-  {
-    "title": "La proclamation",
-    "type": "text",
-    "content": "Après l'unification d'une grande partie des territoires humains, Tiberian est proclamé Premier Empereur de Cytanique. Les anciennes colonies deviennent progressivement des provinces ou des territoires impériaux. Certaines conservent leurs traditions.D'autres sont profondément réorganisées. L'administration impériale se développe afin de gouverner un territoire beaucoup plus vaste que les anciens royaumes coloniaux."
-  },
-  {
-    "title": "Une nouvelle identité",
-    "type": "text",
-    "content": "Les populations du Nouveau Monde restent issues de cultures différentes. Cytanique ne cherche donc pas immédiatement à effacer ces différences. L'Empire construit plutôt une identité commune autour de plusieurs principes :"
-  },
-  {
-    "type": "list",
-    "content": [
-      {
-        "headline": "I",
-        "title": "la Protection du Territoire"
-      },
-      {
-        "headline": "II",
-        "title": "L'Unité Indivisible"
-      },
-      {
-        "headline": "III",
-        "title": "La Stabilité Juridique"
-      },
-      {
-        "headline": "IV",
-        "title": "La Reconstruction"
-      },
-      {
-        "headline": "V",
-        "title": "La Puissance Impériale"
-      }
-    ]
-  },
-  {
-    "title": "Une puissance tournée vers l'extérieur",
-    "type": "text",
-    "content": "La fondation de l'Empire change également la relation entre le Nouveau Monde et le reste d'Asun. Cytanique possède désormais les moyens d'organiser de grandes expéditions. Les routes maritimes sont développées. Les échanges avec les autres continents augmentent. Des diplomates et des marchands commencent à parcourir les territoires étrangers. L'Empire découvre alors que le monde est encore beaucoup plus vaste qu'il ne le pensait."
-  },
-  {
-    "type": "politique_list",
-    "content": [
-      {
-        "headline": "Rivalité Stratégique",
-        "title": "Lorus",
-        "content": "Tension Diplomatique élevée",
-        "color": "#FF7A5C"
-      },
-      {
-        "headline": "Commerce",
-        "title": "Les Elfes & Koven",
-        "content": "Missions d'explorations communes",
-        "color":"#C29B38"
-      }
-    ]
-  },
-  {
-    "title": "L'Empire & Les Badlands",
-    "type": "dm-banner",
-    "content": "Malgré son importance, Cytanique ne parvient jamais réellement à expliquer l'origine des Badlands. Les récits divergent. ertains chercheurs pensent qu'il s'agit d'un phénomène magique. D'autres évoquent une catastrophe divine."
-  },
-  {
-    "title": "Héritage",
-    "type": "text",
-    "content": "La Fondation de Cytanique marque la fin de l'époque où le Nouveau Monde était principalement constitué de colonies isolées. Il possède désormais un empire capable d'explorer, de commercer et d'intervenir au-delà de ses frontières. Mais cette puissance nouvelle va également changer la nature de l'Âge des Explorations. Les expéditions ne seront bientôt plus seulement motivées par la curiosité ou la recherche des Vhaerith. Elles deviendront aussi des instruments politiques. Et plus Cytanique découvrira le monde, plus certaines questions anciennes commenceront à refaire surface."
-  }
-]}
+    {
+      "type": "text",
+      "content": [
+        "L'Empire est profondément marqué par les Badlands. La catastrophe a laissé un continent fragmenté et méfiant, et Tiberian y voit d'abord une faiblesse. L'Empire est donc fondé sur une idée simple : unis, les peuples peuvent survivre à ce qui les aurait détruits séparément. Cette conviction devient l'un des fondements de la politique impériale (voir L’Ascension de Tiberian Valcior pour le chemin qui y mène). Avant l'Empire, la région n'est qu'un agrégat de bastions marchands et de palissades, harcelé par des créatures férales et des résidus d'énergies corrompues."
+      ],
+      "title": "Un empire né de la catastrophe"
+    },
+    {
+      "type": "exergue",
+      "content": "Unis, les peuples peuvent survivre à ce qui les aurait détruits séparément.",
+      "author": "Conviction fondatrice de l'Empire"
+    },
+    {
+      "type": "text",
+      "content": [
+        "L'essentiel des territoires valm étant rassemblé, Tiberian est proclamé Premier Empereur. Les anciennes colonies deviennent des provinces ou des territoires impériaux : certaines gardent leurs traditions, d'autres sont profondément réorganisées. Une administration impériale se développe pour gouverner un territoire beaucoup plus vaste que les anciens royaumes coloniaux. Catania devient capitale."
+      ],
+      "title": "La proclamation"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les populations du Nouveau Monde restent issues de cultures différentes, et l'Empire ne cherche pas, dans un premier temps, à effacer ces différences. Il construit plutôt une identité commune autour de cinq principes :"
+      ],
+      "title": "Une nouvelle identité"
+    },
+    {
+      "type": "list",
+      "content": [
+        "la Protection du Territoire ;",
+        "l'Unité Indivisible ;",
+        "la Stabilité Juridique ;",
+        "la Reconstruction ;",
+        "la Puissance Impériale."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Avec le temps, être Cytanien devient une identité qui dépasse les anciennes origines coloniales, ce qui, à l'échelle d'un empire, s'appelle une réussite et, à l'échelle d'une province, une affaire plus nuancée."
+      ]
+    },
+    {
+      "type": "chronologie",
+      "title": "Les premières années de l'Empire",
+      "content": [
+        {
+          "era": "L'union"
+        },
+        {
+          "date": "1093 A.L.",
+          "title": "Les Badlands",
+          "content": "la catastrophe brise les colonies.",
+          "weight": "sombre"
+        },
+        {
+          "date": "1160 – 1177 A.L.",
+          "title": "Tiberian Valcior unifie les territoires valm."
+        },
+        {
+          "date": "1178 A.L.",
+          "title": "Couronnement de Tiberian",
+          "content": "fondation de l'Empire Cytanique, An 1 A.U. Catania devient capitale.",
+          "weight": "majeur"
+        },
+        {
+          "era": "Le regard vers l'extérieur"
+        },
+        {
+          "date": "1184 A.L.",
+          "title": "Échec de Tiberian face à Azgùl.",
+          "weight": "sombre"
+        },
+        {
+          "date": "1196 A.L.",
+          "title": "Premier contact avec Elogos et le Royaume d'Uriel."
+        },
+        {
+          "date": "1214 A.L.",
+          "title": "Découverte de Tangfall, une génération après la fondation.",
+          "weight": "majeur"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "La fondation change aussi la relation entre le Nouveau Monde et le reste de Milleforme. L'Empire possède désormais les moyens d'organiser de grandes expéditions, de développer des routes maritimes, d'intensifier les échanges avec les autres continents. Diplomates et marchands commencent à parcourir des territoires étrangers, et l'Empire découvre que le monde est encore beaucoup plus vaste qu'il ne le pensait. Premier contact avec Elogos et le Royaume d’Uriel en 1196 ; Tangfall suivra en 1214 (voir La Découverte de Tangfall)."
+      ],
+      "title": "Une puissance tournée vers l'extérieur"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Cette nouvelle puissance ne passe pas inaperçue. Le Royaume de Lorus y voit une puissance humaine extérieure susceptible de modifier l'équilibre ; Koven suit son développement avec attention ; les Elfes s'intéressent davantage aux découvertes qu'à la compétition impériale. L'Empire devient un acteur de plus à surveiller, ce qui, à Catania, est considéré comme un compliment."
+      ],
+      "title": "Le regard du Vieux Monde"
+    },
+    {
+      "type": "relations",
+      "title": "Le regard des autres sur l'Empire naissant",
+      "display": "liste",
+      "content": [
+        {
+          "title": "Le Royaume de Lorus",
+          "level": 2,
+          "headline": "Méfiant",
+          "content": "voit surgir une puissance humaine extérieure capable de bousculer l'équilibre.",
+          "link": {
+            "type": "faction",
+            "id": 2
+          }
+        },
+        {
+          "title": "Koven",
+          "level": 3,
+          "headline": "Attentif",
+          "content": "observe l'Empire naissant sans entrer en conflit ouvert.",
+          "link": {
+            "type": "faction",
+            "id": 3
+          }
+        },
+        {
+          "title": "Les Elfes",
+          "level": 3,
+          "headline": "Curieux",
+          "content": "plus intéressés par les découvertes que par la compétition impériale, avec quelques missions d'exploration communes.",
+          "link": {
+            "type": "peuple",
+            "id": 15
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Malgré son importance, l'Empire ne parvient jamais à expliquer l'origine des Badlands. Les archives sur la catastrophe sont fragmentaires, les récits divergent, et la question reste présente dans les archives impériales pendant des générations."
+      ],
+      "title": "L'Empire et les Badlands"
+    },
+    {
+      "type": "versions",
+      "title": "Qu'est-il arrivé aux Badlands ? Les hypothèses des érudits impériaux",
+      "content": [
+        {
+          "title": "Un phénomène d'Alwu",
+          "who": "certains chercheurs",
+          "content": "un phénomène lié à l'Alwu, que la canalisation ordinaire n'expliquerait pas."
+        },
+        {
+          "title": "Une catastrophe divine",
+          "who": "d'autres",
+          "content": "un acte voulu, qui n'aurait rien de naturel."
+        },
+        {
+          "title": "Des archives nettoyées",
+          "who": "d'autres encore",
+          "content": "certaines informations ont été volontairement supprimées."
+        }
+      ],
+      "footer": "Les trois hypothèses se tiennent. Elles ne peuvent pas toutes être vraies, et les archives qui trancheraient sont justement celles qui manquent."
+    },
+    {
+      "type": "text",
+      "content": [
+        "La fondation de l'Empire clôt l'époque où le Nouveau Monde n'était guère plus qu'un ensemble de colonies isolées. Il a désormais un empire capable d'explorer, de commercer et d'intervenir au-delà de ses frontières. Cette puissance nouvelle change aussi la nature de l'Âge des Explorations : les expéditions ne sont plus seulement motivées par la curiosité ou la recherche des Vhaerith. Elles deviennent aussi des instruments politiques. Et plus l'Empire découvre le monde, plus certaines questions anciennes refont surface."
+      ],
+      "title": "Héritage"
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "Fondation de l'Empire Cytanique : 1178 A.L. (An 1 A.U.), Catania capitale.",
+        "Cytanie : la région ; Empire Cytanique : l'État ; Cytaniens : ses habitants.",
+        "Les anciennes colonies deviennent provinces, certaines profondément réorganisées.",
+        "Les origines des Badlands restent inexpliquées, malgré les moyens de l'Empire.",
+        "L'exploration devient un instrument politique."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Les archives qui manquent",
+      "content": [
+        "Les Badlands sont un second sacrifice, accompli par les dieux pendant l'ère coloniale ; sa cause reste à définir. Les érudits impériaux butent donc sur une vérité que personne n'a écrite. L'hypothèse d'une catastrophe divine est la plus proche du fait, mais elle ne livre ni le pourquoi, ni les responsables. Et le jour où l'Empire reliera Neien à l'affaire (1251), il se trompera pour de mauvaises raisons : Neien est bien lié à l'affaire, mais pas comme on le pense."
+      ]
+    }
+  ],
+  "citation": "Là où les colonies voyaient des frontières, Tiberian Valcior voulut construire un empire.",
+  "citation_author": "Annales de la première cité, registre des couronnes",
+  "bandeau": [
+    {
+      "label": "Époque",
+      "value": "1178 A.L. (An 1 A.U.)"
+    },
+    {
+      "label": "Lieu",
+      "value": "le Nouveau Monde, Cytanie"
+    },
+    {
+      "label": "Fondateur",
+      "value": "Tiberian Valcior"
+    },
+    {
+      "label": "Issue",
+      "value": "l'Empire Cytanique, première grande puissance impériale du continent"
+    }
+  ],
+  "presentation": [
+    "La fondation de l'Empire Cytanique marque la naissance de la première grande puissance impériale du Nouveau Monde. En 1178 A.L., après des générations de divisions, de guerres et de reconstruction, les territoires valm du continent sont réunis sous une même autorité, et Tiberian Valcior est couronné Premier Empereur. C'est l'An 1 des Années de l'Union (A.U.), et le calendrier cytanique compte encore à partir de là. La région s'appelle Cytanie, ses habitants sont les Cytaniens, et leur capitale est Catania."
+  ],
+  "link_articles": [
+    {
+      "type": "histoire",
+      "id": 32
+    },
+    {
+      "type": "personnage",
+      "id": 3
+    },
+    {
+      "type": "faction",
+      "id": 1
+    },
+    {
+      "type": "histoire",
+      "id": 28
+    },
+    {
+      "type": "histoire",
+      "id": 35
+    },
+    {
+      "type": "faction",
+      "id": 2
+    },
+    {
+      "type": "faction",
+      "id": 3
+    },
+    {
+      "type": "faction",
+      "id": 10
+    }
+  ]
+}

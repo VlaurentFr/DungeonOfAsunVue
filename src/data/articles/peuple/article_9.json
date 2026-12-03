@@ -1,0 +1,265 @@
+{
+  "tags": [
+    "Peuple & Lignée",
+    "Hauts-Elfes"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Les origines exactes des Urielar remontent aux anciennes migrations elfiques, pendant les Histoires Perdues, mais leur histoire devient très difficile à suivre après leur départ du Vieux Monde. Ils atteignent finalement Elogos et s'établissent sur l'île d'Uriel, où ils développent pendant plusieurs générations une civilisation indépendante des royaumes du Vieux Monde. Cette séparation a fait évoluer leur culture dans une direction différente de celle des autres Elfes. Ils fondent alors le Royaume d'Uriel.",
+        "Le Vieux Monde ne les retrouve qu'en 1196 A.L., lors du premier contact avec Elogos et le Royaume d'Uriel, au cœur de l'Âge des Explorations."
+      ],
+      "title": "Origines"
+    },
+    {
+      "type": "chronologie",
+      "title": "Les Urielar dans l'histoire",
+      "content": [
+        {
+          "era": "Histoires Perdues"
+        },
+        {
+          "date": "Avant ~700 av. L.",
+          "title": "Migrations elfiques ; les Urielar gagnent l'île d'Uriel."
+        },
+        {
+          "era": "L'Âge des Explorations"
+        },
+        {
+          "date": "1196",
+          "title": "Premier contact avec Elogos et le Royaume d'Uriel.",
+          "weight": "majeur"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le Royaume d'Uriel est l'une des principales puissances connues d'Elogos. Il est dirigé par le Roi Faucon et la Reine Azuréenne, et la Garde du Lion Blanc y compte parmi les institutions militaires les plus prestigieuses. Les Urielar ont bâti une société fortement structurée autour de la cour, des traditions anciennes et de la maîtrise du savoir. Le royaume reste cependant assez isolé du reste de Milleforme."
+      ],
+      "title": "Le Royaume d'Uriel"
+    },
+    {
+      "type": "hierarchie",
+      "title": "Le pouvoir à Uriel",
+      "content": [
+        [
+          {
+            "title": "Le Roi Faucon"
+          },
+          {
+            "title": "La Reine Azuréenne"
+          }
+        ],
+        [
+          {
+            "title": "La Garde du Lion Blanc"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les Urielar accordent une grande valeur à la connaissance, à l'art et à la maîtrise de soi. Leur civilisation s'est construite autour de grandes cités et d'institutions destinées à conserver leur héritage. Ils gardent un lien avec la nature, comme la plupart des Elfes, mais il est moins central chez eux que chez les Lythari ou les Virelith. Ils se pensent davantage comme les héritiers d'une civilisation ancienne que comme un peuple qui vit au rythme de son environnement."
+      ],
+      "title": "Culture : héritiers plutôt que voisins de la nature"
+    },
+    {
+      "type": "caractere",
+      "title": "Une civilisation qui se souvient d'elle-même",
+      "traits": [
+        {
+          "label": "Érudits"
+        },
+        {
+          "label": "Raffinés"
+        },
+        {
+          "label": "Maîtres d'eux-mêmes"
+        },
+        {
+          "label": "Distants",
+          "neg": true
+        },
+        {
+          "label": "Cérémonieux",
+          "neg": true
+        }
+      ],
+      "content": [
+        {
+          "title": "Ce qu'ils valorisent",
+          "items": [
+            "La connaissance, l'art, la maîtrise de soi.",
+            "Des institutions faites pour conserver l'héritage."
+          ]
+        },
+        {
+          "title": "Ce qu'ils assument",
+          "items": [
+            "Leur propre civilisation comme héritage, plutôt qu'un retour aux traditions du Vieux Monde."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les Urielar partagent leur origine avec les autres peuples elfiques, mais la distance qui sépare Uriel du Vieux Monde a beaucoup limité les échanges. Lythari, Virelith et Umiyori savent qu'ils existent ; leurs cultures se sont toutefois développées indépendamment pendant de longues périodes. Les retrouvailles entre communautés elfiques sont donc parfois aussi lourdes de sens que les rencontres avec des peuples totalement étrangers."
+      ],
+      "title": "Relations avec les autres Elfes"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les Urielar fréquentent surtout les peuples d'Elogos et connaissent peu le reste de Milleforme. Pour les explorateurs du Vieux Monde, une grande partie d'Elogos reste mystérieuse. Le Royaume d'Uriel n'est donc pas seulement une puissance lointaine : c'est l'un des rares points de contact connus avec un continent encore largement inconnu."
+      ],
+      "title": "Relations avec les autres peuples"
+    },
+    {
+      "type": "relations",
+      "title": "Les Urielar et les autres peuples",
+      "content": [
+        {
+          "title": "Les Lythari",
+          "level": 3,
+          "headline": "Retrouvailles",
+          "content": "cousins lointains, dont les cultures se sont développées à part.",
+          "link": {
+            "type": "peuple",
+            "id": 6
+          }
+        },
+        {
+          "title": "Les Virelith",
+          "level": 3,
+          "headline": "Retrouvailles",
+          "content": "idem.",
+          "link": {
+            "type": "peuple",
+            "id": 7
+          }
+        },
+        {
+          "title": "Les Umiyori",
+          "level": 3,
+          "headline": "Retrouvailles",
+          "content": "idem.",
+          "link": {
+            "type": "peuple",
+            "id": 8
+          }
+        }
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Avec les puissances",
+      "display": "liste",
+      "content": [
+        {
+          "title": "L’Empire Cytanique",
+          "level": 3,
+          "headline": "À construire",
+          "content": "premier contact en 1196 ; peu de choses sont connues de cette relation.",
+          "link": {
+            "type": "faction",
+            "id": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le Royaume d'Uriel reste relativement isolé. Le Roi Faucon et la Reine Azuréenne gouvernent depuis l'île, protégés notamment par la Garde du Lion Blanc. Les Urielar savent ce qu'ils doivent à leur héritage elfique, mais ne cherchent pas à revenir aux traditions du Vieux Monde. Ils ont bâti leur propre civilisation, qui est désormais, pour beaucoup, leur véritable héritage."
+      ],
+      "title": "Les Urielar aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Le départ qu'on raconte autrement",
+      "content": [
+        "Les raisons exactes de l'ancienne migration vers Elogos sont inconnues. Les Urielar possèdent probablement leurs propres récits de cette période, mais leur interprétation ne correspond pas forcément à celle des autres Elfes. Le reste d'Elogos demeure largement inconnu."
+      ]
+    }
+  ],
+  "citation": "Loin des anciennes forêts, ils élevèrent leurs cités vers le ciel.",
+  "citation_author": "Annales du Royaume d’Uriel",
+  "fiche": {
+    "surname": "« Enfants d'Uriel »",
+    "infos": [
+      {
+        "label": "Classification",
+        "value": "Elfique"
+      },
+      {
+        "label": "Taille",
+        "value": "175 à 200 cm"
+      },
+      {
+        "label": "Âge maximal",
+        "value": "350 ans"
+      },
+      {
+        "label": "Répartition",
+        "value": "île d'Uriel, au large d'Elogos"
+      },
+      {
+        "label": "Autre nom",
+        "value": "« Hauts-Elfes »"
+      },
+      {
+        "label": "Traits principaux",
+        "value": "Canalisation de l'Alwu, érudition, noblesse"
+      }
+    ],
+    "jauges": [
+      {
+        "label": "Présence",
+        "value": 1,
+        "text": "Rares et isolés : on en parle plus qu'on n'en croise"
+      }
+    ],
+    "image": "Urielar.png"
+  },
+  "presentation": [
+    "Les Urielar sont une branche des Elfes installée sur l'île d'Uriel, au large du continent d'Elogos. On les appelle parfois les « Hauts-Elfes », pour leur culture raffinée, leur habileté à canaliser l'Alwu (ce que le Vieux Monde appelle « magie » quand il est pressé) et leur royaume très développé. Contrairement aux Lythari, aux Virelith et aux Umiyori, ils vivent très loin des grandes communautés elfiques du Vieux Monde, et leur isolement leur a donné une identité bien à eux."
+  ],
+  "link_articles": [
+    {
+      "type": "peuple",
+      "id": 6
+    },
+    {
+      "type": "peuple",
+      "id": 7
+    },
+    {
+      "type": "peuple",
+      "id": 8
+    },
+    {
+      "type": "peuple",
+      "id": 15
+    },
+    {
+      "type": "histoire",
+      "id": 29
+    },
+    {
+      "type": "faction",
+      "id": 10
+    },
+    {
+      "type": "histoire",
+      "id": 35
+    },
+    {
+      "type": "faction",
+      "id": 1
+    }
+  ]
+}

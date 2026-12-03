@@ -1,0 +1,179 @@
+{
+  "tags": [
+    "Histoire",
+    "Âge des Explorations",
+    "Découverte"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Tangto est à la fois une région et un peuple. Elle est habitée notamment par les Tangto et les Fenghou, dont les cultures, les traditions et les formes d'organisation n'ont presque rien de commun avec celles du Vieux Monde. L'État qui les rassemble porte le nom de Dynastie Tangto. Les explorateurs comprennent vite qu'ils n'ont pas affaire à une colonie oubliée : Tangto a sa propre histoire, dont les origines restent largement inconnues, y compris des Tangto eux-mêmes."
+      ],
+      "title": "Tangto"
+    },
+    {
+      "type": "text",
+      "content": [
+        "À proximité de Tangto s'étend Harkinfall, avec ses propres peuples et ses traditions. Comme Tangto, la région semble avoir évolué pendant des générations sans contact régulier avec les grandes puissances connues. Les premiers récits rapportés sont fragmentaires et difficiles à interpréter, ce qui, vu leur contenu, est peut-être plus prudent qu'il n'y paraît. L'histoire et la culture de Harkinfall restent largement à définir."
+      ],
+      "title": "Harkinfall"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les peuples de Tangfall ont des traditions très différentes de celles de Nordheim ou du Nouveau Monde. Leurs récits parlent d'un ancien dieu, de grandes catastrophes, d'une trahison, et d'un passé dont certaines parties semblent avoir été volontairement oubliées. Les explorateurs n'en saisissent pas la portée : ils n'ont pas les connaissances pour relier ces histoires à leur propre passé.",
+        "Les premières rencontres sont menées par des interprètes, qui traduisent « ancien dieu » par un mot que personne à bord ne comprend. L'expédition conclut que c'est une formule de politesse, et la garde pour plus tard."
+      ],
+      "title": "Des récits qui dérangent"
+    },
+    {
+      "type": "exergue",
+      "content": "Ils racontent tous la même histoire sans jamais s'accorder sur le début.",
+      "author": "Remarque d'un membre de l'expédition"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les explorateurs découvrent aussi des Vhaerith à Tangfall, ce qui renforce l'hypothèse née à Nordheim : le phénomène n'est pas local. Des territoires séparés par des océans entiers semblent avoir été touchés. Les chercheurs s'en inquiètent, puis se remettent au travail, parce que l'inquiétude ne fait pas avancer une thèse."
+      ],
+      "title": "Les Vhaerith de Tangfall"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les informations rapportées de Tangfall retiennent vite l'attention de Catania. Les archives impériales contiennent déjà de nombreuses recherches sur les Vhaerith et sur les catastrophes du passé, mais les traditions de Tangfall apportent autre chose : l'histoire d'un événement qui implique un dieu, une trahison et une catastrophe. L'Empire cherche des correspondances avec les fragments de son propre passé, et d'abord avec les Badlands."
+      ],
+      "title": "L'intérêt de l'Empire"
+    },
+    {
+      "type": "chronologie",
+      "title": "Un dieu, une trahison, une génération plus tard",
+      "content": [
+        {
+          "era": "L'Empire et son horizon"
+        },
+        {
+          "date": "1178 A.L.",
+          "title": "Fondation de l'Empire Cytanique.",
+          "weight": "majeur"
+        },
+        {
+          "date": "1196 A.L.",
+          "title": "Premier contact avec Elogos et le Royaume d'Uriel."
+        },
+        {
+          "date": "1214 A.L.",
+          "title": "Découverte de Tangfall.",
+          "weight": "majeur"
+        },
+        {
+          "era": "La piste"
+        },
+        {
+          "date": "1220 – 1251 A.L.",
+          "title": "Les érudits cytaniens étudient les traditions de Tangfall."
+        },
+        {
+          "date": "1251 A.L.",
+          "title": "Ils découvrent le nom de Neien.",
+          "weight": "sombre"
+        },
+        {
+          "date": "1274 A.L.",
+          "title": "L'empereur confie en secret la recherche des Reliques à la Lance Noire.",
+          "weight": "sombre"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les chercheurs impériaux tentent de rattacher les traditions de Tangfall aux Vhaerith et aux Badlands. Le raisonnement est séduisant, et il est faux. Mais il les conduit malgré tout à une découverte beaucoup plus importante : un nom oublié, Neien. La suite, étudiée de 1220 à 1251, a sa propre note : La Découverte de Neien.",
+        "À ce stade, l'Empire ne possède pas la véritable histoire de Neien. Il ne sait pas qui il était, ni quel rôle il a joué, et il ignore surtout ce que les dieux ont réellement fait. Mais les premières recherches laissent penser que des reliques lui sont associées, et l'Empire se met à les chercher. La quête reste secrète pendant des décennies (voir Les Reliques de Neien)."
+      ],
+      "title": "Une mauvaise question, une vérité dangereuse"
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "Tangfall est découverte en 1214 A.L., une génération après la fondation de l'Empire.",
+        "Tangto est la région et le peuple ; la Dynastie Tangto est l'État.",
+        "Les traditions parlent d'un ancien dieu, de catastrophes et d'une trahison.",
+        "Des Vhaerith vivent à Tangfall.",
+        "Les érudits cytaniens y trouvent le nom de Neien (1251) par une fausse piste."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Ce que Tangfall racontait vraiment",
+      "content": [
+        "L'ancien dieu et la trahison des traditions de Tangfall ne sont pas du folklore : c'est l'histoire de Neien, trahi par les autres dieux qui l'ont enfermé dans le Donjon pour accomplir le sacrifice qu'il refusait. Les peuples de Tangfall en gardent des éclats sans les nommer. Les Cytaniens, eux, se trompent sur le lien avec les Badlands pour de mauvaises raisons : il existe un lien, mais pas celui qu'ils croient."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Tangfall ne donne pas la vérité à l'Empire. Elle lui donne les premières questions auxquelles personne n'avait pensé. Ses traditions deviennent le point de départ d'une recherche qui dépasse vite le cadre de l'exploration, jusqu'aux Reliques de Neien."
+      ],
+      "title": "Héritage"
+    }
+  ],
+  "citation": "Au-delà des routes connues, une terre dont les peuples gardent la mémoire d'un passé que le reste de Milleforme a oublié.",
+  "citation_author": "Rapport d'expédition cytanique",
+  "bandeau": [
+    {
+      "label": "Époque",
+      "value": "1214 A.L."
+    },
+    {
+      "label": "Lieu",
+      "value": "Tangfall"
+    },
+    {
+      "label": "Acteurs",
+      "value": "les explorateurs de l'Empire Cytanique"
+    },
+    {
+      "label": "Issue",
+      "value": "de nouveaux peuples, des récits de trahison, et des questions dangereuses"
+    }
+  ],
+  "presentation": [
+    "La découverte de Tangfall est l'une des grandes étapes de l'Âge des Explorations. En 1214 A.L., une génération après la fondation de l'Empire Cytanique, ses explorateurs touchent une terre qui, contrairement au Nouveau Monde, n'a rien de vide : peuples, royaumes et traditions leur sont entièrement étrangers. Deux grandes régions y sont connues : Tangto et Harkinfall. Les explorateurs cytaniens y cherchaient une terre de plus ; ils en rapportent, sans l'avoir demandé, de quoi se poser des questions pour les décennies à venir."
+  ],
+  "link_articles": [
+    {
+      "type": "histoire",
+      "id": 35
+    },
+    {
+      "type": "faction",
+      "id": 9
+    },
+    {
+      "type": "peuple",
+      "id": 13
+    },
+    {
+      "type": "peuple",
+      "id": 16
+    },
+    {
+      "type": "peuple",
+      "id": 10
+    },
+    {
+      "type": "faction",
+      "id": 1
+    },
+    {
+      "type": "divinites",
+      "id": 10
+    },
+    {
+      "type": "histoire",
+      "id": 30
+    }
+  ]
+}

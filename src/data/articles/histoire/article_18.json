@@ -1,0 +1,192 @@
+{
+  "tags": [
+    "Histoire",
+    "Âge des Explorations",
+    "Mystère",
+    "Neien"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "L'Empire est né d'une catastrophe et n'a jamais cessé d'en avoir peur. Depuis Tiberian Valcior, Catania finance expéditions et recherches pour comprendre ce qui a brisé les colonies en 1093. Quand ses explorateurs découvrent Tangfall en 1214, une génération après la fondation, les érudits impériaux y voient d'abord une mine d'archives étrangères (voir La Découverte de Tangfall).",
+        "À partir de 1220, ils s'y mettent sérieusement. Certaines traditions locales parlent d'un dieu ancien, d'un bouleversement oublié et d'une trahison dont les conséquences auraient marqué le monde. Aucun texte ne donne de réponse claire. Le nom de Neien n'y figure pas toujours ; dans certaines traditions, il n'existe même pas. Les récits varient selon les peuples et les régions, comme si chacun n'avait gardé qu'un éclat d'une histoire beaucoup plus ancienne, et l'avait poli à sa façon."
+      ],
+      "title": "Des historiens envoyés chercher une catastrophe"
+    },
+    {
+      "type": "exergue",
+      "content": "Les traditions concordent sur un seul point : quelqu'un a été trahi, et tout le monde a préféré changer de sujet.",
+      "author": "Rapport d'étude, Catania"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les érudits comparent ces fragments avec leurs propres archives : les Vhaerith, les Badlands, les catastrophes qui ont jalonné l'histoire du Nouveau Monde. La tentation est grande, et elle gagne : ils supposent que le dieu des traditions de Tangfall explique l'apparition des Vhaerith ou la destruction des Badlands. Un dieu oublié, une catastrophe inexpliquée, l'addition semble faite d'avance.",
+        "L'hypothèse est jugée fausse, et les archives officielles la rangent dans le tiroir des erreurs de jeunesse. Mais elle a fait son travail : elle a obligé les chercheurs à poser la bonne question, et à continuer de creuser."
+      ],
+      "title": "Une mauvaise hypothèse"
+    },
+    {
+      "type": "versions",
+      "title": "Ce que Catania a cru, puis cessé de croire",
+      "content": [
+        {
+          "title": "Le dieu des catastrophes",
+          "who": "les premiers érudits, vers 1251",
+          "content": "Neien est la cause des Badlands, et peut-être de l'apparition des Vhaerith."
+        },
+        {
+          "title": "Une fausse piste",
+          "who": "les archives officielles, ensuite",
+          "content": "le rapprochement ne tient pas ; Neien a existé, mais rien ne prouve qu'il ait quoi que ce soit à voir avec 1093."
+        }
+      ],
+      "footer": "Aucune des deux positions ne s'appuie sur autre chose que des fragments. L'Empire a choisi la seconde ; il n'a jamais complètement oublié la première."
+    },
+    {
+      "type": "text",
+      "content": [
+        "En creusant, les érudits trouvent des références à des objets associés à cette figure. Cinq, selon les fragments les plus anciens. Leur nature exacte est inconnue, mais plusieurs sources laissent entendre que ce ne sont pas de simples objets de culte. La chancellerie leur donne aussitôt un nom administratif, sans poésie : les Reliques de Neien, de la Première à la Cinquième (voir Les Reliques de Neien).",
+        "L'Empire comprend peu à peu qu'elles ont été dispersées. Personne ne sait pourquoi, ni par qui, ni ce qui arriverait si on les réunissait. Catania décide donc de poursuivre dans le plus grand secret. Les archives sont restreintes. Les expéditions partent sous d'autres prétextes. Certains chercheurs disparaissent des registres officiels, ce qui, dans une administration aussi tatillonne, n'est jamais un bon signe. L'archiviste qui a signé la note marginale citée en tête est le premier nom de cette liste de chercheurs effacés.",
+        "Pendant des décennies, l'Empire cherche sans en retrouver une seule. En 1274, Greil Valcior III confie la suite à La Lance Noire (voir La Recherche des Reliques)."
+      ],
+      "title": "Cinq objets, et personne pour les chercher en plein jour"
+    },
+    {
+      "type": "chronologie",
+      "title": "D'une curiosité d'archiviste à un secret d'État",
+      "content": [
+        {
+          "era": "Âge des Explorations"
+        },
+        {
+          "date": "1093 A.L.",
+          "title": "La catastrophe des Badlands brise les colonies du Nouveau Monde.",
+          "weight": "sombre"
+        },
+        {
+          "date": "1178 A.L.",
+          "title": "Fondation de l'Empire Cytanique. Comprendre les Badlands devient une affaire d'État."
+        },
+        {
+          "date": "1214 A.L.",
+          "title": "Découverte de Tangfall, une génération après la fondation."
+        },
+        {
+          "date": "1220 A.L.",
+          "title": "Les érudits cytaniens commencent l'étude des traditions de Tangfall."
+        },
+        {
+          "date": "1251 A.L.",
+          "title": "Ils découvrent le nom de Neien. L'hypothèse qui le relie aux Badlands est jugée fausse.",
+          "weight": "majeur"
+        },
+        {
+          "era": "Aujourd'hui"
+        },
+        {
+          "date": "1274 A.L.",
+          "title": "L'empereur confie en secret la recherche des Reliques à la Lance Noire.",
+          "weight": "sombre"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "La plupart des peuples de Milleforme ignorent tout de ces recherches. Même parmi les érudits de Catania, rares sont ceux qui connaissent l'ensemble du dossier : chacun en tient un morceau, et c'est voulu.",
+        "L'Empire possède pourtant une certitude, qu'il garde comme on garde une lettre qu'on n'ose pas ouvrir : Neien a existé. Et quelque part sur Milleforme se trouvent encore les traces de ce qu'il a laissé derrière lui."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "banner",
+      "subtitle": "Le tiroir du bas",
+      "content": "On raconte qu'aux archives de Catania, le dossier Neien n'est rangé ni sous « Histoire », ni sous « Religion », mais sous « Affaires en cours ». Personne n'a demandé pourquoi.",
+      "tone": "rumeur"
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "1220 – 1251 A.L. : les érudits cytaniens étudient les traditions de Tangfall.",
+        "1251 A.L. : ils découvrent le nom de Neien ; l'hypothèse qui le relie aux Badlands est jugée fausse.",
+        "Les cinq objets associés à Neien deviennent, pour la chancellerie, les « Reliques de Neien ».",
+        "Tout le dossier est secret d'État ; la Lance Noire en hérite en 1274."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Fausse pour de mauvaises raisons",
+      "content": [
+        "L'hypothèse de 1251 n'est pas fausse : elle est à moitié vraie. La catastrophe des Badlands est un second sacrifice, plus petit et plus récent que le premier, accompli par les dieux pendant l'ère coloniale ; sa cause reste à définir. Neien est donc bien lié à l'affaire, mais pas comme les érudits le croient : il n'en est pas l'auteur. Les archivistes qui ont « corrigé » l'erreur ont jeté la bonne piste avec la mauvaise conclusion.",
+        "Le rapprochement avec les Vhaerith, lui, n'a aucun fondement connu."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Ce que l'Empire ignore encore",
+      "content": [
+        "Catania ne sait ni ce qu'était vraiment Neien, ni ce que les dieux lui ont fait, ni pourquoi. La « trahison » des traditions de Tangfall est celle de Neien par les autres dieux, et il n'est pas mort : il est enfermé dans le Donjon. La certitude impériale, « Neien a existé », est donc fausse d'un temps de conjugaison.",
+        "Quant aux Reliques, ce sont les Aelys, cinq fragments indépendants de Neien (voir Les Aelys). L'Empire croit chercher des pièces d'archéologie ; il court après les morceaux d'un dieu emprisonné."
+      ]
+    }
+  ],
+  "citation": "Une ancienne tradition de Tangfall nous a menés vers une question qu'aucune civilisation n'avait encore posée. Je propose qu'on la repose où on l'a trouvée.",
+  "citation_author": "Note marginale d'un archiviste cytanien",
+  "bandeau": [
+    {
+      "label": "Époque",
+      "value": "1220 – 1251 A.L."
+    },
+    {
+      "label": "Lieu",
+      "value": "Tangfall, puis les archives de Catania"
+    },
+    {
+      "label": "Acteurs",
+      "value": "les érudits de l'Empire Cytanique"
+    },
+    {
+      "label": "Issue",
+      "value": "un nom, cinq Reliques et un secret d'État"
+    }
+  ],
+  "presentation": [
+    "La Découverte de Neien est le moment où l'Empire Cytanique, qui cherchait seulement à comprendre la catastrophe des Badlands, tombe sur bien plus gros que lui. De 1220 à 1251 A.L., ses érudits épluchent les traditions de Tangfall ; en 1251, ils en ressortent avec un nom que personne n'avait prononcé depuis très longtemps, et pas par oubli : Neien. Leur première hypothèse est jugée fausse. La question qu'elle soulève, elle, ne l'est pas : qu'est-il réellement arrivé à ce dieu ?"
+  ],
+  "link_articles": [
+    {
+      "type": "histoire",
+      "id": 20
+    },
+    {
+      "type": "histoire",
+      "id": 30
+    },
+    {
+      "type": "histoire",
+      "id": 25
+    },
+    {
+      "type": "divinites",
+      "id": 10
+    },
+    {
+      "type": "faction",
+      "id": 1
+    },
+    {
+      "type": "histoire",
+      "id": 17
+    },
+    {
+      "type": "peuple",
+      "id": 10
+    },
+    {
+      "type": "personnage",
+      "id": 3
+    }
+  ]
+}

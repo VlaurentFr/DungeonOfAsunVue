@@ -1,0 +1,250 @@
+{
+  "tags": [
+    "Culte & Religion",
+    "Amour",
+    "Vie"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Pour les cultes de Metona, l'amour ne se limite pas à la relation entre deux personnes. Il peut exister entre des parents et leurs enfants, des amis, des membres d'une communauté, des compagnons d'armes, un peuple et sa terre, des individus qui ont choisi de se protéger mutuellement. C'est une force qui pousse les êtres à dépasser leur intérêt personnel, ce qui explique qu'on la trouve aussi bien dans les mariages que dans les compagnies de mercenaires."
+      ],
+      "title": "L'amour sous toutes ses formes"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Metona est également associée à la Vie, et les naissances comptent donc parmi les grands moments de ses traditions. Dans certaines communautés, on présente les nouveau-nés à un sanctuaire de Metona pour que leur existence soit accueillie symboliquement par la communauté.",
+        "Ses fidèles ne voient pas pour autant en elle la garante d'une vie longue ou heureuse. La Vie comprend la maladie, la vieillesse et la mort, et c'est ce qui rapproche parfois ses traditions de celles de Fauscht."
+      ],
+      "title": "La Vie"
+    },
+    {
+      "type": "banner",
+      "subtitle": "La Vie et la Mort, en ménage",
+      "content": "Metona et Fauscht sont les parents de Cione et Cirana, l'aube et le crépuscule. Les prêtres des deux cultes évitent d'en rire devant les intéressés."
+    },
+    {
+      "type": "text",
+      "content": [
+        "Une idée traverse les traditions de Metona."
+      ],
+      "title": "Les liens"
+    },
+    {
+      "type": "exergue",
+      "content": "Un individu seul peut survivre. Une communauté ne peut exister sans liens.",
+      "author": "Sagesse des fidèles de Metona"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Ses cultes encouragent donc l'entraide, l'hospitalité et la protection des plus vulnérables. Les prêtres s'occupent des orphelins, des malades, des familles en difficulté et des voyageurs sans ressources. Dans certaines régions, les temples de Metona servent aussi de lieux d'accueil."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le mariage est souvent associé à Metona, sans être la seule forme d'amour légitime. Les cérémonies varient énormément : certaines traditions insistent sur la fidélité, d'autres sur la promesse de bâtir une vie commune, d'autres encore y voient d'abord l'engagement de deux familles. Les cultes de Metona cherchent en général à célébrer le lien plutôt qu'à imposer une forme unique de relation."
+      ],
+      "title": "Le mariage"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les prêtres et prêtresses de Metona sont appelés aux grands moments de la vie : naissances, mariages, réconciliations, funérailles, retrouvailles. Ils servent aussi de médiateurs lors des conflits entre familles ou communautés. Leur rôle n'est pas de décider qui doit aimer qui, mais de rappeler ce qui peut encore unir des gens qui se sont éloignés. C'est un métier où l'on mange beaucoup, et où l'on écoute plus encore."
+      ],
+      "title": "Les prêtres"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les rites de Metona sont simples et tiennent à la vie quotidienne."
+      ],
+      "title": "Les rites"
+    },
+    {
+      "type": "cards",
+      "title": "Les gestes de Metona",
+      "content": [
+        {
+          "title": "À table",
+          "content": "Partager un repas."
+        },
+        {
+          "title": "À la fenêtre",
+          "content": "Allumer une bougie pour une personne absente."
+        },
+        {
+          "title": "Au jardin",
+          "content": "Planter un arbre pour célébrer une naissance."
+        },
+        {
+          "title": "À la noce",
+          "content": "Échanger un objet symbolique lors d'un mariage."
+        },
+        {
+          "title": "Sur le quai",
+          "content": "Se réunir après une longue séparation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "On peut donc pratiquer la religion de Metona sans temple."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les cultes de Metona sont généralement tolérants envers les autres traditions : l'amour peut conduire au sacrifice, la vie à la souffrance, la peur peut protéger ceux qu'on aime, et la Justice peut chercher à protéger une communauté."
+      ],
+      "title": "Relations avec les autres cultes"
+    },
+    {
+      "type": "relations",
+      "title": "Metona et les autres fois",
+      "content": [
+        {
+          "title": "Cultes de Fauscht",
+          "level": 4,
+          "headline": "Proche",
+          "content": "la Vie et la Mort partagent naissances, deuils et deux filles.",
+          "link": {
+            "type": "cult",
+            "id": 4
+          }
+        },
+        {
+          "title": "Cultes de Quaara",
+          "level": 4,
+          "headline": "Cousins",
+          "content": "Metona et Quaara sont les parents de Gusius, dieu des animaux ; les deux cultes célèbrent les naissances.",
+          "link": {
+            "type": "cult",
+            "id": 6
+          }
+        },
+        {
+          "title": "Culte de la Lame Radieuse",
+          "level": 3,
+          "headline": "Prudent",
+          "content": "protéger une communauté est un but commun ; sur les moyens, la conversation est plus longue.",
+          "link": {
+            "type": "cult",
+            "id": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Avec les dieux",
+      "display": "liste",
+      "content": [
+        {
+          "title": "Rhabus",
+          "level": 1,
+          "headline": "Hostile",
+          "content": "le dieu de la Destruction s'oppose à Metona.",
+          "link": {
+            "type": "divinites",
+            "id": 13
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le culte de Metona est particulièrement présent dans les communautés familiales et rurales, mais on trouve aussi ses temples dans les grandes villes. Les voyageurs peuvent y trouver refuge, les malades y recevoir des soins, les enfants sans famille y être accueillis. Cette proximité avec la vie quotidienne fait de Metona une divinité accessible : on ne la prie pas seulement dans les moments extraordinaires, mais dans les petits gestes qui permettent aux gens de rester ensemble.",
+        "Dans plusieurs maisons, la bougie allumée pour un absent ne se souffle pas : on la laisse brûler jusqu'au bout, et on ne dit jamais à voix haute qui l'a allumée."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Celle qui a refusé",
+      "content": [
+        "Metona n'a pas pris part à la trahison de Neien : elle a refusé par amour. Ses fidèles prient donc, sans le savoir, l'une des rares divinités qui n'ont pas pris part au complot (voir Généalogie divine)."
+      ]
+    }
+  ],
+  "citation": "Ce qui nous lie nous rend plus forts que ce qui nous sépare.",
+  "citation_author": "Maxime des cultes de Metona",
+  "fiche": {
+    "surname": "« La Marieuse »",
+    "infos": [
+      {
+        "group": "Foi",
+        "label": "Divinité",
+        "value": "Metona, dieu majeur de la Vie et de l'Amour"
+      },
+      {
+        "label": "Figurée",
+        "value": "au féminin"
+      },
+      {
+        "label": "Enfants",
+        "value": "Cione et Cirana (avec Fauscht), Gusius (avec Quaara), Phiella (avec Eone)"
+      },
+      {
+        "group": "Culte",
+        "label": "Clergé",
+        "value": "prêtres et prêtresses, médiateurs, soignants"
+      },
+      {
+        "label": "Sanctuaires",
+        "value": "temples d'accueil, sanctuaires de naissance, et la table de cuisine"
+      }
+    ],
+    "jauges": [
+      {
+        "label": "Présence",
+        "value": 4,
+        "text": "Dans les petits gestes, donc partout"
+      }
+    ],
+    "image": "Metona.png"
+  },
+  "presentation": [
+    "Metona est la divinité de l'Amour et de la Vie, et sans doute la plus invitée à table. Ses cultes existent dans de nombreuses cultures de Milleforme sans prendre partout la même forme. Elle n'est pas seulement l'amour romantique : ses fidèles y voient aussi la famille, l'amitié, la naissance, la solidarité et tous les liens qui permettent aux gens de prendre soin les uns des autres. Les mortels l'ont surnommée « la Marieuse », surnom qu'elle partage avec beaucoup de grand-mères.",
+    "Comme tous les dieux, Metona est asexuée : les mortels la figurent au féminin, et c'est une habitude, pas une information."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 2
+    },
+    {
+      "type": "divinites",
+      "id": 11
+    },
+    {
+      "type": "divinites",
+      "id": 1
+    },
+    {
+      "type": "divinites",
+      "id": 7
+    },
+    {
+      "type": "divinites",
+      "id": 5
+    },
+    {
+      "type": "divinites",
+      "id": 12
+    },
+    {
+      "type": "divinites",
+      "id": 6
+    },
+    {
+      "type": "cult",
+      "id": 4
+    }
+  ]
+}

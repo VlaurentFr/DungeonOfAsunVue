@@ -1,0 +1,250 @@
+{
+  "tags": [
+    "Culte & Religion",
+    "Temps",
+    "Dragons"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Pour les fidèles de Riannedos, le Temps n'est pas une simple ligne du passé vers l'avenir. C'est un mouvement perpétuel : les empires apparaissent puis disparaissent, les générations se succèdent, les civilisations oublient certaines choses et en redécouvrent d'autres. Même les dieux y sont soumis. Riannedos ne l'arrête pas : il l'incarne."
+      ],
+      "title": "Le Temps comme cycle"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Riannedos est souvent figuré comme un immense dragon dont le corps forme un cercle autour d'Asun, image d'une idée fondamentale : le Temps entoure toute chose. Personne ne peut sortir de son cercle."
+      ],
+      "title": "Le Dragon du Temps"
+    },
+    {
+      "type": "versions",
+      "title": "Ce que voit le Dragon du Temps",
+      "content": [
+        {
+          "title": "Un regard sur tout",
+          "who": "certains récits",
+          "content": "Riannedos observe en même temps ce qui a été, ce qui est et ce qui pourrait être."
+        },
+        {
+          "title": "Une métaphore",
+          "who": "d'autres traditions",
+          "content": "le cercle n'est qu'une image, et le dragon ne voit rien de plus que nous."
+        }
+      ],
+      "footer": "Aucune interprétation n'est reconnue comme certaine. Les anciennes traditions draconiques tiennent à l'image du cercle."
+    },
+    {
+      "type": "text",
+      "content": [
+        "La mémoire tient une grande place dans ces cultes : se souvenir maintient un lien avec ce qui n'existe plus. Les fidèles conservent des chroniques, des généalogies, des objets anciens, des récits oraux, des monuments, des fragments de civilisations disparues. Oublier n'est pas forcément un péché, mais laisser disparaître volontairement toute trace d'une histoire revient parfois à la tuer une seconde fois."
+      ],
+      "title": "La mémoire"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les Dragons ont longtemps tenu Riannedos pour l'une des divinités les plus importantes de leur héritage. Leur longévité exceptionnelle a façonné leur rapport au Temps : là où un humain voit dans une génération une longue période, un Dragon peut en voir plusieurs comme une partie de sa propre existence. Cette différence a pesé sur leur rapport aux autres peuples."
+      ],
+      "title": "Les Dragons"
+    },
+    {
+      "type": "versions",
+      "title": "Ce que la longévité enseigne",
+      "content": [
+        {
+          "title": "Une responsabilité",
+          "who": "certains anciens Dragons",
+          "content": "préserver le savoir pour ceux qui viendront après."
+        },
+        {
+          "title": "Un privilège",
+          "who": "d'autres",
+          "content": "leur expérience prouve qu'ils sont mieux placés que les peuples plus jeunes pour décider de leur avenir."
+        }
+      ],
+      "footer": "Cette distinction reste importante dans les lectures modernes de l'histoire draconique, et c'est précisément ce que la Rébellion des Valm a contesté."
+    },
+    {
+      "type": "text",
+      "content": [
+        "Après la chute des Dragons, les traditions de Riannedos ont été conservées notamment par les Dra'Zuun, pour qui le Temps est aussi une affaire de mémoire. Ils tiennent leur héritage draconique pour quelque chose à préserver, sans chercher à reproduire le monde des anciens Dragons."
+      ],
+      "title": "Les Dra'Zuun"
+    },
+    {
+      "type": "exergue",
+      "content": "Se souvenir du passé ne signifie pas devoir le restaurer.",
+      "author": "Principe des Dra'Zuun"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les cultes n'ont pas de hiérarchie universelle. Leurs gardiens sont souvent des chroniqueurs, archivistes, érudits ou gardiens de sanctuaires anciens : certains étudient calendriers et civilisations disparues, d'autres voyagent pour retrouver des fragments d'histoire oubliés. On les prend souvent pour des historiens, et ils ne protestent pas."
+      ],
+      "title": "Les prêtres du Temps"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les cultes de Riannedos ne condamnent pas ceux qui cherchent à connaître l'avenir. Beaucoup enseignent toutefois qu'une vision du futur n'est pas une certitude : l'avenir change avec les décisions des mortels, et tenir une possibilité pour une vérité est dangereux. Cette idée compte surtout chez les érudits qui étudient les anciennes prophéties."
+      ],
+      "title": "Le rapport au futur"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les rites de Riannedos marquent les passages du temps : anniversaires, changements de génération, commémorations, fins de guerre, fondations de villes, morts des anciens. Les cérémonies peuvent être très simples : garder une flamme, inscrire un nom, raconter une histoire, transmettre un objet à la génération suivante. Le geste compte moins que ce qu'il représente.",
+        "Dans certains sanctuaires, la cérémonie commence toujours un peu après l'heure annoncée, pour rappeler aux fidèles qu'on ne devance pas le Temps."
+      ],
+      "title": "Les rites"
+    },
+    {
+      "type": "relations",
+      "title": "Riannedos et les autres fois",
+      "content": [
+        {
+          "title": "Cultes d'Eone",
+          "level": 4,
+          "headline": "Voisins de rayonnage",
+          "content": "archivistes et chroniqueurs des deux côtés ; Eone et Riannedos sont les parents de Tumtum.",
+          "link": {
+            "type": "cult",
+            "id": 3
+          }
+        },
+        {
+          "title": "Cultes de Fauscht",
+          "level": 3,
+          "headline": "Cordial",
+          "content": "Riannedos est le père de Rhabus avec Fauscht ; les deux cultes savent que tout finit, et chacun a sa façon de le dire.",
+          "link": {
+            "type": "cult",
+            "id": 4
+          }
+        },
+        {
+          "title": "Religion de Barkovie",
+          "level": 3,
+          "headline": "Parenté",
+          "content": "Kyhara, déesse de l'Hiver, est la fille de Riannedos et de Quaara.",
+          "link": {
+            "type": "cult",
+            "id": 8
+          }
+        },
+        {
+          "title": "Culte de la Lame Radieuse",
+          "level": 2,
+          "headline": "Distant",
+          "content": "les cultes du Temps se souviennent que les Dragons ont été renversés avec l'aide d'Edes.",
+          "link": {
+            "type": "cult",
+            "id": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les cultes de Riannedos restent discrets dans la plupart des royaumes. Ils sont surtout présents chez les érudits, les historiens, les Dra'Zuun et ceux qui cherchent à comprendre les anciennes civilisations. Ils connaissent un regain d'intérêt depuis L’Âge des Explorations : la découverte de peuples, de ruines et de traditions inconnues a rappelé aux chercheurs une vérité ancienne."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "exergue",
+      "content": "Le monde possède une histoire bien plus longue que celle dont les mortels se souviennent.",
+      "author": "Vérité ancienne"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le Retardataire est souvent rendu hommage par un calendrier volontairement faux d'un jour, qu'on corrige ensuite avec ostentation."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Le dieu qui savait",
+      "content": [
+        "Riannedos n'a pas pris part à la trahison de Neien : il savait que cela finirait ainsi, et a refusé d'y participer. Ses cultes enseignent que nul ne peut arrêter le Temps ; ses fidèles ignorent que leur dieu a vu venir la trahison, et ne s'y est pas associé (voir Généalogie divine)."
+      ]
+    }
+  ],
+  "citation": "Le temps ne juge personne. Il emporte tout.",
+  "citation_author": "Maxime des cultes de Riannedos",
+  "fiche": {
+    "surname": "« Le Retardataire »",
+    "infos": [
+      {
+        "group": "Foi",
+        "label": "Divinité",
+        "value": "Riannedos, dieu majeur du Temps"
+      },
+      {
+        "label": "Figuré",
+        "value": "au masculin, en dragon dont le corps forme un cercle"
+      },
+      {
+        "label": "Enfants",
+        "value": "Kyhara (avec Quaara), Rhabus (avec Fauscht), Tumtum (avec Eone)"
+      },
+      {
+        "group": "Culte",
+        "label": "Clergé",
+        "value": "chroniqueurs, archivistes, érudits, gardiens de sanctuaires anciens"
+      },
+      {
+        "label": "Peuples",
+        "value": "Les Dragons, Dra'Zuun"
+      }
+    ],
+    "jauges": [
+      {
+        "label": "Présence",
+        "value": 2,
+        "text": "Discrets, mais jamais en retard sur l'histoire"
+      }
+    ],
+    "image": "Riannedos.png"
+  },
+  "presentation": [
+    "Riannedos, dieu du Temps, occupe une place à part parmi les divinités, que les mortels ont surnommé « le Retardataire ». Son influence est la plus forte chez les Dragons et les Dra'Zuun, mais des traditions qui lui sont consacrées existent dans de nombreuses civilisations. Ses cultes ne cherchent généralement pas à contrôler le Temps : ils enseignent qu'aucun être ne peut s'en rendre maître."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 3
+    },
+    {
+      "type": "divinites",
+      "id": 8
+    },
+    {
+      "type": "divinites",
+      "id": 5
+    },
+    {
+      "type": "divinites",
+      "id": 13
+    },
+    {
+      "type": "divinites",
+      "id": 1
+    },
+    {
+      "type": "divinites",
+      "id": 15
+    },
+    {
+      "type": "divinites",
+      "id": 6
+    },
+    {
+      "type": "peuple",
+      "id": 14
+    }
+  ]
+}

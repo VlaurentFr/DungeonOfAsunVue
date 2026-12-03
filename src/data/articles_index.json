@@ -1,52 +1,220 @@
 [
   {
     "id": 1,
-    "type": "histoire",
-    "title": "Les Temps Innommables (WIP)",
-    "description": "Les Temps Innommables désignent la période la plus ancienne de l'existence d'Asun. Elle précède toute histoire fiable, toute civilisation...",
-    "image": "cosmic.png",
-    "tag": "Public",
-    "url": "/wiki-histoire"
-  },
-  {
-    "id": 2,
-    "type": "histoire",
-    "title": "FAKE ARTICLE",
-    "description": "FAKE ARTICLE",
-    "image": "hero.png",
-    "tag": "Dungeon Master",
-    "url": "/wiki-histoire"
-  },
-  {
-    "id": 15,
-    "type": "histoire",
-    "title": "La Fondation de Cytanie",
-    "description": "La Fondation de Cytanie marque la naissance de la première grande puissance impériale du Nouveau Monde.\nAprès plusieurs générations de divisions, de guerres et de reconstruction, les territoires humains du continent sont réunis sous une même autorité.\n\nLe nouvel empire reçoit le nom de Cytanie.\nSon ambition dépasse rapidement les frontières du Nouveau Monde.",
-    "image": "Catania.png",
-    "tag": "Public",
-    "url": "/wiki-histoire"
-  },
-
-
-
-  {
-    "id": 1,
     "type": "cult",
-    "title": "Les Cultes d'Asun",
-    "description": "La religion occupe une place importante dans les sociétés d’Asun, mais il n’existe pas de doctrine religieuse universelle. Les dieux existent. Les Forces qu’ils incarnent sont réelles. Des miracles ont été observés et certains individus semblent capables d'accomplir des actes dépassant les limites ordinaires du monde. Pourtant, les mortels ne connaissent pas toute la vérité sur les dieux. Une religion est donc moins une connaissance absolue qu'une interprétation mortelle du divin. Un peuple peut vénérer un dieu d'une manière très différente d'un autre, sans que l'une de ces traditions soit nécessairement fausse.",
+    "title": "Les Cultes de Milleforme",
+    "description": "Les dieux existent, les miracles aussi, et personne ne s'accorde sur ce qu'ils veulent dire. Il n'existe sur Milleforme aucune doctrine religieuse universelle : chaque culte est une interprétation mortelle du divin, bricolée par des peuples, des siècles et des prêtres qui n'ont jamais eu accès au dossier complet. Un peuple peut vénérer un dieu d'une manière très différente de son voisin sans que l'une des deux traditions soit fausse. Ni tout à fait vraie, d'ailleurs.",
     "image": "Pantheon.png",
     "url": "/wiki-cults"
   },
-
-
-
-
-
+  {
+    "id": 2,
+    "type": "cult",
+    "title": "Culte de la Lame Radieuse",
+    "description": "Le Culte de la Lame Radieuse est la principale religion du Royaume de Lorus. Il s'est bâti autour de l'enseignement d'Edes, dieu de la Justice, qui aida les Valm à se libérer des Dragons puis fut couronné premier roi de Lorus. Il n'a jamais quitté le trône depuis. À l'origine, le culte défendait une Justice exigeante surtout envers ceux qui l'appliquent. Aujourd'hui, il veille aussi sur ceux qui n'ont encore rien fait. Juste au cas où.",
+    "image": "Edes.png",
+    "area": "Vieux Monde",
+    "url": "/wiki-cults"
+  },
+  {
+    "id": 3,
+    "type": "cult",
+    "title": "Cultes d'Eone",
+    "description": "Eone est le dieu de la Connaissance, et ses fidèles sont ceux qui ont toujours une question de plus. On les trouve chez les érudits, les chercheurs, les archivistes et tous ceux qui consacrent leur vie à comprendre les mystères d'Asun, de préférence assis, de préférence près d'une lampe. Contrairement à bien des religions, les cultes d'Eone ne cherchent pas à fournir des réponses : ils encouragent les mortels à poser les bonnes questions. Les prêtres prétendent que c'est plus difficile. Les archives donnent raison aux prêtres.",
+    "image": "Eone.png",
+    "url": "/wiki-cults"
+  },
+  {
+    "id": 4,
+    "type": "cult",
+    "title": "Cultes de Fauscht",
+    "description": "Les cultes de Fauscht sont présents dans de nombreuses régions de Milleforme, rarement en position dominante, presque toujours là quand il le faut. Ils ne voient pas dans la mort une ennemie à vaincre, mais une étape inévitable de l'existence. Fauscht n'est pas celui qui tue : il est celui qui accompagne les morts. Presque toutes les traditions reposent sur cette distinction, que les fidèles rappellent volontiers aux gens qui pâlissent en voyant une faux.",
+    "image": "Fauscht.png",
+    "url": "/wiki-cults"
+  },
+  {
+    "id": 5,
+    "type": "cult",
+    "title": "Cultes de Metona",
+    "description": "Metona est la divinité de l'Amour et de la Vie, et sans doute la plus invitée à table. Ses cultes existent dans de nombreuses cultures de Milleforme sans prendre partout la même forme. Elle n'est pas seulement l'amour romantique : ses fidèles y voient aussi la famille, l'amitié, la naissance, la solidarité et tous les liens qui permettent aux gens de prendre soin les uns des autres. Les mortels l'ont surnommée « la Marieuse », surnom qu'elle partage avec beaucoup de grand-mères.",
+    "image": "Metona.png",
+    "url": "/wiki-cults"
+  },
+  {
+    "id": 6,
+    "type": "cult",
+    "title": "Cultes de Quaara",
+    "description": "Les cultes de Quaara, déesse de la Nature, regroupent de nombreuses traditions présentes un peu partout sur Milleforme. Contrairement aux grandes religions organisées, ils n'ont ni doctrine universelle ni autorité centrale : la relation avec Quaara repose sur l'observation du monde naturel et sur la compréhension de la place qu'on y occupe. Les Lythari et les Virelith entretiennent les traditions les plus profondément liées à elle, mais son influence dépasse largement leurs territoires. Les mortels l'appellent « la Jardinière », ce qui est une façon polie de dire qu'elle taille.",
+    "image": "Quaara.png",
+    "url": "/wiki-cults"
+  },
+  {
+    "id": 7,
+    "type": "cult",
+    "title": "Cultes de Riannedos",
+    "description": "Riannedos, dieu du Temps, occupe une place à part parmi les divinités, que les mortels ont surnommé « le Retardataire ». Son influence est la plus forte chez les Dragons et les Dra'Zuun, mais des traditions qui lui sont consacrées existent dans de nombreuses civilisations. Ses cultes ne cherchent généralement pas à contrôler le Temps : ils enseignent qu'aucun être ne peut s'en rendre maître.",
+    "image": "Riannedos.png",
+    "url": "/wiki-cults"
+  },
+  {
+    "id": 8,
+    "type": "cult",
+    "title": "Religion de Barkovie",
+    "description": "La religion de Barkovie repose presque entièrement sur Kyhara, déesse de l'Hiver, que les mortels surnomment « Mamie Givre ». Les Barkoviens se considèrent traditionnellement comme ses enfants. Leur relation avec elle est inhabituellement directe : Kyhara n'est pas qu'une déesse vénérée dans des temples, c'est une présence qui accompagne chaque saison, chaque hiver et chaque génération. Cette religion ne cherche pas à expliquer l'Hiver, mais à vivre avec lui.",
+    "image": "Kyhara.png",
+    "area": "Nordheim",
+    "url": "/wiki-cults"
+  },
+  {
+    "id": 1,
+    "type": "divinites",
+    "title": "Fauscht",
+    "description": "Fauscht est le dieu majeur de la Mort, et il ne tue personne. Les mortels l'appellent le Guide ou le Passeur : il ne vient pas prendre une vie, il se présente quand elle touche à sa fin, pour accompagner le mort dans son passage. Ses fidèles ne le craignent pas, ils le respectent. Il est poli, ponctuel, et il n'a jamais manqué un seul rendez-vous.",
+    "image": "Fauscht.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 2,
+    "type": "divinites",
+    "title": "Metona",
+    "description": "Metona est la déesse majeure de la Vie et de l'Amour. Les mortels l'appellent « la Marieuse », et elle est de loin la plus sollicitée du panthéon : on la prie aux naissances, aux mariages, aux retrouvailles, aux reconstructions, et chaque fois qu'on a besoin que quelqu'un reste. Son domaine ne se limite pas à l'amour romantique : l'affection familiale, l'amitié, la compassion, l'attachement à une communauté, mais aussi l'amour d'un lieu, d'une œuvre ou d'une cause, tout cela est à elle.",
+    "image": "Metona.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 3,
+    "type": "divinites",
+    "title": "Riannedos",
+    "description": "Riannedos est le dieu majeur du Temps, et les hommes l'appellent « le Retardataire ». Les Dragons, eux, n'ont jamais trouvé ça drôle. Il ne contrôle pas le Temps : un mortel ne pourrait pas plus l'arrêter qu'effacer une année, et le dieu non plus. Il l'incarne, soumis lui-même au domaine qu'il représente, et il peut en percevoir les mouvements d'une façon inaccessible aux mortels.",
+    "image": "Riannedos.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 4,
+    "type": "divinites",
+    "title": "Théomis",
+    "description": "Théomis est le dieu majeur de l'Ordre. Les mortels l'appellent « le Contremaître ». L'Ordre permet aux êtres de s'organiser, de transmettre leurs connaissances, de construire des sociétés et de donner une forme durable à leurs ambitions. Il n'est pourtant synonyme ni de paix, ni de justice, ni de bonté : un ordre peut protéger, et un ordre peut enfermer. C'est la contradiction fondatrice de son domaine, et Théomis n'a jamais prétendu la résoudre.",
+    "image": "Theomis.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 5,
+    "type": "divinites",
+    "title": "Quaara",
+    "description": "Quaara est la déesse majeure de la Nature, que les mortels appellent parfois « la Jardinière », ce qui la ferait sourire si elle souriait. Elle incarne les écosystèmes, la croissance, les cycles et l'équilibre fragile entre les êtres vivants. La Nature n'est ni bonne ni mauvaise : elle nourrit autant qu'elle dévore, elle protège autant qu'elle détruit. Une forêt peut abriter un voyageur comme elle peut l'engloutir ; une rivière peut faire vivre une cité avant de l'emporter lors d'une crue.",
+    "image": "Quaara.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 6,
+    "type": "divinites",
+    "title": "Eone",
+    "description": "Eone est le dieu majeur de la Connaissance, et les mortels l'appellent « le Je-sais-tout ». Il est associé à la recherche, à la mémoire, aux secrets, aux sciences et à la compréhension de ce qui échappe aux mortels. Contrairement à d'autres dieux, il ne représente pas une vérité particulière : il représente le fait de chercher à savoir. La connaissance peut sauver une civilisation, elle peut aussi lui donner les moyens de se détruire, et Eone ne fait pas de tri.",
+    "image": "Eone.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 7,
+    "type": "divinites",
+    "title": "Gusius",
+    "description": "Gusius est le dieu mineur de l'Instinct et des Animaux. Son domaine dépasse largement le règne animal : l'instinct, c'est ce qui permet d'agir avant d'avoir réfléchi. Fuir devant un danger, protéger ses petits, chercher à manger, reconnaître un prédateur, attaquer quand la survie l'exige. Pour lui, rien de tout cela n'est primitif ni inférieur : c'est une forme de connaissance qui n'a pas besoin de passer par la pensée, ce qui la rend assez pratique quand le loup est déjà à la porte.",
+    "image": "Gusius.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 8,
+    "type": "divinites",
+    "title": "Kyhara",
+    "description": "Kyhara est la déesse mineure de l'Hiver et de la Survie. Les Barkoviens la tiennent pour leur mère ; le reste de Milleforme l'appelle « Mamie Givre », avec la prudence qu'on doit à une grand-mère qui peut vous reprendre vos orteils. Elle est la fille de Quaara, la Nature, et de Riannedos, le Temps : de l'une elle tient le cycle des saisons, de l'autre le fait de durer. L'hiver, c'est la saison qui n'en finit pas.",
+    "image": "Kyhara.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 9,
+    "type": "divinites",
+    "title": "Edes",
+    "description": "Edes est le dieu de la Justice, et il est aussi roi. Pas un roi « au nom » de quelqu'un, pas un roi de légende : il siège à Lorus depuis l'An 1 A.L., date à partir de laquelle tout le Vieux Monde compte ses années. En 1318 A.L., il n'a toujours pas désigné de successeur, et personne n'ose lui demander s'il compte en désigner un.",
+    "image": "Edes.png",
+    "area": "Vieux Monde",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 10,
+    "type": "divinites",
+    "title": "Neien",
+    "description": "Neien est un dieu majeur, autrefois associé à la Miséricorde et aujourd'hui lié à la Vengeance. On le dit le plus puissant des dieux, ce qui ne veut pas dire tout-puissant : il a bien fallu que les autres réussissent à l'enfermer. Trahi par le reste du panthéon, il est prisonnier du Donjon, un monde à part entière d'Asun bâti pour le tenir à l'écart de tout. Dans les familles du Vieux Monde, on ne prononce pas son nom à table. Personne ne sait plus très bien pourquoi, mais tout le monde repose sa cuillère.",
+    "image": "Neien.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 11,
+    "type": "divinites",
+    "title": "Cione et Cirana",
+    "description": "Cione et Cirana sont deux déesses mineures, jumelles, filles de Fauscht et de Metona : la Mort et la Vie ont eu deux enfants, et ce sont les deux bords du jour. Cione est l'Aube, l'instant où la nuit n'a pas fini de partir et où le jour n'est pas encore là. Cirana est le Crépuscule, l'instant où une chose cesse d'être ce qu'elle était sans être encore devenue autre chose. L'une ouvre, l'autre ferme, et aucune des deux ne garantit ce qu'il y a derrière la porte.",
+    "image": "CioneCirana.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 12,
+    "type": "divinites",
+    "title": "Phiella",
+    "description": "Phiella est la déesse mineure de la Tentation. Née de Metona, la Vie et l'Amour, et d'Eone, la Connaissance, elle tient des deux : le désir de savoir, et l'envie qu'on n'aurait pas dû avoir. Elle n'incarne pas simplement la séduction. La tentation, c'est l'instant où un choix difficile devient facile parce qu'une récompense attend de l'autre côté : pouvoir, richesse, amour, vengeance, connaissance, immortalité. Tout peut faire l'affaire. Phiella n'offre pas forcément ce que les mortels désirent. Elle leur montre ce qu'ils seraient prêts à faire pour l'obtenir, et elle a la politesse de ne jamais rien leur reprocher. On l'appelle « la Marchande d'envies » : elle ne vend rien, elle fait seulement monter les prix.",
+    "image": "Phiella.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 13,
+    "type": "divinites",
+    "title": "Rhabus",
+    "description": "Rhabus est le grand dieu de la Destruction et du Feu. Ce n'est pas le dieu du Mal, et ses fidèles tiennent à le dire, ce qui ne suffit pas toujours à rassurer les voisins. La destruction peut être monstrueuse, mais elle peut aussi être nécessaire : une forêt brûle et renaît, une vieille cité s'effondre, un empire disparaît, une arme est détruite avant d'avoir pu tuer. Rhabus incarne le moment où quelque chose cesse d'exister sous sa forme actuelle.",
+    "image": "Rhabus.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 14,
+    "type": "divinites",
+    "title": "Buklos",
+    "description": "Buklos est le dieu mineur de l'Indulgence. Il incarne l'envie de profiter de la vie sans toujours penser aux conséquences : la nourriture, la boisson, le repos, les richesses, les plaisirs, les fêtes, ou simplement le confort. Il ne tient pas le plaisir pour une faiblesse. À ses yeux, une vie consacrée entièrement au sacrifice finit par oublier pourquoi elle mérite d'être vécue. Mais l'indulgence a une limite, qu'il connaît mal et qu'il enseigne quand même : quand le plaisir devient un besoin, il cesse d'être une liberté.",
+    "image": "Buklos.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 15,
+    "type": "divinites",
+    "title": "Tumtum",
+    "description": "Tumtum est le grand dieu de la Folie. Il incarne ce qui échappe à la logique, à la raison et aux certitudes. Sa folie n'est pas l'absence de pensée : on peut raisonner très bien et poursuivre une idée que personne d'autre ne comprend. Son domaine touche autant aux hallucinations et aux comportements irrationnels qu'aux obsessions, aux visions et aux vérités que personne ne veut entendre.",
+    "image": "Tumtum.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 16,
+    "type": "divinites",
+    "title": "Othar",
+    "description": "Othar est le dieu mineur des Marchés et des Échanges, « le Pèse-Tout » pour le commun des clients. Il ne s'intéresse pas qu'aux pièces et aux marchandises : tout peut faire l'objet d'un échange. Une épée contre de l'or, un service contre une faveur, une information contre un secret, une promesse contre une autre promesse. Pour Othar, le commerce révèle ce que les mortels tiennent réellement pour précieux.",
+    "image": "Othar.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 17,
+    "type": "divinites",
+    "title": "Thorvarus",
+    "description": "Thorvarus est le dieu mineur des Voleurs et des Secrets. Son domaine ne se limite pas au vol matériel : il englobe tout ce qui s'obtient ou s'accomplit sans être vu. Un objet dérobé, une information dissimulée, une identité cachée, un marché secret, un complot préparé dans l'ombre. Il règne sur ce que les mortels préfèrent ne pas montrer.",
+    "image": "Thorvarus.png",
+    "url": "/wiki-divinites"
+  },
+  {
+    "id": 18,
+    "type": "divinites",
+    "title": "Archombre",
+    "description": "Archombre est le grand dieu des Vampires et de la Nuit éternelle. Là où Fauscht présente la mort comme une étape naturelle, Archombre est lié à ceux qui cherchent à échapper à cette limite : son domaine, c'est la nuit, la survie, la transformation et le refus de la fin. Le plus gênant, pour les théologiens, c'est sa famille : Archombre est né de Neien et de Fauscht. Le dieu qu'on ne nomme pas à table et le dieu qui ne manque aucun rendez-vous ont eu un enfant, et cet enfant a décidé de ne plus mourir.",
+    "image": "Archombre.png",
+    "url": "/wiki-divinites"
+  },
   {
     "id": 1,
     "type": "faction",
-    "title": "L'Empire Cytanique",
-    "description": "L'Empire Cytanique est l'une des plus grandes puissances politiques du Nouveau Monde. Fondé par Tiberian Valcior, il naquit après une longue période de fragmentation provoquée par les bouleversements ayant suivi la catastrophe des Badlands. Cytanique repose sur une idée simple : un territoire uni serait plus capable de survivre qu'un territoire divisé. L'Empire est aujourd'hui une puissance militaire, politique et économique majeure.",
+    "title": "L’Empire Cytanique",
+    "description": "L'Empire Cytanique est la plus grande puissance du Nouveau Monde, et la seule née de ce côté de l'océan capable de regarder le Vieux Monde dans les yeux. Il est sorti des décombres de la catastrophe des Badlands sur une idée simple, presque têtue : la prochaine catastrophe ne doit pas trouver les Valm divisés. Tiberian Valcior a recollé le continent, ses descendants le tiennent toujours, et l'Empire n'a jamais cessé de se demander ce qui a brisé le premier. À force de chercher, il a fini par trouver un nom : Neien.",
     "image": "Catania.png",
     "area": "Nouveau Monde",
     "url": "/wiki-factions"
@@ -54,8 +222,8 @@
   {
     "id": 2,
     "type": "faction",
-    "title": "Royaume de Lorus",
-    "description": "Le Royaume de Lorus est la première grande civilisation fondée par les Valm après la chute des Dragons. Né d'une révolte menée au nom de la liberté et de la Justice, Lorus devint progressivement l'une des puissances les plus organisées du Vieux Monde. Son histoire est cependant marquée par une contradiction profonde. Le royaume fut créé pour libérer les peuples d'un pouvoir qui décidait de leur avenir à leur place. Au fil des générations, il développa lui-même une société où la sécurité, la loi et la Justice justifient de plus en plus le contrôle des individus.",
+    "title": "Le Royaume de Lorus",
+    "description": "Lorus est le premier grand royaume humain du Vieux Monde, fondé par les Valm au lendemain de la chute des Dragons. Son roi est un dieu : Edes y règne en personne depuis l'An 1 : tout le Vieux Monde compte les années à partir de son couronnement, et en 1318 A.L., il n'a toujours pas l'intention de laisser sa place. Le royaume est né pour que plus personne ne décide à la place des autres. Treize siècles plus tard, il décide pour tout le monde, avec beaucoup de soin et les meilleures intentions.",
     "image": "Lorus.png",
     "area": "Vieux Monde",
     "url": "/wiki-factions"
@@ -63,8 +231,8 @@
   {
     "id": 3,
     "type": "faction",
-    "title": "Koven",
-    "description": "Koven est le principal territoire des Kovraks dans le Vieux Monde. La nation s'est construite au fil des générations de résistance à Lorus. Son histoire est profondément liée à l'oppression, aux révoltes et à la nécessité de devenir suffisamment puissant pour ne plus pouvoir être soumis. Koven est aujourd'hui une puissance militaire importante, mais réduire sa société à la guerre serait une erreur. Sa culture est avant tout celle d'un peuple qui refuse de perdre sa liberté.",
+    "title": "La Nation de Koven",
+    "description": "Koven est la nation des Kovraks du Vieux Monde, née en 612 A.L. de plusieurs siècles de domination lorusienne et de deux siècles de révoltes. On la décrit volontiers comme une caserne avec des frontières ; c'est surtout un peuple qui a appris, défaite après défaite, à devenir trop coriace pour être soumis à nouveau. Koven a une armée redoutable, des artisans, des paysans, des marchands et des érudits, et une seule certitude partagée par tous : plus personne ne décidera à sa place.",
     "image": "Koven.png",
     "area": "Vieux Monde",
     "url": "/wiki-factions"
@@ -72,8 +240,8 @@
   {
     "id": 4,
     "type": "faction",
-    "title": "Trésabia",
-    "description": "Trésabia est un royaume forestier du Vieux Monde, principalement peuplé de Lythari. Le royaume s'étend au cœur de vastes forêts, à proximité des territoires de Lorus et de Koven. Trésabia n'est ni un empire conquérant ni une grande puissance militaire. Sa force repose ailleurs : sur sa connaissance du territoire, sa relation avec la nature et sa capacité à rendre toute invasion extrêmement coûteuse.",
+    "title": "Le Royaume de Trésabia",
+    "description": "Trésabia est le royaume des Lythari, les Elfes des forêts, fondé vers 140 A.L. Ce n'est ni un empire conquérant ni une grande puissance militaire : c'est une puissance défensive, qui ne veut rien à personne et qui fait payer très cher à quiconque veut quelque chose d'elle. Coincée entre deux voisins qui se détestent, Lorus et Koven, Trésabia leur sert de zone tampon, volontairement ou non, et passe une bonne partie de son temps à empêcher leur guerre de déborder sous ses arbres.",
     "image": "Tresabia.png",
     "area": "Vieux Monde",
     "url": "/wiki-factions"
@@ -81,8 +249,8 @@
   {
     "id": 5,
     "type": "faction",
-    "title": "Glotergan",
-    "description": "Glotergan est une confédération de cités et de familles marchandes située dans Nordheim. Contrairement à Barkovie, Glotergan n'est pas un royaume centralisé. Aucune cité ne possède à elle seule l'autorité sur l'ensemble du territoire. Le pouvoir repose sur un réseau complexe de villes, de maisons marchandes, d'accords commerciaux et d'alliances.",
+    "title": "L’Alliance Glotergan",
+    "description": "Glotergan n'est pas un royaume : c'est une Alliance de cités et de familles marchandes de Nordheim. Aucune cité ne détient seule l'autorité sur l'ensemble. Le pouvoir repose sur un réseau de villes, de maisons marchandes, d'accords commerciaux et de contrats que tout le monde a lus, que personne n'a aimés, et que tout le monde respecte parce qu'une rupture coûte plus cher qu'un désaccord. Contrairement à Barkovie, il n'y a ni souverain, ni déesse, ni miracle : il y a des livres de comptes.",
     "image": "Glotergan.png",
     "area": "Nordheim",
     "url": "/wiki-factions"
@@ -90,8 +258,8 @@
   {
     "id": 6,
     "type": "faction",
-    "title": "Barkovie",
-    "description": "Barkovie est un royaume de Nordheim peuplé principalement de Valm. Contrairement à la plupart des royaumes humains, Barkovie entretient une relation directe avec Kyhara, déesse de l'Hiver. Les habitants de Barkovie se considèrent comme ses enfants. Cette croyance n'est pas seulement religieuse : elle structure leur société, leur rapport au territoire et leur manière de survivre dans les terres glacées de Nordheim.",
+    "title": "La Théocratie de Barkovie",
+    "description": "Barkovie est le royaume des Valm de Nordheim et le plus ancien des royaumes humains connus : ses fondateurs ont fui les Dragons bien avant la fondation de Lorus. Ses habitants se disent les enfants de Kyhara, déesse de l'Hiver, et la tiennent pour leur protectrice et leur souveraine spirituelle. La croyance n'est pas qu'une affaire de temple : elle règle la société, le rapport à la terre, et la manière de ne pas mourir de froid, qui est la préoccupation numéro un. Barkovie compte les années en hivers, et c'est la seule unité qui compte vraiment.",
     "image": "Barkovie.png",
     "area": "Nordheim",
     "url": "/wiki-factions"
@@ -99,8 +267,8 @@
   {
     "id": 7,
     "type": "faction",
-    "title": "Azgùl",
-    "description": "Azgùl est un territoire du Nouveau Monde placé sous l'autorité d'un ancien mage Valm devenu Liche. Contrairement aux autres puissances du continent, Azgùl n'est jamais parvenu à être intégré à l'Empire Cytanique. Le territoire est aujourd'hui considéré comme l'un des endroits les plus dangereux du Nouveau Monde.",
+    "title": "Le Domaine d’Azgùl",
+    "description": "Le Domaine d'Azgùl est le seul territoire du Nouveau Monde que l'Empire Cytanique n'a jamais pu soumettre. Depuis environ 1105 A.L., il appartient à une Liche, un ancien canalisateur valm qui a eu si peur de mourir qu'il a cessé de le pouvoir. Il gouverne des vivants terrifiés et des morts obéissants, et il a trouvé le moyen de rendre la désobéissance plus chère que la vie : à Azgùl, on peut vous punir après votre mort. Mourir librement y est un privilège.",
     "image": "Azgul.png",
     "area": "Nouveau Monde",
     "url": "/wiki-factions"
@@ -108,8 +276,8 @@
   {
     "id": 8,
     "type": "faction",
-    "title": "Magters",
-    "description": "Magters est une vaste région glaciale située à l'ouest de Therion, à l'ouest de Koven et au nord de Trésabia et de Lorus. Elle fut autrefois le plus grand centre d'étude de la magie du Vieux Monde. Les plus grands mages humains s'y réunirent afin d'étudier les lois de la magie et ses limites. Aujourd'hui, Magters est une région largement isolée du reste du monde. Cette isolation n'est pas seulement due au climat. Elle est liée à un événement que ses dirigeants cherchent encore à dissimuler.",
+    "title": "L’Académie de Magters",
+    "description": "L'Académie de Magters fut le plus grand centre d'étude de la canalisation du Vieux Monde. Les plus grands mages humains s'y réunissaient pour en mesurer les lois et les limites. Elle l'est peut-être encore, mais on ne vous invitera pas à vérifier. Depuis la catastrophe de la Tour, en 861 A.L., l'Académie se ferme, contrôle ses archives et surveille ses propres chercheurs avec le même soin que ses secrets. Pour le reste du monde, c'est un territoire mystérieux peuplé de savants puissants. Pour ceux qui connaissent les anciennes histoires, c'est surtout l'endroit où quelque chose s'est produit, et où personne ne veut encore le nommer.",
     "image": "Magters.png",
     "area": "Vieux Monde",
     "url": "/wiki-factions"
@@ -117,8 +285,8 @@
   {
     "id": 9,
     "type": "faction",
-    "title": "Dynastie Tangto",
-    "description": "La Dynastie Tangto est l'une des grandes puissances de Tangfall. Elle rassemble deux peuples distincts : les Dynastie Tangto et les Fenghou. Bien qu'ils possèdent leurs propres cultures, traditions et identités, ils vivent sous l'autorité d'une même dynastie. La Dynastie Tangto constitue ainsi une civilisation ancienne, organisée et profondément attachée à son héritage.",
+    "title": "La Dynastie Tangto",
+    "description": "La Dynastie Tangto est l'une des grandes puissances de Tangfall. Tangto désigne la région et le peuple ; la Dynastie Tangto, l'État qui les gouverne avec un autre peuple, les Fenghou. Deux peuples, deux cultures, une seule autorité impériale : la civilisation est ancienne, organisée, et attachée à son héritage. Lorsque les explorateurs l'atteignent, elle existe déjà depuis longtemps, avec ses institutions, ses traditions et son administration, et n'a visiblement pas attendu qu'on vienne la découvrir.",
     "image": "Tangto.png",
     "area": "Tangfall",
     "url": "/wiki-factions"
@@ -126,8 +294,8 @@
   {
     "id": 10,
     "type": "faction",
-    "title": "Royaume d'Uriel",
-    "description": "Le Royaume d'Uriel est un royaume elfique situé sur l'immense île d'Uriel, au cœur du continent d'Elogos. Il fut fondé par les Urielar, une branche des Elfes ayant développé une civilisation très différente de celles des Lythari et des Virelith. Le royaume est dirigé par le Roi Faucon et la Reine Azuréenne. À leurs côtés se trouve la Garde du Lion Blanc, chargée de protéger la famille royale et les intérêts du royaume.",
+    "title": "Le Royaume d’Uriel",
+    "description": "Le Royaume d'Uriel est le royaume des Urielar, une branche des Elfes installée sur l'île d'Uriel, au large d'Elogos. Leur civilisation s'est éloignée de celles des Lythari et des Virelith, plus proches de la nature : les Urielar ont misé sur la connaissance, l'art, la maîtrise de soi, l'éducation, la canalisation de l'Alwu et la recherche de la perfection. Deux souverains le gouvernent ensemble : le Roi Faucon et la Reine Azuréenne, protégés par la Garde du Lion Blanc. On les imagine volontiers distants. Ils préfèrent dire « attentifs ».",
     "image": "Uriel.png",
     "area": "Elogos",
     "url": "/wiki-factions"
@@ -136,7 +304,7 @@
     "id": 11,
     "type": "faction",
     "title": "La Lance Noire",
-    "description": "La Lance Noire est une organisation indépendante regroupant des aventuriers, mercenaires, chasseurs de monstres et explorateurs. Sa réputation s'est construite au fil des générations grâce à une activité simple : accepter les missions que les royaumes et les particuliers ne peuvent ou ne veulent pas accomplir eux-mêmes. La Lance Noire n'appartient à aucun royaume. Ses membres peuvent traverser les frontières, travailler pour des puissances rivales et intervenir dans des régions où les armées officielles ne peuvent agir.",
+    "description": "La Lance Noire est une guilde indépendante d'aventuriers, de mercenaires, de chasseurs de monstres et d'explorateurs, qui accepte les missions que les royaumes et les particuliers ne peuvent ou ne veulent pas accomplir eux-mêmes. Elle n'appartient officiellement à aucun royaume : ses membres traversent les frontières, travaillent pour des puissances rivales et vont là où les armées officielles ne peuvent pas aller. Son siège est à Catania. Sa devise : « Quand personne ne peut s'en charger. » Elle ne dit pas ce qui arrive quand quelqu'un s'en charge.",
     "image": "LanceNoire.png",
     "area": "Autres",
     "url": "/wiki-factions"
@@ -145,7 +313,7 @@
     "id": 12,
     "type": "faction",
     "title": "Dynastie Owrilia",
-    "description": "W.I.P ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+    "description": "En cours d'écriture. Les copistes y travaillent, et ils prennent leur temps.",
     "image": "Owrilia.png",
     "area": "Vieux Monde",
     "url": "/wiki-factions"
@@ -154,7 +322,7 @@
     "id": 13,
     "type": "faction",
     "title": "Tribus Skurf",
-    "description": "W.I.P ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+    "description": "En cours d'écriture. Les copistes y travaillent, et ils prennent leur temps.",
     "image": "SkurfTribes.png",
     "area": "Nordheim",
     "url": "/wiki-factions"
@@ -163,271 +331,218 @@
     "id": 14,
     "type": "faction",
     "title": "Tirwar",
-    "description": "W.I.P ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
-    "image": "Tirwar.png",
+    "description": "En cours d'écriture. Les copistes y travaillent, et ils prennent leur temps.",
+    "image": "",
     "area": "Autres",
     "url": "/wiki-factions"
   },
-
-
-
-
   {
     "id": 1,
-    "type": "peuple",
-    "title": "Les Valm",
-    "description": "Les Valm sont le nom ancestral donné à l'ensemble de l'espèce humaine d'Asun. Le terme « humain » est aujourd'hui le plus couramment utilisé, mais Valm demeure le nom historique de leur peuple. Les Valm sont présents sur une grande partie d'Asun et ont développé des civilisations extrêmement différentes les unes des autres. De Lorus à Cytanie, de Koven aux communautés de Nordheim, aucune culture valm ne peut être considérée comme représentative de l'ensemble du peuple.",
-    "image": "Valm.png",
-    "url": "/wiki-peuples",
-    "color": "#C29B38"
-  },
-  {
-    "id": 2,
-    "type": "peuple",
-    "title": "Les Kovraks",
-    "description": "Les Kovraks sont un ancien peuple d'Asun dont le nom est aujourd'hui souvent remplacé par le terme plus courant d' orcs . Comme les Valm, les Kovraks sont présents dans plusieurs régions du monde et possèdent des cultures très différentes selon leur histoire. Leur réputation de peuple brutal et guerrier est largement liée aux conflits qu'ils ont traversés. Elle ne reflète pas l'ensemble de leurs sociétés.",
-    "image": "Kovraks.png",
-    "url": "/wiki-peuples",
-    "color": "#FF7A5C"
-  },
-  {
-    "id": 4,
-    "type": "peuple",
-    "title": "Les Dra'Zun",
-    "description": "Les Dra’Zuun sont un peuple lié à l’ancien héritage draconique. Leur apparence et certaines de leurs traditions rappellent les Dragons, mais ils ne sont pas responsables de la domination draconique qui précéda la Rébellion des Valm. Après la chute des Dragons, cette distinction importa peu aux vainqueurs. Pour beaucoup de peuples, être associé aux Dragons suffisait à devenir suspect. Les Dra’Zuun durent alors survivre dans un monde qui les considérait comme les héritiers d’un pouvoir qu’ils n’avaient jamais possédé.",
-    "image": "Dra'Zun.png",
-    "url": "/wiki-peuples",
-    "color": "#FF7A5C"
-  },
-  {
-    "id": 6,
-    "type": "peuple",
-    "title": "Les Lythari",
-    "description": "Les Lythari sont les Elfes des forêts. Ils vivent principalement dans les grandes étendues boisées de Trésabia, où ils ont fondé un royaume profondément lié à la nature. Contrairement à de nombreux peuples d'Asun, les Lythari ne cherchent pas à transformer leur environnement pour le rendre plus adapté à leur civilisation. Ils ont développé leur société autour de l'idée inverse : c'est à leur civilisation de s'adapter à son environnement.",
-    "image": "Lythari.png",
-    "url": "/wiki-peuples",
-    "color": "#34D399"
-  },
-  {
-    "id": 7,
-    "type": "peuple",
-    "title": "Les Virelith",
-    "description": "Les Virelith sont une branche ancienne du peuple elfique, installée dans les régions montagneuses proches de Trésabia. Souvent appelés les Elfes des montagnes ou, plus rarement, les Elfes sombres, ils partagent une origine commune avec les Lythari. Leur culture s'est cependant développée dans un environnement radicalement différent. Les forêts profondes ont laissé place aux falaises, aux vallées encaissées et aux sommets. Les Virelith ont ainsi développé une société fondée sur l'endurance, la discrétion et la connaissance de leur territoire.",
-    "image": "Virelith.png",
-    "url": "/wiki-peuples",
-    "color": "#A47DAB"
-  },
-  {
-    "id": 8,
-    "type": "peuple",
-    "title": "Les Umiyori",
-    "description": "Les Umiyori sont une branche des Elfes qui s'est progressivement tournée vers la mer. Navigateurs, commerçants et explorateurs, ils ont développé une culture profondément maritime et fondé leur principal foyer en Ikawora. Contrairement aux Lythari et aux Virelith, dont les sociétés se sont construites autour d'un territoire précis, les Umiyori ont appris à vivre avec le mouvement. Pour eux, les frontières sont moins importantes que les routes qui les relient.",
-    "image": "Umiyori.png",
-    "url": "/wiki-peuples",
-    "color": "#4169E1"
-  },
-  {
-    "id": 9,
-    "type": "peuple",
-    "title": "Les Urielar",
-    "description": "Les Urielar sont une branche des Elfes installée sur l’île d’**Uriel**, dans le continent d’Elogos. Ils sont parfois considérés comme les « Hauts-Elfes » d’Asun en raison de leur culture raffinée, de leur maîtrise de la magie et de leur royaume particulièrement développé. Contrairement aux Lythari, Virelith et Umiyori, les Urielar vivent aujourd’hui très éloignés des principales communautés elfiques du Vieux Monde. Ils ont développé leur propre identité au fil de leur isolement.",
-    "image": "Urielar.png",
-    "url": "/wiki-peuples",
-    "color": "#C29B38"
-  },
-  {
-    "id": 10,
-    "type": "peuple",
-    "title": "Les Vhaerith",
-    "description": "Les Vhaerith sont un peuple apparu à la suite d'un événement dont l'origine reste inconnue pour la majorité d'Asun. Ils ne constituent pas une espèce ancienne et homogène. Les Vhaerith sont les descendants de différents peuples et créatures dont les corps furent profondément transformés par un phénomène encore mal compris. Leurs apparences peuvent donc être très différentes d'une communauté à l'autre. Cette diversité est l'une des premières indications permettant de comprendre que les Vhaerith ne possèdent probablement pas une origine unique.",
-    "image": "Vhaerith.png",
-    "url": "/wiki-peuples",
-    "color": "#A47DAB"
-  },
-  {
-    "id": 11,
-    "type": "peuple",
-    "title": "Les Morndal",
-    "description": "Les Morndal sont un peuple ancien vivant dans les régions montagneuses de Nordheim. Leur apparence massive et leur relation avec la pierre les ont conduits à être parfois comparés aux peuples nains des légendes du Vieux Monde. Pourtant, leur origine reste inconnue. Les Morndal eux-mêmes possèdent peu de récits permettant d'expliquer leur apparition.",
-    "image": "Morndal.webp",
-    "url": "/wiki-peuples",
-    "color": "#A47DAB"
-  },
-  {
-    "id": 12,
-    "type": "peuple",
-    "title": "Les Skurf",
-    "description": "Les Skurf sont un peuple de Valm vivant principalement dans les régions septentrionales de Nordheim. Ils ne constituent pas une espèce différente des autres humains. Leur particularité vient de leur histoire : leurs ancêtres étaient des Valm originaires du Vieux Monde qui s'installèrent à Nordheim bien avant sa redécouverte par les explorateurs. Des générations d'isolement ont progressivement donné naissance à une culture propre.",
-    "image": "Skaal.png",
-    "url": "/wiki-peuples",
-    "color": "#4169E1"
-  },
-  {
-    "id": 13,
-    "type": "peuple",
-    "title": "Les Fenghou",
-    "description": "Les Fenghou sont l'un des peuples anciens de Tangfall. Ils vivent principalement dans les territoires de Tangto, où leur culture s'est développée autour de traditions anciennes, de royaumes puissants et de récits concernant les dieux et les grands cataclysmes du passé. Leur histoire reste largement inconnue des peuples du Vieux Monde. Les Fenghou possèdent leurs propres récits sur l'origine du monde, les anciennes guerres et les événements qui auraient autrefois bouleversé Tangfall.",
-    "image": "Fenghou.png",
-    "url": "/wiki-peuples",
-    "color": "#34D399"
-  },
-
-
-
-
-
-  {
-    "id": 1,
-    "type": "divinites",
-    "title": "Fauscht",
-    "description": "Dieu de la mort",
-    "image": "Fauscht.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 2,
-    "type": "divinites",
-    "title": "Metona",
-    "description": "Déesse de l’Amour et de la Vie",
-    "image": "Metona.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 3,
-    "type": "divinites",
-    "title": "Riannedos",
-    "description": "Dieu du Temps",
-    "image": "Riannedos.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 4,
-    "type": "divinites",
-    "title": "Théomis",
-    "description": "Dieu de l'Ordre",
-    "image": "Theomis.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 5,
-    "type": "divinites",
-    "title": "Quaara",
-    "description": "Déesse de la nature",
-    "image": "Quaara.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 6,
-    "type": "divinites",
-    "title": "Eone",
-    "description": "Dieu du savoir et de la connaissance",
-    "image": "Eone.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 7,
-    "type": "divinites",
-    "title": "Gusius",
-    "description": "Dieu des Animaux",
-    "image": "Gusius.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 8,
-    "type": "divinites",
-    "title": "Kyhara",
-    "description": "Déesse de l'Hiver",
-    "image": "Kyhara.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 9,
-    "type": "divinites",
-    "title": "Edes",
-    "description": "Dieu de la Justice",
-    "image": "Edes.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 10,
-    "type": "divinites",
-    "title": "Neien",
-    "description": "Dieu de la Vengeance",
-    "image": "Neien.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 11,
-    "type": "divinites",
-    "title": "Cione & Cirana",
-    "description": "Déesses de l'Aube et du Crépuscule",
-    "image": "CioneCirana.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 12,
-    "type": "divinites",
-    "title": "Phiella",
-    "description": "Déesses de la tentation et de la luxure",
-    "image": "Phiella.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 13,
-    "type": "divinites",
-    "title": "Rhabus",
-    "description": "Dieu de la destruction",
-    "image": "Rhabus.png",
-    "url": "/wiki-divinites"
-  },
-  {
-    "id": 14,
-    "type": "divinites",
-    "title": "Buklos",
-    "description": "Dieu de la débauche",
-    "image": "Buklos.png",
-    "url": "/wiki-divinites"
+    "type": "histoire",
+    "title": "Les Temps Innommables",
+    "description": "Les Temps Innommables sont la période la plus ancienne de l'existence : celle d'avant les peuples, d'avant les royaumes, d'avant la moindre date. Le nom n'est pas une coquetterie d'érudits. On l'a donné parce qu'on ne sait pas comment appeler ce qui s'y est passé, et que même ceux qui y étaient (les dieux) sont d'une discrétion remarquable à ce sujet. Aucun calendrier mortel ne la mesure. Tout ce qu'on en raconte a été transmis bien plus tard, par des religions et des mythes, et les historiens n'y entrent qu'avec une corde, un guide et une bonne excuse. Les érudits du Vieux Monde l'appellent parfois « l'Avant-Tout », « parce que personne n'a pu la nommer, mais tout le monde a voulu lui trouver un nom ».",
+    "image": "",
+    "area": "Autres",
+    "url": "/wiki-histoire"
   },
   {
     "id": 15,
-    "type": "divinites",
-    "title": "Tumtum",
-    "description": "Dieu de la folie",
-    "image": "Tumtum.png",
-    "url": "/wiki-divinites"
+    "type": "histoire",
+    "title": "La Fondation de Cytanique",
+    "description": "La fondation de l'Empire Cytanique marque la naissance de la première grande puissance impériale du Nouveau Monde. En 1178 A.L., après des générations de divisions, de guerres et de reconstruction, les territoires valm du continent sont réunis sous une même autorité, et Tiberian Valcior est couronné Premier Empereur. C'est l'An 1 des Années de l'Union (A.U.), et le calendrier cytanique compte encore à partir de là. La région s'appelle Cytanie, ses habitants sont les Cytaniens, et leur capitale est Catania.",
+    "image": "Catania.png",
+    "area": "Nouveau Monde",
+    "url": "/wiki-histoire"
   },
   {
     "id": 16,
-    "type": "divinites",
-    "title": "Othar",
-    "description": "Dieu des marchés",
-    "image": "Othar.png",
-    "url": "/wiki-divinites"
+    "type": "histoire",
+    "title": "Histoire de la Lance Noire",
+    "description": "La Lance Noire est une compagnie indépendante d'aventuriers, de mercenaires et de chasseurs de monstres, née dans les colonies du Nouveau Monde, vers 1010 A.L. Elle n'appartient à aucun royaume et accepte les contrats que les autres ne peuvent ou ne veulent pas honorer. Cette note raconte comment une bande de mercenaires coloniaux est devenue la référence de tout ce qui dépasse les capacités ordinaires d'un royaume, puis, sans qu'elle en ait toujours conscience, le bras secret de l'Empire Cytanique. Son portrait actuel est dans La Lance Noire.",
+    "image": "",
+    "area": "Nouveau Monde",
+    "url": "/wiki-histoire"
   },
   {
     "id": 17,
-    "type": "divinites",
-    "title": "Thorvarus",
-    "description": "Dieu des Voleurs et des Intrigues",
-    "image": "Thorvarus.png",
-    "url": "/wiki-divinites"
+    "type": "histoire",
+    "title": "La Catastrophe des Badlands",
+    "description": "En 1093 A.L., une région du Nouveau Monde meurt en très peu de temps. Les terres s'assèchent, la vie est détruite ou profondément altérée, des populations entières disparaissent, et les survivants fuient vers les régions voisines. Là où il y avait des terres parmi les plus riches du continent, il reste les Badlands, aujourd'hui l'une des régions les plus hostiles du Nouveau Monde. Personne n'a su dire ce qui s'est passé. Quelques-uns pensent le savoir, et ceux-là ont l'air moins rassurés que les autres.",
+    "image": "",
+    "area": "Nouveau Monde",
+    "url": "/wiki-histoire"
   },
   {
     "id": 18,
-    "type": "divinites",
-    "title": "Archombre",
-    "description": "Dieu des Vampires et du Sang",
-    "image": "Archombre.png",
-    "url": "/wiki-divinites"
+    "type": "histoire",
+    "title": "La Découverte de Neien",
+    "description": "La Découverte de Neien est le moment où l'Empire Cytanique, qui cherchait seulement à comprendre la catastrophe des Badlands, tombe sur bien plus gros que lui. De 1220 à 1251 A.L., ses érudits épluchent les traditions de Tangfall ; en 1251, ils en ressortent avec un nom que personne n'avait prononcé depuis très longtemps, et pas par oubli : Neien. Leur première hypothèse est jugée fausse. La question qu'elle soulève, elle, ne l'est pas : qu'est-il réellement arrivé à ce dieu ?",
+    "image": "",
+    "area": "Tangfall",
+    "url": "/wiki-histoire"
   },
-
-
-
-
-
-
-
-
+  {
+    "id": 19,
+    "type": "histoire",
+    "title": "La Découverte de Nordheim",
+    "description": "La découverte de Nordheim est la première grande révélation de l'Âge des Explorations. En 913 A.L., les explorateurs de la Première Traversée croient aborder une terre vierge et hostile. Ils tombent sur un continent habité depuis des générations par des peuples que les historiens du Vieux Monde avaient tout simplement oubliés, et qui ne s'en étaient pas plaints. Le Vieux Monde apprend ce jour-là qu'il n'est pas le centre de Milleforme, ce qui est une leçon de modestie rarement bien accueillie en chancellerie.",
+    "image": "",
+    "area": "Nordheim",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 20,
+    "type": "histoire",
+    "title": "La Découverte de Tangfall",
+    "description": "La découverte de Tangfall est l'une des grandes étapes de l'Âge des Explorations. En 1214 A.L., une génération après la fondation de l'Empire Cytanique, ses explorateurs touchent une terre qui, contrairement au Nouveau Monde, n'a rien de vide : peuples, royaumes et traditions leur sont entièrement étrangers. Deux grandes régions y sont connues : Tangto et Harkinfall. Les explorateurs cytaniens y cherchaient une terre de plus ; ils en rapportent, sans l'avoir demandé, de quoi se poser des questions pour les décennies à venir.",
+    "image": "",
+    "area": "Tangfall",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 21,
+    "type": "histoire",
+    "title": "La Découverte du Nouveau Monde",
+    "description": "Après Nordheim, les explorateurs s'attendaient à rencontrer d'autres civilisations oubliées. Ils trouvent autre chose : un continent immense, sauvage, d'une richesse en vie presque indécente, et aucun peuple organisé. En 968 A.L., au terme de décennies de recherches (930 – 968), le Nouveau Monde est découvert, et la déception est à la hauteur de l'espoir : des siècles d'histoire oubliée à Nordheim, et ici, rien. Ni royaume, ni village, ni cité.",
+    "image": "",
+    "area": "Nouveau Monde",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 22,
+    "type": "histoire",
+    "title": "La Fondation de Lorus",
+    "description": "La Fondation de Lorus est la naissance du premier grand royaume humain du Vieux Monde, au lendemain de la chute des Dragons. Les communautés victorieuses de la Rébellion avaient leur liberté ; il restait à savoir comment la garder sans la perdre dans la première dispute venue. En l'An 1, Edes est couronné premier roi. Il règne toujours. Le royaume est né du refus d'être gouverné par la force ; treize siècles plus tard, il est gouverné avec beaucoup de douceur, de zèle et de formulaires.",
+    "image": "",
+    "area": "Vieux Monde",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 23,
+    "type": "histoire",
+    "title": "La Première Relique",
+    "description": "La Première Relique est la première des cinq Reliques de Neien dans la liste de la chancellerie impériale. Elle n'a jamais été retrouvée. Depuis 1251 A.L., l'Empire Cytanique la cherche, puis, depuis 1274, La Lance Noire pour lui. On ne sait ni à quoi elle ressemble, ni où elle dort, ni si quelqu'un la garde. Son nom est un numéro, et c'est à peu près tout ce qu'on possède d'elle.",
+    "image": "",
+    "area": "Autres",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 24,
+    "type": "histoire",
+    "title": "La Première Traversée",
+    "description": "La Première Traversée est la première grande expédition organisée après l'apparition des Vhaerith, et la seule dont le mot d'ordre tienne en une phrase : « Allons voir si ça s'est passé ailleurs aussi. » Elle part en 912 A.L., au début de l'Âge des Explorations, avec à bord des peuples qui ne se faisaient pas confiance, mais qui avaient la même question. Ils ne trouvent pas la réponse. Ils trouvent un continent entier que le Vieux Monde avait rayé de sa mémoire, ce qui est une bien meilleure raison d'écrire un chapitre.",
+    "image": "",
+    "area": "Vieux Monde",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 25,
+    "type": "histoire",
+    "title": "La Recherche des Reliques",
+    "description": "La Recherche des Reliques est la chasse secrète que mène l'Empire Cytanique aux cinq objets de Neien. En 1251 A.L., ses érudits découvrent leur existence ; en 1274, l'empereur confie la suite à La Lance Noire, qui y use des décennies et deux générations de ses membres. Pour la plupart d'entre eux, ce n'était qu'une mission parmi d'autres : on ne dit jamais aux chasseurs ce qu'on leur fait chasser.",
+    "image": "",
+    "area": "Nouveau Monde",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 26,
+    "type": "histoire",
+    "title": "La Rébellion des Valm",
+    "description": "La Rébellion des Valm est la guerre qui mit fin à l'Âge des Dragons : trente-cinq ans pendant lesquels des communautés humaines qui ne s'aimaient pas beaucoup décidèrent de détester ensemble quelque chose de bien plus gros. Elle s'achève en l'An 0, la veille du couronnement d'Edes, et sert de récit fondateur au Vieux Monde. Pour les Valm, c'est la naissance de leur liberté. Pour les Dragons, c'est la fin de leur civilisation.",
+    "image": "",
+    "area": "Vieux Monde",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 27,
+    "type": "histoire",
+    "title": "Le Déclin de l'Âge des Explorations",
+    "description": "L'Âge des Explorations ne s'arrête pas : il change de nature. Vers 1260 A.L., les grandes découvertes se raréfient, les terres nouvellement connues prennent une importance politique croissante, et l'exploration devient un instrument de puissance. Il n'y a ni dernière expédition ni grand événement pour marquer la fin : on s'aperçoit simplement, un jour, qu'on n'en a plus vu partir depuis longtemps. C'est la manière la plus discrète, et sans doute la plus efficace, de finir une époque.",
+    "image": "",
+    "area": "Autres",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 28,
+    "type": "histoire",
+    "title": "Les Colonies du Nouveau Monde",
+    "description": "Les colonies du Nouveau Monde commencent comme un détail logistique : des campements pour ravitailler les explorateurs. De 975 à 1090 A.L., sur cinq générations, elles deviennent des villages, des ports, des villes, et finalement un monde que les explorateurs eux-mêmes ne reconnaîtraient plus. Les familles s'installent, les routes apparaissent, et le Nouveau Monde cesse d'être une destination pour devenir un foyer. C'est l'histoire d'un provisoire qui a mal tourné, dans le meilleur sens du terme, jusqu'en 1093.",
+    "image": "",
+    "area": "Nouveau Monde",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 29,
+    "type": "histoire",
+    "title": "Les Histoires Perdues",
+    "description": "Les Histoires Perdues sont l'immense période qui sépare les Temps Innommables du début de l'Histoire Connue, vers 700 av. L. Des peuples y vivent, des royaumes s'y fondent, des civilisations y naissent et disparaissent, des guerres s'y mènent, des dieux s'y prient. Presque rien n'en est parvenu jusqu'à nous, et ce presque rien se contredit volontiers. Les historiens de cette époque ont un métier simple : ramasser des morceaux sans savoir de quoi.",
+    "image": "",
+    "area": "Autres",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 30,
+    "type": "histoire",
+    "title": "Les Reliques de Neien",
+    "description": "Les Reliques de Neien sont cinq objets liés au dieu Neien, que l'Empire Cytanique et La Lance Noire cherchent en secret. Personne, parmi ceux qui les cherchent, ne sait ce qu'elles sont, d'où elles viennent, ni ce qu'elles feraient une fois réunies. Une seule chose est sûre : ce ne sont pas de simples bibelots de sacristie, et quelqu'un a pris la peine de les disperser. Elles ont un second nom, que seuls quelques-uns connaissent : les Aelys.",
+    "image": "",
+    "area": "Autres",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 31,
+    "type": "histoire",
+    "title": "L'Apparition des Vhaerith",
+    "description": "En 861 A.L., la catastrophe de la Tour de Magters frappe, et les premiers Vhaerith connus du Vieux Monde apparaissent. Des êtres aux corps profondément transformés se mettent à surgir parmi différents peuples, sans qu'on sache d'où ils viennent. Ils ne forment pas une espèce ancienne et homogène : certains rappellent un peuple, certains un autre, certains plusieurs à la fois. Le monde se pose une question qui dépasse les frontières : qu'est-il arrivé à Milleforme ? Magters, qui a peut-être une idée, se ferme sans un mot d'explication.",
+    "image": "",
+    "area": "Vieux Monde",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 32,
+    "type": "histoire",
+    "title": "L'Ascension de Tiberian Valcior",
+    "description": "Après la catastrophe des Badlands, le Nouveau Monde est un continent en miettes, et ses habitants ne croient plus pouvoir se protéger seuls. Entre 1160 et 1177 A.L., Tiberian Valcior transforme cette peur en matière première : il rassemble les territoires valm, par la parole quand c'est possible, par l'épée quand ça ne l'est pas, et il est couronné en 1178. Cette note raconte le chemin, pas l'homme (voir sa fiche) : comment un morceau de continent apprend à tenir debout avec les autres.",
+    "image": "",
+    "area": "Nouveau Monde",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 33,
+    "type": "histoire",
+    "title": "L'Histoire Connue",
+    "description": "L'Histoire Connue est la période où les peuples disposent d'assez de traces pour reconstruire les événements avec une fiabilité décente : on peut croiser les sources, comparer les versions, et se disputer sur des bases solides. Cela ne veut pas dire que tout est connu. Les archives brûlent, les vainqueurs réécrivent, certains peuples gardent leur version du passé pour eux. Mais là où les Histoires Perdues n'offrent qu'un brouillard, l'Histoire Connue offre au moins des dossiers contradictoires, ce qui est le début de la science.",
+    "image": "",
+    "area": "Autres",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 34,
+    "type": "histoire",
+    "title": "L'Âge des Dragons",
+    "description": "L'Âge des Dragons est la première grande période de l'Histoire Connue, et la seule dont les maîtres aient eu le temps de voir passer toute l'époque. Les Dragons dominent alors une grande partie du monde connu. Leur longévité, leur puissance physique et leur maîtrise de l'Alwu les placent très au-dessus des autres peuples, et ils savent des choses que personne d'autre ne sait. Pendant près de sept siècles, ils décident. Puis ceux qui n'avaient pas leur mot à dire se mettent à en avoir un.",
+    "image": "",
+    "area": "Vieux Monde",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 35,
+    "type": "histoire",
+    "title": "L'Âge des Explorations",
+    "description": "L'Âge des Explorations est l'ère pendant laquelle le Vieux Monde découvre que Milleforme ne s'arrête pas à ses côtes, puis que le reste du monde s'en était très bien passé. Pendant près de quatre siècles, de ~870 à ~1260 A.L., des peuples qui se méfiaient les uns des autres montent sur les mêmes navires, atteignent Nordheim, le Nouveau Monde, Tangfall et Elogos, fondent des colonies, en perdent une partie dans la catastrophe des Badlands et voient naître L’Empire Cytanique. Dans les tavernes du Vieux Monde, on l'appelle « le Grand Large » ; chez les Cytaniens, « l'Avant », comme si l'histoire sérieuse commençait en 1178. L'ère commence comme une enquête sur un monde qui a changé ; elle finit comme une course entre puissances, avec un nom qu'on aurait mieux fait de ne pas déterrer : Neien.",
+    "image": "",
+    "area": "Autres",
+    "url": "/wiki-histoire"
+  },
+  {
+    "id": 36,
+    "type": "histoire",
+    "title": "L'Ère des Royaumes",
+    "description": "L'Ère des Royaumes est la longue période qui suit la fondation de Lorus, du couronnement d'Edes (An 1) jusque vers 870 A.L. : près de neuf siècles pendant lesquels les peuples du Vieux Monde bâtissent leurs propres territoires, leurs cultures et leurs régimes. Lorus reste une puissance majeure, mais il n'est plus le seul centre du monde. C'est la véritable naissance du paysage politique actuel, avec ses frontières contestées, ses voisins méfiants et ses trêves que tout le monde respecte jusqu'à la prochaine. Les chroniqueurs d'Ikawora parlent des « Siècles Mal Rangés » : tout le monde y a sa propre étagère, et personne ne sait où mettre les autres.",
+    "image": "",
+    "area": "Vieux Monde",
+    "url": "/wiki-histoire"
+  },
   {
     "id": 1,
     "type": "monstre",
@@ -484,7 +599,6 @@
     "image": "Dragon_rouge_ancien.webp",
     "url": "/wiki-monstre"
   },
-
   {
     "id": 8,
     "type": "monstre",
@@ -909,5 +1023,203 @@
     "description": "Le champignol est un petit champignon rose et rond, cousin du rigolignon, qui a l’air de sourire en permanence. Contrairement à son cousin, il ne fait pas rire : il soigne.",
     "image": "",
     "url": "/wiki-monstre"
+  },
+  {
+    "id": 1,
+    "type": "personnage",
+    "title": "Davok Finn",
+    "description": "Davok Finn est un érudit dont l'existence traverse bien plus de générations qu'il n'est poli de le dire. Chercheur et aventurier, il apparaît en marge des récits qui touchent aux civilisations disparues, aux savoirs que les peuples modernes ont perdus et aux mystères qu'ils ne comprennent plus. À la différence de beaucoup d'érudits, il ne cherche pas à préserver le passé : il cherche à le comprendre. Et il a un avantage sur ses collègues : il y était.",
+    "image": "",
+    "area": "Autres",
+    "url": "/wiki-personnages"
+  },
+  {
+    "id": 2,
+    "type": "personnage",
+    "title": "Le Seigneur d’Azgùl",
+    "description": "Le Seigneur d'Azgùl est un ancien Valm devenu Liche, maître incontesté du Domaine d'Azgùl. Il fut un canalisateur de grande puissance, de ceux qu'on appelle familièrement des mages, fasciné par la mort, puis terrifié par la sienne, au point de consacrer son existence à une seule obsession : y échapper. Vers 1105 A.L., il s'empare d'une colonie du Nouveau Monde, achève sa transformation et la rebaptise Azgùl. Depuis, il y règne sur des vivants terrifiés et des morts obéissants, pour une durée que personne ne sait mesurer.",
+    "image": "Azgul.png",
+    "area": "Nouveau Monde",
+    "url": "/wiki-personnages"
+  },
+  {
+    "id": 3,
+    "type": "personnage",
+    "title": "Tiberian Valcior",
+    "description": "Tiberian Valcior est le fondateur de l'Empire Cytanique et le premier homme à porter le titre d'Empereur. Il surgit dans un Nouveau Monde en miettes, près de soixante-dix ans après la catastrophe des Les Badlands, et en tire une conclusion simple, presque têtue : la prochaine catastrophe ne doit pas trouver les Valm divisés. De 1160 à 1177 A.L., il recolle les morceaux, par la parole quand c'est possible, par l'épée quand ça ne l'est pas. En 1178, il est couronné : c'est l'An 1 des Années de l'Union, et le calendrier cytanique compte encore à partir de lui.",
+    "image": "Catania.png",
+    "area": "Nouveau Monde",
+    "url": "/wiki-personnages"
+  },
+  {
+    "id": 1,
+    "type": "peuple",
+    "title": "Les Valm",
+    "description": "Valm est le nom ancestral de l'espèce humaine de Milleforme. Tout le monde dit « humains » aujourd'hui ; « Valm » reste le nom de famille, celui qu'on ressort pour les serments, les épitaphes et les discours un peu trop longs. Ils sont partout, ou presque, et n'ont jamais réussi à se mettre d'accord sur ce qu'ils sont : de Lorus à l'Empire Cytanique, des glaces de Barkovie aux côtes des Skurf, aucune culture valm ne parle au nom des autres.",
+    "image": "Valm.png",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 2,
+    "type": "peuple",
+    "title": "Les Kovraks",
+    "description": "Les Kovraks sont un peuple ancien de Milleforme que presque tout le monde appelle aujourd'hui « orcs », ce qui est plus court à crier sur un champ de bataille. Leur réputation de brutes guerrières vient des récits de guerre, et les récits de guerre ont surtout été écrits à Lorus. Comme les Valm, les Kovraks vivent dans plusieurs régions et n'ont pas une culture, mais plusieurs. Ce qui les relie, c'est une mémoire : celle d'avoir été dominés, et d'avoir décidé que cela ne se reproduirait pas.",
+    "image": "Kovraks.png",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 4,
+    "type": "peuple",
+    "title": "Les Dra’Zuun",
+    "description": "Les Dra’Zuun sont un peuple lié à l'héritage des Dragons. Ils en ont l'allure, certaines traditions, et surtout la réputation, ce qui est la seule partie qu'ils auraient volontiers laissée au vestiaire. Ils n'ont pas pris part à la domination draconique qui a précédé la Rébellion des Valm, mais aux yeux des vainqueurs la nuance était trop fine : être associé aux Dragons suffisait à devenir suspect. Les Dra’Zuun ont donc dû survivre dans un monde qui les prenait pour les héritiers d'un pouvoir qu'ils n'avaient jamais détenu.",
+    "image": "Dra'Zun.png",
+    "area": "Vieux Monde",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 6,
+    "type": "peuple",
+    "title": "Les Lythari",
+    "description": "Les Lythari sont les Elfes des forêts. Ils vivent surtout dans les grandes étendues boisées de Trésabia, où ils ont fondé un royaume profondément lié à la nature. Là où la plupart des peuples remodèlent leur milieu pour qu'il leur convienne, les Lythari ont bâti leur société sur l'idée inverse : c'est à la civilisation de s'adapter au paysage, et pas l'inverse. Le paysage, de son côté, n'a jamais protesté.",
+    "image": "Lythari.png",
+    "area": "Vieux Monde",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 7,
+    "type": "peuple",
+    "title": "Les Virelith",
+    "description": "Les Virelith sont une branche ancienne du peuple elfique, installée dans des régions montagneuses proches de Trésabia. On les appelle les Elfes des montagnes et, plus rarement, les Elfes sombres, ce qui sonne plus menaçant que ce qu'ils sont, sans être totalement faux. Ils partagent leur origine avec les Lythari, mais leur culture s'est formée dans un décor radicalement différent : falaises, vallées encaissées, sommets. Ils y ont bâti une société fondée sur l'endurance, la discrétion et la connaissance de leur territoire.",
+    "image": "Virelith.png",
+    "area": "Vieux Monde",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 8,
+    "type": "peuple",
+    "title": "Les Umiyori",
+    "description": "Les Umiyori sont une branche des Elfes qui s'est peu à peu tournée vers la mer. Navigateurs, commerçants et explorateurs, ils ont bâti une culture profondément maritime et fondé leur principal foyer à Ikawora. Contrairement aux Lythari et aux Virelith, dont les sociétés se sont construites autour d'un territoire précis, les Umiyori ont appris à vivre avec le mouvement : pour eux, les frontières comptent moins que les routes qui les relient.",
+    "image": "Umiyori.png",
+    "area": "Vieux Monde",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 9,
+    "type": "peuple",
+    "title": "Les Urielar",
+    "description": "Les Urielar sont une branche des Elfes installée sur l'île d'Uriel, au large du continent d'Elogos. On les appelle parfois les « Hauts-Elfes », pour leur culture raffinée, leur habileté à canaliser l'Alwu (ce que le Vieux Monde appelle « magie » quand il est pressé) et leur royaume très développé. Contrairement aux Lythari, aux Virelith et aux Umiyori, ils vivent très loin des grandes communautés elfiques du Vieux Monde, et leur isolement leur a donné une identité bien à eux.",
+    "image": "Urielar.png",
+    "area": "Elogos",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 10,
+    "type": "peuple",
+    "title": "Les Vhaerith",
+    "description": "Les Vhaerith sont des gens dont le corps a changé sans qu'on sache pourquoi. Ils apparaissent parmi des peuples différents, avec des transformations physiques et des capacités de canalisation que personne n'avait vues, et leur apparence varie beaucoup d'une communauté à l'autre. Ils ne sont pas une espèce ancienne et homogène, mais des gens issus de peuples divers que quelque chose a profondément modifiés. Ce qui les rassemble n'est pas une culture, mais une histoire commune de transformation.",
+    "image": "Vhaerith.png",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 11,
+    "type": "peuple",
+    "title": "Les Morndal",
+    "description": "Les Morndal sont un peuple ancien des montagnes de Nordheim, et leur corps est de pierre, au sens le plus littéral. Ils se déplacent, pensent, parlent et ressentent comme n'importe quel peuple conscient, ce qui n'a pas empêché les explorateurs du Vieux Monde de chercher une comparaison dans leurs légendes de nains. La comparaison n'a pas survécu à la première poignée de main. Personne ne sait d'où ils viennent, et eux-mêmes n'ont pas l'air pressés de le dire.",
+    "image": "Morndal.webp",
+    "area": "Nordheim",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 12,
+    "type": "peuple",
+    "title": "Les Skurf",
+    "description": "Les Skurf sont des Valm qui vivent surtout dans le nord de Nordheim. Ils ne forment pas une espèce à part : leurs ancêtres sont des Valm du Vieux Monde, partis si tôt et si loin que leur histoire d'origine s'est réduite à des légendes. Des générations d'isolement ont fait le reste, et leur culture est aujourd'hui bien à eux : froide, solidaire, et rarement en retard à un rendez-vous maritime.",
+    "image": "Skurf.png",
+    "area": "Nordheim",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 13,
+    "type": "peuple",
+    "title": "Les Fenghou",
+    "description": "Les Fenghou sont l'un des peuples anciens de Tangfall. Ils vivent surtout dans la région de Tangto, sous la même dynastie que les Tangto, et leur culture s'est construite autour de traditions anciennes et de récits sur les dieux et les grands cataclysmes du passé. Ils ont la mémoire longue, ce qui est une qualité tant qu'on ne leur demande pas de l'effacer. Le Vieux Monde, lui, ignore presque tout de leur histoire.",
+    "image": "Fenghou.png",
+    "area": "Tangfall",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 14,
+    "type": "peuple",
+    "title": "Les Dragons",
+    "description": "Les Dragons sont l'une des plus anciennes espèces connues de Milleforme, et les maîtres de l'Âge des Dragons. Longévité exceptionnelle, puissance physique, canalisation de l'Alwu et savoirs accumulés sur des générations humaines leur ont permis de bâtir une civilisation sans équivalent. Ils se voulaient gardiens d'un monde qu'ils comprenaient mieux que les autres ; à force de garder, ils ont fini par décider de tout, et les peuples gardés ont fini par en avoir assez. La Rébellion des Valm les a presque exterminés. Aujourd'hui, on les raconte aux enfants, on les cherche dans les ruines, et on espère sincèrement ne pas les trouver.",
+    "image": "",
+    "area": "Vieux Monde",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 15,
+    "type": "peuple",
+    "title": "Les Elfes",
+    "description": "Les Elfes sont l'un des peuples les plus anciens de Milleforme. Ils ne forment pas une civilisation unique : tous descendent d'une même culture ancienne qui s'est divisée au fil des migrations, des environnements et des accidents de l'Histoire. Il en reste quatre grands peuples, qui se disent cousins avec des degrés d'enthousiasme variables : les Lythari, liés aux forêts ; les Virelith, installés dans des régions montagneuses ; les Umiyori, devenus un peuple maritime de commerçants et d'explorateurs ; les Urielar, installés sur l'île d'Uriel.",
+    "image": "",
+    "area": "Vieux Monde",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 16,
+    "type": "peuple",
+    "title": "Les Tangto",
+    "description": "Les Tangto sont l'un des peuples majeurs de Tangfall. Ils vivent surtout dans la région qui porte leur nom et partagent le continent avec les Fenghou. Leur civilisation est ancienne, avec ses propres traditions, ses propres structures politiques et une vision du monde profondément marquée par les mythes de Tangfall. Les Cytaniens, qui les découvrent en 1214, les rangent parmi les civilisations les plus mystérieuses de l'Âge des Explorations, ce qui est surtout une façon de dire qu'ils n'ont pas tout compris.",
+    "image": "",
+    "area": "Tangfall",
+    "url": "/wiki-peuples"
+  },
+  {
+    "id": 1,
+    "type": "univers",
+    "title": "Alwu",
+    "description": "L’Alwu est la force primordiale qui imprègne Asun, antérieure aux dieux et indépendante de leur volonté. Elle n’a pas été créée, distribuée ni accordée par les divinités, et ce que les mortels appellent familièrement « magie » en est l’usage : la canalisation. Les apprentis y voient une affaire de talent et de grimoires ; les dieux, eux, n’ont jamais eu besoin de la prier.",
+    "image": "",
+    "url": "/wiki-univers"
+  },
+  {
+    "id": 2,
+    "type": "univers",
+    "title": "Asun, l'univers",
+    "description": "Asun est le nom de l'univers tout entier, pas seulement du monde où les aventuriers se perdent, se battent et oublient de payer leur auberge. Il rassemble plusieurs mondes, que l'on appelle aussi plans ou dimensions : Milleforme, le monde matériel, en est le principal théâtre ; Le Donjon, la prison de Neien, en est un autre ; et rien n'interdit qu'il en existe bien d'autres. D'où vient Asun, et l'existence elle-même ? Personne ne le sait. Pas même les dieux, qui ont pourtant de l'ancienneté.",
+    "image": "",
+    "url": "/wiki-univers"
+  },
+  {
+    "id": 3,
+    "type": "univers",
+    "title": "Le Donjon",
+    "description": "Le Donjon est le monde-prison où Neien a été enfermé, après avoir été trahi par les autres dieux et en raison de la puissance qu'il représentait. Malgré son nom, ce n'est pas un bâtiment souterrain tapi sous Milleforme : c'est un monde à part entière d'Asun, au même titre que Milleforme. Ce qu'il a de cachot tient à sa fonction, pas à sa taille.",
+    "image": "",
+    "url": "/wiki-univers"
+  },
+  {
+    "id": 4,
+    "type": "univers",
+    "title": "Milleforme, le monde matériel",
+    "description": "Milleforme est le nom universel et officiel du monde matériel d'Asun. Ce n'est pas un surnom local ni le mot d'une culture particulière : un Kovrak, un Lythari et un Cytanien l'appellent de la même façon, ce qui en fait à peu près le seul sujet sur lequel ils tombent d'accord. C'est le principal théâtre des aventures de Dungeon of Asun : le monde des royaumes, des ruines, des routes mal famées et des peuples qui s'y disputent depuis des millénaires. Il n'est pas l'univers entier, seulement l'un de ses mondes. Et son histoire est bien plus vieille, et bien moins tranquille, que ce qu'en retiennent les archives.",
+    "image": "",
+    "url": "/wiki-univers"
+  },
+  {
+    "id": 5,
+    "type": "univers",
+    "title": "Mort et cycle des âmes",
+    "description": "La mort et le devenir des âmes s’inscrivent dans un cycle, et non dans l’opposition simpliste d’un paradis et d’un enfer. Ce cycle est réel, mais son fonctionnement complet n’a pas encore été défini. Une chose est claire en revanche : le corps et l’âme sont deux réalités distinctes, et ce n’est pas la même porte qui s’ouvre pour l’un et pour l’autre.",
+    "image": "",
+    "url": "/wiki-univers"
+  },
+  {
+    "id": 6,
+    "type": "univers",
+    "title": "Les Aelys",
+    "description": "Les cinq Aelys sont des fragments indépendants de Neien. Ce ne sont pas de simples objets : leur existence est directement liée au dieu emprisonné dans Le Donjon. À l'origine sphériques, utilisés pendant des siècles par des mortels qui ignoraient ce qu'ils tenaient en main, ils ont fini par prendre des formes historiques et matérielles distinctes. Les mortels les appellent souvent des Reliques ; ce n'est pas faux, juste très incomplet.",
+    "image": "",
+    "url": "/wiki-univers"
   }
 ]

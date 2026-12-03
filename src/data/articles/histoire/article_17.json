@@ -1,0 +1,215 @@
+{
+  "tags": [
+    "Histoire",
+    "Âge des Explorations",
+    "Catastrophe",
+    "Mystère"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "La région était habitée, notamment par des colons issus des colonies. La catastrophe n'est pas une guerre entre royaumes : elle est d'une autre ampleur. Une partie du territoire est dévastée en un temps très court. Les terres sont asséchées, la vie détruite ou changée, et les survivants doivent partir. Les récits qui en restent sont fragmentaires : les rescapés n'ont jamais compris ce qui s'était produit, et leurs descendants n'ont gardé que des histoires.",
+        "Dans les premiers temps, les rescapés de la région envoient des courriers aux colonies voisines pour signaler que la terre est « un peu sèche ». Les réponses, polies, demandent de préciser ce que « un peu » veut dire ; la plupart arrivent après les courriers suivants."
+      ],
+      "title": "La catastrophe"
+    },
+    {
+      "type": "banner",
+      "subtitle": "Un événement sans témoin utile",
+      "content": "Les récits d'époque s'accordent sur la rapidité du désastre et sur presque rien d'autre. Aucune source fiable ne dit comment il a commencé, ni s'il y a eu un signe avant-coureur.",
+      "tone": "alerte"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Parmi les populations touchées figurent des Kovraks, arrivés au Nouveau Monde avec les colons. Certains survivent dans les terres dévastées. Au fil des générations, leur environnement et ce que la catastrophe a laissé dans la terre les transforment : de 1093 à 1177, ils deviennent les Kovraks verts, ceux que les autres appellent les orcs verts. Leur apparence et leur culture sont façonnées par des générations de survie, mais ils restent des Kovraks, issus du même peuple que ceux de Koven. Entre eux, ils se disent « les restés » : le mot désigne ceux qui ne sont pas partis, et se dit sans amertume, comme un état civil."
+      ],
+      "title": "Les Kovraks des Badlands"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les Badlands deviennent une des régions les plus hostiles du continent : l'eau y est rare, les ressources difficiles à trouver, les anciennes terres fertiles ont disparu. Les survivants développent des méthodes de survie adaptées, et les autres peuples apprennent à éviter la région.",
+        "Les conséquences dépassent largement ses limites. Les populations déplacées bousculent les territoires voisins. Des colonies sont isolées, d'autres disparaissent, des communautés sont coupées de leurs alliés. Le fragile équilibre du Nouveau Monde est modifié pour de bon : de 1093 à 1177, le continent se morcelle, et les conséquences se font sentir pendant des générations. Vers 1105, un être de grand savoir s'empare de l'une de ces colonies, achève sa transformation en Liche et la renomme Azgùl."
+      ],
+      "title": "Un territoire brisé, un continent qui s'effrite"
+    },
+    {
+      "type": "chronologie",
+      "title": "Un siècle de morceaux",
+      "content": [
+        {
+          "era": "La catastrophe"
+        },
+        {
+          "date": "975 – 1090 A.L.",
+          "title": "Les colonies du Nouveau Monde."
+        },
+        {
+          "date": "1093 A.L.",
+          "title": "La catastrophe des Badlands",
+          "content": "colonies isolées ou détruites.",
+          "weight": "sombre"
+        },
+        {
+          "era": "Le morcellement"
+        },
+        {
+          "date": "1093 – 1177 A.L.",
+          "title": "Le continent se morcelle ; des Kovraks des Badlands deviennent verts.",
+          "weight": "sombre"
+        },
+        {
+          "date": "~1105 A.L.",
+          "title": "Une Liche s'empare d'une colonie et la renomme Azgùl.",
+          "weight": "sombre"
+        },
+        {
+          "era": "Le recollage"
+        },
+        {
+          "date": "1160 – 1177 A.L.",
+          "title": "Tiberian Valcior unifie les territoires valm."
+        },
+        {
+          "date": "1178 A.L.",
+          "title": "Fondation de l'Empire Cytanique."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les peuples du Nouveau Monde conservent la mémoire de la catastrophe, et chacun l'explique à sa façon. Les religions proposent la colère divine, la malédiction ou une ancienne guerre. Les érudits se divisent. Aucune version ne fait l'unanimité, et les archives sont trouées."
+      ],
+      "title": "Pourquoi ? Les explications en circulation"
+    },
+    {
+      "type": "versions",
+      "title": "Ce qu'on dit des Badlands",
+      "content": [
+        {
+          "title": "Un sacrifice des dieux",
+          "who": "croyance répandue chez les Cytaniens",
+          "content": "pour sauver Asun, les dieux auraient détruit une partie d'Asun. Un sacrifice sans consultation, au prix de milliers de vies."
+        },
+        {
+          "title": "La colère divine",
+          "who": "certaines religions du Nouveau Monde",
+          "content": "une punition, dont la raison est discutée."
+        },
+        {
+          "title": "Une malédiction",
+          "who": "traditions populaires",
+          "content": "une faute ancienne, jamais précisée, qui aurait fini par se payer."
+        },
+        {
+          "title": "Une ancienne guerre",
+          "who": "certaines traditions",
+          "content": "un conflit oublié dont la région aurait gardé les cicatrices."
+        },
+        {
+          "title": "Un phénomène sans nom",
+          "who": "quelques érudits",
+          "content": "l'événement ne s'explique par aucun phénomène connu de Milleforme."
+        }
+      ],
+      "footer": "Aucune de ces versions ne s'appuie sur plus que des fragments, et aucune ne suffit à convaincre les autres."
+    },
+    {
+      "type": "banner",
+      "subtitle": "La Faim",
+      "content": "On raconte, dans quelques ports et quelques cabarets, que ce que les dieux auraient voulu arrêter a un nom : « la Faim ». Nul ne sait qui l'a prononcé le premier, ni ce qu'il voulait dire. Les gens sérieux affirment que c'est de la superstition. Les gens sérieux ne dorment pas toujours bien.",
+      "tone": "rumeur"
+    },
+    {
+      "type": "text",
+      "content": [
+        "La mémoire de la destruction reste. Une idée finit par émerger, et le dicton qui ouvre cette note s'impose : si l'on veut survivre à une nouvelle catastrophe, il faut être unis. Elle ne signifie pas que tous veulent vivre sous la même couronne ; elle crée la volonté nouvelle de construire une puissance capable de protéger les populations du continent. Près de soixante-dix ans plus tard, elle trouve son homme : Tiberian Valcior."
+      ],
+      "title": "La naissance d'une idée"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les Badlands restent une cicatrice. Pour certains, une catastrophe naturelle ; pour d'autres, une punition ; pour quelques érudits, un événement que les phénomènes connus ne suffisent pas à expliquer. Dans les archives impériales, la question reste ouverte pendant des générations, et ouverte, dans une administration, veut souvent dire rangée."
+      ],
+      "title": "Héritage"
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "La catastrophe date de 1093 A.L. et frappe en très peu de temps.",
+        "Des colonies sont isolées ou détruites ; le continent se morcelle jusqu'en 1177.",
+        "Des Kovraks des Badlands deviennent verts au fil des générations.",
+        "Sa cause est inconnue des mortels ; plusieurs versions circulent.",
+        "Elle donne naissance à l'idée qui fondera l'Empire Cytanique."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Le second sacrifice",
+      "content": [
+        "La catastrophe des Badlands n'est pas un accident : c'est un second sacrifice, plus petit et plus récent que celui qui enferma Neien, accompli par les dieux pendant l'ère coloniale. La croyance cytanique citée plus haut est donc juste dans sa forme, mais elle ignore tout du reste. Sa cause reste à définir : la note ne dit ni ce que les dieux cherchaient à empêcher, ni lesquels ont pris part à la décision. Neien est bien lié à l'affaire, mais pas comme les érudits cytaniens le croiront en 1251 : leur hypothèse est jugée fausse pour de mauvaises raisons. Le mot « la Faim » n'est qu'une rumeur ; rien ne garantit qu'il désigne quoi que ce soit de réel."
+      ]
+    }
+  ],
+  "citation": "Si nous voulons survivre à une nouvelle catastrophe, nous devons être unis.",
+  "citation_author": "Conviction répandue au Nouveau Monde après 1093",
+  "bandeau": [
+    {
+      "label": "Époque",
+      "value": "1093 A.L."
+    },
+    {
+      "label": "Lieu",
+      "value": "le Nouveau Monde, Les Badlands"
+    },
+    {
+      "label": "Cause",
+      "value": "inconnue des mortels, et très bien gardée"
+    },
+    {
+      "label": "Issue",
+      "value": "colonies isolées ou détruites, continent morcelé, Kovraks transformés"
+    }
+  ],
+  "presentation": [
+    "En 1093 A.L., une région du Nouveau Monde meurt en très peu de temps. Les terres s'assèchent, la vie est détruite ou profondément altérée, des populations entières disparaissent, et les survivants fuient vers les régions voisines. Là où il y avait des terres parmi les plus riches du continent, il reste les Badlands, aujourd'hui l'une des régions les plus hostiles du Nouveau Monde. Personne n'a su dire ce qui s'est passé. Quelques-uns pensent le savoir, et ceux-là ont l'air moins rassurés que les autres."
+  ],
+  "link_articles": [
+    {
+      "type": "histoire",
+      "id": 28
+    },
+    {
+      "type": "peuple",
+      "id": 2
+    },
+    {
+      "type": "faction",
+      "id": 7
+    },
+    {
+      "type": "personnage",
+      "id": 3
+    },
+    {
+      "type": "histoire",
+      "id": 32
+    },
+    {
+      "type": "histoire",
+      "id": 15
+    },
+    {
+      "type": "divinites",
+      "id": 10
+    },
+    {
+      "type": "faction",
+      "id": 3
+    }
+  ]
+}

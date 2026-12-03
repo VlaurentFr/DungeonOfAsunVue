@@ -1,0 +1,231 @@
+{
+  "tags": [
+    "Faction",
+    "Académie"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "De ~520 à 860 A.L., Magters accumule une quantité exceptionnelle de connaissances sur la canalisation de l'Alwu. Les chercheurs y viennent de toute part pour étudier les phénomènes les plus complexes d'Asun. Au centre de la communauté se dresse la Tour de Magters, symbole du savoir humain et chantier permanent de générations de chercheurs.",
+        "Le mot « mage » reste d'usage courant dans le Vieux Monde pour désigner un canalisateur ; à Magters, il se dit avec un léger sourire de modestie, ce qui ne trompe personne. On y trouve aussi bien des esprits brillants que des esprits qui ont l'air brillants, ce qui, à ce niveau d'expérimentation, finit par poser un problème de sécurité.",
+        "Certaines expériences dépassent les limites que les chercheurs pensaient pouvoir tenir. Ils continuent pourtant, parce que personne n'a encore trouvé de comité capable de dire non à des gens qui ont raison la plupart du temps."
+      ],
+      "title": "L'âge des mages"
+    },
+    {
+      "type": "text",
+      "content": [
+        "En 861 A.L., un événement de canalisation majeur frappe la région. Sa nature exacte reste inconnue du reste du monde, mais ses conséquences dépassent largement Magters : des êtres vivants sont transformés dans plusieurs régions d'Asun. Certains acquièrent des traits physiques et une aptitude à l'Alwu radicalement différents de ceux de leurs ancêtres. On les appellera les Vhaerith.",
+        "La catastrophe ne crée donc pas forcément un peuple unique : elle transforme des êtres différents, un peu partout, sans prévenir personne. L'origine des Vhaerith est l'objet de versions concurrentes (Magters, Tangto, Lorus) ; la vérité est tenue à l'écart, derrière la porte de la Tour."
+      ],
+      "title": "La catastrophe de la Tour"
+    },
+    {
+      "type": "chronologie",
+      "title": "D'un âge d'or à un silence",
+      "content": [
+        {
+          "era": "L'Ère des Royaumes"
+        },
+        {
+          "date": "~520 A.L.",
+          "title": "Début de l'âge des mages",
+          "content": "Magters devient la référence de la canalisation.",
+          "weight": "majeur"
+        },
+        {
+          "date": "~790 A.L.",
+          "title": "Lorus, voisin ombrageux, adopte sa quatrième maxime",
+          "content": "« Ceux qui pourraient devenir dangereux doivent être surveillés. » L'Académie n'a pas été citée, mais elle a lu le texte avec attention."
+        },
+        {
+          "date": "861 A.L.",
+          "title": "Catastrophe de la Tour",
+          "content": "les premiers Vhaerith connus du Vieux Monde. Magters se ferme.",
+          "weight": "sombre"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les dirigeants de Magters comprennent peu à peu qu'une partie de la catastrophe pourrait venir de leurs propres recherches. Ils auraient pu chercher à réparer. Ils choisissent de dissimuler : les expéditions extérieures sont limitées, les archives contrôlées, certaines connaissances disparaissent des bibliothèques officielles, et des lieux liés à la catastrophe deviennent interdits.",
+        "Quand les Vhaerith sont observés dans d'autres régions, l'Académie comprend aussitôt que le phénomène dépasse son territoire. Sa réponse reste le silence, pendant que les Lythari, les Virelith et des érudits humains cherchent à comprendre. Le silence nourrit les rumeurs, et les rumeurs se portent plutôt bien."
+      ],
+      "title": "Le silence"
+    },
+    {
+      "type": "banner",
+      "subtitle": "Ce que savent les savants",
+      "content": "On raconte que les maîtres de Magters en savent bien plus qu'ils ne le disent, et que certains Vhaerith frappent à leur porte pour demander d'où ils viennent. La porte reste fermée. Poliment.",
+      "tone": "rumeur"
+    },
+    {
+      "type": "banner",
+      "subtitle": "Le Bureau des Oublis",
+      "content": "Un guichet de l'Académie, au tampon officiel, traite les « demandes de non-souvenir » : on y dépose une requête, on reçoit un récépissé, et l'on a oublié l'affaire avant d'avoir rangé le récépissé. Les rares étrangers qui ont obtenu un rendez-vous jurent que le guichetier était charmant.",
+      "tone": "rumeur"
+    },
+    {
+      "type": "relations",
+      "title": "Magters et le reste du monde",
+      "content": [
+        {
+          "title": "Lorus",
+          "level": 3,
+          "headline": "Courtois",
+          "content": "un centre de savoir respecté, des relations diplomatiques et académiques, et une méfiance tenace envers des pratiques qui échappent au contrôle royal.",
+          "link": {
+            "type": "faction",
+            "id": 2
+          }
+        },
+        {
+          "title": "Koven",
+          "level": 3,
+          "headline": "Distance",
+          "content": "peu de relations, mais une position que Koven surveille de près.",
+          "link": {
+            "type": "faction",
+            "id": 3
+          }
+        },
+        {
+          "title": "Trésabia",
+          "level": 3,
+          "headline": "Contraste",
+          "content": "les Lythari ont été parmi les plus curieux des conséquences de la catastrophe. Leur désir de comprendre jure avec le mutisme de l'Académie.",
+          "link": {
+            "type": "faction",
+            "id": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Avec les peuples",
+      "display": "liste",
+      "content": [
+        {
+          "title": "Les Vhaerith",
+          "level": 3,
+          "headline": "Attentes",
+          "content": "ils pensent que Magters détient des réponses fondamentales sur leur existence. La plupart ignorent la vraie nature de ces réponses.",
+          "link": {
+            "type": "peuple",
+            "id": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "En 1318 A.L., Magters poursuit ses recherches sous une surveillance bien plus étroite qu'autrefois. Les étrangers y sont rarement accueillis librement, les bibliothèques les plus anciennes sont difficiles d'accès, et certains lieux sont interdits. L'Académie reste respectée, crainte un peu, courtisée parfois, et personne ne sait vraiment ce qui s'y enseigne encore."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Une responsabilité soigneusement égarée",
+      "content": [
+        "La responsabilité de Magters dans l'apparition des Vhaerith est l'un des secrets les mieux gardés du Vieux Monde. Même à l'Académie, rares sont ceux qui connaissent toute l'histoire. Les motifs exacts de l'expérience qui a provoqué la catastrophe restent inconnus, y compris des dirigeants actuels. Ils n'ont pas cherché seulement à cacher ce qu'ils avaient fait : ils ont cherché à ce que personne ne puisse jamais découvrir qu'ils en étaient responsables."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Sous la Tour",
+      "content": [
+        "Des archives liées à la catastrophe pourraient encore exister sous la Tour de Magters. Celui qui les retrouvera tiendra l'une des pièces du puzzle des Vhaerith, et la dernière chose dont l'Académie ait envie est qu'on la lui remette."
+      ]
+    }
+  ],
+  "citation": "Ils ne cherchent plus à comprendre la canalisation. Ils cherchent à empêcher qu'on s'en souvienne.",
+  "citation_author": "Propos d'érudit, auteur oublié",
+  "fiche": {
+    "surname": "« Les savants du froid »",
+    "infos": [
+      {
+        "group": "Pouvoir",
+        "label": "Régime",
+        "value": "académie indépendante, gouvernée par ses propres savants"
+      },
+      {
+        "label": "Capitale",
+        "value": "Magters"
+      },
+      {
+        "label": "Premier dirigeant",
+        "value": "Gastethor Jondoud"
+      },
+      {
+        "label": "Dirigeant actuel",
+        "value": "Jadiagan Dieien"
+      },
+      {
+        "label": "Sphère d'influence",
+        "value": "Therion"
+      },
+      {
+        "label": "Spécialité",
+        "value": "la canalisation de l'Alwu"
+      },
+      {
+        "label": "Rapport au pouvoir royal",
+        "value": "courtois de loin, méfiant de près"
+      },
+      {
+        "group": "Académie",
+        "label": "Âge des mages",
+        "value": "~520 – 860 A.L."
+      },
+      {
+        "label": "Catastrophe de la Tour",
+        "value": "861 A.L."
+      },
+      {
+        "label": "Lien avec les Vhaerith",
+        "value": "tout le monde en parle, personne n'y répond"
+      }
+    ],
+    "jauges": [
+      {
+        "label": "Fermeture",
+        "value": 4,
+        "text": "Les étrangers y sont rarement accueillis"
+      }
+    ],
+    "image": "Magters.png"
+  },
+  "presentation": [
+    "L'Académie de Magters fut le plus grand centre d'étude de la canalisation du Vieux Monde. Les plus grands mages humains s'y réunissaient pour en mesurer les lois et les limites. Elle l'est peut-être encore, mais on ne vous invitera pas à vérifier. Depuis la catastrophe de la Tour, en 861 A.L., l'Académie se ferme, contrôle ses archives et surveille ses propres chercheurs avec le même soin que ses secrets. Pour le reste du monde, c'est un territoire mystérieux peuplé de savants puissants. Pour ceux qui connaissent les anciennes histoires, c'est surtout l'endroit où quelque chose s'est produit, et où personne ne veut encore le nommer."
+  ],
+  "link_articles": [
+    {
+      "type": "peuple",
+      "id": 10
+    },
+    {
+      "type": "peuple",
+      "id": 6
+    },
+    {
+      "type": "peuple",
+      "id": 7
+    },
+    {
+      "type": "faction",
+      "id": 2
+    },
+    {
+      "type": "faction",
+      "id": 3
+    },
+    {
+      "type": "faction",
+      "id": 4
+    }
+  ]
+}

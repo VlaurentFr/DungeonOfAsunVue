@@ -1,0 +1,287 @@
+{
+  "tags": [
+    "Peuple & Lignée",
+    "Draconiques"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Les premières traces de la civilisation draconique remontent aux Histoires Perdues. À cette époque déjà, les Dragons développent une compréhension de l'Alwu et des mystères de Milleforme que personne n'égale. Leur longévité joue pour eux : là où un Valm voit passer une génération, un Dragon voit passer une époque, et retient ce qu'elle lui a appris.",
+        "Quand commence l'Histoire Connue, vers 700 av. L., les Dragons dominent déjà une grande partie du monde. Personne ne se souvient du moment où ils ont pris le pouvoir. C'est souvent le signe qu'on ne l'a jamais vraiment eu."
+      ],
+      "title": "Origines"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les Dragons ne voyaient pas leur domination comme une tyrannie. Selon leurs propres traditions, leur rôle était de préserver le monde et d'empêcher les peuples plus jeunes de provoquer des catastrophes qu'ils ne comprendraient pas. Pour beaucoup d'entre eux, gouverner voulait dire protéger et préserver.",
+        "Le problème des protecteurs, c'est qu'ils finissent par décider à votre place. Les Dragons intervenaient dans les affaires des autres peuples, imposaient parfois leurs décisions et gardaient certaines connaissances pour eux. Pendant près de sept siècles, les autres peuples eurent de moins en moins voix au chapitre de leur propre avenir. La question qui allait tout faire basculer tenait en une ligne."
+      ],
+      "title": "Des gardiens qui décidaient pour tout le monde"
+    },
+    {
+      "type": "exergue",
+      "content": "Pourquoi ceux qui sont les plus puissants devraient-ils être les seuls à décider ?",
+      "author": "Question qui circulait chez les Valm"
+    },
+    {
+      "type": "text",
+      "content": [
+        "La civilisation draconique accordait une importance considérable à la connaissance. Ses traditions tournaient autour de l'histoire, de la canalisation de l'Alwu, des secrets du monde, de la transmission du savoir et de la conservation de la mémoire. Un Dragon pouvait réfléchir sur des périodes qu'aucun mortel ne pouvait réellement appréhender, et projetait ses décisions sur des siècles : c'était sa force, et ce qui le rendait si pénible à contredire.",
+        "Leur divinité la plus importante était Riannedos, dieu du Temps, qu'ils représentaient en immense dragon dont le corps forme un cercle autour d'Asun : le Temps entoure toute chose, et personne ne sort du cercle. Les hommes l'ont surnommé « le Retardataire ». Les Dragons, eux, n'ont jamais trouvé ça drôle. Voir Cultes de Riannedos."
+      ],
+      "title": "Culture : le temps comme matière première"
+    },
+    {
+      "type": "versions",
+      "title": "Ce que la longévité fait à un Dragon",
+      "content": [
+        {
+          "title": "Une responsabilité",
+          "who": "les anciennes traditions draconiques",
+          "content": "vivre longtemps oblige à préserver le savoir pour ceux qui viendront après."
+        },
+        {
+          "title": "Une preuve",
+          "who": "ce que les Valm ont retenu",
+          "content": "avoir tout vu donnerait le droit de décider pour ceux qui n'ont rien vu."
+        }
+      ],
+      "footer": "Les deux attitudes ont coexisté ; c'est la seconde qui a laissé des cicatrices."
+    },
+    {
+      "type": "text",
+      "content": [
+        "Certains Valm n'attendent pas la guerre : vers 380 av. L., des communautés fuient vers le nord, franchissent les glaces et fondent ce qui deviendra Barkovie. Les autres finissent par s'unir et se tournent vers Edes, dieu de la Justice. De 35 av. L. à l'An 0, la Rébellion des Valm oppose des Dragons qui valent chacun une armée à des humains qui compensent par le nombre, l'organisation et l'obstination.",
+        "Les Dragons sont vaincus et presque exterminés. Les survivants partent vers des régions éloignées, se cachent, ou observent le monde sans plus y intervenir, s'ils existent. Avec eux disparaît une grande partie de leur savoir : personne ne peut dire combien. À l'An 1, Edes est couronné roi de Lorus, premier grand royaume humain du Vieux Monde, sur une maxime qui sent encore la fumée : « Nul ne doit régner par la seule force. »"
+      ],
+      "title": "La chute"
+    },
+    {
+      "type": "chronologie",
+      "title": "Les Dragons dans l'histoire",
+      "content": [
+        {
+          "era": "Histoires Perdues"
+        },
+        {
+          "date": "Avant ~700 av. L.",
+          "title": "Premières traces de la civilisation draconique."
+        },
+        {
+          "era": "Âge des Dragons"
+        },
+        {
+          "date": "~700 av. L.",
+          "title": "Début de l'Histoire Connue",
+          "content": "les Dragons dominent déjà.",
+          "weight": "majeur"
+        },
+        {
+          "date": "~380 av. L.",
+          "title": "L'Exode des Glaces",
+          "content": "des Valm fuient vers le nord."
+        },
+        {
+          "date": "35 av. L. – An 0",
+          "title": "La Rébellion des Valm, avec Edes. Les Dragons sont presque exterminés.",
+          "weight": "sombre"
+        },
+        {
+          "era": "Après les Dragons"
+        },
+        {
+          "date": "An 0",
+          "title": "Les Dra’Zuun survivants s'exilent."
+        },
+        {
+          "date": "~1010 A.L.",
+          "title": "Jessop fonde la Lance Noire et se fait appeler « Tueur de Dragons »."
+        }
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Les Dragons et les autres peuples",
+      "content": [
+        {
+          "title": "Les Valm",
+          "level": 1,
+          "headline": "Hostile",
+          "content": "les anciens sujets devenus vainqueurs. Pour Lorus, les Dragons sont des oppresseurs dont l'humanité s'est libérée ; pour certains historiens, c'est un peu court, car tous les Dragons ne furent pas des tyrans. Reste qu'ils avaient confisqué aux autres le droit de choisir leur avenir.",
+          "link": {
+            "type": "peuple",
+            "id": 1
+          }
+        },
+        {
+          "title": "Les Dra’Zuun",
+          "level": 3,
+          "headline": "Complexe",
+          "content": "héritiers d'une histoire qui n'était pas la leur. Ils n'ont pas pris part à la domination, mais ils en ont payé l'addition, et conservent aujourd'hui le culte de Riannedos.",
+          "link": {
+            "type": "peuple",
+            "id": 4
+          }
+        },
+        {
+          "title": "Les Kovraks",
+          "level": 3,
+          "headline": "Complexe",
+          "content": "leur place dans la Rébellion et leur histoire avec les Dragons sont mal connues. Ils ont gardé leurs propres récits de l'époque, souvent très différents de ceux de Lorus.",
+          "link": {
+            "type": "peuple",
+            "id": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "versions",
+      "title": "Deux mémoires d'une même domination",
+      "content": [
+        {
+          "title": "Des tyrans",
+          "who": "Lorus",
+          "content": "les Dragons confisquaient l'avenir des autres peuples ; leur chute fut une libération."
+        },
+        {
+          "title": "Des gardiens",
+          "who": "les traditions draconiques",
+          "content": "ils contenaient des dangers que les jeunes peuples ne comprenaient pas ; leur chute fut une catastrophe née de l'orgueil des mortels."
+        }
+      ],
+      "footer": "Aucune version ne raconte toute l'histoire, et les archives sont trop lacunaires pour trancher."
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les Dragons sont devenus une présence presque mythologique. Pour Lorus, ils appartiennent à une histoire de libération qu'on raconte à chaque fête. Pour certains érudits, ils représentent une civilisation perdue dont les ruines, bibliothèques ou sanctuaires pourraient encore exister quelque part et expliquer bien des mystères. Pour les Dra’Zuun, ils sont une part d'héritage qu'on porte sans couronne.",
+        "Le nom fait encore vendre : vers 1010 A.L., le fondateur de La Lance Noire, Jessop, se faisait appeler « Tueur de Dragons ». Il n'en avait jamais vu un vivant. Personne ne lui en a fait le reproche ; personne ne tenait à ce qu'un Dragon vienne le lui faire."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "banner",
+      "subtitle": "Ceux qui regardent",
+      "content": "Quelques Dragons auraient survécu sans jamais se montrer, et continueraient d'observer Milleforme. Pour eux, les peuples d'aujourd'hui ne seraient que les héritiers d'un monde qu'ils ont connu, et dont ils attendent patiemment de voir ce qu'on a fait.",
+      "tone": "rumeur"
+    },
+    {
+      "type": "caractere",
+      "title": "Des gardiens qui ont oublié de demander",
+      "traits": [
+        {
+          "label": "Savants"
+        },
+        {
+          "label": "Patients"
+        },
+        {
+          "label": "Protecteurs"
+        },
+        {
+          "label": "Paternalistes",
+          "neg": true
+        },
+        {
+          "label": "Orgueilleux",
+          "neg": true
+        }
+      ],
+      "content": [
+        {
+          "title": "Ce qu'ils voulaient",
+          "items": [
+            "Préserver le monde de catastrophes que les autres ne comprenaient pas.",
+            "Conserver la mémoire sur des siècles."
+          ]
+        },
+        {
+          "title": "Ce qu'ils ont obtenu",
+          "items": [
+            "Une rébellion, une extermination, et une réputation de tyrans."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Ce que les Dragons savaient",
+      "content": [
+        "La véritable histoire de la domination draconique est inconnue. Les récits de Lorus ne sont probablement pas faux, mais ils ne racontent pas tout. Ce que les Dragons savaient des origines de Milleforme, de l'Alwu et des Histoires Perdues demeure largement inaccessible : il est parti avec eux, ou dort quelque part sous une montagne de poussière.",
+        "Les Dragons se disaient gardiens contre des catastrophes. La question qu'aucun historien de Lorus ne pose est la plus simple : contre quoi, exactement ?",
+        "Riannedos, lui, ne répondit à aucune prière des Dragons pendant la Rébellion. Il savait comment cela finirait, et refusa d'y prendre part.",
+        "Parmi les survivants partis « vers des régions éloignées », certains ont gagné Tangfall : les récits tangto de créatures draconiques en gardent le souvenir, voire la trace."
+      ]
+    }
+  ],
+  "citation": "Ils furent les premiers à connaître Milleforme. Ils furent aussi les premiers à croire qu'ils pouvaient décider de son avenir.",
+  "citation_author": "Mot attribué aux chroniqueurs de Lorus",
+  "fiche": {
+    "surname": "« Les anciens maîtres »",
+    "infos": [
+      {
+        "label": "Classification",
+        "value": "Draconique"
+      },
+      {
+        "label": "Répartition",
+        "value": "inconnue ; les survivants ne laissent pas d'adresse"
+      },
+      {
+        "label": "Traits principaux",
+        "value": "Longévité, puissance, canalisation de l'Alwu, savoir accumulé"
+      },
+      {
+        "label": "Divinité tutélaire",
+        "value": "Riannedos, qu'ils figuraient en dragon"
+      }
+    ],
+    "jauges": [
+      {
+        "label": "Présence",
+        "value": 1,
+        "text": "Presque exterminés, et c'est le « presque » qui inquiète"
+      }
+    ]
+  },
+  "presentation": [
+    "Les Dragons sont l'une des plus anciennes espèces connues de Milleforme, et les maîtres de l'Âge des Dragons. Longévité exceptionnelle, puissance physique, canalisation de l'Alwu et savoirs accumulés sur des générations humaines leur ont permis de bâtir une civilisation sans équivalent. Ils se voulaient gardiens d'un monde qu'ils comprenaient mieux que les autres ; à force de garder, ils ont fini par décider de tout, et les peuples gardés ont fini par en avoir assez. La Rébellion des Valm les a presque exterminés. Aujourd'hui, on les raconte aux enfants, on les cherche dans les ruines, et on espère sincèrement ne pas les trouver."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 3
+    },
+    {
+      "type": "histoire",
+      "id": 34
+    },
+    {
+      "type": "histoire",
+      "id": 26
+    },
+    {
+      "type": "histoire",
+      "id": 29
+    },
+    {
+      "type": "cult",
+      "id": 7
+    },
+    {
+      "type": "faction",
+      "id": 6
+    },
+    {
+      "type": "divinites",
+      "id": 9
+    },
+    {
+      "type": "peuple",
+      "id": 1
+    }
+  ]
+}

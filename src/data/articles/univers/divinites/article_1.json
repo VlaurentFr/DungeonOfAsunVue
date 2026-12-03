@@ -1,0 +1,290 @@
+{
+  "tags": [
+    "Divinité",
+    "Dieu majeur",
+    "Mort"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Fauscht ne cherche ni à hâter la mort ni à la retarder. Il accompagne ceux dont le voyage est arrivé à son terme : un guide, pas un juge, encore moins un bourreau.",
+        "Il est aussi le passeur des âmes. Corps et âme sont deux choses distinctes : la canalisation de l'Alwu peut soigner un corps, le reconstruire, le relever même, mais elle ne rappelle pas la personne. Le retour d'une âme demande une intervention divine, et c'est à la porte de Fauscht qu'il faut frapper. Il peut rendre une âme. Toujours à un prix. Le Passeur rend parfois une âme ; il ne rend jamais la monnaie."
+      ],
+      "title": "Le Passeur"
+    },
+    {
+      "type": "exergue",
+      "content": "La Mort n'est pas la fin du chemin. Elle est celui qui vous montre où il mène.",
+      "author": "Parole des fidèles"
+    },
+    {
+      "type": "cards",
+      "title": "Les attributs du Guide",
+      "style": "emblem",
+      "content": [
+        {
+          "headline": "Symbole",
+          "title": "La faux",
+          "content": "la fin inévitable d'une vie. Ce n'est pas une arme : Fauscht ne fauche personne, il constate."
+        },
+        {
+          "headline": "Chemins et portes",
+          "title": "Le passage",
+          "content": "le crâne, les lanternes et les portes accompagnent le voyageur jusqu'au seuil. Couleurs : le noir, et parfois le blanc, pour le repos et le silence."
+        },
+        {
+          "headline": "Compagnon",
+          "title": "Le corbeau",
+          "content": "le voyage et le rôle de guide. Les traditions l'associent à l'Ankou."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Pour les cultes de Fauscht, la mort n'est ni une récompense ni une punition. Un enfant peut mourir, un criminel vivre longtemps, un héros tomber au combat et un homme ordinaire s'éteindre paisiblement dans son lit. La mort ne mesure pas la valeur d'une existence ; la Justice appartient à d'autres. Ce qui vient après, en revanche, peut dépendre des actes accomplis de son vivant."
+      ],
+      "title": "La mort ne juge pas"
+    },
+    {
+      "type": "exergue",
+      "content": "Connaître la fin rend la vie plus précieuse.",
+      "author": "Sagesse des fidèles"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Ses fidèles ne vivent donc pas dans la tristesse : un jour perdu ne revient pas, une parole non dite devient un regret, et une personne aimée peut disparaître demain."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Certaines traditions liées à Fauscht parlent du Bag Noz, un passage ou un lieu spirituel associé aux morts. Même ses prêtres ne s'accordent pas sur sa nature."
+      ],
+      "title": "Le Bag Noz"
+    },
+    {
+      "type": "versions",
+      "title": "Ce qu'est le Bag Noz",
+      "content": [
+        {
+          "title": "Un chemin",
+          "who": "la plupart des traditions",
+          "content": "la dernière route parcourue par une âme, que Fauscht montre au voyageur."
+        },
+        {
+          "title": "Des épreuves",
+          "who": "certaines régions",
+          "content": "les morts doivent les traverser avant de poursuivre leur voyage, et y sont confrontés à leurs propres actes."
+        },
+        {
+          "title": "Un navire",
+          "who": "quelques traditions",
+          "content": "le dernier vaisseau des morts."
+        }
+      ],
+      "footer": "Aucune version n'est universellement reconnue."
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les rites de Fauscht servent d'abord aux vivants : reconnaître la mort, honorer le défunt, aider ceux qui restent à accepter son départ. Veillées silencieuses, récits de souvenirs, objets brûlés ou gardés : les formes varient, une règle demeure, un mort ne doit pas être oublié.",
+        "La pire peur des fidèles est le mort privé de ses rites. Sans derniers hommages, il risque de ne pas trouver son chemin. Il ne deviendra pas forcément un mort-vivant, mais le passage est rompu. D'où l'importance des enterrements, même quand on n'a pas de quoi payer le bois du cercueil.",
+        "Les prêtres de Fauscht se tiennent auprès des mourants, des familles en deuil, des soldats et des voyageurs. Certains se font fossoyeurs, d'autres gardiens de cimetières ou de cryptes, d'autres chasseurs de morts-vivants, d'autres encore étudient les vieilles traditions du Bag Noz. Leur rôle n'est pas de promettre une vie après la mort : c'est d'aider les vivants à accepter qu'une vie a pris fin. Son symbole se grave sur les tombes et se porte quand on part loin de chez soi."
+      ],
+      "title": "Rites et clergé"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le sacrilège, pour les fidèles, n'est pas de manipuler un cadavre : c'est de refuser à un mort le repos auquel il a droit. Les cultes de Fauscht sont donc hostiles à la nécromancie, et nulle part autant que dans les régions qui ont connu les ravages d'Azgùl. Les pratiques du Seigneur d'Azgùl y passent pour l'une des pires profanations possibles. Certains prêtres affirment que ses morts ne sont pas libres. Cette hostilité n'est pas universelle : certains peuples jugent la nécromancie moins condamnable selon le contexte."
+      ],
+      "title": "Morts-vivants et nécromanciens"
+    },
+    {
+      "type": "relations",
+      "title": "Autour du Passeur",
+      "content": [
+        {
+          "title": "Metona",
+          "level": 4,
+          "headline": "Proche",
+          "content": "la Vie et la Mort. Leurs traditions se rapprochent, et ils sont les parents de Cione et Cirana.",
+          "link": {
+            "type": "divinites",
+            "id": 2
+          }
+        },
+        {
+          "title": "Cione et Cirana",
+          "level": 3,
+          "headline": "Ses filles",
+          "content": "l'aube et le crépuscule, les deux bords du jour entre la vie et la mort.",
+          "link": {
+            "type": "divinites",
+            "id": 11
+          }
+        },
+        {
+          "title": "Archombre",
+          "level": 2,
+          "headline": "Ne pardonne pas",
+          "content": "son fils, né avec Neien. Fauscht ne lui pardonne pas de retenir les morts.",
+          "link": {
+            "type": "divinites",
+            "id": 18
+          }
+        },
+        {
+          "title": "Rhabus",
+          "level": 3,
+          "headline": "Son fils",
+          "content": "né avec Riannedos, il s'oppose à Metona.",
+          "link": {
+            "type": "divinites",
+            "id": 13
+          }
+        }
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Avec les mortels",
+      "display": "liste",
+      "content": [
+        {
+          "title": "Le Seigneur d’Azgùl",
+          "level": 1,
+          "headline": "Hostile",
+          "content": "pour les fidèles, le pire profanateur de la mort.",
+          "link": {
+            "type": "personnage",
+            "id": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Il n'y a personne dedans",
+      "content": [
+        "Les prêtres ont tort, mais pas comme ils le croient : les morts relevés d'Azgùl ne sont pas prisonniers, ce sont des coquilles vides. Leurs âmes sont passées. La seule exception connue est la Liche elle-même : en transposant sa propre âme dans un phylactère, elle est le seul mortel connu à avoir touché à son âme par l'Alwu, sans intervention divine. Ce n'est pas un mort réanimé : c'est une âme qui n'est jamais passée par la porte du Passeur.",
+        "Fauscht tient la Liche pour une dette impayée : une âme qui a esquivé le passage. Il n'agit pas, parce que le cycle ne se presse pas, mais il attend."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Fauscht et la trahison",
+      "content": [
+        "Fauscht n'a pas participé à la trahison de Neien : il a refusé par fidélité au cycle. C'est pourtant avec Neien qu'il a engendré Archombre, et Archombre a pris le parti de son père emprisonné."
+      ]
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "Fauscht, dieu majeur de la Mort, accompagne les morts ; il ne les tue pas.",
+        "Il est le passeur des âmes et peut en rendre une, à un prix.",
+        "La mort ne juge pas ; ce qui vient après peut dépendre des actes.",
+        "Ses fidèles tiennent les morts-vivants pour une profanation."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Le prix du retour",
+      "content": [
+        "Le public sait seulement que Fauscht ne rend rien gratuitement. Le prix exact : une âme rendue exige une âme en échange, ou des années prises au demandeur."
+      ]
+    }
+  ],
+  "citation": "La mort ne vient pas vous chercher. Elle vous attend.",
+  "citation_author": "Maxime des cultes de Fauscht",
+  "fiche": {
+    "surname": "« Le Guide », « le Passeur »",
+    "infos": [
+      {
+        "group": "Divinité",
+        "label": "Domaine",
+        "value": "la Mort"
+      },
+      {
+        "label": "Rang",
+        "value": "dieu majeur"
+      },
+      {
+        "label": "Parents",
+        "value": "aucun, il est apparu avec les premiers dieux"
+      },
+      {
+        "label": "Enfants",
+        "value": "Cione et Cirana (avec Metona) ; Archombre (avec Neien) ; Rhabus (avec Riannedos)"
+      },
+      {
+        "group": "Représentation",
+        "label": "Figuré",
+        "value": "au masculin"
+      },
+      {
+        "label": "Apparence",
+        "value": "un être silencieux portant une grande faux ; vieil homme vêtu de noir, silhouette sans visage ou traits bienveillants selon les cultures"
+      },
+      {
+        "label": "Attributs",
+        "value": "une faux, un corbeau associé à l'Ankou, un crâne, des chemins et des portes, des lanternes"
+      },
+      {
+        "label": "Couleurs",
+        "value": "le noir, parfois le blanc (repos et silence)"
+      },
+      {
+        "group": "Culte",
+        "label": "Clergé",
+        "value": "prêtres, fossoyeurs, gardiens de cimetières et de cryptes, accompagnateurs funéraires, chasseurs de morts-vivants"
+      },
+      {
+        "label": "Sanctuaires",
+        "value": "cimetières, champs de bataille, hospices, routes anciennes"
+      }
+    ],
+    "image": "Fauscht.png"
+  },
+  "presentation": [
+    "Fauscht est le dieu majeur de la Mort, et il ne tue personne. Les mortels l'appellent le Guide ou le Passeur : il ne vient pas prendre une vie, il se présente quand elle touche à sa fin, pour accompagner le mort dans son passage. Ses fidèles ne le craignent pas, ils le respectent. Il est poli, ponctuel, et il n'a jamais manqué un seul rendez-vous.",
+    "Comme tous les dieux, Fauscht est asexué : une naissance divine n'a rien de charnel. Les mortels le figurent au masculin, et c'est la seule chose sur laquelle ils s'accordent à son sujet."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 11
+    },
+    {
+      "type": "divinites",
+      "id": 2
+    },
+    {
+      "type": "divinites",
+      "id": 18
+    },
+    {
+      "type": "divinites",
+      "id": 10
+    },
+    {
+      "type": "divinites",
+      "id": 13
+    },
+    {
+      "type": "divinites",
+      "id": 3
+    },
+    {
+      "type": "faction",
+      "id": 7
+    },
+    {
+      "type": "personnage",
+      "id": 2
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "tags": [
+    "Divinité",
+    "Dieu majeur",
+    "Connaissance"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Les traditions d'Eone distinguent soigneusement connaître et comprendre. Un mortel peut connaître l'existence d'une maladie sans savoir la soigner, l'existence d'un dieu sans comprendre sa nature, une vérité sans pouvoir en accepter les conséquences. Les érudits d'Eone tiennent donc parfois l'ignorance pour préférable à certaines connaissances. Mais ils connaissent aussi le danger inverse : refuser de chercher ne rend pas une vérité moins réelle."
+      ],
+      "title": "Savoir n'est pas comprendre"
+    },
+    {
+      "type": "exergue",
+      "content": "Toute connaissance ouvre une porte. Toutes les portes ne devraient pas être ouvertes.",
+      "author": "Maxime des cultes d'Eone"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Une erreur fréquente consiste à croire qu'Eone connaît tous les secrets d'Asun. Les traditions sérieuses la rejettent : Eone représente la Connaissance, il n'en est pas la totalité. Les mortels peuvent donc découvrir ce que ses prêtres ignorent, et découvrir quelque chose que personne ne connaissait n'est pas une offense à Eone : c'est l'une des meilleures façons de l'honorer.",
+        "Il n'est pas non plus le gardien des secrets, contrairement à ce qu'on dit parfois. Il ne semble pas chercher à empêcher les mortels de découvrir ce qui est caché : toute connaissance doit pouvoir être cherchée. Cela ne signifie pas qu'il fournisse les réponses. Les fidèles doivent chercher, comparer, expérimenter et parfois se tromper, et un prêtre qui affirme tout savoir est regardé avec méfiance."
+      ],
+      "title": "Il n'est pas toute la connaissance"
+    },
+    {
+      "type": "cards",
+      "title": "Les attributs du Je-sais-tout",
+      "style": "emblem",
+      "content": [
+        {
+          "headline": "L'œil",
+          "title": "Le plus courant",
+          "content": "il ne symbolise pas le fait de voir, mais de chercher à voir ce qui est caché."
+        },
+        {
+          "title": "Le livre ouvert et la bibliothèque",
+          "content": "Le savoir qu'on peut consulter, et celui qu'on conserve."
+        },
+        {
+          "title": "La clé",
+          "content": "Une porte que la connaissance ouvre, que tout le monde ne souhaite pas franchir."
+        },
+        {
+          "title": "L'étoile",
+          "content": "La Connaissance comme point de repère."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "On associe Eone à une immense bibliothèque dont l'existence est incertaine. Elle contiendrait les connaissances perdues des civilisations disparues, les vrais noms de certaines créatures, des récits contradictoires sur les dieux, des connaissances canalisatrices oubliées et des informations que les mortels ne devraient jamais découvrir. Les récits divergent sur son emplacement : quelque part en Asun, hors du monde connu, ou simplement une manifestation de la Connaissance elle-même."
+      ],
+      "title": "La Bibliothèque d'Eone"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les Cultes d'Eone sont surtout présents chez les érudits, les chercheurs, les archivistes et les explorateurs. Les bibliothèques sont leurs sanctuaires, certaines ouvertes à tous, d'autres avec des sections réservées à quelques initiés : par souci de préserver un savoir rare, ou parce que les gardiens jugent certaines connaissances dangereuses. Il n'existe pas de liste universelle de sujets interdits, et chaque communauté décide à sa façon, ce qui a créé de beaux débats. Les chercheurs prient Eone avant leurs expéditions, les historiens cherchent ses temples, les mages consultent ses archives. Les contradictions des fragments anciens ne gênent pas ses érudits : elles sont une information, la vérité n'ayant pas encore été retrouvée. On raconte que ceux qui cherchent trop loin finissent par découvrir ce qu'ils auraient préféré ignorer."
+      ],
+      "title": "Les cultes d'Eone"
+    },
+    {
+      "type": "banner",
+      "subtitle": "La plaque des bibliothèques",
+      "content": "Dans chaque bibliothèque d'Eone, une plaque indique : « Les questions sont reçues du lever au coucher ; les réponses, selon les arrivages. »"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les cultes d'Eone ont joué un rôle important dans L’Âge des Explorations. Les Vhaerith ont été pour eux un sujet d'étude majeur, parce qu'aucune tradition ancienne ne semblait pouvoir expliquer leur apparition ; certains érudits sont partis eux-mêmes en expédition, pour comprendre pourquoi le monde avait changé."
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Autour du Je-sais-tout",
+      "content": [
+        {
+          "title": "Metona",
+          "level": 3,
+          "headline": "Parent",
+          "content": "ils ont Phiella, la Tentation : le désir de savoir, et l'envie qu'on n'aurait pas dû avoir.",
+          "link": {
+            "type": "divinites",
+            "id": 2
+          }
+        },
+        {
+          "title": "Riannedos",
+          "level": 4,
+          "headline": "Complémentaires",
+          "content": "le Temps fait disparaître les civilisations, la Connaissance préserve ce qu'elles ont laissé. Ils ont Tumtum : tout savoir, et pour toujours, de quoi perdre la tête.",
+          "link": {
+            "type": "divinites",
+            "id": 3
+          }
+        },
+        {
+          "title": "Théomis",
+          "level": 3,
+          "headline": "Tendu",
+          "content": "une tension entre la conservation du savoir et son contrôle. Ils ont Othar, dieu des marchés, pour qui chaque prix est un savoir.",
+          "link": {
+            "type": "divinites",
+            "id": 4
+          }
+        },
+        {
+          "title": "Quaara",
+          "level": 3,
+          "headline": "Curieux",
+          "content": "la Nature produit sans cesse de nouvelles choses à observer.",
+          "link": {
+            "type": "divinites",
+            "id": 5
+          }
+        },
+        {
+          "title": "Neien",
+          "level": 3,
+          "headline": "Silence",
+          "content": "certaines traditions disent qu'Eone fut parmi les premiers à comprendre que la transformation de Neien n'était pas un simple changement d'humeur. Ce qu'il en a fait, aucune ne le dit.",
+          "link": {
+            "type": "divinites",
+            "id": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Il savait",
+      "content": [
+        "Eone n'a pas participé à la trahison de Neien, mais il en savait quelque chose, s'est tu et n'a pas agi : le dieu de la Connaissance a laissé faire. Il prépare aujourd'hui la réunification des Aelys par Davok Finn, son champion. Les cultes d'Eone prient donc un dieu qui est resté silencieux au pire moment.",
+        "Davok Finn est son fils : il l'a eu avec une mortelle elfe, vers 4 000 av. L. C'est un demi-dieu, un mortel très puissant à la longévité extrêmement accrue. Eone l'a choisi pour champion, et Davok a accepté. Cela explique ses millénaires, son savoir sur les Aelys, et sa fidélité."
+      ]
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "Eone, dieu majeur de la Connaissance, représente la recherche, pas une vérité.",
+        "Il n'est pas toute la connaissance : les mortels peuvent trouver ce que ses prêtres ignorent.",
+        "Il est le père de Phiella, Tumtum et Othar.",
+        "Il n'a pas participé à la trahison de Neien, mais il savait."
+      ]
+    }
+  ],
+  "citation": "Une vérité ne devient pas moins dangereuse parce qu'elle est vraie.",
+  "citation_author": "Maxime d'Eone",
+  "fiche": {
+    "surname": "« Le Je-sais-tout »",
+    "infos": [
+      {
+        "group": "Divinité",
+        "label": "Domaine",
+        "value": "la Connaissance"
+      },
+      {
+        "label": "Rang",
+        "value": "dieu majeur"
+      },
+      {
+        "label": "Parents",
+        "value": "aucun, il est apparu avec les premiers dieux"
+      },
+      {
+        "label": "Enfants",
+        "value": "Phiella (avec Metona) ; Tumtum (avec Riannedos) ; Othar (avec Théomis)"
+      },
+      {
+        "group": "Représentation",
+        "label": "Figuré",
+        "value": "au masculin, en être difforme et tentaculaire"
+      },
+      {
+        "label": "Symboles",
+        "value": "un œil, un livre ouvert, une clé, une étoile, une bibliothèque"
+      },
+      {
+        "group": "Culte",
+        "label": "Clergé",
+        "value": "érudits, chercheurs, historiens, cartographes, explorateurs"
+      },
+      {
+        "label": "Sanctuaires",
+        "value": "bibliothèques, observatoires, archives, laboratoires"
+      }
+    ],
+    "image": "Eone.png"
+  },
+  "presentation": [
+    "Eone est le dieu majeur de la Connaissance, et les mortels l'appellent « le Je-sais-tout ». Il est associé à la recherche, à la mémoire, aux secrets, aux sciences et à la compréhension de ce qui échappe aux mortels. Contrairement à d'autres dieux, il ne représente pas une vérité particulière : il représente le fait de chercher à savoir. La connaissance peut sauver une civilisation, elle peut aussi lui donner les moyens de se détruire, et Eone ne fait pas de tri.",
+    "Comme tous les dieux, il est asexué. Les mortels le figurent au masculin, en être difforme et tentaculaire : le dieu des bibliothèques n'a jamais eu l'air d'un bibliothécaire."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 12
+    },
+    {
+      "type": "divinites",
+      "id": 2
+    },
+    {
+      "type": "divinites",
+      "id": 15
+    },
+    {
+      "type": "divinites",
+      "id": 3
+    },
+    {
+      "type": "divinites",
+      "id": 16
+    },
+    {
+      "type": "divinites",
+      "id": 4
+    },
+    {
+      "type": "cult",
+      "id": 3
+    },
+    {
+      "type": "histoire",
+      "id": 35
+    }
+  ]
+}

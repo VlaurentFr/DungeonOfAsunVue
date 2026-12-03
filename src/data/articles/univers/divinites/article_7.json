@@ -1,0 +1,267 @@
+{
+  "tags": [
+    "Divinité",
+    "Dieu mineur",
+    "Animaux",
+    "Instinct"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Il ne faut pas le confondre avec la Connaissance. Un animal ne sait pas toujours pourquoi il doit fuir ; il sait seulement qu'il doit fuir. La distinction est fondamentale dans le culte de Gusius : l'Instinct ne cherche pas à expliquer le monde, il cherche à y survivre.",
+        "Il n'est pas toujours fiable, et ses fidèles le savent. La peur provoque des fuites inutiles, la colère des attaques, et la protection peut tourner à la possessivité. L'Instinct a ses contradictions, comme tout ce qui vit."
+      ],
+      "title": "L'Instinct"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Gusius est vénéré surtout par les peuples qui vivent au contact des bêtes : chasseurs, éleveurs, voyageurs, gardiens. Certaines cultures prennent certains animaux pour ses messagers, mais aucun animal n'est sacré partout. Le loup est un symbole de courage dans une région et une menace dans la suivante.",
+        "Gusius ne les range pas selon la morale des mortels. Le prédateur n'est pas mauvais parce qu'il chasse, la proie n'est pas bonne parce qu'elle fuit : ils obéissent aux impératifs de leur existence, et personne ne leur a jamais demandé leur avis."
+      ],
+      "title": "Les animaux"
+    },
+    {
+      "type": "exergue",
+      "content": "Les mortels sont eux aussi des animaux.",
+      "author": "Rappel des fidèles"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Gusius rappelle une vérité que les civilisations oublient volontiers. Les Valm, les Kovraks, les Lythari, les Virelith et les autres peuples intelligents ont tous des instincts. La civilisation peut les contenir ; elle ne peut pas complètement les effacer."
+      ],
+      "title": "Les bêtes et les peuples"
+    },
+    {
+      "type": "versions",
+      "title": "Que faire de l'instinct ?",
+      "content": [
+        {
+          "title": "Le laisser respirer",
+          "who": "certains fidèles",
+          "content": "une société devient dangereuse quand elle cherche à supprimer toute impulsion naturelle."
+        },
+        {
+          "title": "Le tenir en laisse",
+          "who": "d'autres, qui citent le même dieu",
+          "content": "la civilisation existe justement pour empêcher les instincts les plus destructeurs de prendre le dessus."
+        }
+      ],
+      "footer": "Les deux lectures existent, et elles se disputent toujours, poliment."
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le lien avec Quaara est le plus étroit. La Nature fournit le monde ; l'Instinct permet aux créatures d'y vivre. Les deux sont donc constamment entremêlés, sans être identiques : une forêt peut exister sans animaux, et un animal peut survivre dans un environnement artificiel. Quaara représente le système naturel, Gusius ce qui pousse les êtres à y trouver leur place.",
+        "Du côté d'Eone, c'est l'inverse : l'Instinct n'a pas besoin de la Connaissance, et la Connaissance se demande parfois comment il fait."
+      ],
+      "title": "Gusius et Quaara"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les temples de Gusius sont rares. Ses fidèles préfèrent les sanctuaires naturels et les lieux où vivent des animaux. On trouve pourtant ses prêtres chez les chasseurs, dans les élevages, dans les régions sauvages, avec les caravanes, dans certaines armées et dans les sociétés qui vivent de la chasse. Ils servent aussi de soigneurs et de gardiens d'animaux."
+      ],
+      "title": "Le culte"
+    },
+    {
+      "type": "relations",
+      "title": "Autour de l'Instinct",
+      "content": [
+        {
+          "title": "Quaara",
+          "level": 5,
+          "headline": "Son parent",
+          "content": "la Nature, qui fournit le monde où l'Instinct s'installe.",
+          "link": {
+            "type": "divinites",
+            "id": 5
+          }
+        },
+        {
+          "title": "Metona",
+          "level": 4,
+          "headline": "Son parent",
+          "content": "la Vie, dont il tient le besoin de continuer.",
+          "link": {
+            "type": "divinites",
+            "id": 2
+          }
+        },
+        {
+          "title": "Eone",
+          "level": 3,
+          "headline": "Contraste",
+          "content": "la Connaissance explique le monde ; l'Instinct y survit.",
+          "link": {
+            "type": "divinites",
+            "id": 6
+          }
+        },
+        {
+          "title": "Phiella",
+          "level": 3,
+          "headline": "Coparent",
+          "content": "leur enfant est Buklos.",
+          "link": {
+            "type": "divinites",
+            "id": 12
+          }
+        },
+        {
+          "title": "Buklos",
+          "level": 3,
+          "headline": "Son fils",
+          "content": "né avec Phiella. L'instinct, plus la tentation, sans frein.",
+          "link": {
+            "type": "divinites",
+            "id": 14
+          }
+        },
+        {
+          "title": "Kyhara",
+          "level": 4,
+          "headline": "Fratrie",
+          "content": "enfant de Quaara comme lui.",
+          "link": {
+            "type": "divinites",
+            "id": 8
+          }
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Les attributs de l'Instinct",
+      "style": "emblem",
+      "content": [
+        {
+          "headline": "Marque",
+          "title": "La griffe et l'empreinte",
+          "content": "le passage d'une bête, ce qu'elle laisse derrière elle."
+        },
+        {
+          "headline": "Regard",
+          "title": "L'œil animal",
+          "content": "ce qui sent le danger avant que quiconque l'ait aperçu."
+        },
+        {
+          "headline": "Armes",
+          "title": "Les crocs et les bois",
+          "content": "la survie, dans sa version dentée."
+        },
+        {
+          "headline": "Silhouette",
+          "title": "Une forme animale, sans forme animale unique",
+          "content": "ses représentations changent selon les régions, et certaines cultures lui prêtent plusieurs visages, prédateurs ou proies."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "On ne prie pas Gusius pour la civilisation. On le prie quand les murs ne suffisent plus : le voyageur seul dans une forêt, le chasseur sur une piste, la mère qui protège son enfant, la créature qui sent un danger avant tout le monde. À ces moments-là, ses fidèles tiennent que la frontière entre instinct et conscience devient presque invisible."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Gusius et la trahison",
+      "content": [
+        "Gusius a participé à la trahison de Neien. Entre ses deux parents, il a suivi Quaara, qui a cédé par prudence, et non Metona, qui a refusé par amour. Il aurait agi par instinct de survie : le danger venu de dehors lui parlait déjà avant que les autres dieux ne le formulent. Voir Généalogie divine."
+      ]
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "Gusius, dieu mineur de l'Instinct et des Animaux, est le fils de Quaara et de Metona.",
+        "L'Instinct n'est pas la Connaissance : il ne cherche pas à expliquer le monde, mais à y survivre.",
+        "Il ne juge pas les bêtes : prédateurs et proies obéissent à leur existence.",
+        "Les mortels sont des animaux, et leurs sociétés se disputent pour savoir quoi en faire."
+      ]
+    }
+  ],
+  "citation": "Avant de savoir ce que tu es, tu as appris à survivre.",
+  "citation_author": "Maxime des chasseurs",
+  "fiche": {
+    "surname": "« Le Flair »",
+    "infos": [
+      {
+        "group": "Divinité",
+        "label": "Domaines",
+        "value": "les Animaux, l'Instinct"
+      },
+      {
+        "label": "Rang",
+        "value": "dieu mineur"
+      },
+      {
+        "label": "Parents",
+        "value": "Quaara et Metona"
+      },
+      {
+        "label": "Enfants",
+        "value": "Buklos (avec Phiella)"
+      },
+      {
+        "group": "Représentation",
+        "label": "Figuré",
+        "value": "au masculin ; sans forme animale unique, avec parfois plusieurs visages de prédateurs et de proies"
+      },
+      {
+        "label": "Attributs",
+        "value": "une griffe, une empreinte, un œil animal, des crocs, des bois, une silhouette animale"
+      },
+      {
+        "group": "Culte",
+        "label": "Clergé",
+        "value": "prêtres de communautés de chasseurs, d'élevages, de caravanes et de régions sauvages ; soigneurs et gardiens d'animaux"
+      },
+      {
+        "label": "Sanctuaires",
+        "value": "rares ; des lieux naturels, ou partout où se trouvent des bêtes"
+      }
+    ],
+    "image": "Gusius.png"
+  },
+  "presentation": [
+    "Gusius est le dieu mineur de l'Instinct et des Animaux. Son domaine dépasse largement le règne animal : l'instinct, c'est ce qui permet d'agir avant d'avoir réfléchi. Fuir devant un danger, protéger ses petits, chercher à manger, reconnaître un prédateur, attaquer quand la survie l'exige. Pour lui, rien de tout cela n'est primitif ni inférieur : c'est une forme de connaissance qui n'a pas besoin de passer par la pensée, ce qui la rend assez pratique quand le loup est déjà à la porte.",
+    "Comme tous les dieux, Gusius est asexué : une naissance divine n'a rien de charnel. Les mortels le figurent au masculin. Il est le fils de Quaara, la Nature, et de Metona, la Vie. Les mortels l'appellent « le Flair » : on ne sait pas qui l'a trouvé, mais personne ne l'a vu venir."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 5
+    },
+    {
+      "type": "divinites",
+      "id": 2
+    },
+    {
+      "type": "divinites",
+      "id": 14
+    },
+    {
+      "type": "divinites",
+      "id": 12
+    },
+    {
+      "type": "peuple",
+      "id": 1
+    },
+    {
+      "type": "peuple",
+      "id": 2
+    },
+    {
+      "type": "peuple",
+      "id": 6
+    },
+    {
+      "type": "peuple",
+      "id": 7
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "tags": [
+    "Faction",
+    "Théocratie"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Peu de territoires subissent une influence divine aussi directe. Kyhara est la souveraine spirituelle du royaume ; ce sont les Gardiens de l'Hiver qui gouvernent en son nom. Barkovie n'est pas un pays où chaque décision quotidienne attend un miracle : la présence de Kyhara se manifeste surtout dans les grandes orientations, et quand la survie du peuple est menacée.",
+        "Pour gouverner à sa place, les Barkoviens ont leurs Gardiens de l'Hiver. Les Gardiens de l'Hiver sont un conseil de doyens de communautés, choisis par leurs pairs pour avoir survécu à un nombre d'hivers que la loi barkovienne fixe, et que personne ne cite par politesse. Ils portent un manteau blanc usé à dessein : un manteau neuf serait suspect."
+      ],
+      "title": "Une théocratie particulière"
+    },
+    {
+      "type": "hierarchie",
+      "title": "Qui décide quoi",
+      "content": [
+        [
+          {
+            "title": "Kyhara, souveraine spirituelle"
+          }
+        ],
+        [
+          {
+            "title": "Les Gardiens de l'Hiver"
+          }
+        ],
+        [
+          {
+            "title": "Dirigeants et administrateurs des communautés"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Pour les Barkoviens, l'hiver n'est pas une punition : c'est une épreuve. Le froid oblige à se préparer, à partager les ressources et à penser aux générations futures. Un hiver difficile peut tuer ceux qui ne sont pas préparés, mais une communauté organisée peut lui survivre. Cette philosophie est devenue le fondement de leur culture.",
+        "On y apprend dès l'enfance à supporter le froid, conserver les ressources, voyager dans la neige, reconnaître les dangers du Nord, chasser et trouver de la nourriture, et protéger les plus vulnérables. La solidarité n'est pas une vertu, c'est une assurance-vie : l'individu seul ne survit pas longtemps là où une mauvaise décision peut condamner un village entier."
+      ],
+      "title": "Les enfants de Kyhara"
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "La préparation vaut autant que la force.",
+        "La solidarité est une condition de survie.",
+        "Kyhara guide les grandes décisions ; les communautés gèrent le reste.",
+        "Les Barkoviens ne cherchent pas à conquérir leurs voisins."
+      ]
+    },
+    {
+      "type": "chronologie",
+      "title": "Un hiver après l'autre",
+      "content": [
+        {
+          "era": "L'Âge des Dragons"
+        },
+        {
+          "date": "~380 av. L.",
+          "title": "L'Exode des Glaces",
+          "content": "des communautés valm fuient les Dragons vers le nord, franchissent les glaces et fondent ce qui deviendra Barkovie, sous la protection de Kyhara. Le Vieux Monde oublie ce départ.",
+          "weight": "majeur"
+        },
+        {
+          "era": "L'Âge des Explorations"
+        },
+        {
+          "date": "913 A.L.",
+          "title": "La Découverte de Nordheim",
+          "content": "les explorateurs découvrent avec stupeur que des Valm y vivent déjà, et que Barkovie trouve leur arrivée bien tardive.",
+          "link": {
+            "type": "histoire",
+            "id": 19
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les explorateurs trouvent un peuple qui n'avait pas attendu le reste du monde pour bâtir une civilisation adaptée à son milieu. Les relations avec les étrangers restent prudentes, mais le commerce s'est développé depuis. Les Barkoviens ne trouvent pas non plus que le Vieux Monde ait été très pressé de leur écrire."
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Barkovie et ses voisins",
+      "content": [
+        {
+          "title": "Glotergan",
+          "level": 4,
+          "headline": "Commerce",
+          "content": "échanges de ressources nécessaires à la survie dans les régions froides.",
+          "link": {
+            "type": "faction",
+            "id": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Avec les peuples",
+      "display": "liste",
+      "content": [
+        {
+          "title": "Les Morndal",
+          "level": 3,
+          "headline": "Voisins anciens",
+          "content": "leur relation avec les montagnes et les terres du Nord est plus ancienne que celle de Barkovie.",
+          "link": {
+            "type": "peuple",
+            "id": 11
+          }
+        },
+        {
+          "title": "Les Skurf",
+          "level": 3,
+          "headline": "Cousins éloignés",
+          "content": "descendants de Valm de Nordheim, ils ont gardé de leur origine commune une culture très différente.",
+          "link": {
+            "type": "peuple",
+            "id": 12
+          }
+        },
+        {
+          "title": "Les Vhaerith",
+          "level": 3,
+          "headline": "Perplexité",
+          "content": "leur présence à Nordheim a troublé les explorateurs, et les prêtres de Kyhara se demandent encore si leur apparition est une épreuve nouvelle ou un phénomène sans lien avec la déesse. Aucune réponse définitive.",
+          "link": {
+            "type": "peuple",
+            "id": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Ces peuples ne forment pas un bloc politique : chacun a ses intérêts et ses traditions."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "En 1318 A.L., Barkovie reste une puissance importante de Nordheim. Elle n'a pas cherché à conquérir les autres peuples du continent : son objectif est de protéger ses terres et ceux qui y vivent. Le monde extérieur peut être vaste, dangereux et imprévisible ; tant que leur peuple reste uni, les Barkoviens pensent pouvoir affronter n'importe quel hiver."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "L'hiver ancien",
+      "content": [
+        "Les Barkoviens affirment que Kyhara les a toujours protégés. Leurs traditions les plus anciennes racontent une histoire plus ambiguë : celle d'un hiver ancien dont même les dieux ont gardé le souvenir. C'est le long hiver laissé sur le nord par le remodelage de Milleforme, au lendemain du sacrifice et de la trahison de Neien. Kyhara, fille de Quaara et de Riannedos, est la déesse de la saison qui dure : on comprend que le sujet lui soit sensible."
+      ]
+    }
+  ],
+  "citation": "L'hiver ne demande pas si vous êtes prêt. Il vous apprend à l'être.",
+  "citation_author": "Dicton barkovien",
+  "fiche": {
+    "surname": "« Les enfants de Mamie Givre »",
+    "infos": [
+      {
+        "group": "Pouvoir",
+        "label": "Régime",
+        "value": "théocratie"
+      },
+      {
+        "label": "Souveraine spirituelle",
+        "value": "Kyhara, déesse de l'Hiver"
+      },
+      {
+        "label": "Gouvernement",
+        "value": "les Gardiens de l'Hiver, en son nom"
+      },
+      {
+        "label": "Capitale",
+        "value": "Magatamak"
+      },
+      {
+        "label": "Sphère d'influence",
+        "value": "Nordheim"
+      },
+      {
+        "label": "Religion",
+        "value": "Religion de Barkovie",
+        "link": {
+          "type": "cult",
+          "id": 8
+        }
+      },
+      {
+        "group": "Royaume",
+        "label": "Peuple",
+        "value": "Les Valm de Nordheim"
+      },
+      {
+        "label": "Fondation",
+        "value": "~380 av. L., à l'Exode des Glaces"
+      },
+      {
+        "label": "Calendrier",
+        "value": "les hivers, tout court"
+      }
+    ],
+    "jauges": [
+      {
+        "label": "Esprit pratique",
+        "value": 5,
+        "text": "Une bonne réserve de bois vaut mieux qu'une bonne prière"
+      }
+    ],
+    "image": "Barkovie_logo.webp"
+  },
+  "presentation": [
+    "Barkovie est le royaume des Valm de Nordheim et le plus ancien des royaumes humains connus : ses fondateurs ont fui les Dragons bien avant la fondation de Lorus. Ses habitants se disent les enfants de Kyhara, déesse de l'Hiver, et la tiennent pour leur protectrice et leur souveraine spirituelle. La croyance n'est pas qu'une affaire de temple : elle règle la société, le rapport à la terre, et la manière de ne pas mourir de froid, qui est la préoccupation numéro un. Barkovie compte les années en hivers, et c'est la seule unité qui compte vraiment."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 8
+    },
+    {
+      "type": "cult",
+      "id": 8
+    },
+    {
+      "type": "peuple",
+      "id": 1
+    },
+    {
+      "type": "histoire",
+      "id": 19
+    },
+    {
+      "type": "faction",
+      "id": 5
+    },
+    {
+      "type": "peuple",
+      "id": 11
+    },
+    {
+      "type": "peuple",
+      "id": 12
+    },
+    {
+      "type": "peuple",
+      "id": 10
+    }
+  ]
+}

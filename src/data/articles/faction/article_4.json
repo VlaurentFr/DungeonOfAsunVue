@@ -1,0 +1,302 @@
+{
+  "tags": [
+    "Faction",
+    "Royaume"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Les Lythari ne transforment pas leur environnement pour l'adapter à leur civilisation ; ils font l'inverse. La forêt n'est pas une ressource, c'est un foyer, une protection et une part de leur identité. Les communautés s'organisent autour des lieux naturels importants plutôt que selon un modèle urbain, et leurs frontières sont difficiles à définir pour qui ne les connaît pas. Un voyageur peut marcher des jours en territoire trésabien sans s'en rendre compte. Les Trésabiens, eux, s'en sont rendu compte dès le premier pas.",
+        "Tout étranger qui entre en forêt trésabienne reçoit, tôt ou tard, la visite d'un éclaireur qui lui demande poliment où il va. La question n'est posée qu'une fois. Les voyageurs qui répondent honnêtement repartent avec un guide ; les autres repartent aussi, en général par le chemin le plus long."
+      ],
+      "title": "Un royaume qui s'adapte à la forêt"
+    },
+    {
+      "type": "exergue",
+      "content": "Une armée peut entrer dans Trésabia sans rencontrer de résistance. C'est en essayant d'en sortir qu'elle comprend."
+    },
+    {
+      "type": "text",
+      "content": [
+        "La majorité des Lythari vénèrent Quaara, la Nature, que le peuple surnomme « la Jardinière ». Leur foi tient moins de la prière que de l'attention : la nature doit être observée avant d'être utilisée. Cycles de la forêt, migrations animales, changements de saison, mouvements des populations, tout est étudié. Pour un Trésabien, comprendre son environnement est une forme de survie, et ne pas le comprendre, une forme de suicide lent.",
+        "Il y a là une ironie que les Lythari goûtent modérément : Quaara est la mère d'Edes, le dieu-roi de Lorus. Les fidèles de la mère refusent que la Nature soit soumise à la loi du fils, et le disent assez fort pour que le fils les ait sans doute notés quelque part."
+      ],
+      "title": "La Jardinière et son fils"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les Lythari n'alignent pas d'armées massives. Ils ont développé une autre manière de combattre, adaptée à leur territoire."
+      ],
+      "title": "Une guerre différente"
+    },
+    {
+      "type": "cards",
+      "title": "La guerre des forêts",
+      "content": [
+        {
+          "headline": "Patience",
+          "title": "L'embuscade",
+          "content": "on laisse l'ennemi entrer, puis on choisit le lieu."
+        },
+        {
+          "headline": "Usure",
+          "title": "Le harcèlement",
+          "content": "chaque déplacement devient une nouvelle occasion d'attaque."
+        },
+        {
+          "headline": "Mobilité",
+          "title": "Le terrain",
+          "content": "les éclaireurs connaissent les chemins, les archers connaissent les angles."
+        },
+        {
+          "headline": "Disparition",
+          "title": "Le repli",
+          "content": "frapper à distance, puis se fondre dans la végétation avant la contre-attaque."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Plus une armée avance, plus elle s'épuise : les chemins deviennent difficiles à suivre, le ravitaillement s'allonge, et elle se sent observée bien avant de voir quiconque. Une victoire contre une troupe trésabienne ne donne pas le contrôle du territoire ; pour conquérir Trésabia, il faudrait maîtriser un environnement que les Lythari connaissent depuis des générations. Les Virelith, leurs cousins des montagnes voisines, complètent cette défense : entre les forêts des uns et les massifs des autres, la géographie elle-même monte la garde."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Trésabia n'a ni la puissance ni l'envie de conquérir ses voisins. Elle ne cherche pas non plus à arbitrer leur conflit : elle veut seulement qu'il ne détruise pas ses terres. Les Lythari ont longtemps refusé de devenir les alliés permanents de l'un ou de l'autre, et ils commercent avec les deux sans signer pour aucun."
+      ],
+      "title": "Entre Lorus et Koven"
+    },
+    {
+      "type": "relations",
+      "title": "Trésabia et ses voisins",
+      "content": [
+        {
+          "title": "Le Royaume de Lorus",
+          "level": 3,
+          "headline": "Méfiance",
+          "content": "on commerce, on accueille certains voyageurs, mais on se méfie des ambitions du royaume. Lorus voit dans les forêts un obstacle stratégique ; les Lythari y voient un foyer, que la loi lorusienne n'a pas à tailler.",
+          "link": {
+            "type": "faction",
+            "id": 2
+          }
+        },
+        {
+          "title": "La Nation de Koven",
+          "level": 3,
+          "headline": "Neutralité",
+          "content": "un voisin qui respecte généralement leur refus de choisir un camp. Les tensions frontalières atteignent parfois les forêts, et les Lythari les reconduisent poliment à la lisière.",
+          "link": {
+            "type": "faction",
+            "id": 3
+          }
+        },
+        {
+          "title": "L’Académie de Magters",
+          "level": 3,
+          "headline": "Contraste",
+          "content": "les Lythari ont été parmi les plus curieux des conséquences de la catastrophe de 861. Le silence de Magters les agace d'autant plus qu'ils posent les bonnes questions.",
+          "link": {
+            "type": "faction",
+            "id": 8
+          }
+        }
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Avec les peuples",
+      "display": "liste",
+      "content": [
+        {
+          "title": "Les Virelith",
+          "level": 5,
+          "headline": "Cousins",
+          "content": "traditions anciennes partagées et défense commune des forêts et des montagnes. Leur séparation est une affaire d'histoire, pas une rupture.",
+          "link": {
+            "type": "peuple",
+            "id": 7
+          }
+        },
+        {
+          "title": "Les Vhaerith",
+          "level": 4,
+          "headline": "Curiosité bienveillante",
+          "content": "comprendre avant de condamner. Trésabia fut l'un des premiers lieux à chercher ce qui les avait changés plutôt qu'à les chasser.",
+          "link": {
+            "type": "peuple",
+            "id": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Quand les premiers Vhaerith apparaissent, après la catastrophe de Magters en 861, Trésabia réagit en voulant comprendre : ce qui a changé, comment, et si cela s'explique. Cette attitude rapproche des érudits trésabiens d'autres peuples, et explique la présence de Lythari parmi les membres de La Première Traversée en 912, au seuil de L’Âge des Explorations."
+      ],
+      "title": "Les Vhaerith et l'Âge des Explorations"
+    },
+    {
+      "type": "chronologie",
+      "title": "Trésabia dans l'histoire",
+      "content": [
+        {
+          "era": "L'Ère des Royaumes"
+        },
+        {
+          "date": "~140 A.L.",
+          "title": "Fondation de Trésabia par les Lythari.",
+          "weight": "majeur"
+        },
+        {
+          "date": "~180 A.L.",
+          "title": "Les Virelith s'établissent dans leurs montagnes."
+        },
+        {
+          "date": "612 A.L.",
+          "title": "Naissance de Koven",
+          "content": "Trésabia se retrouve entre deux puissances en conflit chronique."
+        },
+        {
+          "date": "861 A.L.",
+          "title": "Catastrophe de Magters ; les érudits lythari cherchent à comprendre les Vhaerith."
+        },
+        {
+          "era": "L'Âge des Explorations"
+        },
+        {
+          "date": "912 A.L.",
+          "title": "Des Lythari participent à la Première Traversée."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Trésabia demeure indépendante. Le royaume entretient des relations avec ses voisins et évite de s'engager durablement dans leurs conflits. Pour Lorus, c'est une frontière difficile à franchir ; pour Koven, un voisin avec qui il vaut mieux rester en bons termes ; pour les Lythari, une terre qu'ils doivent transmettre intacte aux générations suivantes. Intacte, c'est-à-dire sans routes militaires, sans garnisons étrangères, et sans personne qui la traverse sans permission."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Les lieux qu'on ne cartographie pas",
+      "content": [
+        "Certaines parties des forêts de Trésabia sont plus anciennes que les royaumes actuels. Les Lythari connaissent des endroits qu'ils ne cartographient pas et qu'ils évitent volontairement. Ce qu'ils renferment appartient aux plus anciennes traditions lythari, qui remontent peut-être à la première civilisation elfique. Les éclaireurs qui détournent si poliment les voyageurs ne protègent pas toujours la forêt des étrangers. Parfois, c'est l'inverse."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "La Jardinière n'a pas les mains propres",
+      "content": [
+        "Les Lythari prient Quaara pour sa patience et sa prudence. C'est par prudence qu'elle a suivi les conjurés de la trahison de Neien : sacrifier une part du monde pour que le reste du jardin survive. Les Trésabiens refusent que la Nature soit soumise à la loi d'Edes ; ils ignorent que la mère et le fils ont voté du même côté, le jour où cela comptait."
+      ]
+    }
+  ],
+  "citation": "Vous pouvez traverser nos forêts. Vous ne les traverserez jamais sans notre permission.",
+  "citation_author": "Avertissement trésabien",
+  "fiche": {
+    "surname": "« Vous ne passerez pas par chez nous »",
+    "infos": [
+      {
+        "group": "Pouvoir",
+        "label": "Régime",
+        "value": "royaume forestier"
+      },
+      {
+        "label": "Peuple",
+        "value": "Les Lythari",
+        "link": {
+          "type": "peuple",
+          "id": 6
+        }
+      },
+      {
+        "label": "Religion",
+        "value": "Quaara, déesse de la Nature"
+      },
+      {
+        "label": "Fondation",
+        "value": "~140 A.L."
+      },
+      {
+        "label": "Capitale",
+        "value": "Trésabia, qui porte le nom du royaume"
+      },
+      {
+        "label": "Premier dirigeant",
+        "value": "Cinllion Trésabois, roi des Lythari"
+      },
+      {
+        "label": "Dirigeant actuel",
+        "value": "Emeileth Camowood"
+      },
+      {
+        "label": "Sphère d'influence",
+        "value": "Therion"
+      },
+      {
+        "group": "Royaume",
+        "label": "Statut",
+        "value": "puissance défensive du Vieux Monde"
+      },
+      {
+        "label": "Voisins",
+        "value": "Lorus et Koven, de part et d'autre"
+      }
+    ],
+    "jauges": [
+      {
+        "label": "Ambitions de conquête",
+        "value": 1,
+        "text": "Aucune, et c'est ce qui inquiète"
+      },
+      {
+        "label": "Coût d'une invasion",
+        "value": 5,
+        "text": "Ruineux, en hommes comme en patience"
+      }
+    ],
+    "image": "Tresabia.png"
+  },
+  "presentation": [
+    "Trésabia est le royaume des Lythari, les Elfes des forêts, fondé vers 140 A.L. Ce n'est ni un empire conquérant ni une grande puissance militaire : c'est une puissance défensive, qui ne veut rien à personne et qui fait payer très cher à quiconque veut quelque chose d'elle. Coincée entre deux voisins qui se détestent, Lorus et Koven, Trésabia leur sert de zone tampon, volontairement ou non, et passe une bonne partie de son temps à empêcher leur guerre de déborder sous ses arbres."
+  ],
+  "link_articles": [
+    {
+      "type": "peuple",
+      "id": 6
+    },
+    {
+      "type": "divinites",
+      "id": 5
+    },
+    {
+      "type": "faction",
+      "id": 2
+    },
+    {
+      "type": "faction",
+      "id": 3
+    },
+    {
+      "type": "divinites",
+      "id": 9
+    },
+    {
+      "type": "peuple",
+      "id": 7
+    },
+    {
+      "type": "faction",
+      "id": 8
+    },
+    {
+      "type": "peuple",
+      "id": 10
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "tags": [
+    "Faction",
+    "Domaine"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Le maître d'Azgùl était autrefois un Valm d'un immense savoir, l'un de ceux qu'on appelle familièrement des mages. Fasciné par la mort, puis terrifié par la sienne, il a consacré ses recherches à la comprendre, puis à la vaincre, puis à la refuser. Vers 1105 A.L., il s'empare d'une colonie, achève sa transformation en Liche et la renomme Azgùl.",
+        "Son nom véritable a disparu des mémoires. Pour tout le monde, il est le Seigneur d'Azgùl, et la plupart des gens préfèrent ne pas l'appeler du tout. Quelques-uns murmurent « Zab'ghoroq », le nom qu'il s'est donné une fois transformé, puisque le vrai a été oublié. Son portrait complet est dans Le Seigneur d’Azgùl."
+      ],
+      "title": "Le Seigneur d'Azgùl"
+    },
+    {
+      "type": "banner",
+      "subtitle": "Une Liche n'est pas une morte",
+      "content": "C'est la règle qui surprend le plus les visiteurs instruits. La Liche n'est pas un cadavre réanimé : c'est un être qui s'est transformé lui-même en transposant sa propre âme dans un phylactère. C'est le seul moyen connu pour un mortel de toucher à son âme par l'Alwu, sans intervention divine. Le Seigneur d'Azgùl n'est donc pas revenu de la mort. Il n'y est jamais allé.",
+      "tone": "alerte"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Azgùl ne fonctionne pas comme un royaume. Il n'y a ni conseil, ni noblesse, ni équilibre entre les groupes : il y a le Seigneur, une autorité presque absolue, et des communautés humaines soumises à son pouvoir. La peur est l'outil de gouvernement principal, et il fonctionne remarquablement bien.",
+        "La majorité des habitants ne sont pas des serviteurs volontaires. Ils vivent sous sa domination parce qu'ils n'ont pas d'autre choix, et ils ont appris à durer."
+      ],
+      "title": "Un royaume sans véritable royaume"
+    },
+    {
+      "type": "cards",
+      "title": "L'art de survivre à Azgùl",
+      "content": [
+        {
+          "headline": "Règle 1",
+          "title": "Ne pas se faire remarquer",
+          "content": "le Seigneur n'a pas besoin de connaître votre nom."
+        },
+        {
+          "headline": "Règle 2",
+          "title": "Obéir",
+          "content": "à toutes les règles imposées, même celles qui changent."
+        },
+        {
+          "headline": "Règle 3",
+          "title": "Protéger les siens",
+          "content": "c'est la seule loyauté qui reste à soi."
+        },
+        {
+          "headline": "Règle 4",
+          "title": "Cacher ce qu'on garde",
+          "content": "certaines pratiques culturelles vivent derrière des portes closes."
+        },
+        {
+          "headline": "Règle 5",
+          "title": "Parler prudemment",
+          "content": "une information se transmet de bouche à oreille, et jamais deux fois de la même façon."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "La particularité la plus terrifiante d'Azgùl, c'est le sort réservé aux morts. Les rites funéraires y sont interdits ou sévèrement contrôlés. Les morts ne sont pas rendus à la terre : ils sont conservés, puis relevés. Ils travaillent, combattent, gardent, servent. Ils ne se fatiguent pas, n'ont pas peur, et ne réclament rien.",
+        "Ceux qui désobéissent peuvent se voir refuser la sépulture. Leur dépouille rejoint alors les armées mortes du Domaine, au service de celui qu'ils ont combattu de leur vivant. Pour la plupart des habitants, cette menace suffit à maintenir l'ordre : on peut accepter de mourir pour une cause, beaucoup moins de marcher ensuite pour le camp d'en face.",
+        "Une sépulture véritable s'obtient sur demande : un formulaire rempli de son vivant, contresigné par un témoin, et renouvelé chaque hiver. Le dossier est examiné par des fonctionnaires d'une patience infinie, puisqu'ils sont morts. Personne ne sait si une demande a déjà été acceptée."
+      ],
+      "title": "La mort comme punition"
+    },
+    {
+      "type": "exergue",
+      "content": "Une mort tranquille, et un enterrement que personne ne vient déranger.",
+      "author": "Ce que les mères d'Azgùl souhaitent à leurs enfants"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Quand Tiberian Valcior unifie les territoires valm du Nouveau Monde, presque toutes les communautés finissent par rejoindre l'Empire, de gré ou de force. Azgùl est l'exception. En 1184 A.L., Tiberian échoue à le soumettre ; c'est la limite historique de son expansion."
+      ],
+      "title": "La frontière de Tiberian"
+    },
+    {
+      "type": "versions",
+      "title": "Pourquoi l'Empire a-t-il renoncé ?",
+      "content": [
+        {
+          "title": "Les campagnes désastreuses",
+          "who": "certaines chroniques",
+          "content": "les armées impériales ont été battues, purement et simplement."
+        },
+        {
+          "title": "Le calcul froid",
+          "who": "d'autres chroniques",
+          "content": "Tiberian a compris que la conquête coûterait plus qu'elle ne rapporterait."
+        },
+        {
+          "title": "L'arithmétique des morts",
+          "who": "soldats et voisins du Domaine",
+          "content": "chaque bataille renforçait l'ennemi, chaque soldat tombé pouvait se relever dans l'autre camp."
+        }
+      ],
+      "footer": "Quoi qu'il en soit, Azgùl est resté indépendant, et sa frontière est surveillée depuis."
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les échanges avec Azgùl sont extrêmement limités et la diplomatie pratiquement inexistante. Le Seigneur n'a pas besoin d'être reconnu par les autres puissances pour garder son pouvoir, et les autres nations évitent soigneusement le territoire. Quelques marchands prennent tout de même le risque d'y entrer, attirés par des ressources rares ou des connaissances interdites. On ne sait pas combien en reviennent, car ceux qui ne reviennent pas ne font pas de rapport."
+      ],
+      "title": "Relations avec le reste du monde"
+    },
+    {
+      "type": "relations",
+      "title": "Le Domaine et ses voisins",
+      "content": [
+        {
+          "title": "L’Empire Cytanique",
+          "level": 1,
+          "headline": "Hostile",
+          "content": "l'Empire voit en Azgùl une menace permanente et une anomalie au cœur du Nouveau Monde ; pour lui, c'est aussi la preuve qu'un seul individu peut tenir tête à un empire entier.",
+          "link": {
+            "type": "faction",
+            "id": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "relations",
+      "title": "Avec les dieux",
+      "display": "liste",
+      "content": [
+        {
+          "title": "Fauscht",
+          "level": 1,
+          "headline": "Hostile",
+          "content": "pour les cultes du Passeur, refuser à un mort son repos est la pire des profanations, et Azgùl en a fait une politique (voir Cultes de Fauscht).",
+          "link": {
+            "type": "divinites",
+            "id": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Azgùl demeure une anomalie politique dans un Nouveau Monde dominé par l'Empire. Ses frontières sont surveillées, mais personne ne sait réellement ce qui se passe à l'intérieur. Les rumeurs parlent d'armées de morts, de cités silencieuses et de laboratoires souterrains. Certaines sont sans doute exagérées. D'autres pourraient être en dessous de la vérité. Une seule chose semble certaine : son maître ne compte pas mourir."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "banner",
+      "subtitle": "Les cités silencieuses",
+      "content": "On raconte qu'il existe à Azgùl des cités entières où personne ne parle, ne mange ni ne dort, et où les rues sont pourtant balayées tous les matins.",
+      "tone": "rumeur"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Il n'y a personne dans les corps",
+      "content": [
+        "Les prêtres de Fauscht se trompent, mais pas comme ils le croient. Les morts relevés d'Azgùl ne sont pas des âmes prisonnières : ce sont des coquilles vides. Leurs âmes sont passées, comme toutes les autres ; seul le corps est resté au travail. Le chantage du Seigneur repose donc sur un mensonge : celui qu'on punit après sa mort n'est plus là pour le sentir. Mais personne à Azgùl ne le sait, et la peur fonctionne très bien sans preuves."
+      ]
+    },
+    {
+      "type": "dm-banner",
+      "title": "Le phylactère",
+      "content": [
+        "La seule âme vraiment retenue à Azgùl est celle du Seigneur lui-même, dans son phylactère. Détruire son corps ne suffit pas : c'est ce que Tiberian a appris en 1184 sans le comprendre. Ce que la Liche cherche encore, maintenant qu'elle a vaincu sa propre mort, reste à définir. Ses premières recherches ont disparu, détruites ou conservées quelque part dans le Domaine."
+      ]
+    }
+  ],
+  "citation": "À Azgùl, même la mort n'est pas une délivrance.",
+  "citation_author": "Dicton des frontières d'Azgùl",
+  "fiche": {
+    "surname": "« Le Domaine »",
+    "infos": [
+      {
+        "group": "Pouvoir",
+        "label": "Régime",
+        "value": "domination absolue d'une Liche"
+      },
+      {
+        "label": "Souverain",
+        "value": "Le Seigneur d’Azgùl, ancien canalisateur valm"
+      },
+      {
+        "label": "Depuis",
+        "value": "~1105 A.L."
+      },
+      {
+        "label": "Capitale",
+        "value": "Sarzon"
+      },
+      {
+        "label": "Outil de gouvernement",
+        "value": "la peur"
+      },
+      {
+        "group": "Domaine",
+        "label": "Région",
+        "value": "Le Nouveau Monde"
+      },
+      {
+        "label": "Population",
+        "value": "des communautés valm soumises, et beaucoup de morts relevés"
+      },
+      {
+        "label": "Statut",
+        "value": "indépendant, jamais intégré à L’Empire Cytanique"
+      },
+      {
+        "label": "Diplomatie",
+        "value": "pratiquement inexistante"
+      }
+    ],
+    "jauges": [
+      {
+        "label": "Danger",
+        "value": 5,
+        "text": "On n'y entre pas, on n'en sort pas toujours",
+        "tone": "danger"
+      }
+    ],
+    "image": "Azgul.png"
+  },
+  "presentation": [
+    "Le Domaine d'Azgùl est le seul territoire du Nouveau Monde que l'Empire Cytanique n'a jamais pu soumettre. Depuis environ 1105 A.L., il appartient à une Liche, un ancien canalisateur valm qui a eu si peur de mourir qu'il a cessé de le pouvoir. Il gouverne des vivants terrifiés et des morts obéissants, et il a trouvé le moyen de rendre la désobéissance plus chère que la vie : à Azgùl, on peut vous punir après votre mort. Mourir librement y est un privilège."
+  ],
+  "link_articles": [
+    {
+      "type": "personnage",
+      "id": 2
+    },
+    {
+      "type": "faction",
+      "id": 1
+    },
+    {
+      "type": "personnage",
+      "id": 3
+    },
+    {
+      "type": "divinites",
+      "id": 1
+    },
+    {
+      "type": "cult",
+      "id": 4
+    }
+  ]
+}

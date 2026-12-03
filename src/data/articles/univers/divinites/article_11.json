@@ -1,0 +1,222 @@
+{
+  "tags": [
+    "Divinité",
+    "Dieu mineur",
+    "Aube",
+    "Crépuscule"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "content": [
+        "Les jumelles ne sont pas ennemies. Elles sont deux moments d'un même cycle : l'une annonce la fin de la nuit, l'autre la fin du jour. Tous leurs cultes partagent la même idée : tout commencement implique une fin, et toute fin peut devenir un commencement.",
+        "Elles sont des déesses des passages, pas de la lumière ni de l'ombre. Cione n'est pas la déesse de la Lumière, et le Crépuscule de Cirana n'est pas un symbole de mort : c'est un moment de transition, rien de plus, rien de moins."
+      ],
+      "title": "Deux sœurs, un seul cycle"
+    },
+    {
+      "type": "versions",
+      "title": "Combien sont-elles ?",
+      "content": [
+        {
+          "title": "Deux sœurs",
+          "who": "la plupart des traditions",
+          "content": "deux déesses distinctes, qui se passent le ciel deux fois par jour."
+        },
+        {
+          "title": "Deux visages",
+          "who": "certaines traditions",
+          "content": "une seule divinité, qui montrerait l'un ou l'autre selon l'heure."
+        }
+      ],
+      "footer": "Les dieux, eux, en comptent deux : ce sont des jumelles."
+    },
+    {
+      "type": "text",
+      "content": [
+        "Pour les fidèles de Cione, l'Aube est la possibilité de recommencer : une nouvelle journée, une nouvelle route, une nouvelle chance. Mais Cione ne promet pas que chaque commencement sera heureux. L'Aube annonce seulement que la nuit est terminée ; ce qui vient ensuite appartient aux mortels."
+      ],
+      "title": "L'Aube de Cione"
+    },
+    {
+      "type": "exergue",
+      "content": "L'Aube ne promet rien. Elle rappelle seulement qu'une nouvelle journée est possible.",
+      "author": "Enseignement de Cione"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Pour les fidèles de Cirana, une fin n'est pas forcément un échec. Certaines choses doivent se terminer : une journée, un voyage, une guerre, une relation, une époque. Refuser toute fin, c'est parfois empêcher quelque chose de nouveau d'exister. Cirana enseigne donc l'acceptation du changement, sans demander aux mortels de renoncer à ce qu'ils aiment.",
+        "Elle ne promet pas que ce qui vient sera meilleur. Elle rappelle qu'une chose peut être terminée sans que tout soit perdu, ce qui, les mauvais soirs, est déjà beaucoup."
+      ],
+      "title": "Le Crépuscule de Cirana"
+    },
+    {
+      "type": "text",
+      "content": [
+        "Les deux cultes se ressemblent comme deux jumelles qui refusent de s'habiller pareil."
+      ],
+      "title": "Les cultes"
+    },
+    {
+      "type": "cards",
+      "title": "Deux rites, deux horizons",
+      "content": [
+        {
+          "headline": "Cione",
+          "title": "Avant le lever du soleil",
+          "content": "temples tournés vers l'est, pour que les premiers rayons touchent l'autel. On s'y réunit dans le noir pour voir arriver la lumière ensemble."
+        },
+        {
+          "headline": "Cirana",
+          "title": "Au coucher du soleil",
+          "content": "temples ouverts vers l'ouest, avec des ouvertures pour regarder le soleil disparaître. Les grandes cérémonies s'y tiennent à la dernière lumière."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Cione accompagne les nouveaux départs, les voyages, les naissances, les reconstructions, les célébrations après une victoire et tous ceux qui veulent tourner une page. Ses prêtres accueillent les voyageurs et président aux cérémonies de renouveau. Ses représentations prennent souvent les tons du ciel juste avant le lever du soleil ; pour le reste, ses couleurs changent d'une région à l'autre.",
+        "Cirana accompagne les départs, les funérailles, les changements de saison, la fin des guerres, les commémorations et tous les moments de transition. On la prie quand une époque se termine, ou quand il faut accepter un changement qu'on n'a pas choisi. Certains voyageurs lui adressent une dernière prière avant de quitter une ville.",
+        "Les voyageurs, justement, prient les deux : Cione en partant de chez eux, Cirana en quittant ce qu'ils laissent derrière. Voyager, c'est souvent abandonner quelque chose avant de découvrir ce qui attend plus loin."
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Le lien des jumelles avec leurs parents est le cœur de leur théologie, et la source de la plupart des disputes entre prêtres.",
+        "Cione et la Vie. L'Aube ouvre la journée comme une naissance ouvre une vie. Dans certaines traditions funéraires, pourtant, c'est vers Cione qu'on se tourne le lendemain d'un deuil : une nouvelle journée y est vue comme une promesse faite aux vivants, celle de continuer malgré ceux qui sont partis.",
+        "Cirana et la Mort. Le Crépuscule rappelle la fin sans être la Mort. Pour certains cultes funéraires, le coucher du soleil symbolise le départ d'un mort vers ce qui vient après la vie. Cette lecture reste une tradition mortelle : Fauscht n'a jamais expliqué publiquement ce qui attend les morts, et ses filles ne parlent pas à sa place.",
+        "Cirana et le Temps. Chaque jour disparaît pour laisser place au suivant : les fidèles de Cirana voient parfois dans le coucher du soleil une petite leçon de Riannedos. Rien ne demeure exactement comme il était."
+      ],
+      "title": "Les filles de la Vie et de la Mort"
+    },
+    {
+      "type": "relations",
+      "title": "Autour des jumelles",
+      "content": [
+        {
+          "title": "Fauscht",
+          "level": 4,
+          "headline": "Leur père",
+          "content": "la Mort. Cirana se tient au bord de son domaine sans jamais y entrer.",
+          "link": {
+            "type": "divinites",
+            "id": 1
+          }
+        },
+        {
+          "title": "Metona",
+          "level": 4,
+          "headline": "Leur mère",
+          "content": "la Vie. Cione ouvre chaque journée comme on ouvre une vie.",
+          "link": {
+            "type": "divinites",
+            "id": 2
+          }
+        },
+        {
+          "title": "Riannedos",
+          "level": 3,
+          "headline": "Proche",
+          "content": "le Temps. Ses fidèles voient dans chaque crépuscule une de ses leçons.",
+          "link": {
+            "type": "divinites",
+            "id": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        "Cione et Cirana sont des déesses discrètes mais connues partout. Leurs cultes ont rarement une influence politique : ils accompagnent surtout les moments personnels. Un voyageur qui quitte sa maison, un enfant qui vient au monde, une communauté qui reconstruit son village, un survivant qui décide de recommencer : tous regardent vers l'est. Une époque qui s'achève, un deuil, une guerre qui se termine enfin : tous regardent vers l'ouest.",
+        "Entre les deux, il y a la journée, et c'est aux mortels de la remplir."
+      ],
+      "title": "Aujourd'hui"
+    },
+    {
+      "type": "dm-banner",
+      "title": "Les filles qui n'ont pas écouté",
+      "content": [
+        "Fauscht et Metona ont tous deux refusé de prendre part à la trahison de Neien : Metona par amour, Fauscht par fidélité au cycle. Leurs filles, elles, en étaient, contre l'avis de leurs parents. Les déesses des passages ont aidé à fermer la porte du Donjon.",
+        "Aucun mortel ne le sait. Leurs fidèles continuent de leur confier leurs fins et leurs recommencements sans se douter que les jumelles ont, un jour, choisi une fin pour quelqu'un d'autre."
+      ]
+    },
+    {
+      "type": "retenir",
+      "content": [
+        "Cione (l'Aube) et Cirana (le Crépuscule) sont jumelles, déesses mineures, filles de Fauscht et Metona.",
+        "Ce sont des déesses des passages : ni la Lumière, ni la Mort.",
+        "Cione ne promet pas un bon commencement, Cirana ne promet pas une meilleure suite.",
+        "Elles ont participé à la trahison de Neien malgré leurs parents (secret MJ)."
+      ]
+    }
+  ],
+  "citation": "Là où Cione ouvre une porte, Cirana la referme.",
+  "citation_author": "Dicton des voyageurs",
+  "fiche": {
+    "surname": "« Les Portières »",
+    "infos": [
+      {
+        "group": "Divinités",
+        "label": "Domaines",
+        "value": "l'Aube (Cione), le Crépuscule (Cirana)"
+      },
+      {
+        "label": "Rang",
+        "value": "déesses mineures, jumelles"
+      },
+      {
+        "label": "Parents",
+        "value": "Fauscht et Metona"
+      },
+      {
+        "group": "Représentation",
+        "label": "Figurées",
+        "value": "au féminin"
+      },
+      {
+        "label": "Symboles de Cione",
+        "value": "un soleil levant, une ligne d'horizon, une fleur qui s'ouvre, un oiseau qui prend son envol"
+      },
+      {
+        "label": "Symboles de Cirana",
+        "value": "un soleil couchant, une lune naissante, une ligne d'horizon, une fleur qui se referme, un voile"
+      },
+      {
+        "group": "Culte",
+        "label": "Temples de Cione",
+        "value": "tournés vers l'est"
+      },
+      {
+        "label": "Temples de Cirana",
+        "value": "ouverts vers l'ouest"
+      },
+      {
+        "label": "Fidèles",
+        "value": "voyageurs, familles, communautés qui recommencent ou qui tournent une page"
+      }
+    ],
+    "image": "CioneCirana.png"
+  },
+  "presentation": [
+    "Cione et Cirana sont deux déesses mineures, jumelles, filles de Fauscht et de Metona : la Mort et la Vie ont eu deux enfants, et ce sont les deux bords du jour. Cione est l'Aube, l'instant où la nuit n'a pas fini de partir et où le jour n'est pas encore là. Cirana est le Crépuscule, l'instant où une chose cesse d'être ce qu'elle était sans être encore devenue autre chose. L'une ouvre, l'autre ferme, et aucune des deux ne garantit ce qu'il y a derrière la porte.",
+    "Comme tous les dieux, elles sont asexuées ; les mortels les figurent au féminin et les prient presque toujours ensemble, parce qu'on ne sait jamais très bien laquelle des deux on est en train de déranger. Le peuple appelle Cione « la Lève-Tôt » et Cirana « la Ferme-Volets » ; les deux ensemble, ce sont « les Portières »."
+  ],
+  "link_articles": [
+    {
+      "type": "divinites",
+      "id": 1
+    },
+    {
+      "type": "divinites",
+      "id": 2
+    },
+    {
+      "type": "divinites",
+      "id": 3
+    }
+  ]
+}
