@@ -1,6 +1,6 @@
 # PLAN — Architecture du projet Dungeon of Asun (FSD + Atomic Design)
 
-> **Migration terminée** (étapes 0 à 10). Ce plan reste comme trace des choix ; la référence vivante est [ARCHITECTURE.md](../../ARCHITECTURE.md).
+> **Migration terminée** (étapes 0 à 10). **Révision ultérieure :** la couche Atomic Design a été retirée (`shared/ui/atoms/` aplati dans `shared/ui/`), car elle doublait le vocabulaire de FSD pour trois composants. Ce plan reste comme trace des choix ; la référence vivante est [ARCHITECTURE.md](../../ARCHITECTURE.md).
 
 Plan pour réorganiser `src/` selon **Feature-Sliced Design (FSD)**, avec **Atomic Design** pour les composants d'interface de base (`shared/ui/`). Les règles du jeu sont écrites en **fonctions pures**, sans Vue (principe hexagonal), dans les entités.
 

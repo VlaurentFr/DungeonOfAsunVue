@@ -23,7 +23,7 @@ Il y a six couches, de la plus haute à la plus basse :
 | `widgets` | Gros blocs autonomes, réutilisables entre pages | `widgets/sections-article`, `widgets/articles-lies` |
 | `features` | Actions de l'utilisateur | `features/marquer-article`, `features/filtrer-bestiaire` |
 | `entities` | Objets métier : données, règles pures, affichage de base | `entities/monstre`, `entities/regle` |
-| `shared` | Outils et interface sans métier | `shared/ui/atoms/BoutonGrand.vue` |
+| `shared` | Outils et interface sans métier | `shared/ui/BoutonGrand.vue`, `shared/lib/images.ts` |
 
 ### Règle d'import
 
@@ -65,21 +65,15 @@ Même mécanisme si `rencontre` a besoin de `monstre`. À utiliser avec parcimon
 
 ---
 
-## Atomic Design en bref
+## Interface de base : `shared/ui`
 
-**Atomic Design** (Brad Frost) classe les composants d'interface selon leur taille : atomes, molécules, organismes, templates, pages. Ici, il sert à ranger l'interface de base ; FSD gère le reste.
+Les composants d'interface **sans sens métier** (un grand bouton, une puce de filtre, un fleuron) vivent à plat dans `shared/ui/`, exposés par `shared/ui/index.ts`. On les importe toujours par `@/shared/ui`.
 
-| Atomic Design | Définition | Où dans FSD |
-|---|---|---|
-| Atomes | Éléments indivisibles (bouton, badge) | `shared/ui/atoms/` |
-| Molécules | Quelques atomes qui forment un tout simple | `shared/ui/molecules/` |
-| Organismes | Gros blocs qui assemblent molécules et logique | `widgets/` (et `ui/` des entités et features) |
-| Templates | Gabarits de page avec `<slot>` | `app/layouts/` |
-| Pages | Gabarits remplis de vraies données | `pages/` |
-
-Exemples : `BoutonGrand`, `Puce`, `Fleuron` sont des atomes ; `BarreNavigation` est un organisme (widget) ; `DefaultLayout` est un template.
+Un composant n'y entre que s'il est **réutilisé** et ne connaît rien du jeu. Dès qu'il parle d'un monstre, d'un article ou d'une règle, sa place est dans une entité, une feature ou un widget.
 
 Les ornements purement CSS (`.losange`, `.orn-title`, `.framed`) **restent des classes globales** dans `app/styles/components.css`. On n'en fait des composants que s'ils portent du balisage répété.
+
+> Le projet a un temps classé ces composants à la manière d'Atomic Design (atomes, molécules…). Abandonné : à une dizaine de composants, cette seconde grille doublait le vocabulaire de FSD sans aider à ranger. Si `shared/ui` grossit beaucoup, on le subdivisera par thème (boutons, formulaires, ornements), pas par taille.
 
 ---
 
@@ -149,7 +143,7 @@ src/
 ├── entities/
 │   ├── article/  monstre/  objet/  regle/  rencontre/  aventurier/  livre/
 ├── shared/
-│   ├── ui/atoms/   lib/          (ui/molecules/ au premier assemblage réutilisé)
+│   ├── ui/   lib/
 ├── assets/images/  (images)
 └── data/           (contenu JSON, généré)
 ```
@@ -169,7 +163,7 @@ Poser les questions dans l'ordre ; la première réponse « oui » donne l'empla
 5. **Action de l'utilisateur ?** (rechercher, filtrer, marquer, révéler) → `features/<verbe-objet>/`.
 6. **Gros bloc réutilisé par au moins deux pages ?** → `widgets/<nom>/ui/`. Sinon, il reste dans `pages/<page>/ui/` (règle de promotion : on monte en `widgets/` le jour où une deuxième page l'utilise, pas avant).
 7. **Composant d'une route ?** → `pages/<page>/ui/`.
-8. **Interface générique, sans sens métier ?** → `shared/ui/atoms/` (un élément) ou `shared/ui/molecules/` (un assemblage simple).
+8. **Interface générique, sans sens métier ?** → `shared/ui/`.
 9. **Outil technique sans métier ?** (images, défilement, onglet dans l'URL) → `shared/lib/`.
 10. **Routes, démarrage, gabarit global, CSS global ?** → `app/`.
 

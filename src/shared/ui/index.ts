@@ -1,3 +1,3 @@
-export { default as BoutonGrand } from './atoms/BoutonGrand.vue'
-export { default as Fleuron } from './atoms/Fleuron.vue'
-export { default as Puce } from './atoms/Puce.vue'
+export { default as BoutonGrand } from './BoutonGrand.vue'
+export { default as Fleuron } from './Fleuron.vue'
+export { default as Puce } from './Puce.vue'
