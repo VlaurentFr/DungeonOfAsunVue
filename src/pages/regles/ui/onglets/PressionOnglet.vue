@@ -562,11 +562,12 @@
   .journal li::before {
     content: '';
     flex: none;
-    width: 6px;
-    height: 6px;
+    width: 11px;
+    height: 11px;
     margin-top: 0.5em;
-    border: 1px solid var(--color-secondary-active);
-    transform: rotate(45deg);
+    background: var(--color-secondary-active);
+    -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
+    mask: var(--noeud-salomon) center / contain no-repeat;
   }
   .journal li.recent {
     background: var(--bg-surface-container-low);

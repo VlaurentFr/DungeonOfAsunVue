@@ -65,10 +65,11 @@
   }
   .trait::before {
     content: '';
-    width: 5px;
-    height: 5px;
-    transform: rotate(45deg);
+    width: 10px;
+    height: 10px;
     background: var(--color-secondary);
+    -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
+    mask: var(--noeud-salomon) center / contain no-repeat;
   }
   .trait.neg::before {
     background: var(--color-primary);

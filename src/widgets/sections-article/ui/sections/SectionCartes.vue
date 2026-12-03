@@ -86,10 +86,11 @@
   .mini-card-head::before {
     content: '';
     flex: none;
-    width: 6px;
-    height: 6px;
+    width: 11px;
+    height: 11px;
     background: var(--accent, var(--color-secondary));
-    transform: rotate(45deg);
+    -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
+    mask: var(--noeud-salomon) center / contain no-repeat;
   }
   .mini-card-title {
     margin: 0 0 var(--spacing-1);

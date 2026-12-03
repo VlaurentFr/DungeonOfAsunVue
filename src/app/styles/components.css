@@ -87,10 +87,11 @@
 }
 .rules-ui .tabgroup-name::before {
   content: "";
-  width: 6px;
-  height: 6px;
-  border: 1px solid var(--color-secondary);
-  transform: rotate(45deg);
+  width: 11px;
+  height: 11px;
+  background: var(--color-secondary);
+  -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
+  mask: var(--noeud-salomon) center / contain no-repeat;
 }
 .rules-ui .tabgroup-tabs { display: flex; flex-wrap: wrap; gap: var(--spacing-1); }
 .rules-ui .tab {
@@ -110,20 +111,21 @@
 .rules-ui .tab::before {
   content: "";
   flex: none;
-  width: 6px;
-  height: 6px;
-  border: 1px solid transparent;
-  transform: rotate(45deg);
+  width: 11px;
+  height: 11px;
+  background: transparent;
+  -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
+  mask: var(--noeud-salomon) center / contain no-repeat;
 }
 .rules-ui .tab:hover { background: var(--state-hover-overlay); color: var(--text-primary); }
-.rules-ui .tab:hover::before { border-color: var(--color-secondary-active); }
+.rules-ui .tab:hover::before { background: var(--color-secondary-active); }
 .rules-ui .tab[aria-current="page"] {
   background: var(--bg-surface-container-high);
   border-color: var(--border-default);
   color: var(--text-primary);
   font-weight: var(--font-weight-semibold);
 }
-.rules-ui .tab[aria-current="page"]::before { background: var(--color-secondary); border-color: var(--color-secondary); }
+.rules-ui .tab[aria-current="page"]::before { background: var(--color-secondary); }
 .rules-ui .tabselect {
   display: none;
   width: 100%;
@@ -256,14 +258,19 @@
    Globaux : à utiliser par classe, sur toutes les pages.
    ========================================================== */
 
-/* Losange décoratif (puce, marqueur d'état) */
+/* Nœud de Salomon : ornement des puces, titres, onglets et filtres.
+   Dessiné en masque SVG ; sa couleur est son fond (un token), « plein » = cuivre vif */
+:root {
+  --noeud-salomon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cmask id='mAt' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='24'%3E%3Crect width='24' height='24' fill='white'/%3E%3Cpath d='M13.75 2.97 L14.13 3.22 L14.47 3.53 L14.78 3.87 L15.03 4.25 L15.23 4.66 L15.38 5.09 L15.47 5.54 L15.50 6.00 L15.50 7.00 L15.50 8.00 L15.50 9.00 L15.50 10.00 L15.50 11.00 L15.50 12.00 L15.50 13.00 L15.50 14.00 L15.50 15.00 L15.50 16.00 L15.50 17.00 L15.50 18.00 L15.47 18.46 L15.38 18.91 L15.23 19.34 L15.03 19.75 L14.78 20.13 L14.47 20.47 L14.13 20.78 L13.75 21.03' fill='none' stroke='black' stroke-width='5.5' stroke-linecap='round'/%3E%3C/mask%3E%3Cmask id='mAb' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='24'%3E%3Crect width='24' height='24' fill='white'/%3E%3Cpath d='M10.25 2.97 L9.87 3.22 L9.53 3.53 L9.22 3.87 L8.97 4.25 L8.77 4.66 L8.62 5.09 L8.53 5.54 L8.50 6.00 L8.50 7.00 L8.50 8.00 L8.50 9.00 L8.50 10.00 L8.50 11.00 L8.50 12.00 L8.50 13.00 L8.50 14.00 L8.50 15.00 L8.50 16.00 L8.50 17.00 L8.50 18.00 L8.53 18.46 L8.62 18.91 L8.77 19.34 L8.97 19.75 L9.22 20.13 L9.53 20.47 L9.87 20.78 L10.25 21.03' fill='none' stroke='black' stroke-width='5.5' stroke-linecap='round'/%3E%3C/mask%3E%3Cmask id='mBl' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='24'%3E%3Crect width='24' height='24' fill='white'/%3E%3Cpath d='M2.97 10.25 L3.22 9.87 L3.53 9.53 L3.87 9.22 L4.25 8.97 L4.66 8.77 L5.09 8.62 L5.54 8.53 L6.00 8.50 L7.00 8.50 L8.00 8.50 L9.00 8.50 L10.00 8.50 L11.00 8.50 L12.00 8.50 L13.00 8.50 L14.00 8.50 L15.00 8.50 L16.00 8.50 L17.00 8.50 L18.00 8.50 L18.46 8.53 L18.91 8.62 L19.34 8.77 L19.75 8.97 L20.13 9.22 L20.47 9.53 L20.78 9.87 L21.03 10.25' fill='none' stroke='black' stroke-width='5.5' stroke-linecap='round'/%3E%3C/mask%3E%3Cmask id='mBr' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='24'%3E%3Crect width='24' height='24' fill='white'/%3E%3Cpath d='M2.97 13.75 L3.22 14.13 L3.53 14.47 L3.87 14.78 L4.25 15.03 L4.66 15.23 L5.09 15.38 L5.54 15.47 L6.00 15.50 L7.00 15.50 L8.00 15.50 L9.00 15.50 L10.00 15.50 L11.00 15.50 L12.00 15.50 L13.00 15.50 L14.00 15.50 L15.00 15.50 L16.00 15.50 L17.00 15.50 L18.00 15.50 L18.46 15.47 L18.91 15.38 L19.34 15.23 L19.75 15.03 L20.13 14.78 L20.47 14.47 L20.78 14.13 L21.03 13.75' fill='none' stroke='black' stroke-width='5.5' stroke-linecap='round'/%3E%3C/mask%3E%3C/defs%3E%3Cpath d='M2.50 12.00 L2.53 11.54 L2.62 11.09 L2.77 10.66 L2.97 10.25 L3.22 9.87 L3.53 9.53 L3.87 9.22 L4.25 8.97 L4.66 8.77 L5.09 8.62 L5.54 8.53 L6.00 8.50 L7.00 8.50 L8.00 8.50 L9.00 8.50 L10.00 8.50 L11.00 8.50 L12.00 8.50 L13.00 8.50 L14.00 8.50 L15.00 8.50 L16.00 8.50 L17.00 8.50 L18.00 8.50 L18.46 8.53 L18.91 8.62 L19.34 8.77 L19.75 8.97 L20.13 9.22 L20.47 9.53 L20.78 9.87 L21.03 10.25 L21.23 10.66 L21.38 11.09 L21.47 11.54 L21.50 12.00' mask='url%28%23mAt%29' fill='none' stroke='black' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2.50 12.00 L2.53 12.46 L2.62 12.91 L2.77 13.34 L2.97 13.75 L3.22 14.13 L3.53 14.47 L3.87 14.78 L4.25 15.03 L4.66 15.23 L5.09 15.38 L5.54 15.47 L6.00 15.50 L7.00 15.50 L8.00 15.50 L9.00 15.50 L10.00 15.50 L11.00 15.50 L12.00 15.50 L13.00 15.50 L14.00 15.50 L15.00 15.50 L16.00 15.50 L17.00 15.50 L18.00 15.50 L18.46 15.47 L18.91 15.38 L19.34 15.23 L19.75 15.03 L20.13 14.78 L20.47 14.47 L20.78 14.13 L21.03 13.75 L21.23 13.34 L21.38 12.91 L21.47 12.46 L21.50 12.00' mask='url%28%23mAb%29' fill='none' stroke='black' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.00 2.50 L11.54 2.53 L11.09 2.62 L10.66 2.77 L10.25 2.97 L9.87 3.22 L9.53 3.53 L9.22 3.87 L8.97 4.25 L8.77 4.66 L8.62 5.09 L8.53 5.54 L8.50 6.00 L8.50 7.00 L8.50 8.00 L8.50 9.00 L8.50 10.00 L8.50 11.00 L8.50 12.00 L8.50 13.00 L8.50 14.00 L8.50 15.00 L8.50 16.00 L8.50 17.00 L8.50 18.00 L8.53 18.46 L8.62 18.91 L8.77 19.34 L8.97 19.75 L9.22 20.13 L9.53 20.47 L9.87 20.78 L10.25 21.03 L10.66 21.23 L11.09 21.38 L11.54 21.47 L12.00 21.50' mask='url%28%23mBl%29' fill='none' stroke='black' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.00 2.50 L12.46 2.53 L12.91 2.62 L13.34 2.77 L13.75 2.97 L14.13 3.22 L14.47 3.53 L14.78 3.87 L15.03 4.25 L15.23 4.66 L15.38 5.09 L15.47 5.54 L15.50 6.00 L15.50 7.00 L15.50 8.00 L15.50 9.00 L15.50 10.00 L15.50 11.00 L15.50 12.00 L15.50 13.00 L15.50 14.00 L15.50 15.00 L15.50 16.00 L15.50 17.00 L15.50 18.00 L15.47 18.46 L15.38 18.91 L15.23 19.34 L15.03 19.75 L14.78 20.13 L14.47 20.47 L14.13 20.78 L13.75 21.03 L13.34 21.23 L12.91 21.38 L12.46 21.47 L12.00 21.50' mask='url%28%23mBr%29' fill='none' stroke='black' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
 .losange {
   display: inline-block;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--color-secondary);
-  transform: rotate(45deg);
+  width: 12px;
+  height: 12px;
   flex: none;
+  background: var(--color-secondary-active);
+  -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
+  mask: var(--noeud-salomon) center / contain no-repeat;
 }
 .losange.plein { background: var(--color-secondary); }
 
@@ -275,11 +282,12 @@
 }
 .orn-title::before {
   content: "";
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--color-secondary);
-  transform: rotate(45deg);
+  width: 13px;
+  height: 13px;
+  background: var(--color-secondary);
   flex: none;
+  -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
+  mask: var(--noeud-salomon) center / contain no-repeat;
 }
 .orn-title::after {
   content: "";
@@ -408,6 +416,8 @@
   background: linear-gradient(90deg, transparent, var(--color-secondary) 70%) left center / calc(100% - var(--btn-noeud) - 3px) 1px no-repeat;
   transform: none;
   opacity: 1;
+  -webkit-mask: none;
+  mask: none;
 }
 /* Nœud en boucle (huit couché, entrelacé) juste à côté de la pointe ; dessin en masque, couleur par le token */
 .btn-grand .losange::before {
@@ -533,17 +543,18 @@
 .rules-ui .label::before {
   content: "";
   flex: none;
-  width: 6px;
-  height: 6px;
-  border: 1px solid var(--color-secondary);
-  transform: rotate(45deg);
+  width: 11px;
+  height: 11px;
+  background: var(--color-secondary);
+  -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
+  mask: var(--noeud-salomon) center / contain no-repeat;
 }
 .rules-ui .label.text-primary,
 .rules-ui .label.text-secondary,
 .rules-ui .label.text-error { color: var(--text-muted); }
 .rules-ui .label.text-primary::before,
-.rules-ui .label.text-error::before { background: var(--color-primary); border-color: var(--color-primary); }
-.rules-ui .label.text-secondary::before { background: var(--color-secondary); border-color: var(--color-secondary); }
+.rules-ui .label.text-error::before { background: var(--color-primary); }
+.rules-ui .label.text-secondary::before { background: var(--color-secondary); }
 
 /* Pied de carte : séparé par un filet cuivré */
 .rules-ui .card-footer-box {

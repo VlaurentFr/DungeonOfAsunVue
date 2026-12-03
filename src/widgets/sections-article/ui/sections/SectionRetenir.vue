@@ -58,9 +58,10 @@
   .retenir li::before {
     content: '';
     flex: none;
-    width: 6px;
-    height: 6px;
-    border: 1px solid var(--color-secondary);
-    transform: rotate(45deg) translateY(-2px);
+    width: 11px;
+    height: 11px;
+    background: var(--color-secondary);
+    -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
+    mask: var(--noeud-salomon) center / contain no-repeat;
   }
 </style>

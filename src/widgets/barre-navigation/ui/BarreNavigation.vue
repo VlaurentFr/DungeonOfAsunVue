@@ -132,14 +132,14 @@
     white-space: nowrap;
   }
   .nav-link .losange {
-    border-color: transparent;
+    background: transparent;
   }
   a.nav-link:hover {
     color: var(--navigation-text-hover);
     background: var(--state-hover-overlay);
   }
   a.nav-link:hover .losange {
-    border-color: var(--color-secondary-active);
+    background: var(--color-secondary-active);
   }
   /* Actif : texte plein + losange cuivré plein, comme les onglets des règles */
   .nav-link.active {
@@ -148,7 +148,6 @@
   }
   .nav-link.active .losange {
     background: var(--color-secondary);
-    border-color: var(--color-secondary);
   }
 
   .court {

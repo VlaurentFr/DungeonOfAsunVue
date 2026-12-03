@@ -647,19 +647,15 @@
   }
   .verdict.ok .losange {
     background: var(--color-success);
-    border-color: var(--color-success);
   }
   .verdict.facile .losange {
     background: var(--color-info);
-    border-color: var(--color-info);
   }
   .verdict.dur .losange {
     background: var(--color-warning);
-    border-color: var(--color-warning);
   }
   .verdict.danger .losange {
     background: var(--color-danger);
-    border-color: var(--color-danger);
   }
 
   .accroche {

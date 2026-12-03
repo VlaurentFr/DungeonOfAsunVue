@@ -56,10 +56,11 @@
 }
 .wiki-list .chip::before {
   content: "";
-  width: 6px;
-  height: 6px;
-  border: 1px solid var(--color-secondary-active);
-  transform: rotate(45deg);
+  width: 11px;
+  height: 11px;
+  background: var(--color-secondary-active);
+  -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
+  mask: var(--noeud-salomon) center / contain no-repeat;
 }
 .wiki-list .chip:hover {
   background: var(--state-hover-overlay);
@@ -73,11 +74,10 @@
 }
 .wiki-list .chip[aria-pressed="true"]::before {
   background: var(--color-secondary);
-  border-color: var(--color-secondary);
 }
 /* Filtre réservé au MJ : losange cramoisi */
-.wiki-list .chip.mj::before { border-color: var(--color-primary); }
-.wiki-list .chip.mj[aria-pressed="true"]::before { background: var(--color-primary); border-color: var(--color-primary); }
+.wiki-list .chip.mj::before { background: var(--color-primary-active); }
+.wiki-list .chip.mj[aria-pressed="true"]::before { background: var(--color-primary); }
 
 /* ---------- Grille de cartes (colonnes façon mosaïque) ---------- */
 .wiki-list .grid-container {

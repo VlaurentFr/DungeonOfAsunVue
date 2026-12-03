@@ -107,12 +107,14 @@
     gap: 6px;
     margin-top: 6px;
   }
+  /* Niveau de danger : nœuds pleins = danger atteint, les autres restent en filigrane */
   .lieu-danger .losange {
-    width: 8px;
-    height: 8px;
-    border-color: var(--color-danger);
+    width: 11px;
+    height: 11px;
+    background: var(--color-danger);
+    opacity: 0.3;
   }
   .lieu-danger .losange.plein {
-    background: var(--color-danger);
+    opacity: 1;
   }
 </style>
