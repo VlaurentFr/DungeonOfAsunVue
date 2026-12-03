@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import Nav from '@/components/NavBar.vue'
+  import { BarreNavigation as Nav } from '@/widgets/barre-navigation'
 </script>
 
 <template>

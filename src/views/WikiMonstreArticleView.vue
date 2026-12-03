@@ -1,13 +1,12 @@
 <script lang="ts" setup>
+  import { MenuWiki, FilAriane } from '@/widgets/cadre-wiki'
+  import { ArticlesLies } from '@/widgets/articles-lies'
   import { Fleuron } from '@/shared/ui'
   import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { chargerArticle, trouverArticle } from '@/entities/article'
   import { toast } from 'vue3-toastify'
-  import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
-  import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
-  import WikiSections from '@/components/WikiSections.vue'
-  import WikiRelated from '@/components/WikiRelated.vue'
+  import { SectionsArticle } from '@/widgets/sections-article'
   import { BoutonMarquePage } from '@/features/marquer-article'
   import { useViewArticle } from '@/features/suivre-lecture'
   import { getImageUrl } from '@/shared/lib'
@@ -83,14 +82,14 @@
 </script>
 
 <template>
-  <WikiAsideMenu></WikiAsideMenu>
+  <MenuWiki></MenuWiki>
 
   <div
     id="wiki_container"
     class="wiki-article bestiaire"
     v-if="ARTICLE_BASE && ARTICLE"
   >
-    <WikiBreadcrumbs></WikiBreadcrumbs>
+    <FilAriane></FilAriane>
 
     <header class="beast-head">
       <div>
@@ -270,16 +269,16 @@
       </p>
     </section>
 
-    <WikiSections
+    <SectionsArticle
       :sections="ARTICLE.sections"
       :article-type="ARTICLE_BASE.type"
       :article-id="ARTICLE_BASE.id"
-    ></WikiSections>
-    <WikiRelated
+    ></SectionsArticle>
+    <ArticlesLies
       :links="ARTICLE.link_articles"
       :type="ARTICLE_BASE.type"
       :id="ARTICLE_BASE.id"
-    ></WikiRelated>
+    ></ArticlesLies>
 
     <Fleuron />
   </div>

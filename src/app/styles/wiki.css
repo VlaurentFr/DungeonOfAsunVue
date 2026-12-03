@@ -6,7 +6,7 @@
 /* ---------- En-tête de page ---------- */
 .wiki-list,
 .wiki-article {
-  margin-left: 250px; /* largeur de WikiAsideMenu ; annulé sous 1024 px dans components.css */
+  margin-left: 250px; /* largeur de MenuWiki ; annulé sous 1024 px dans components.css */
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
@@ -354,4 +354,15 @@
     grid-template-columns: 1fr;
     gap: 0;
   }
+}
+
+/* Sections d'article (widgets/sections-article) : règles partagées entre plusieurs composants Section*.
+   Globales car le scoped du parent n'atteint pas les enfants ; préfixées pour ne pas déborder. */
+
+/* Paragraphes directs (texte, pied des versions, note du butin) */
+.wiki-sections .wiki-section > p {
+  margin: 0 0 var(--spacing-3);
+  max-width: 75ch;
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
 }

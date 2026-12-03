@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+  import { MenuWiki, FilAriane } from '@/widgets/cadre-wiki'
+  import { ArticlesLies } from '@/widgets/articles-lies'
   // Article générique (tout le lore sauf les monstres) : le type vient de route.meta.type.
   // Tout l'affichage est piloté par le JSON (fiche, bandeau, sections).
   import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -6,10 +8,7 @@
   import { useRoute, useRouter } from 'vue-router'
   import { toast } from 'vue3-toastify'
   import { chargerArticle, FicheArticle, SommaireArticle, trouverArticle } from '@/entities/article'
-  import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
-  import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
-  import WikiSections from '@/components/WikiSections.vue'
-  import WikiRelated from '@/components/WikiRelated.vue'
+  import { SectionsArticle } from '@/widgets/sections-article'
   import { BoutonMarquePage } from '@/features/marquer-article'
   import { useViewArticle } from '@/features/suivre-lecture'
 
@@ -63,14 +62,14 @@
 </script>
 
 <template>
-  <WikiAsideMenu></WikiAsideMenu>
+  <MenuWiki></MenuWiki>
 
   <div
     id="wiki_container"
     class="wiki-article"
     v-if="ARTICLE_BASE && ARTICLE"
   >
-    <WikiBreadcrumbs></WikiBreadcrumbs>
+    <FilAriane></FilAriane>
     <header class="article-head">
       <div class="tags">
         <span
@@ -135,11 +134,11 @@
             {{ p }}
           </p>
         </section>
-        <WikiSections
+        <SectionsArticle
           :sections="ARTICLE.sections"
           :article-type="ARTICLE_BASE.type"
           :article-id="ARTICLE_BASE.id"
-        ></WikiSections>
+        ></SectionsArticle>
       </div>
       <div class="cote">
         <FicheArticle
@@ -154,11 +153,11 @@
       </div>
     </div>
 
-    <WikiRelated
+    <ArticlesLies
       :links="ARTICLE.link_articles"
       :type="ARTICLE_BASE.type"
       :id="ARTICLE_BASE.id"
-    ></WikiRelated>
+    ></ArticlesLies>
   </div>
 </template>
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  // Sommaire généré depuis les titres des sections (mêmes id que WikiSections).
+  // Sommaire généré depuis les titres des sections (mêmes id que SectionsArticle).
   import { computed } from 'vue'
 
   const props = defineProps<{ sections: any[]; intro?: string }>()

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
+  import { MenuWiki } from '@/widgets/cadre-wiki'
   import { ARTICLES } from '@/entities/article'
   import SPELLS from '@/data/rules/spellsAndAbilities.json'
-  import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
 
   const compte = (...types: string[]) => ARTICLES.filter((a) => types.includes(a.type)).length
 
@@ -21,7 +21,7 @@
 </script>
 
 <template>
-  <WikiAsideMenu></WikiAsideMenu>
+  <MenuWiki></MenuWiki>
   <article id="wiki_container">
     <header class="wiki-head">
       <h1 class="orn-title">Le monde d'Asun</h1>

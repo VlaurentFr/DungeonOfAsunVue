@@ -1,8 +1,7 @@
 <script lang="ts" setup>
+  import { MenuWiki, FilAriane } from '@/widgets/cadre-wiki'
   import { computed, reactive, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
-  import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
-  import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import { useViewArticle } from '@/features/suivre-lecture'
   import { getImageUrl } from '@/shared/lib'
   import { MONSTRES, TAILLES, plat, trie } from '@/entities/monstre'
@@ -106,13 +105,13 @@
 </script>
 
 <template>
-  <WikiAsideMenu></WikiAsideMenu>
+  <MenuWiki></MenuWiki>
 
   <article
     id="wiki_container"
     class="wiki-list bestiaire-list"
   >
-    <WikiBreadcrumbs></WikiBreadcrumbs>
+    <FilAriane></FilAriane>
     <header id="wiki_head">
       <h1 class="orn-title page-title">Le Bestiaire</h1>
       <p class="page-subtitle">de crocs, de bave et de mauvaises surprises</p>

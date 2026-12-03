@@ -1,10 +1,9 @@
 <script lang="ts" setup>
+  import { MenuWiki, FilAriane } from '@/widgets/cadre-wiki'
   import { useScroll } from '@vueuse/core'
   import { computed, onMounted, ref, watch } from 'vue'
   import { useRoute } from 'vue-router'
   import { ARTICLES } from '@/entities/article'
-  import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
-  import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import { useViewArticle } from '@/features/suivre-lecture'
   import { getImageUrl } from '@/shared/lib'
 
@@ -25,10 +24,10 @@
 </script>
 
 <template>
-  <WikiAsideMenu></WikiAsideMenu>
+  <MenuWiki></MenuWiki>
 
   <article id="wiki_container" class="wiki-list">
-    <WikiBreadcrumbs></WikiBreadcrumbs>
+    <FilAriane></FilAriane>
     <header id="wiki_head">
       <h1 class="orn-title page-title">Des peuples</h1>
       <p class="page-subtitle">onze façons de survivre à Asun</p>

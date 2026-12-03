@@ -1,12 +1,11 @@
 <script lang="ts" setup>
-  import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
-  import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
+  import { MenuWiki, FilAriane } from '@/widgets/cadre-wiki'
 </script>
 <template>
-  <WikiAsideMenu></WikiAsideMenu>
+  <MenuWiki></MenuWiki>
 
   <article id="wiki_container" class="rules-ui objets">
-    <WikiBreadcrumbs></WikiBreadcrumbs>
+    <FilAriane></FilAriane>
     <h1 class="orn-title page-title">Objets</h1>
     <details class="accordion-item">
       <summary class="accordion-item__summary">

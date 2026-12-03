@@ -28,7 +28,7 @@
         to="/accueil"
         aria-label="Dungeon of Asun, accueil"
         ><img
-          src="../assets/images/logo/01-logo/web/svg/symbole-dungeon-of-asun-blanc.svg"
+          src="@/assets/images/logo/01-logo/web/svg/symbole-dungeon-of-asun-blanc.svg"
           alt=""
       /></RouterLink>
       <ul>
