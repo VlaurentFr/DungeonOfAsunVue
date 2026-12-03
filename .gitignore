@@ -30,3 +30,7 @@ coverage
 .obsidian
 _archives
 *.tsbuildinfo
+
+# Outils : réglages personnels et caches
+.claude/settings.local.json
+.impeccable/hook.cache.json
