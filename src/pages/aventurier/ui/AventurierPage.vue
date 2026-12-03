@@ -2,8 +2,8 @@
   // En création : les six actes. Sceau posé : la fiche de suivi.
   import { computed, ref } from 'vue'
   import { useRoute } from 'vue-router'
-  import CreationAventurier from '@/components/Builder/CreationAventurier.vue'
-  import FicheVivante from '@/components/Builder/FicheVivante.vue'
+  import CreationAventurier from './creation/CreationAventurier.vue'
+  import FicheVivante from './fiche/FicheVivante.vue'
   import { useAventuriers } from '@/entities/aventurier'
 
   const route = useRoute()
