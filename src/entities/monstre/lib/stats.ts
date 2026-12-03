@@ -1,7 +1,7 @@
 import BUILDER from '@/data/rules/monsterBuilder.json'
 
 // Couleurs reprises de tes fiches monstres existantes
-const COULEURS = {
+const COULEURS: Record<string, string> = {
   Passive: '#6f9fd8',
   Attaque: '#e8553d',
   Réaction: '#c2660a',
@@ -9,15 +9,15 @@ const COULEURS = {
 }
 
 // Malus imposé au joueur pour toucher, selon la DEX du monstre (clé JSON : agi)
-// (même barème que WikiMonstreArticleView.vue)
-export function malusJoueur(agi) {
+// (même barème que la fiche de monstre, entities/monstre/ui/BlocStats.vue)
+export function malusJoueur(agi: number) {
   if (agi <= 5) return 0
   if (agi <= 8) return -2
   return -4
 }
 
 // Échelle d'expressions de dégâts, dans le style de tes fiches (1d6+2, 2d6+4...)
-const ECHELLE_DEGATS = [
+const ECHELLE_DEGATS: [string, number][] = [
   ['1d4', 2.5],
   ['1d6', 3.5],
   ['1d6+1', 4.5],
@@ -47,7 +47,7 @@ const ECHELLE_DEGATS = [
 ]
 
 // Trouve l'expression de dégâts la plus proche d'une moyenne visée
-export function formatDegats(moyenne) {
+export function formatDegats(moyenne: number) {
   let meilleur = ECHELLE_DEGATS[0]
   for (const entree of ECHELLE_DEGATS) {
     if (Math.abs(entree[1] - moyenne) < Math.abs(meilleur[1] - moyenne)) meilleur = entree
@@ -55,12 +55,19 @@ export function formatDegats(moyenne) {
   return { expression: meilleur[0], moyenne: meilleur[1] }
 }
 
-function bornes(valeur, min, max) {
+function bornes(valeur: number, min: number, max: number) {
   return Math.max(min, Math.min(max, valeur))
 }
 
 // Calcule les stats d'un monstre à partir de Menace x Rôle x Template
-export function buildMonster({ nom = '', menace = 1, role = 'frappeur', template = 'standard' }, cfg = BUILDER) {
+type Choix = { nom?: string; menace?: number; role?: string; template?: string }
+// Le barème JSON est lu par clé (menace, rôle, template) : on l'indexe sans le typer finement
+type Bareme = Record<string, any>
+
+export function buildMonster(
+  { nom = '', menace = 1, role = 'frappeur', template = 'standard' }: Choix,
+  cfg: Bareme = BUILDER
+) {
   const base = cfg.menace[String(menace)]
   const r = cfg.roles[role]
   const t = cfg.templates[template]
@@ -79,9 +86,9 @@ export function buildMonster({ nom = '', menace = 1, role = 'frappeur', template
     cha: bornes(r.attributs.cha, 1, cfg.plafonds.attribut_max)
   }
 
-  const remplace = (txt) => txt.replace('{menace}', menace).replace('{soin}', menace * 3)
+  const remplace = (txt: string) => txt.replace('{menace}', String(menace)).replace('{soin}', String(menace * 3))
 
-  const capacites = [
+  const capacites: { headline: string; title: string; content: string }[] = [
     {
       headline: 'Attaque',
       title: 'Attaque de base',
@@ -120,8 +127,10 @@ export function buildMonster({ nom = '', menace = 1, role = 'frappeur', template
   }
 }
 
-// Squelette de fiche JSON au format de WikiMonstreArticleView
-export function buildMonsterJson(m) {
+export type MonstreCalcule = ReturnType<typeof buildMonster>
+
+// Squelette de fiche JSON au format des fiches de monstre (data/articles/monstre)
+export function buildMonsterJson(m: MonstreCalcule) {
   return {
     citation: '',
     citation_author: '',

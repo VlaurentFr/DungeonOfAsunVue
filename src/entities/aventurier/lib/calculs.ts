@@ -50,7 +50,8 @@ export function paMax(a: Aventurier) {
 export const maitrisesActives = (a: Aventurier) =>
   Object.entries(a.maitrises)
     .filter(([, xp]) => xp > 0)
-    .map(([nom, xp]) => ({ nom, xp, ...rangPourXp(xp) }))
+    // xp après le rang : sinon le seuil du rang écrasait l'XP réelle de la maîtrise
+    .map(([nom, xp]) => ({ nom, ...rangPourXp(xp), xp }))
 
 export const MARTIAL = 'Compétence Martiale'
 

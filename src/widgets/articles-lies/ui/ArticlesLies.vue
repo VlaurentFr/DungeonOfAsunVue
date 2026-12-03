@@ -15,7 +15,8 @@
       .filter((l) => !(l.type === props.type && l.id === props.id))
       .map(lienArticle)
       .filter((a): a is NonNullable<ReturnType<typeof lienArticle>> => Boolean(a))
-      .map((a) => ({ ...a, mj: a.tag === 'Dungeon Master' }))
+      // Seuls certains articles portent une étiquette « tag »
+      .map((a) => ({ ...a, mj: (a as { tag?: string }).tag === 'Dungeon Master' }))
   )
 </script>
 
