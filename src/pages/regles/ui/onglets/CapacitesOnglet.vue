@@ -234,8 +234,8 @@
 
 <script setup>
   import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
-  import ASUN_ABILITIES from '../../data/rules/spellsAndAbilities.json'
-  import ECOLES from '../../data/rules/ecoles.json'
+  import ASUN_ABILITIES from '@/data/rules/spellsAndAbilities.json'
+  import ECOLES from '@/data/rules/ecoles.json'
   import { useStorage } from '@vueuse/core'
 
   // Attribut du jet : INT pour les sorts, FOR ou DEX selon l'école martiale

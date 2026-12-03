@@ -109,7 +109,7 @@
     z-index: -1;
     background:
       linear-gradient(0deg, var(--bg-app) 8%, var(--hero-veil-mid) 60%, var(--hero-veil-top)),
-      url(@/assets/images/hero.png) top / cover no-repeat;
+      url(@/assets/images/city/Owrilia.png) top / cover no-repeat;
   }
 
   .hero {
