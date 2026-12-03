@@ -37,8 +37,9 @@ const router = createRouter({
     {
       path: '/wiki-histoire/:id',
       name: 'wiki-histoire-article',
-      component: () => import('../views/WikiHistoryArticleView.vue'),
+      component: () => import('../views/WikiArticleView.vue'),
       meta: {
+        type: 'histoire',
         breadcrumb: (route: any) =>
           ARTICLES.find(
             (article) => article.id.toString() === route.params.id && article.type === 'histoire'
@@ -56,8 +57,9 @@ const router = createRouter({
     {
       path: '/wiki-cults/:id',
       name: 'wiki-cults-article',
-      component: () => import('../views/WikiCultArticleView.vue'),
+      component: () => import('../views/WikiArticleView.vue'),
       meta: {
+        type: 'cult',
         breadcrumb: (route: any) =>
           ARTICLES.find(
             (article) => article.id.toString() === route.params.id && article.type === 'cult'
@@ -75,8 +77,9 @@ const router = createRouter({
     {
       path: '/wiki-factions/:id',
       name: 'wiki-factions-article',
-      component: () => import('../views/WikiFactionArticleView.vue'),
+      component: () => import('../views/WikiArticleView.vue'),
       meta: {
+        type: 'faction',
         breadcrumb: (route: any) =>
           ARTICLES.find(
             (article) => article.id.toString() === route.params.id && article.type === 'faction'
@@ -94,8 +97,9 @@ const router = createRouter({
     {
       path: '/wiki-peuples/:id',
       name: 'wiki-peuples-article',
-      component: () => import('../views/WikiPeuplesArticleView.vue'),
+      component: () => import('../views/WikiArticleView.vue'),
       meta: {
+        type: 'peuple',
         breadcrumb: (route: any) =>
           ARTICLES.find(
             (article) => article.id.toString() === route.params.id && article.type === 'peuple'
@@ -111,13 +115,74 @@ const router = createRouter({
       }
     },
     {
+      path: '/wiki-univers/:id',
+      name: 'wiki-univers-article',
+      component: () => import('../views/WikiArticleView.vue'),
+      meta: {
+        type: 'univers',
+        breadcrumb: (route: any) =>
+          ARTICLES.find(
+            (article) => article.id.toString() === route.params.id && article.type === 'univers'
+          )?.title
+      }
+    },
+    {
       path: '/wiki-divinites/:id',
       name: 'wiki-divinites-article',
-      component: () => import('../views/WikiUniversArticleView.vue'),
+      component: () => import('../views/WikiArticleView.vue'),
       meta: {
+        type: 'divinites',
         breadcrumb: (route: any) =>
           ARTICLES.find(
             (article) => article.id.toString() === route.params.id && article.type === 'divinites'
+          )?.title
+      }
+    },
+    {
+      path: '/wiki-personnages',
+      name: 'wiki-personnages',
+      component: () => import('../views/WikiCategoryView.vue'),
+      meta: {
+        breadcrumb: 'Personnages',
+        type: 'personnage',
+        titre: 'Les gens du coin',
+        sousTitre: 'et ceux qu’il vaut mieux ne pas croiser',
+        intro: 'Découvrez les personnages de Dungeon of Asun, leurs histoires et leurs secrets.'
+      }
+    },
+    {
+      path: '/wiki-personnages/:id',
+      name: 'wiki-personnages-article',
+      component: () => import('../views/WikiArticleView.vue'),
+      meta: {
+        type: 'personnage',
+        breadcrumb: (route: any) =>
+          ARTICLES.find(
+            (article) => article.id.toString() === route.params.id && article.type === 'personnage'
+          )?.title
+      }
+    },
+    {
+      path: '/wiki-geographie',
+      name: 'wiki-geographie',
+      component: () => import('../views/WikiCategoryView.vue'),
+      meta: {
+        breadcrumb: 'Géographie',
+        type: 'geographie',
+        titre: 'Un monde à arpenter',
+        sousTitre: 'en regardant où l’on met les pieds',
+        intro: 'Découvrez la géographie de Dungeon of Asun, ses régions, ses villes et ses ruines.'
+      }
+    },
+    {
+      path: '/wiki-geographie/:id',
+      name: 'wiki-geographie-article',
+      component: () => import('../views/WikiArticleView.vue'),
+      meta: {
+        type: 'geographie',
+        breadcrumb: (route: any) =>
+          ARTICLES.find(
+            (article) => article.id.toString() === route.params.id && article.type === 'geographie'
           )?.title
       }
     },

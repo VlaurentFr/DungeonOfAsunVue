@@ -27,6 +27,7 @@
   const comp__ARTICLES = computed(() => {
     return ARTICLES.filter((article) => article.type === 'divinites')
   })
+  const origines = computed(() => ARTICLES.filter((article) => article.type === 'univers'))
 
   const filterArticles = (tag: string) => {
     if (filters.value.includes(tag)) {
@@ -51,7 +52,38 @@
     </header>
     <section id="wiki_articles">
       <h2 class="orn-title section-title">Origines</h2>
-      <p class="wip">En cours d'écriture. Les scribes y travaillent.</p>
+      <p
+        v-if="!origines.length"
+        class="wip"
+      >
+        En cours d'écriture. Les scribes y travaillent.
+      </p>
+      <ul
+        v-else
+        class="grid-container"
+      >
+        <li
+          v-for="article in origines"
+          :key="article.id"
+          class="grid-item"
+        >
+          <RouterLink :to="{ path: article.url + '/' + article.id }">
+            <img
+              v-if="getImageUrl(article.image)"
+              :src="getImageUrl(article.image)"
+              alt=""
+            />
+            <p
+              class="consulted"
+              v-if="isConsulted(article.type, article.id)"
+            >
+              <span><i class="far fa-eye" aria-hidden="true"></i> Déjà vu</span>
+            </p>
+            <h5>{{ article.title }}</h5>
+            <p>{{ article.description }}</p>
+          </RouterLink>
+        </li>
+      </ul>
     </section>
     <section id="wiki_articles">
       <h2 class="orn-title section-title">Divinité</h2>
@@ -63,7 +95,11 @@
             class="grid-item"
           >
             <RouterLink :to="{ path: article.url + '/' + article.id }">
-              <img :src="getImageUrl(article.image)" alt="" />
+              <img
+                v-if="getImageUrl(article.image)"
+                :src="getImageUrl(article.image)"
+                alt=""
+              />
               <p
                 class="consulted"
                 v-if="isConsulted(article.type, article.id)"

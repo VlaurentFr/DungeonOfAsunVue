@@ -9,11 +9,11 @@
   const CATEGORIES = [
     { titre: 'Univers', to: '/wiki-univers', icon: 'fas fa-globe-europe', nb: compte('univers', 'divinites'), texte: "Découvrez l'univers de Dungeon of Asun, sa cosmologie et ses divinités." },
     { titre: 'Histoire', to: '/wiki-histoire', icon: 'fas fa-book', nb: compte('histoire'), texte: "Découvrez l'histoire de Dungeon of Asun, de la création du monde à nos jours." },
-    { titre: 'Géographie', to: '/wiki-geographie', icon: 'fas fa-map-marked-alt', bientot: true, texte: 'Découvrez la géographie de Dungeon of Asun, ses continents et ses régions.' },
+    { titre: 'Géographie', to: '/wiki-geographie', icon: 'fas fa-map-marked-alt', nb: compte('geographie'), bientot: !compte('geographie'), texte: 'Découvrez la géographie de Dungeon of Asun, ses continents et ses régions.' },
     { titre: 'Peuples', to: '/wiki-peuples', icon: 'fas fa-users', nb: compte('peuple'), texte: 'Découvrez les peuples de Dungeon of Asun, leurs cultures et leurs sociétés.' },
     { titre: 'Factions', to: '/wiki-factions', icon: 'fas fa-user-shield', nb: compte('faction'), texte: 'Découvrez les factions de Dungeon of Asun, leurs objectifs et leurs relations.' },
     { titre: 'Cultes et religions', to: '/wiki-cults', icon: 'fas fa-praying-hands', nb: compte('cult'), texte: 'Découvrez les cultes et religions de Dungeon of Asun, leurs croyances et leurs pratiques.' },
-    { titre: 'Personnages', to: '/wiki-personnages', icon: 'fas fa-user', bientot: true, texte: 'Découvrez les personnages de Dungeon of Asun, leurs histoires et leurs caractéristiques.' },
+    { titre: 'Personnages', to: '/wiki-personnages', icon: 'fas fa-user', nb: compte('personnage'), texte: 'Découvrez les personnages de Dungeon of Asun, leurs histoires et leurs caractéristiques.' },
     { titre: 'Créatures', to: '/wiki-monstre', icon: 'fas fa-skull', nb: compte('monstre'), texte: 'Découvrez les monstres et créatures de Dungeon of Asun, leurs habitats et leurs comportements.' },
     { titre: 'Sorts et compétences', to: '/regles?tab=tab-abilities', icon: 'fas fa-burn', nb: SPELLS.length, texte: 'Découvrez les sorts et compétences de Dungeon of Asun, leurs effets et leurs utilisations.' },
     { titre: 'Objets', to: '/wiki-object', icon: 'fas fa-boxes', texte: 'Découvrez les objets de Dungeon of Asun, leurs propriétés et leurs utilisations.' }

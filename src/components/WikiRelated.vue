@@ -1,36 +1,21 @@
 <script lang="ts" setup>
   import { computed } from 'vue'
-  import ARTICLES from '@/data/articles_index.json'
   import { getImageUrl } from '@/composables/useImages'
+  import { lienArticle, type Lien } from '@/composables/useLienArticle'
 
   // Dans le JSON, « link_articles » accepte :
   //   12                          → article 12 du même type que la page
   //   { "type": "monstre", "id": 12 } → article d'un autre type
-  type Lien = number | { type: string; id: number }
-  const props = defineProps<{ links?: Lien[]; type: string; id: number }>()
-
-  const TYPES: Record<string, { nom: string; url: string }> = {
-    histoire: { nom: 'Histoire', url: '/wiki-histoire' },
-    cult: { nom: 'Culte', url: '/wiki-cults' },
-    faction: { nom: 'Faction', url: '/wiki-factions' },
-    peuple: { nom: 'Peuple', url: '/wiki-peuples' },
-    divinites: { nom: 'Divinité', url: '/wiki-divinites' },
-    monstre: { nom: 'Créature', url: '/wiki-monstre' }
-  }
+  const props = defineProps<{ links?: (number | Lien)[]; type: string; id: number }>()
 
   const articles = computed(() =>
     (props.links ?? [])
       .map((l) => (typeof l === 'number' ? { type: props.type, id: l } : l))
       // Un article qui se cite lui-même (erreur de saisie) n'est pas affiché
       .filter((l) => !(l.type === props.type && l.id === props.id))
-      .map(({ type, id }) => ARTICLES.find((a) => a.type === type && a.id === id))
-      .filter((a): a is (typeof ARTICLES)[number] => Boolean(a))
-      .map((a) => ({
-        ...a,
-        nomType: TYPES[a.type]?.nom ?? a.type,
-        lien: `${a.url ?? TYPES[a.type]?.url ?? '/wiki'}/${a.id}`,
-        mj: a.tag === 'Dungeon Master'
-      }))
+      .map(lienArticle)
+      .filter((a): a is NonNullable<ReturnType<typeof lienArticle>> => Boolean(a))
+      .map((a) => ({ ...a, mj: a.tag === 'Dungeon Master' }))
   )
 </script>
 
