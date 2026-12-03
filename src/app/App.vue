@@ -1,8 +1,8 @@
 <script setup lang="ts">
   import { RouterView, useRoute } from 'vue-router'
-  import Nav from './components/NavBar.vue'
+  import DefaultLayout from './layouts/DefaultLayout.vue'
   import { ref, watch } from 'vue'
-  import { useNavbar } from './composables/useNavbar.js'
+  import { useNavbar } from '@/composables/useNavbar.js'
 
   const route = useRoute()
   // Fondu du logo à l'arrivée sur l'accueil : décoratif, ne bloque pas le site
@@ -34,13 +34,9 @@
     @click.prevent="allerAuContenu"
     >Aller au contenu</a
   >
-  <Nav></Nav>
-  <main
-    id="container"
-    tabindex="-1"
-  >
+  <DefaultLayout>
     <RouterView />
-  </main>
+  </DefaultLayout>
   <div
     v-if="intro"
     class="intro"
@@ -48,7 +44,7 @@
     @animationend="intro = false"
   >
     <img
-      src="../src/assets/images/logo/01-logo/web/svg/symbole-dungeon-of-asun-blanc.svg"
+      src="@/assets/images/logo/01-logo/web/svg/symbole-dungeon-of-asun-blanc.svg"
       alt=""
     />
   </div>
@@ -88,8 +84,5 @@
   }
   .skip-link:focus {
     transform: none;
-  }
-  #container:focus {
-    outline: none;
   }
 </style>

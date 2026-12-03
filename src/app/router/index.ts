@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
-import ARTICLES from '@/data/articles_index.json'
+import { titreArticle } from './fil-ariane'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -16,12 +16,12 @@ const router = createRouter({
     {
       path: '/accueil',
       name: 'accueil',
-      component: () => import('../views/HomeView.vue')
+      component: () => import('@/views/HomeView.vue')
     },
     {
       path: '/wiki',
       name: 'wiki',
-      component: () => import('../views/WikiView.vue'),
+      component: () => import('@/views/WikiView.vue'),
       meta: {
         breadcrumb: 'Accueil'
       }
@@ -29,7 +29,7 @@ const router = createRouter({
     {
       path: '/wiki-histoire',
       name: 'wiki-histoire',
-      component: () => import('../views/WikiHistoryView.vue'),
+      component: () => import('@/views/WikiHistoryView.vue'),
       meta: {
         breadcrumb: 'Histoire'
       }
@@ -37,19 +37,16 @@ const router = createRouter({
     {
       path: '/wiki-histoire/:id',
       name: 'wiki-histoire-article',
-      component: () => import('../views/WikiArticleView.vue'),
+      component: () => import('@/views/WikiArticleView.vue'),
       meta: {
         type: 'histoire',
-        breadcrumb: (route: any) =>
-          ARTICLES.find(
-            (article) => article.id.toString() === route.params.id && article.type === 'histoire'
-          )?.title
+        breadcrumb: titreArticle('histoire')
       }
     },
     {
       path: '/wiki-cults',
       name: 'wiki-cults',
-      component: () => import('../views/WikiCultsView.vue'),
+      component: () => import('@/views/WikiCultsView.vue'),
       meta: {
         breadcrumb: 'Cultes & Religions'
       }
@@ -57,19 +54,16 @@ const router = createRouter({
     {
       path: '/wiki-cults/:id',
       name: 'wiki-cults-article',
-      component: () => import('../views/WikiArticleView.vue'),
+      component: () => import('@/views/WikiArticleView.vue'),
       meta: {
         type: 'cult',
-        breadcrumb: (route: any) =>
-          ARTICLES.find(
-            (article) => article.id.toString() === route.params.id && article.type === 'cult'
-          )?.title
+        breadcrumb: titreArticle('cult')
       }
     },
     {
       path: '/wiki-factions',
       name: 'wiki-factions',
-      component: () => import('../views/WikiFactionsView.vue'),
+      component: () => import('@/views/WikiFactionsView.vue'),
       meta: {
         breadcrumb: 'Factions'
       }
@@ -77,19 +71,16 @@ const router = createRouter({
     {
       path: '/wiki-factions/:id',
       name: 'wiki-factions-article',
-      component: () => import('../views/WikiArticleView.vue'),
+      component: () => import('@/views/WikiArticleView.vue'),
       meta: {
         type: 'faction',
-        breadcrumb: (route: any) =>
-          ARTICLES.find(
-            (article) => article.id.toString() === route.params.id && article.type === 'faction'
-          )?.title
+        breadcrumb: titreArticle('faction')
       }
     },
     {
       path: '/wiki-peuples',
       name: 'wiki-peuples',
-      component: () => import('../views/WikiPeuplesView.vue'),
+      component: () => import('@/views/WikiPeuplesView.vue'),
       meta: {
         breadcrumb: 'Peuples'
       }
@@ -97,19 +88,16 @@ const router = createRouter({
     {
       path: '/wiki-peuples/:id',
       name: 'wiki-peuples-article',
-      component: () => import('../views/WikiArticleView.vue'),
+      component: () => import('@/views/WikiArticleView.vue'),
       meta: {
         type: 'peuple',
-        breadcrumb: (route: any) =>
-          ARTICLES.find(
-            (article) => article.id.toString() === route.params.id && article.type === 'peuple'
-          )?.title
+        breadcrumb: titreArticle('peuple')
       }
     },
     {
       path: '/wiki-univers',
       name: 'wiki-univers',
-      component: () => import('../views/WikiUniversView.vue'),
+      component: () => import('@/views/WikiUniversView.vue'),
       meta: {
         breadcrumb: 'Univers'
       }
@@ -117,31 +105,25 @@ const router = createRouter({
     {
       path: '/wiki-univers/:id',
       name: 'wiki-univers-article',
-      component: () => import('../views/WikiArticleView.vue'),
+      component: () => import('@/views/WikiArticleView.vue'),
       meta: {
         type: 'univers',
-        breadcrumb: (route: any) =>
-          ARTICLES.find(
-            (article) => article.id.toString() === route.params.id && article.type === 'univers'
-          )?.title
+        breadcrumb: titreArticle('univers')
       }
     },
     {
       path: '/wiki-divinites/:id',
       name: 'wiki-divinites-article',
-      component: () => import('../views/WikiArticleView.vue'),
+      component: () => import('@/views/WikiArticleView.vue'),
       meta: {
         type: 'divinites',
-        breadcrumb: (route: any) =>
-          ARTICLES.find(
-            (article) => article.id.toString() === route.params.id && article.type === 'divinites'
-          )?.title
+        breadcrumb: titreArticle('divinites')
       }
     },
     {
       path: '/wiki-personnages',
       name: 'wiki-personnages',
-      component: () => import('../views/WikiCategoryView.vue'),
+      component: () => import('@/views/WikiCategoryView.vue'),
       meta: {
         breadcrumb: 'Personnages',
         type: 'personnage',
@@ -153,19 +135,16 @@ const router = createRouter({
     {
       path: '/wiki-personnages/:id',
       name: 'wiki-personnages-article',
-      component: () => import('../views/WikiArticleView.vue'),
+      component: () => import('@/views/WikiArticleView.vue'),
       meta: {
         type: 'personnage',
-        breadcrumb: (route: any) =>
-          ARTICLES.find(
-            (article) => article.id.toString() === route.params.id && article.type === 'personnage'
-          )?.title
+        breadcrumb: titreArticle('personnage')
       }
     },
     {
       path: '/wiki-geographie',
       name: 'wiki-geographie',
-      component: () => import('../views/WikiCategoryView.vue'),
+      component: () => import('@/views/WikiCategoryView.vue'),
       meta: {
         breadcrumb: 'Géographie',
         type: 'geographie',
@@ -177,19 +156,16 @@ const router = createRouter({
     {
       path: '/wiki-geographie/:id',
       name: 'wiki-geographie-article',
-      component: () => import('../views/WikiArticleView.vue'),
+      component: () => import('@/views/WikiArticleView.vue'),
       meta: {
         type: 'geographie',
-        breadcrumb: (route: any) =>
-          ARTICLES.find(
-            (article) => article.id.toString() === route.params.id && article.type === 'geographie'
-          )?.title
+        breadcrumb: titreArticle('geographie')
       }
     },
     {
       path: '/wiki-monstre',
       name: 'wiki-monstre',
-      component: () => import('../views/WikiMonstreView.vue'),
+      component: () => import('@/views/WikiMonstreView.vue'),
       meta: {
         breadcrumb: 'Créatures & Monstres'
       }
@@ -197,18 +173,15 @@ const router = createRouter({
     {
       path: '/wiki-monstre/:id',
       name: 'wiki-monstre-article',
-      component: () => import('../views/WikiMonstreArticleView.vue'),
+      component: () => import('@/views/WikiMonstreArticleView.vue'),
       meta: {
-        breadcrumb: (route: any) =>
-          ARTICLES.find(
-            (article) => article.id.toString() === route.params.id && article.type === 'monstre'
-          )?.title
+        breadcrumb: titreArticle('monstre')
       }
     },
     {
       path: '/wiki-object',
       name: 'wiki-object',
-      component: () => import('../views/WikiObjectView.vue'),
+      component: () => import('@/views/WikiObjectView.vue'),
       meta: {
         breadcrumb: 'Objets'
       }
@@ -216,22 +189,22 @@ const router = createRouter({
     {
       path: '/regles',
       name: 'regles',
-      component: () => import('../views/RulesView.vue')
+      component: () => import('@/views/RulesView.vue')
     },
     {
       path: '/premiere-partie',
       name: 'premiere-partie',
-      component: () => import('../views/PremierePartieView.vue')
+      component: () => import('@/views/PremierePartieView.vue')
     },
     {
       path: '/builder',
       name: 'builder',
-      component: () => import('../views/BuilderView.vue')
+      component: () => import('@/views/BuilderView.vue')
     },
     {
       path: '/builder/:id',
       name: 'aventurier',
-      component: () => import('../views/AventurierView.vue')
+      component: () => import('@/views/AventurierView.vue')
     }
   ]
 })
