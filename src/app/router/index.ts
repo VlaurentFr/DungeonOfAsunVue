@@ -16,12 +16,12 @@ const router = createRouter({
     {
       path: '/accueil',
       name: 'accueil',
-      component: () => import('@/views/HomeView.vue')
+      component: () => import('@/pages/accueil').then((m) => m.AccueilPage)
     },
     {
       path: '/wiki',
       name: 'wiki',
-      component: () => import('@/views/WikiView.vue'),
+      component: () => import('@/pages/wiki-accueil').then((m) => m.WikiAccueilPage),
       meta: {
         breadcrumb: 'Accueil'
       }
@@ -29,15 +29,20 @@ const router = createRouter({
     {
       path: '/wiki-histoire',
       name: 'wiki-histoire',
-      component: () => import('@/views/WikiHistoryView.vue'),
+      component: () => import('@/pages/wiki-categorie').then((m) => m.CategoriePage),
       meta: {
-        breadcrumb: 'Histoire'
+        breadcrumb: 'Histoire',
+        type: 'histoire',
+        champ: 'tag',
+        titre: 'Une chronologie',
+        sousTitre: 'écrite par ceux qui ont survécu',
+        intro: "Découvrez l'histoire de Dungeon of Asun, de la création du monde à nos jours"
       }
     },
     {
       path: '/wiki-histoire/:id',
       name: 'wiki-histoire-article',
-      component: () => import('@/views/WikiArticleView.vue'),
+      component: () => import('@/pages/wiki-article').then((m) => m.ArticlePage),
       meta: {
         type: 'histoire',
         breadcrumb: titreArticle('histoire')
@@ -46,15 +51,19 @@ const router = createRouter({
     {
       path: '/wiki-cults',
       name: 'wiki-cults',
-      component: () => import('@/views/WikiCultsView.vue'),
+      component: () => import('@/pages/wiki-categorie').then((m) => m.CategoriePage),
       meta: {
-        breadcrumb: 'Cultes & Religions'
+        breadcrumb: 'Cultes & Religions',
+        type: 'cult',
+        titre: 'Des cultes et religions',
+        sousTitre: 'on prie beaucoup ici, et pas toujours les bons',
+        intro: 'Découvrez les cultes et religions de Dungeon of Asun'
       }
     },
     {
       path: '/wiki-cults/:id',
       name: 'wiki-cults-article',
-      component: () => import('@/views/WikiArticleView.vue'),
+      component: () => import('@/pages/wiki-article').then((m) => m.ArticlePage),
       meta: {
         type: 'cult',
         breadcrumb: titreArticle('cult')
@@ -63,15 +72,20 @@ const router = createRouter({
     {
       path: '/wiki-factions',
       name: 'wiki-factions',
-      component: () => import('@/views/WikiFactionsView.vue'),
+      component: () => import('@/pages/wiki-categorie').then((m) => m.CategoriePage),
       meta: {
-        breadcrumb: 'Factions'
+        breadcrumb: 'Factions',
+        type: 'faction',
+        champ: 'area',
+        titre: 'Une géopolitique',
+        sousTitre: 'qui tient debout par habitude et par peur',
+        intro: 'Découvrez les factions de Dungeon of Asun'
       }
     },
     {
       path: '/wiki-factions/:id',
       name: 'wiki-factions-article',
-      component: () => import('@/views/WikiArticleView.vue'),
+      component: () => import('@/pages/wiki-article').then((m) => m.ArticlePage),
       meta: {
         type: 'faction',
         breadcrumb: titreArticle('faction')
@@ -80,15 +94,22 @@ const router = createRouter({
     {
       path: '/wiki-peuples',
       name: 'wiki-peuples',
-      component: () => import('@/views/WikiPeuplesView.vue'),
+      component: () => import('@/pages/wiki-categorie').then((m) => m.CategoriePage),
       meta: {
-        breadcrumb: 'Peuples'
+        breadcrumb: 'Peuples',
+        type: 'peuple',
+        titre: 'Des peuples',
+        sousTitre: 'onze façons de survivre à Asun',
+        intro: 'Découvrez les peuples de Dungeon of Asun',
+        groupes: [{ titre: 'Peuples', type: 'peuple' }],
+        colonnes: 4,
+        description: false
       }
     },
     {
       path: '/wiki-peuples/:id',
       name: 'wiki-peuples-article',
-      component: () => import('@/views/WikiArticleView.vue'),
+      component: () => import('@/pages/wiki-article').then((m) => m.ArticlePage),
       meta: {
         type: 'peuple',
         breadcrumb: titreArticle('peuple')
@@ -97,15 +118,24 @@ const router = createRouter({
     {
       path: '/wiki-univers',
       name: 'wiki-univers',
-      component: () => import('@/views/WikiUniversView.vue'),
+      component: () => import('@/pages/wiki-categorie').then((m) => m.CategoriePage),
       meta: {
-        breadcrumb: 'Univers'
+        breadcrumb: 'Univers',
+        type: 'univers',
+        titre: 'Un univers',
+        sousTitre: 'de sang, de pactes et de révolte',
+        intro: "Découvrez l'univers de Dungeon of Asun",
+        groupes: [
+          { titre: 'Origines', type: 'univers' },
+          { titre: 'Divinité', type: 'divinites' }
+        ],
+        colonnes: 4
       }
     },
     {
       path: '/wiki-univers/:id',
       name: 'wiki-univers-article',
-      component: () => import('@/views/WikiArticleView.vue'),
+      component: () => import('@/pages/wiki-article').then((m) => m.ArticlePage),
       meta: {
         type: 'univers',
         breadcrumb: titreArticle('univers')
@@ -114,7 +144,7 @@ const router = createRouter({
     {
       path: '/wiki-divinites/:id',
       name: 'wiki-divinites-article',
-      component: () => import('@/views/WikiArticleView.vue'),
+      component: () => import('@/pages/wiki-article').then((m) => m.ArticlePage),
       meta: {
         type: 'divinites',
         breadcrumb: titreArticle('divinites')
@@ -123,10 +153,11 @@ const router = createRouter({
     {
       path: '/wiki-personnages',
       name: 'wiki-personnages',
-      component: () => import('@/views/WikiCategoryView.vue'),
+      component: () => import('@/pages/wiki-categorie').then((m) => m.CategoriePage),
       meta: {
         breadcrumb: 'Personnages',
         type: 'personnage',
+        champ: 'area',
         titre: 'Les gens du coin',
         sousTitre: 'et ceux qu’il vaut mieux ne pas croiser',
         intro: 'Découvrez les personnages de Dungeon of Asun, leurs histoires et leurs secrets.'
@@ -135,7 +166,7 @@ const router = createRouter({
     {
       path: '/wiki-personnages/:id',
       name: 'wiki-personnages-article',
-      component: () => import('@/views/WikiArticleView.vue'),
+      component: () => import('@/pages/wiki-article').then((m) => m.ArticlePage),
       meta: {
         type: 'personnage',
         breadcrumb: titreArticle('personnage')
@@ -144,10 +175,11 @@ const router = createRouter({
     {
       path: '/wiki-geographie',
       name: 'wiki-geographie',
-      component: () => import('@/views/WikiCategoryView.vue'),
+      component: () => import('@/pages/wiki-categorie').then((m) => m.CategoriePage),
       meta: {
         breadcrumb: 'Géographie',
         type: 'geographie',
+        champ: 'area',
         titre: 'Un monde à arpenter',
         sousTitre: 'en regardant où l’on met les pieds',
         intro: 'Découvrez la géographie de Dungeon of Asun, ses régions, ses villes et ses ruines.'
@@ -156,7 +188,7 @@ const router = createRouter({
     {
       path: '/wiki-geographie/:id',
       name: 'wiki-geographie-article',
-      component: () => import('@/views/WikiArticleView.vue'),
+      component: () => import('@/pages/wiki-article').then((m) => m.ArticlePage),
       meta: {
         type: 'geographie',
         breadcrumb: titreArticle('geographie')
@@ -165,7 +197,7 @@ const router = createRouter({
     {
       path: '/wiki-monstre',
       name: 'wiki-monstre',
-      component: () => import('@/views/WikiMonstreView.vue'),
+      component: () => import('@/pages/bestiaire').then((m) => m.BestiairePage),
       meta: {
         breadcrumb: 'Créatures & Monstres'
       }
@@ -173,7 +205,7 @@ const router = createRouter({
     {
       path: '/wiki-monstre/:id',
       name: 'wiki-monstre-article',
-      component: () => import('@/views/WikiMonstreArticleView.vue'),
+      component: () => import('@/pages/monstre').then((m) => m.MonstrePage),
       meta: {
         breadcrumb: titreArticle('monstre')
       }
@@ -181,7 +213,7 @@ const router = createRouter({
     {
       path: '/wiki-object',
       name: 'wiki-object',
-      component: () => import('@/views/WikiObjectView.vue'),
+      component: () => import('@/pages/objets').then((m) => m.ObjetsPage),
       meta: {
         breadcrumb: 'Objets'
       }
@@ -189,22 +221,22 @@ const router = createRouter({
     {
       path: '/regles',
       name: 'regles',
-      component: () => import('@/views/RulesView.vue')
+      component: () => import('@/pages/regles').then((m) => m.ReglesPage)
     },
     {
       path: '/premiere-partie',
       name: 'premiere-partie',
-      component: () => import('@/views/PremierePartieView.vue')
+      component: () => import('@/pages/premiere-partie').then((m) => m.PremierePartiePage)
     },
     {
       path: '/builder',
       name: 'builder',
-      component: () => import('@/views/BuilderView.vue')
+      component: () => import('@/pages/builder').then((m) => m.BuilderPage)
     },
     {
       path: '/builder/:id',
       name: 'aventurier',
-      component: () => import('@/views/AventurierView.vue')
+      component: () => import('@/pages/aventurier').then((m) => m.AventurierPage)
     }
   ]
 })

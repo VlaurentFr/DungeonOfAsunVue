@@ -40,7 +40,7 @@
       <h1>
         <img
           class="hero-logo"
-          src="../assets/images/logo/01-logo/web/svg/logo-dungeon-of-asun-horizontal-couleur.svg"
+          src="@/assets/images/logo/01-logo/web/svg/logo-dungeon-of-asun-horizontal-couleur.svg"
           alt="Dungeon of Asun"
         />
       </h1>
@@ -109,7 +109,7 @@
     z-index: -1;
     background:
       linear-gradient(0deg, var(--bg-app) 8%, var(--hero-veil-mid) 60%, var(--hero-veil-top)),
-      url(../assets/images/hero.png) top / cover no-repeat;
+      url(@/assets/images/hero.png) top / cover no-repeat;
   }
 
   .hero {
