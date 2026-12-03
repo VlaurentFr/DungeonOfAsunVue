@@ -253,6 +253,7 @@ Le **grand bouton** (`.btn-grand`) est la forme forte du site : une étiquette �
 ### Menu du wiki
 - **Deux groupes :** « Le monde » (le lore : univers, histoire, géographie, peuples, factions, cultes, personnages) puis « Pour jouer » (créatures, sorts et compétences, objets). Les icônes du groupe « Pour jouer » sont cramoisies (vives sur l'entrée active), celles du lore restent discrètes et passent au cuivre quand l'entrée est active. Sous 1024 px, les titres de groupe disparaissent et un filet vertical sépare les deux groupes dans la ligne de catégories.
 - **Bibliothèque d'Eone :** hors des groupes, sous le Sommaire, un encart charbon à bordure cuivrée avec une icône de livre et deux lignes (nom, « Écrits de l'univers »). Sous 1024 px, il devient une bande pleine largeur au-dessus des catégories, avec une flèche. Cet encart est réservé à la bibliothèque : il signale un autre genre de lecture.
+- **Renvoi hors du wiki :** une entrée qui mène ailleurs (Sorts et compétences → page Règles) affiche sa destination en italique cuivré avec une flèche (« Règles → ») à la place du compteur.
 - **Icônes Font Awesome :** le script remplace chaque `<i>` par un `<svg>` ; les règles de couleur visent donc `:is(i, svg)`.
 
 ### Titre orné

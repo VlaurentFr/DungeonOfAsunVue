@@ -82,7 +82,12 @@
                 >{{ cat.label }}
               </span>
               <span
-                v-if="cat.count != null"
+                v-if="cat.vers"
+                class="vers"
+                >{{ cat.vers }}</span
+              >
+              <span
+                v-else-if="cat.count != null"
                 class="count"
                 >{{ cat.count }}</span
               >
@@ -100,7 +105,6 @@
   import { ARTICLES } from '@/entities/article'
   import { hasNavbar } from '@/shared/lib'
   import { RechercheArticle } from '@/features/rechercher-article'
-  import SPELLS from '@/data/rules/spellsAndAbilities.json'
 
   type Category = {
     label: string
@@ -111,6 +115,8 @@
     bientot?: boolean
     /** « jeu » : bestiaire, sorts, objets (règles) ; sinon le lore */
     jeu?: boolean
+    /** Page hors du wiki : on l'annonce à la place du compteur */
+    vers?: string
   }
 
   const route = useRoute()
@@ -182,7 +188,7 @@
       label: 'Sorts et compétences',
       to: '/regles?tab=tab-abilities',
       icon: 'fas fa-burn',
-      count: SPELLS.length,
+      vers: 'Règles',
       jeu: true
     },
     { label: 'Objets', to: '/wiki-object', match: 'wiki-object', icon: 'fas fa-boxes', jeu: true }
@@ -339,6 +345,22 @@
     color: var(--text-secondary);
   }
   .bibliotheque:hover .bibliotheque-nom {
+    color: var(--text-link-hover);
+  }
+
+  /* Renvoi hors du wiki (Sorts → page Règles) : à la place du compteur, une destination et une flèche */
+  .vers {
+    flex: none;
+    font-size: var(--font-size-xs);
+    font-style: italic;
+    color: var(--text-link);
+    white-space: nowrap;
+  }
+  .vers::after {
+    content: ' →';
+    font-style: normal;
+  }
+  a.menu-link:hover .vers {
     color: var(--text-link-hover);
   }
 
