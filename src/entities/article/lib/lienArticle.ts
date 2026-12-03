@@ -1,4 +1,4 @@
-import ARTICLES from '@/data/articles_index.json'
+import { ARTICLES } from '../api/articles'
 
 // Nom affiché et URL de liste de chaque type d'article
 export const TYPES: Record<string, { nom: string; url: string }> = {

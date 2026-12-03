@@ -5,34 +5,36 @@
   import CREATION from '@/data/rules/creation.json'
   import SORTS from '@/data/rules/spellsAndAbilities.json'
   import ECOLES from '@/data/rules/ecoles.json'
-  import { useAventuriers } from '@/composables/useAventuriers'
   import {
     CLES,
     LIBELLES,
     attributsFinaux,
     bonusSang,
-    capacitesAccessibles,
-    donsPermis,
     manqueDon,
     maitrisesActives,
     paActuels,
     paMax,
     peupleDe,
-    peutMonter,
-    pointsCapacitesRestants,
-    pointsLibresRestants,
     prMax,
     pvActuels,
     pvMax,
     rangPersonnage,
     rangPourXp,
-    reposCourt,
-    reposLong,
     stadeCorruption,
+    useAventuriers,
     xpTotale,
     type Aventurier,
     type Cle
-  } from '@/composables/usePersonnage'
+  } from '@/entities/aventurier'
+  import {
+    capacitesAccessibles,
+    donsPermis,
+    peutMonter,
+    pointsCapacitesRestants,
+    pointsLibresRestants,
+    reposCourt,
+    reposLong
+  } from '@/features/faire-evoluer-aventurier'
 
   const props = defineProps<{ aventurier: Aventurier }>()
   const { enregistrer } = useAventuriers()

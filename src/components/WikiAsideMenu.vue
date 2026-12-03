@@ -70,7 +70,7 @@
 
 <script setup lang="ts">
   import { useRoute } from 'vue-router'
-  import ARTICLES from '@/data/articles_index.json'
+  import { ARTICLES } from '@/entities/article'
   import { hasNavbar } from '@/shared/lib'
   import WikiSearch from './WikiSearch.vue'
   import SPELLS from '@/data/rules/spellsAndAbilities.json'

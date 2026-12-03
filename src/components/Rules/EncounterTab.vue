@@ -5,8 +5,8 @@
   import BUILDER from '@/data/rules/monsterBuilder.json'
   import SITREPS from '@/data/rules/sitreps.json'
   import RENCONTRES from '@/data/rules/rencontres.json'
-  import { MONSTRES, trie, chargerSections, type Monstre } from '@/composables/useBestiaire'
-  import { prixRevente } from '@/composables/useButin'
+  import { MONSTRES, trie, chargerSections, type Monstre } from '@/entities/monstre'
+  import { prixRevente } from '@/entities/rencontre'
   import {
     budgetRencontre,
     composer,
@@ -19,7 +19,7 @@
     ROLES,
     EFFECTIF_MAX,
     type Ligne
-  } from '@/composables/useRencontre'
+  } from '@/entities/rencontre'
 
   const B = BUILDER.budget
   const HABITATS = trie(MONSTRES.flatMap((m) => m.habitats))

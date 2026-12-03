@@ -5,14 +5,12 @@
   import { getImageUrl } from '@/shared/lib'
   import { useRoute, useRouter } from 'vue-router'
   import { toast } from 'vue3-toastify'
-  import ARTICLES from '@/data/articles_index.json'
+  import { chargerArticle, FicheArticle, SommaireArticle, trouverArticle } from '@/entities/article'
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import WikiSections from '@/components/WikiSections.vue'
   import WikiRelated from '@/components/WikiRelated.vue'
   import WikiSaveButton from '@/components/WikiSaveButton.vue'
-  import WikiFiche from '@/components/WikiFiche.vue'
-  import WikiSommaire from '@/components/WikiSommaire.vue'
   import { useViewArticle } from '@/composables/useViewArticle'
 
   const route = useRoute()
@@ -20,9 +18,6 @@
   const ARTICLE = ref<any>(null)
   const ARTICLE_BASE = ref<any>(null)
   const errorDetect = ref(false)
-
-  // Les monstres ont leur propre vue (bloc de stats) : exclus pour ne pas alourdir le bundle
-  const FICHIERS = import.meta.glob(['@/data/articles/**/article_*.json', '!**/monstre/**'])
 
   // Présentation : celle de l'article si elle existe (divinités), sinon le résumé de l'index
   const presentation = computed(() =>
@@ -38,15 +33,11 @@
     const type = route.meta.type as string
     const articleId = route.params.id as string
     ARTICLE.value = null
-    ARTICLE_BASE.value = ARTICLES.find((a) => a.id === Number(articleId) && a.type === type)
+    ARTICLE_BASE.value = trouverArticle(type, articleId)
 
-    // Chemin cherché par sa fin : les divinités vivent dans univers/divinites
-    const charger = Object.entries(FICHIERS).find(([k]) =>
-      k.endsWith(`/${type}/article_${articleId}.json`)
-    )?.[1]
-    ;(charger ? charger() : Promise.reject())
-      .then((module: any) => {
-        ARTICLE.value = module.default
+    chargerArticle(type, articleId)
+      .then((fiche) => {
+        ARTICLE.value = fiche
         if (!useViewArticle().isConsulted(type, articleId)) {
           useViewArticle().consultArticle(type, articleId)
         }
@@ -151,15 +142,15 @@
         ></WikiSections>
       </div>
       <div class="cote">
-        <WikiFiche
+        <FicheArticle
           v-if="ARTICLE.fiche"
           :fiche="ARTICLE.fiche"
           :titre="ARTICLE_BASE.title"
-        ></WikiFiche>
-        <WikiSommaire
+        ></FicheArticle>
+        <SommaireArticle
           :sections="ARTICLE.sections"
           :intro="presentation.join(' ')"
-        ></WikiSommaire>
+        ></SommaireArticle>
       </div>
     </div>
 

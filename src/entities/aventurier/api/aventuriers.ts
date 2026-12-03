@@ -1,7 +1,9 @@
 // Registre des aventuriers : enregistré dans le navigateur, sans compte.
 import { computed } from 'vue'
 import { useStorage } from '@vueuse/core'
-import { depuisPretire, normaliser, nouvelAventurier, type Aventurier } from './usePersonnage'
+import type { Aventurier } from '../model/types'
+import { normaliser, nouvelAventurier } from '../lib/normaliser'
+import { depuisPretire } from './pretires'
 
 const FORMAT = 'asun-aventuriers'
 const registre = useStorage<Aventurier[]>('asun-aventuriers', [])

@@ -1,0 +1,6 @@
+export * from './model/types'
+export * from './lib/calculs'
+export { normaliser, nouvelAventurier } from './lib/normaliser'
+export { depuisPretire } from './api/pretires'
+export { useAventuriers, versJson } from './api/aventuriers'
+export { default as ParcheminFiche } from './ui/ParcheminFiche.vue'

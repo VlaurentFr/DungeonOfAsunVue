@@ -1,6 +1,21 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
   attributsFinaux,
+  depuisPretire,
+  manqueDon,
+  normaliser,
+  nouvelAventurier,
+  paMax,
+  pointsCapacites,
+  pvMax,
+  rangPersonnage,
+  rangPourXp,
+  stadeCorruption,
+  useAventuriers,
+  versJson
+} from '..'
+import { erreursActe, sceller } from '@/features/creer-aventurier'
+import {
   capacitesAccessibles,
   donsPermis,
   peutMonter,
@@ -8,21 +23,8 @@ import {
   pointsLibresRestants,
   prerequisRemplis,
   reposCourt,
-  reposLong,
-  stadeCorruption,
-  depuisPretire,
-  erreursActe,
-  manqueDon,
-  pointsCapacites,
-  sceller,
-  normaliser,
-  nouvelAventurier,
-  paMax,
-  pvMax,
-  rangPersonnage,
-  rangPourXp
-} from '../usePersonnage'
-import { useAventuriers, versJson } from '../useAventuriers'
+  reposLong
+} from '@/features/faire-evoluer-aventurier'
 
 describe('calculs', () => {
   it('retrouve les PV, PA et attributs des prétirés validés', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decouperTermes } from '../useGlossaire'
+import { decouperTermes } from '../lib/glossaire'
 
 const G = { 'Bag Noz': 'passage', Bag: 'sac' }
 

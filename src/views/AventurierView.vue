@@ -4,7 +4,7 @@
   import { useRoute } from 'vue-router'
   import CreationAventurier from '@/components/Builder/CreationAventurier.vue'
   import FicheVivante from '@/components/Builder/FicheVivante.vue'
-  import { useAventuriers } from '@/composables/useAventuriers'
+  import { useAventuriers } from '@/entities/aventurier'
 
   const route = useRoute()
   const { trouver } = useAventuriers()

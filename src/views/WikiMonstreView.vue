@@ -5,7 +5,7 @@
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import { useViewArticle } from '@/composables/useViewArticle'
   import { getImageUrl } from '@/shared/lib'
-  import { MONSTRES, TAILLES, plat, trie } from '@/composables/useBestiaire'
+  import { MONSTRES, TAILLES, plat, trie } from '@/entities/monstre'
 
   const NIVEAUX = [1, 2, 3, 4, 5]
 

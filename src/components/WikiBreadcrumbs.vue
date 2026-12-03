@@ -31,7 +31,7 @@
   import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { OnClickOutside } from '@vueuse/components'
-  import ARTICLES from '@/data/articles_index.json'
+  import { ARTICLES } from '@/entities/article'
   import { useFocusWithin } from '@vueuse/core'
 
   const route = useRoute()

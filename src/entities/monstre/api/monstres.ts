@@ -1,7 +1,7 @@
 // Données légères du bestiaire, partagées par la liste et le générateur de rencontres.
 // N'importe que les champs utiles des fiches (pas les fiches entières).
 // Vite exige des options de glob littérales : un appel par champ.
-import ARTICLES from '@/data/articles_index.json'
+import { ARTICLES } from '@/entities/article/@x/monstre'
 
 type Info = { label: string; value: string }
 type Attaque = { bonus: number; degats: string }

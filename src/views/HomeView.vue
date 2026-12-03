@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { BoutonGrand, Fleuron } from '@/shared/ui'
-  import ARTICLES from '@/data/articles_index.json'
+  import { ARTICLES } from '@/entities/article'
 
   const nbCreatures = ARTICLES.filter((a) => a.type === 'monstre').length
 

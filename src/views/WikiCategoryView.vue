@@ -3,7 +3,7 @@
   // Les filtres sont les zones (« area ») présentes dans les articles de la catégorie.
   import { computed, ref, watch } from 'vue'
   import { useRoute } from 'vue-router'
-  import ARTICLES from '@/data/articles_index.json'
+  import { ARTICLES } from '@/entities/article'
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import { useViewArticle } from '@/composables/useViewArticle'

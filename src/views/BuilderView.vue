@@ -4,8 +4,7 @@
   import { useRouter } from 'vue-router'
   import { toast } from 'vue3-toastify'
   import PRETIRES from '@/data/guide/pretires.json'
-  import { useAventuriers } from '@/composables/useAventuriers'
-  import { ACTES, resume, type Aventurier } from '@/composables/usePersonnage'
+  import { ACTES, resume, useAventuriers, type Aventurier } from '@/entities/aventurier'
 
   const router = useRouter()
   const { liste, creer, dupliquer, supprimer, exporter } = useAventuriers()

@@ -1,4 +1,4 @@
-import BUILDER from '../data/rules/monsterBuilder.json'
+import BUILDER from '@/data/rules/monsterBuilder.json'
 
 // Couleurs reprises de tes fiches monstres existantes
 const COULEURS = {

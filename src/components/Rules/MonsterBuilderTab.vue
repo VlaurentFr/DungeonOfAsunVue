@@ -1,7 +1,7 @@
 <script setup>
   import { ref, computed } from 'vue'
   import BUILDER from '@/data/rules/monsterBuilder.json'
-  import { buildMonster, buildMonsterJson } from '@/composables/useMonsterBuilder.js'
+  import { buildMonster, buildMonsterJson } from '@/entities/monstre'
 
   const nom = ref('')
   const menace = ref(3)

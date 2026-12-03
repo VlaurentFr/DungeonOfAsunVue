@@ -2,7 +2,7 @@
   import { ref, computed } from 'vue'
   import BUILDER from '@/data/rules/monsterBuilder.json'
   import SITREPS from '@/data/rules/sitreps.json'
-  import { budgetRencontre, verdict as verdictRencontre } from '@/composables/useRencontre'
+  import { budgetRencontre, verdict as verdictRencontre } from '@/entities/rencontre'
 
   const nbPj = ref(4)
   const rangId = ref('B')

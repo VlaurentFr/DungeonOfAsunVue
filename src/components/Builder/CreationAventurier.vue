@@ -4,18 +4,15 @@
   import { computed, nextTick, ref, watch } from 'vue'
   import { useRouter } from 'vue-router'
   import CREATION from '@/data/rules/creation.json'
-  import ARTICLES from '@/data/articles_index.json'
+  import { ARTICLES } from '@/entities/article'
   import ECOLES from '@/data/rules/ecoles.json'
-  import ParcheminFiche from './ParcheminFiche.vue'
-  import { useAventuriers } from '@/composables/useAventuriers'
   import {
     ACTES,
     CLES,
     LIBELLES,
+    ParcheminFiche,
     attributsFinaux,
     bonusSang,
-    capacitesDeDepart,
-    erreursActe,
     maitrisePrincipale,
     maitrisesActives,
     manqueDon,
@@ -25,12 +22,12 @@
     pointsCapacites,
     pvMax,
     rangPourXp,
-    sceller,
-    xpMaxDepart,
+    useAventuriers,
     xpTotale,
     type Aventurier,
     type Cle
-  } from '@/composables/usePersonnage'
+  } from '@/entities/aventurier'
+  import { capacitesDeDepart, erreursActe, sceller, xpMaxDepart } from '@/features/creer-aventurier'
 
   const props = defineProps<{ aventurier: Aventurier }>()
   const { enregistrer } = useAventuriers()

@@ -3,9 +3,8 @@
   // Remplace les copies du même gabarit dans chaque vue d'article.
   import { getImageUrl } from '@/shared/lib'
   import { useShowSecret } from '@/composables/useShowSecret'
-  import { prixRevente } from '@/composables/useButin'
-  import { decouperTermes } from '@/composables/useGlossaire'
-  import { lienArticle } from '@/composables/useLienArticle'
+  import { prixRevente } from '@/entities/rencontre'
+  import { decouperTermes, lienArticle } from '@/entities/article'
 
   const props = defineProps<{
     sections: any[]

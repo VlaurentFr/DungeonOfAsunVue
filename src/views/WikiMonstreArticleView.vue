@@ -2,7 +2,7 @@
   import { Fleuron } from '@/shared/ui'
   import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
-  import ARTICLES from '@/data/articles_index.json'
+  import { chargerArticle, trouverArticle } from '@/entities/article'
   import { toast } from 'vue3-toastify'
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
@@ -11,7 +11,7 @@
   import WikiSaveButton from '@/components/WikiSaveButton.vue'
   import { useViewArticle } from '@/composables/useViewArticle'
   import { getImageUrl } from '@/shared/lib'
-  import { malusJoueur } from '@/composables/useMonsterBuilder.js'
+  import { malusJoueur } from '@/entities/monstre'
 
   const ARTICLE_TYPE = 'monstre'
 
@@ -45,13 +45,11 @@
   const initData = (type: string) => {
     const articleId = route.params.id
 
-    ARTICLE_BASE.value = ARTICLES.find(
-      (article) => article.id === Number(articleId) && article.type === type
-    )
+    ARTICLE_BASE.value = trouverArticle(type, articleId as string)
 
-    import(`@/data/articles/${type}/article_${articleId}.json`)
-      .then((module) => {
-        ARTICLE.value = module.default
+    chargerArticle(type, articleId as string)
+      .then((fiche) => {
+        ARTICLE.value = fiche
       })
       .catch(() => {
         errorDetect.value = true

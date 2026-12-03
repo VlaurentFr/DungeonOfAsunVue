@@ -77,7 +77,7 @@
   import { computed, onBeforeUnmount, ref, watch } from 'vue'
   import { useRoute } from 'vue-router'
   import { OnClickOutside } from '@vueuse/components'
-  import ARTICLES from '@/data/articles_index.json'
+  import { ARTICLES } from '@/entities/article'
   import { useMarkArticle } from '@/composables/useMarkArticle'
 
   const route = useRoute()

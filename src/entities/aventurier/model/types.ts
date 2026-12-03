@@ -1,0 +1,39 @@
+// Format d'un aventurier du Builder et constantes du personnage.
+export type Cle = 'for' | 'agi' | 'int' | 'cha'
+export const CLES: Cle[] = ['for', 'agi', 'int', 'cha']
+export const LIBELLES: Record<Cle, string> = { for: 'FOR', agi: 'DEX', int: 'INT', cha: 'SAG' }
+export type Attributs = Record<Cle, number>
+
+export const SCHEMA = 1
+// Ici et non dans la feature de création : normaliser en a besoin pour borner l'acte
+export const ACTES = ['Le Sang', "L'Âme", "L'Acier", 'Le Corps', 'La Vie', 'Le Passé'] as const
+
+export type Aventurier = {
+  schema: number
+  id: string
+  creeLe: string
+  modifieLe: string
+  nom: string
+  /** Acte de création en cours (0 à 5) ; null une fois le sceau posé */
+  acte: number | null
+  peuple: string
+  /** Attribut choisi pour le +1 « au choix » (Valm) */
+  sangChoix: Cle | null
+  attributs: Attributs
+  /** Points d'attribut gagnés aux rangs B, S et H */
+  pointsLibres: Attributs
+  /** XP placée dans chaque maîtrise */
+  maitrises: Record<string, number>
+  capacites: string[]
+  dons: string[]
+  handicaps: string[]
+  metier: string
+  set: string
+  equipement: { nom: string; detail: string; qte: number }[]
+  ec: number
+  etat: { pv: number | null; pa: number | null; corruption: number; blessures: number }
+  reponses: Record<string, string>
+  notes: string
+}
+
+export const zero = (): Attributs => ({ for: 0, agi: 0, int: 0, cha: 0 })

@@ -2,7 +2,7 @@
   import { useScroll } from '@vueuse/core'
   import { computed, ref, watch } from 'vue'
   import { useRoute } from 'vue-router'
-  import ARTICLES from '@/data/articles_index.json'
+  import { ARTICLES } from '@/entities/article'
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
   import WikiBreadcrumbs from '@/components/WikiBreadcrumbs.vue'
   import { useViewArticle } from '@/composables/useViewArticle'

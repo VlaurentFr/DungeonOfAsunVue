@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import ARTICLES from '@/data/articles_index.json'
+  import { ARTICLES } from '@/entities/article'
   import SPELLS from '@/data/rules/spellsAndAbilities.json'
   import WikiAsideMenu from '@/components/WikiAsideMenu.vue'
 

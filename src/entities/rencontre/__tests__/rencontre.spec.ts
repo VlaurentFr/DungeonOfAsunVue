@@ -9,7 +9,7 @@ import {
   totalLignes,
   verdict,
   type Creature
-} from '../useRencontre'
+} from '../lib/rencontre'
 
 const m = (id: number, menace: number, role: string, template: string, famille = 'F', groupe = 'G'): Creature => ({
   id,

@@ -1,5 +1,5 @@
 import type { RouteLocationNormalized } from 'vue-router'
-import ARTICLES from '@/data/articles_index.json'
+import { ARTICLES } from '@/entities/article'
 
 /** Fil d'Ariane d'un article : son titre, trouvé par type et identifiant de route */
 export const titreArticle = (type: string) => (route: RouteLocationNormalized) =>

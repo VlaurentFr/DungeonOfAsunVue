@@ -2,18 +2,8 @@
   // Fiche qui se remplit au fil de la création : ce qui manque reste en pointillés.
   import { computed } from 'vue'
   import SORTS from '@/data/rules/spellsAndAbilities.json'
-  import {
-    CLES,
-    LIBELLES,
-    attributsFinaux,
-    bonusSang,
-    maitrisesActives,
-    paMax,
-    peupleDe,
-    pvMax,
-    rangPersonnage,
-    type Aventurier
-  } from '@/composables/usePersonnage'
+  import { CLES, LIBELLES, type Aventurier } from '../model/types'
+  import { attributsFinaux, bonusSang, maitrisesActives, paMax, peupleDe, pvMax, rangPersonnage } from '../lib/calculs'
 
   const props = defineProps<{ aventurier: Aventurier }>()
   const a = computed(() => props.aventurier)
