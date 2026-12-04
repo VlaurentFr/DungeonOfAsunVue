@@ -227,7 +227,7 @@
     <div class="card card-container card-low mb-6">
       <div class="stack-y">
         <span class="label text-primary">Situation de combat</span>
-        <h3>{{ sitrep.nom }}</h3>
+        <h3 data-no-index>{{ sitrep.nom }}</h3>
         <p class="text-sm">{{ sitrep.resume }}</p>
 
         <div class="grid-2 text-xs">

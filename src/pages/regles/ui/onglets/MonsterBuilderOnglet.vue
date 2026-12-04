@@ -103,7 +103,7 @@
       <div class="card card-container card-low">
         <div class="stack-y">
           <span class="label text-secondary">Résultat</span>
-          <h3>{{ monstre.nom || 'Bestiole sans nom' }}</h3>
+          <h3 data-no-index>{{ monstre.nom || 'Bestiole sans nom' }}</h3>
           <p class="text-xs">
             {{ monstre.roleNom }} · {{ monstre.templateNom }} · Menace {{ monstre.menace }}
           </p>

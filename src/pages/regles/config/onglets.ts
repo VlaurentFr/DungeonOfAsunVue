@@ -1,4 +1,4 @@
-// Onglets des règles : trois groupes, libellé court (barre) et long (titre, menu mobile).
+// Onglets des règles : trois groupes, libellé court (barre, sans numéro) et long (titre, menu mobile, sommaire).
 // L'ordre ici est celui de la barre et du rendu.
 import type { Component } from 'vue'
 import MoteurOnglet from '../ui/onglets/MoteurOnglet.vue'
@@ -23,37 +23,37 @@ export const GROUPES: Groupe[] = [
     onglets: [
       {
         id: 'tab-engine',
-        court: 'I. Moteur',
+        court: 'Moteur',
         long: 'I. Moteur de jeu et attributs',
         composant: MoteurOnglet
       },
       {
         id: 'tab-creation',
-        court: 'II. Création',
+        court: 'Création',
         long: 'II. Création (étapes 1 à 6)',
         composant: CreationOnglet
       },
       {
         id: 'tab-combat',
-        court: 'III. Combat',
+        court: 'Combat',
         long: 'III. Combat, dégâts et survie',
         composant: CombatOnglet
       },
       {
         id: 'tab-corruption',
-        court: 'IV. Corruption',
+        court: 'Corruption',
         long: 'IV. Corruption et économie',
         composant: CorruptionOnglet
       },
       {
         id: 'tab-gear',
-        court: 'V. Arsenal',
+        court: 'Arsenal',
         long: 'V. Arsenal et consommables',
         composant: EquipementOnglet
       },
       {
         id: 'tab-abilities',
-        court: 'VI. Sorts',
+        court: 'Sorts',
         long: 'VI. Sorts et compétences',
         composant: CapacitesOnglet
       }
@@ -64,31 +64,31 @@ export const GROUPES: Groupe[] = [
     onglets: [
       {
         id: 'tab-monsters',
-        court: 'VII. Monstres',
+        court: 'Monstres',
         long: 'VII. Créer un monstre',
         composant: MonsterBuilderOnglet
       },
       {
         id: 'tab-sitreps',
-        court: 'VIII. Situations',
+        court: 'Situations',
         long: 'VIII. Situations de combat',
         composant: SituationsOnglet
       },
       {
         id: 'tab-rencontres',
-        court: 'IX. Rencontres',
+        court: 'Rencontres',
         long: 'IX. Générateur de rencontres',
         composant: RencontresOnglet
       },
       {
         id: 'tab-pressure',
-        court: 'X. Pression',
+        court: 'Pression',
         long: 'X. La Pression (optionnel)',
         composant: PressionOnglet
       },
       {
         id: 'tab-rewards',
-        court: 'XI. Récompenses',
+        court: 'Récompenses',
         long: 'XI. Récompenses et XP',
         composant: RecompensesOnglet
       }
