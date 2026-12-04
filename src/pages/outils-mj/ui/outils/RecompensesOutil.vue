@@ -1,14 +1,21 @@
 <script setup>
-  import { ref, computed } from 'vue'
+  import { ref, computed, watch } from 'vue'
   import R from '@/data/rules/rewards.json'
+  import { rangRecompenses, useSeance } from '@/entities/seance'
 
-  const rangId = ref('B')
-  const nbPj = ref(4)
+  // PJ et rang viennent de la séance ; le rang reste modifiable ici (un PJ peut être en avance)
+  const { reglages } = useSeance()
+  const nbPj = reglages.nbPj
+  const rangId = ref(rangRecompenses(reglages.rangId.value))
+  watch(reglages.rangId, (r) => (rangId.value = rangRecompenses(r)))
   const sessionId = ref('standard')
   const defis = ref({ facile: 0, standard: 1, difficile: 0, boss: 0, extreme: 0 })
+  // Clic explicite : remplace les défis saisis par 1 défi de la difficulté de la séance
+  const reprendreRencontre = () => {
+    for (const d of R.xp.defis) defis.value[d.id] = d.id === reglages.difficulteId.value ? 1 : 0
+  }
   const eclatsTexte = ref('4')
   const butin = ref(Object.fromEntries(R.butin.map((b) => [b.rarete, 0])))
-  const xpTotale = ref(40000)
 
   const rang = computed(() => R.ec.rangs.find((r) => r.id === rangId.value))
   const session = computed(() => R.xp.sessions.find((s) => s.id === sessionId.value))
@@ -42,150 +49,20 @@
     Math.round(ecAVerser.value / Math.max(1, Number(nbPj.value) || 1))
   )
 
-  // Rang d'après l'XP totale
-  const rangDeXp = computed(() => {
-    let courant = R.xp.seuils[0]
-    for (const s of R.xp.seuils) if (Number(xpTotale.value) >= s.xp) courant = s
-    const idx = R.xp.seuils.indexOf(courant)
-    return { courant, suivant: R.xp.seuils[idx + 1] || null }
-  })
-
   function fmt(n) {
     return Number(n).toLocaleString('fr-FR')
-  }
-  function sessionsPourRang(i) {
-    if (i === 0) return null
-    return ((R.xp.seuils[i].xp - R.xp.seuils[i - 1].xp) / R.xp.xp_moyenne_session).toFixed(1)
   }
 </script>
 
 <template>
   <section class="tab-pane">
-    <!-- Règles -->
-    <div class="card card-container card-low mb-6">
-      <div class="stack-y">
-        <span class="label text-primary">Outil MJ</span>
-        <h3>Récompenses et XP</h3>
-        <ul class="stack-y text-sm">
-          <li
-            v-for="(r, i) in R.regles"
-            :key="i"
-            class="sub-box"
-          >
-            {{ r }}
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- XP par session -->
-    <div class="grid-2 mb-6">
-      <div class="card card-container card-low">
-        <div class="stack-y">
-          <span class="label text-secondary">XP gagnée par session</span>
-          <div class="table-responsive">
-            <table class="data-table text-xs">
-              <thead>
-                <tr>
-                  <th>Type de session</th>
-                  <th>Socle</th>
-                  <th>Total typique</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="s in R.xp.sessions"
-                  :key="s.id"
-                >
-                  <td>{{ s.label }}</td>
-                  <td class="font-bold text-primary">{{ fmt(s.socle) }}</td>
-                  <td>{{ fmt(s.total_typique) }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="table-responsive">
-            <table class="data-table text-xs">
-              <thead>
-                <tr>
-                  <th>Défi</th>
-                  <th>XP</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="d in R.xp.defis"
-                  :key="d.id"
-                >
-                  <td>{{ d.label }}</td>
-                  <td class="font-bold text-primary">{{ fmt(d.xp) }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text-sm">
-            Coup d'éclat : D6 × {{ R.xp.eclat.valeur_par_point }} XP,
-            {{ R.xp.eclat.max_par_session }} au maximum par session. XP de session plafonnée à
-            {{ fmt(R.xp.plafond_session) }}.
-          </p>
-        </div>
-      </div>
-
-      <!-- Rang et rythme -->
-      <div class="card card-container card-low">
-        <div class="stack-y">
-          <span class="label text-secondary">Rang du personnage et rythme</span>
-          <div class="table-responsive">
-            <table class="data-table text-xs">
-              <thead>
-                <tr>
-                  <th>Rang</th>
-                  <th>XP cumulée</th>
-                  <th>Sessions depuis le rang précédent</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="(s, i) in R.xp.seuils"
-                  :key="s.rang"
-                >
-                  <td class="font-bold text-primary">{{ s.rang }}</td>
-                  <td>{{ fmt(s.xp) }}</td>
-                  <td>{{ sessionsPourRang(i) ?? '—' }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text-sm">
-            Sessions calculées avec {{ fmt(R.xp.xp_moyenne_session) }} XP par session en moyenne. La
-            campagne démarre au rang C ({{ fmt(R.xp.depart) }} XP).
-          </p>
-          <label class="text-xs">XP totale du personnage (toutes ses maîtrises)</label>
-          <input
-            v-model="xpTotale"
-            type="number"
-            min="0"
-            step="500"
-            class="sub-box"
-          />
-          <div class="sub-box text-sm">
-            Rang du personnage : <strong class="text-primary">{{ rangDeXp.courant.rang }}</strong>
-            <span v-if="rangDeXp.suivant">
-              — prochain rang ({{ rangDeXp.suivant.rang }}) dans
-              {{ fmt(rangDeXp.suivant.xp - Number(xpTotale)) }} XP
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- Calculateur de fin de session -->
     <div class="grid-2 calc mb-6">
       <div class="card card-container card-low">
         <div class="stack-y">
           <span class="label text-primary">Calculateur de fin de session</span>
 
-          <label class="text-xs">Rang du personnage</label>
+          <label class="text-xs">Rang du personnage (repris de la séance, modifiable)</label>
           <select
             v-model="rangId"
             class="sub-box"
@@ -199,14 +76,11 @@
             </option>
           </select>
 
-          <label class="text-xs">Nombre de PJ</label>
-          <input
-            v-model="nbPj"
-            type="number"
-            min="1"
-            max="8"
-            class="sub-box"
-          />
+          <!-- Le nombre de PJ se règle une seule fois, dans la séance -->
+          <div class="sub-box flex-between">
+            <span>Nombre de PJ (réglage de la séance)</span>
+            <strong>{{ nbPj }}</strong>
+          </div>
 
           <label class="text-xs">Type de session</label>
           <select
@@ -222,7 +96,20 @@
             </option>
           </select>
 
-          <label class="text-xs">Défis relevés (nombre de chaque difficulté)</label>
+          <div class="flex-between">
+            <label class="text-xs">Défis relevés (nombre de chaque difficulté)</label>
+            <button
+              type="button"
+              class="btn btn-surface btn-sm"
+              @click="reprendreRencontre"
+            >
+              Reprendre la rencontre
+            </button>
+          </div>
+          <p class="text-xs">
+            « Reprendre la rencontre » remplace les défis ci-dessous par un défi de la difficulté de
+            la séance.
+          </p>
           <div class="grid-2 text-xs">
             <div
               v-for="d in R.xp.defis"

@@ -106,7 +106,7 @@
           ></BoutonMarquePage>
           <RouterLink
             class="rencontre"
-            :to="{ path: '/regles', query: { tab: 'tab-rencontres', avec: ARTICLE_BASE.id } }"
+            :to="{ path: '/outils-mj', query: { outil: 'rencontre', avec: ARTICLE_BASE.id } }"
           >
             <span
               class="losange"

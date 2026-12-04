@@ -1,13 +1,14 @@
 <script setup>
   import { ref, computed } from 'vue'
   import BUILDER from '@/data/rules/monsterBuilder.json'
-  import { buildMonster, buildMonsterJson } from '@/entities/monstre'
+  import { useRouter } from 'vue-router'
+  import { buildMonster } from '@/entities/monstre'
+  import { useSeance } from '@/entities/seance'
 
   const nom = ref('')
   const menace = ref(3)
   const role = ref('frappeur')
   const template = ref('standard')
-  const copie = ref(false)
 
   const monstre = computed(() =>
     buildMonster({
@@ -18,19 +19,21 @@
     })
   )
 
-  // const jsonSquelette = computed(() => JSON.stringify(buildMonsterJson(monstre.value), null, 2))
-
   const auto = computed(() => monstre.value.seuil >= 20)
 
-  // async function copierJson() {
-  //   try {
-  //     await navigator.clipboard.writeText(jsonSquelette.value)
-  //     copie.value = true
-  //     setTimeout(() => (copie.value = false), 2000)
-  //   } catch (e) {
-  //     copie.value = false
-  //   }
-  // }
+  // Le monstre rejoint la rencontre de la séance comme ligne sur mesure
+  const { reglages } = useSeance()
+  const router = useRouter()
+  function ajouterALaRencontre() {
+    reglages.rencontre.value.surMesure.push({
+      nom: nom.value.trim(),
+      menace: Number(menace.value),
+      role: role.value,
+      template: template.value,
+      qte: 1
+    })
+    router.push({ query: { outil: 'rencontre' } })
+  }
 </script>
 
 <template>
@@ -39,7 +42,6 @@
       <!-- Choix -->
       <div class="card card-container card-low">
         <div class="stack-y">
-          <span class="label text-primary">Outil MJ</span>
           <h3>Créer un monstre : Menace × Rôle × Modèle</h3>
           <p class="text-sm">
             Choisis une Menace, un Rôle et un Modèle : les statistiques se calculent seules. Cet
@@ -148,6 +150,13 @@
               <strong class="text-primary">{{ monstre.cout }}</strong>
             </div>
           </div>
+          <button
+            type="button"
+            class="btn btn-surface"
+            @click="ajouterALaRencontre"
+          >
+            Ajouter à la rencontre
+          </button>
         </div>
       </div>
     </div>
@@ -168,85 +177,5 @@
         </ul>
       </div>
     </div>
-
-    <!-- Tables de référence -->
-    <div class="grid-2 mb-6">
-      <div class="card card-container card-low">
-        <div class="stack-y">
-          <span class="label text-secondary">Base par Menace</span>
-          <div class="table-responsive">
-            <table class="data-table text-xs">
-              <thead>
-                <tr>
-                  <th>Menace</th>
-                  <th>PV</th>
-                  <th>Bonus</th>
-                  <th>Dégâts moy.</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="(b, n) in BUILDER.menace"
-                  :key="n"
-                >
-                  <td class="font-bold text-primary">{{ n }}</td>
-                  <td>{{ b.pv }}</td>
-                  <td>+{{ b.bonus }}</td>
-                  <td>{{ b.degats }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="card card-container card-low">
-        <div class="stack-y">
-          <span class="label text-secondary">Rappels du bestiaire</span>
-          <ul class="stack-y text-sm">
-            <li class="sub-box">
-              <strong>Pas de PR :</strong> les créatures n'ont ni maîtrise ni PR, leur solidité est
-              dans leurs PV.
-            </li>
-            <li class="sub-box">
-              <strong>Touche du MJ :</strong> d20 ≤ bonus d'attaque + 10 (20 ou plus = automatique).
-              Le bonus généré est plafonné à +{{ BUILDER.plafonds.bonus_attaque_max }}.
-            </li>
-            <li class="sub-box">
-              <strong>Malus du joueur pour toucher :</strong> DEX du monstre 1-5 aucun, 6-8 : −2,
-              9-10 : −4.
-            </li>
-            <li class="sub-box">
-              <strong>Coût de rencontre :</strong> coût de la Menace (1, 2, 5, 10, 25 pour les
-              Menaces 1 à 5) × facteur du rôle (Gros Dur ×0,9, Cogneur ×1,3, Cracheur ×0,95,
-              Embrouilleur ×0,7, Dorloteur ×0,5) × facteur du modèle (Menu Fretin ×0,7, Vieux
-              Routier ×1,15, Costaud ×2,2, Gros Bonnet ×3, Barbouillé ×1,25). Les capacités des
-              rôles ne sont pas comptées dans ces facteurs. Le budget se calcule dans l'onglet «
-              Situations de combat ».
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Export -->
-    <!-- <div class="card card-container card-low">
-      <div class="stack-y">
-        <div class="flex-between">
-          <span class="label text-primary">Squelette de fiche (JSON)</span>
-          <button
-            class="btn btn-surface btn-sm"
-            @click="copierJson"
-          >
-            {{ copie ? 'Copié !' : 'Copier le JSON' }}
-          </button>
-        </div>
-        <p class="text-sm">
-          À coller dans <code>data/articles/monstre/article_N.json</code>, puis à compléter
-          (famille, habitat, texte, butin) et à ajouter à <code>articles_index.json</code>.
-        </p>
-        <pre class="text-xs">{{ jsonSquelette }}</pre>
-      </div>
-    </div> -->
   </section>
 </template>

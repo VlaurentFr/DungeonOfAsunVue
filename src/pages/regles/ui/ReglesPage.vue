@@ -3,7 +3,7 @@
   import { useRoute, useRouter } from 'vue-router'
   import { Fleuron } from '@/shared/ui'
   import { useOngletUrl } from '@/shared/lib'
-  import { GROUPES, ONGLETS } from '../config/onglets'
+  import { ANCIENS_ONGLETS_MJ, GROUPES, ONGLETS } from '../config/onglets'
   import { REFLEXES } from '../config/reflexes'
   import { enrichir, indexerSections, type Section } from '../lib/sections'
   import AccueilRegles from './AccueilRegles.vue'
@@ -14,6 +14,9 @@
   // sans ?tab=, la page s'ouvre sur l'accueil. ?section= vise un titre du chapitre.
   const route = useRoute()
   const router = useRouter()
+  // Les anciens onglets du MJ sont devenus des Outils du MJ : leurs liens ouvrent les Règles du MJ
+  if (ANCIENS_ONGLETS_MJ.includes(String(route.query.tab)))
+    router.replace({ query: { tab: 'tab-mj' } })
   const { actif: activeTab } = useOngletUrl(ONGLETS.map((o) => o.id))
   // Changer de chapitre oublie la section visée dans l'ancien
   const switchTab = (id: string) => router.push({ query: { tab: id } })

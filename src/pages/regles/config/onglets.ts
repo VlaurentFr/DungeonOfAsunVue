@@ -7,12 +7,9 @@ import CombatOnglet from '../ui/onglets/CombatOnglet.vue'
 import CorruptionOnglet from '../ui/onglets/CorruptionOnglet.vue'
 import EquipementOnglet from '../ui/onglets/EquipementOnglet.vue'
 import CapacitesOnglet from '../ui/onglets/CapacitesOnglet.vue'
-import MonsterBuilderOnglet from '../ui/onglets/MonsterBuilderOnglet.vue'
-import SituationsOnglet from '../ui/onglets/SituationsOnglet.vue'
-import RencontresOnglet from '../ui/onglets/RencontresOnglet.vue'
 import PressionOnglet from '../ui/onglets/PressionOnglet.vue'
-import RecompensesOnglet from '../ui/onglets/RecompensesOnglet.vue'
 import FicheRecapOnglet from '../ui/onglets/FicheRecapOnglet.vue'
+import ReglesMjOnglet from '../ui/onglets/ReglesMjOnglet.vue'
 
 export type Onglet = { id: string; court: string; long: string; composant: Component }
 export type Groupe = { nom: string; onglets: Onglet[] }
@@ -69,28 +66,10 @@ export const GROUPES: Groupe[] = [
     nom: 'MJ',
     onglets: [
       {
-        id: 'tab-monsters',
-        court: 'Monstres',
-        long: 'VIII. Créer un monstre',
-        composant: MonsterBuilderOnglet
-      },
-      {
-        id: 'tab-sitreps',
-        court: 'Situations',
-        long: 'IX. Situations de combat',
-        composant: SituationsOnglet
-      },
-      {
-        id: 'tab-rencontres',
-        court: 'Rencontres',
-        long: 'X. Générateur de rencontres',
-        composant: RencontresOnglet
-      },
-      {
-        id: 'tab-rewards',
-        court: 'Récompenses',
-        long: 'XI. Récompenses et XP',
-        composant: RecompensesOnglet
+        id: 'tab-mj',
+        court: 'Règles du MJ',
+        long: 'VIII. Règles du MJ',
+        composant: ReglesMjOnglet
       }
     ]
   },
@@ -108,3 +87,6 @@ export const GROUPES: Groupe[] = [
 ]
 
 export const ONGLETS = GROUPES.flatMap((g) => g.onglets)
+
+/** Anciens onglets du MJ, devenus des Outils du MJ : leurs liens mènent aux Règles du MJ */
+export const ANCIENS_ONGLETS_MJ = ['tab-monsters', 'tab-sitreps', 'tab-rencontres', 'tab-rewards']

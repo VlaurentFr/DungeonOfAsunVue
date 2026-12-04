@@ -52,7 +52,7 @@
     "nom": "Décompresser"
   },
   "mj": {
-    "usage_budget": "Si le groupe utilise la Pression, la rencontre peut être plus relevée : voir le sélecteur « Usage de la Pression » de l'onglet Situations de combat.",
+    "usage_budget": "Si le groupe utilise la Pression, la rencontre peut être plus relevée : voir « Usage de la Pression » dans les réglages avancés de l'outil Rencontre (Outils du MJ).",
     "autres_sources": "Certaines attaques (feu, néant, magie instable) peuvent ajouter de la Pression à la cible touchée. C'est précisé dans leur description. Aucun monstre actuel n'en inflige."
   }
 }

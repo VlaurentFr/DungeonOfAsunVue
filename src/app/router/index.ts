@@ -240,6 +240,11 @@ const router = createRouter({
       component: () => import('@/pages/regles').then((m) => m.ReglesPage)
     },
     {
+      path: '/outils-mj',
+      name: 'outils-mj',
+      component: () => import('@/pages/outils-mj').then((m) => m.OutilsMjPage)
+    },
+    {
       path: '/premiere-partie',
       name: 'premiere-partie',
       component: () => import('@/pages/premiere-partie').then((m) => m.PremierePartiePage)

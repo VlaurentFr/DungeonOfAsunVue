@@ -3,6 +3,8 @@ import {
   budgetRencontre,
   composer,
   cout,
+  coutSurMesure,
+  effectifSurMesure,
   decoder,
   effectifLignes,
   encoder,
@@ -43,6 +45,16 @@ describe('coût', () => {
   it('Menace × rôle × template', () => {
     expect(cout(m(1, 2, 'Cogneur', 'Menu Fretin'))).toBeCloseTo(1.82)
     expect(cout(m(2, 4, 'Gros Dur', 'Gros Bonnet'))).toBeCloseTo(27)
+  })
+})
+
+describe('ligne sur mesure', () => {
+  it('coûte Menace × rôle × modèle × quantité, et un Menu Fretin compte pour moitié', () => {
+    const l = { nom: '', menace: 3, role: 'frappeur', template: 'standard', qte: 2 }
+    expect(coutSurMesure(l)).toBeGreaterThan(0)
+    expect(coutSurMesure({ ...l, qte: 4 })).toBeCloseTo(coutSurMesure(l) * 2)
+    expect(effectifSurMesure({ ...l, template: 'pietaille' })).toBe(1)
+    expect(effectifSurMesure(l)).toBe(2)
   })
 })
 
@@ -88,6 +100,19 @@ describe('composer', () => {
       expect(lignes.filter((l) => l.monstre.id === 3 && l.verrou)).toHaveLength(1)
       expect(lignes.filter((l) => l.monstre.id === 3 && !l.verrou).length).toBeLessThanOrEqual(1)
     }
+  })
+
+  it('ne dépense que le budget restant, lignes sur mesure déduites', () => {
+    const surMesure = { nom: '', menace: 2, role: 'frappeur', template: 'standard', qte: 2 }
+    const depense = coutSurMesure(surMesure)
+    for (let s = 1; s <= 50; s++) {
+      const lignes = composer({ candidats: pool, budget: 6.8 - depense, alea: graine(s) })
+      expect(totalLignes(lignes) + depense).toBeLessThanOrEqual(6.8 * 1.1 + 1e-9)
+    }
+    // Budget épuisé : seules les lignes verrouillées restent
+    const verrou = { monstre: pool[2], qte: 1, verrou: true }
+    expect(composer({ candidats: pool, budget: 0, verrous: [verrou] })).toEqual([verrou])
+    expect(composer({ candidats: pool, budget: -1 })).toEqual([])
   })
 
   it('rend une rencontre vide si rien ne tient dans le budget', () => {

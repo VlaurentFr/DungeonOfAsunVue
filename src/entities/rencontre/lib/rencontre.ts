@@ -61,6 +61,24 @@ export const totalLignes = <M extends Creature>(lignes: Ligne<M>[]) =>
 export const effectifLignes = <M extends Creature>(lignes: Ligne<M>[]) =>
   lignes.reduce((s, l) => s + poids(l.monstre) * l.qte, 0)
 
+/** Ligne sur mesure : une créature chiffrée à la main (ids du barème), hors bestiaire */
+export type LigneSurMesure = {
+  nom: string
+  menace: number
+  role: string
+  template: string
+  qte: number
+}
+
+/** Même coût que `cout`, d'après les ids du barème (Menace × rôle × modèle) × quantité */
+export const coutSurMesure = (l: LigneSurMesure) =>
+  ((B.cout_menace as Record<string, number>)[String(l.menace)] ?? 0) *
+  ((BUILDER.roles as Record<string, { cout: number }>)[l.role]?.cout ?? 1) *
+  ((BUILDER.templates as Record<string, { cout: number }>)[l.template]?.cout ?? 1) *
+  l.qte
+export const effectifSurMesure = (l: LigneSurMesure) =>
+  (l.template === 'pietaille' ? 0.5 : 1) * l.qte
+
 /** Mêmes seuils que l'onglet Situations */
 export function verdict(total: number, budget: number) {
   const ecart = budget > 0 ? (total - budget) / budget : 0
@@ -76,6 +94,7 @@ export function verdict(total: number, budget: number) {
  * puis des renforts de la même famille, à défaut du même groupe, à défaut de l'habitat,
  * jusqu'à atteindre au moins 90 % du budget sans dépasser 110 % ni le plafond de créatures.
  * Les lignes verrouillées sont gardées telles quelles.
+ * `budget` et `effectifMax` sont ce qui reste une fois les lignes sur mesure déduites.
  */
 export function composer<M extends Creature>({
   candidats,
