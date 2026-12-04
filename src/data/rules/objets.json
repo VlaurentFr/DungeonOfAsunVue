@@ -42,13 +42,13 @@
         "Livre de sort (lvl 3)",
         "Permet d'apprendre un sort de niveau 3 (nécessite les autres avant).",
         "1750 EC",
-        "Très Rare"
+        "Très rare"
       ],
       [
         "Livre de sort (lvl 4)",
         "Permet d'apprendre un sort de niveau 4 (nécessite les autres avant).",
         "3500 EC",
-        "Très Rare"
+        "Très rare"
       ],
       [
         "Parchemin de sort (lvl 1)",
@@ -71,8 +71,8 @@
     ]
   },
   {
-    "titre": "Arsenal d'armes",
-    "colonnes": ["Arme", "Dégâts de Base", "Attribut", "Propriétés & Atouts", "Prix"],
+    "titre": "Armes",
+    "colonnes": ["Arme", "Dégâts de base", "Attribut", "Propriétés & Atouts", "Prix"],
     "classes": ["font-semibold", "text-primary font-bold", "", "", "text-outline"],
     "lignes": [
       ["Dague d'Obsidienne", "1d4", "DEX", "Dissimulable", "10 EC"],
@@ -89,7 +89,7 @@
     ]
   },
   {
-    "titre": "Focalisateurs arcaniques",
+    "titre": "Focalisateurs",
     "colonnes": ["Focalisateur", "Propriétés", "Prix"],
     "classes": ["font-semibold", "", "text-outline"],
     "lignes": [
@@ -115,17 +115,17 @@
     ]
   },
   {
-    "titre": "Arsenal d'équipement",
+    "titre": "Armures et boucliers",
     "colonnes": ["Armure / Protection", "Protection (PR)", "Malus DEX", "Prix"],
     "classes": ["font-semibold", "text-primary font-bold", "", "text-outline"],
     "lignes": [
-      ["Vêtements épais", "PR 0", "0", "2 EC"],
-      ["Cuir Souple", "PR 1", "0", "20 EC"],
-      ["Armure Matelassée", "PR 2", "0", "45 EC"],
-      ["Cotte de Mailles", "PR 4", "-1", "150 EC"],
-      ["Plates de Fer", "PR 7", "-2", "250 EC"],
-      ["Bouclier léger", "PR +1", "0", "35 EC"],
-      ["Pavois (lourd)", "PR +3", "-1", "50 EC"]
+      ["Vêtements épais", "0", "0", "2 EC"],
+      ["Cuir Souple", "1", "0", "20 EC"],
+      ["Armure Matelassée", "2", "0", "45 EC"],
+      ["Cotte de Mailles", "4", "-1", "150 EC"],
+      ["Plates de Fer", "7", "-2", "250 EC"],
+      ["Bouclier léger", "+1", "0", "35 EC"],
+      ["Pavois (lourd)", "+3", "-1", "50 EC"]
     ]
   }
 ]

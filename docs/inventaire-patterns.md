@@ -5,7 +5,7 @@
 
 La détection est heuristique : le script lit des indices dans le code (imports, macros, balises, emplacement FSD), il ne comprend pas l’intention. Les patterns « Conteneur » et « Présentation » en particulier sont une estimation : un composant est compté conteneur s’il va chercher lui-même données, route ou état.
 
-167 fichiers analysés dans `src/` (hors tests, données JSON et images).
+177 fichiers analysés dans `src/` (hors tests, données JSON et images).
 
 ## Résumé
 
@@ -13,48 +13,48 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 
 | Pattern | Fichiers |
 |---|---|
-| [Page (composant de route)](patterns-vue.md#page) | [13](#page-fichiers) |
+| [Page (composant de route)](patterns-vue.md#page) | [14](#page-fichiers) |
 | [Layout](patterns-vue.md#layout) | [1](#layout-fichiers) |
-| [API publique (index.ts)](patterns-vue.md#api-publique) | [34](#api-publique-fichiers) |
+| [API publique (index.ts)](patterns-vue.md#api-publique) | [36](#api-publique-fichiers) |
 | [API croisée (@x)](patterns-vue.md#api-croisee) | [3](#api-croisee-fichiers) |
-| [Configuration déclarative](patterns-vue.md#config) | [6](#config-fichiers) |
+| [Configuration déclarative](patterns-vue.md#config) | [7](#config-fichiers) |
 | [Routeur et routes paresseuses](patterns-vue.md#routeur) | [2](#routeur-fichiers) |
 
 ### Composants
 
 | Pattern | Fichiers |
 |---|---|
-| [Composition API (`<script setup>`)](patterns-vue.md#script-setup) | [86](#script-setup-fichiers) |
+| [Composition API (`<script setup>`)](patterns-vue.md#script-setup) | [89](#script-setup-fichiers) |
 | [Options API](patterns-vue.md#options-api) | aucun |
 | [Props (données descendantes)](patterns-vue.md#props) | [56](#props-fichiers) |
 | [Événements émis (remontée)](patterns-vue.md#evenements) | [6](#evenements-fichiers) |
 | [v-model sur un composant](patterns-vue.md#v-model-composant) | [3](#v-model-composant-fichiers) |
 | [Slots (contenu injecté)](patterns-vue.md#slot) | [4](#slot-fichiers) |
 | [Slots à portée (scoped slots)](patterns-vue.md#slot-a-portee) | aucun |
-| [Composant dynamique / registre](patterns-vue.md#composant-dynamique) | [3](#composant-dynamique-fichiers) |
+| [Composant dynamique / registre](patterns-vue.md#composant-dynamique) | [4](#composant-dynamique-fichiers) |
 | [Composant asynchrone](patterns-vue.md#composant-asynchrone) | aucun |
 | [Provide / Inject](patterns-vue.md#provide-inject) | aucun |
 | [Teleport](patterns-vue.md#teleport) | aucun |
-| [Conteneur (smart component)](patterns-vue.md#conteneur) | [15](#conteneur-fichiers) |
-| [Présentation (dumb component)](patterns-vue.md#presentation) | [60](#presentation-fichiers) |
+| [Conteneur (smart component)](patterns-vue.md#conteneur) | [19](#conteneur-fichiers) |
+| [Présentation (dumb component)](patterns-vue.md#presentation) | [58](#presentation-fichiers) |
 
 ### Réactivité
 
 | Pattern | Fichiers |
 |---|---|
-| [Valeurs calculées (computed)](patterns-vue.md#computed) | [35](#computed-fichiers) |
-| [Observateurs (watch)](patterns-vue.md#watch) | [14](#watch-fichiers) |
-| [Hooks de cycle de vie](patterns-vue.md#cycle-de-vie) | [10](#cycle-de-vie-fichiers) |
+| [Valeurs calculées (computed)](patterns-vue.md#computed) | [40](#computed-fichiers) |
+| [Observateurs (watch)](patterns-vue.md#watch) | [18](#watch-fichiers) |
+| [Hooks de cycle de vie](patterns-vue.md#cycle-de-vie) | [13](#cycle-de-vie-fichiers) |
 
 ### Logique et données
 
 | Pattern | Fichiers |
 |---|---|
-| [Composable (useXxx)](patterns-vue.md#composable) | [5](#composable-fichiers) |
-| [État partagé au niveau du module](patterns-vue.md#etat-partage) | [6](#etat-partage-fichiers) |
-| [Adaptateur de persistance (localStorage)](patterns-vue.md#persistance) | [5](#persistance-fichiers) |
+| [Composable (useXxx)](patterns-vue.md#composable) | [7](#composable-fichiers) |
+| [État partagé au niveau du module](patterns-vue.md#etat-partage) | [7](#etat-partage-fichiers) |
+| [Adaptateur de persistance (localStorage)](patterns-vue.md#persistance) | [6](#persistance-fichiers) |
 | [Dépôt de données (repository)](patterns-vue.md#depot) | [5](#depot-fichiers) |
-| [Logique pure (fonctions sans Vue)](patterns-vue.md#logique-pure) | [22](#logique-pure-fichiers) |
+| [Logique pure (fonctions sans Vue)](patterns-vue.md#logique-pure) | [24](#logique-pure-fichiers) |
 
 ## Fichiers par pattern
 
@@ -70,6 +70,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/livre/ui/LivrePage.vue](../src/pages/livre/ui/LivrePage.vue)
 - [pages/monstre/ui/MonstrePage.vue](../src/pages/monstre/ui/MonstrePage.vue)
 - [pages/objets/ui/ObjetsPage.vue](../src/pages/objets/ui/ObjetsPage.vue)
+- [pages/outils-mj/ui/OutilsMjPage.vue](../src/pages/outils-mj/ui/OutilsMjPage.vue)
 - [pages/premiere-partie/ui/PremierePartiePage.vue](../src/pages/premiere-partie/ui/PremierePartiePage.vue)
 - [pages/regles/ui/ReglesPage.vue](../src/pages/regles/ui/ReglesPage.vue)
 - [pages/wiki-accueil/ui/WikiAccueilPage.vue](../src/pages/wiki-accueil/ui/WikiAccueilPage.vue)
@@ -93,6 +94,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [entities/objet/index.ts](../src/entities/objet/index.ts)
 - [entities/regle/index.ts](../src/entities/regle/index.ts)
 - [entities/rencontre/index.ts](../src/entities/rencontre/index.ts)
+- [entities/seance/index.ts](../src/entities/seance/index.ts)
 - [features/creer-aventurier/index.ts](../src/features/creer-aventurier/index.ts)
 - [features/faire-evoluer-aventurier/index.ts](../src/features/faire-evoluer-aventurier/index.ts)
 - [features/filtrer-articles/index.ts](../src/features/filtrer-articles/index.ts)
@@ -109,6 +111,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/livre/index.ts](../src/pages/livre/index.ts)
 - [pages/monstre/index.ts](../src/pages/monstre/index.ts)
 - [pages/objets/index.ts](../src/pages/objets/index.ts)
+- [pages/outils-mj/index.ts](../src/pages/outils-mj/index.ts)
 - [pages/premiere-partie/index.ts](../src/pages/premiere-partie/index.ts)
 - [pages/regles/index.ts](../src/pages/regles/index.ts)
 - [pages/wiki-accueil/index.ts](../src/pages/wiki-accueil/index.ts)
@@ -134,6 +137,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 ### Configuration déclarative
 
 - [features/filtrer-bestiaire/config/champs.ts](../src/features/filtrer-bestiaire/config/champs.ts)
+- [pages/outils-mj/config/outils.ts](../src/pages/outils-mj/config/outils.ts)
 - [pages/premiere-partie/config/guide.ts](../src/pages/premiere-partie/config/guide.ts)
 - [pages/regles/config/onglets.ts](../src/pages/regles/config/onglets.ts)
 - [pages/regles/config/reflexes.ts](../src/pages/regles/config/reflexes.ts)
@@ -192,6 +196,12 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/livre/ui/LivrePage.vue](../src/pages/livre/ui/LivrePage.vue)
 - [pages/monstre/ui/MonstrePage.vue](../src/pages/monstre/ui/MonstrePage.vue)
 - [pages/objets/ui/ObjetsPage.vue](../src/pages/objets/ui/ObjetsPage.vue)
+- [pages/outils-mj/ui/outils/MonstresOutil.vue](../src/pages/outils-mj/ui/outils/MonstresOutil.vue)
+- [pages/outils-mj/ui/outils/RecompensesOutil.vue](../src/pages/outils-mj/ui/outils/RecompensesOutil.vue)
+- [pages/outils-mj/ui/outils/RencontreOutil.vue](../src/pages/outils-mj/ui/outils/RencontreOutil.vue)
+- [pages/outils-mj/ui/outils/SituationOutil.vue](../src/pages/outils-mj/ui/outils/SituationOutil.vue)
+- [pages/outils-mj/ui/outils/TiragesOutil.vue](../src/pages/outils-mj/ui/outils/TiragesOutil.vue)
+- [pages/outils-mj/ui/OutilsMjPage.vue](../src/pages/outils-mj/ui/OutilsMjPage.vue)
 - [pages/premiere-partie/ui/PremierePartiePage.vue](../src/pages/premiere-partie/ui/PremierePartiePage.vue)
 - [pages/regles/ui/AccueilRegles.vue](../src/pages/regles/ui/AccueilRegles.vue)
 - [pages/regles/ui/BarreOnglets.vue](../src/pages/regles/ui/BarreOnglets.vue)
@@ -200,11 +210,8 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/regles/ui/onglets/CreationOnglet.vue](../src/pages/regles/ui/onglets/CreationOnglet.vue)
 - [pages/regles/ui/onglets/EquipementOnglet.vue](../src/pages/regles/ui/onglets/EquipementOnglet.vue)
 - [pages/regles/ui/onglets/FicheRecapOnglet.vue](../src/pages/regles/ui/onglets/FicheRecapOnglet.vue)
-- [pages/regles/ui/onglets/MonsterBuilderOnglet.vue](../src/pages/regles/ui/onglets/MonsterBuilderOnglet.vue)
 - [pages/regles/ui/onglets/PressionOnglet.vue](../src/pages/regles/ui/onglets/PressionOnglet.vue)
-- [pages/regles/ui/onglets/RecompensesOnglet.vue](../src/pages/regles/ui/onglets/RecompensesOnglet.vue)
-- [pages/regles/ui/onglets/RencontresOnglet.vue](../src/pages/regles/ui/onglets/RencontresOnglet.vue)
-- [pages/regles/ui/onglets/SituationsOnglet.vue](../src/pages/regles/ui/onglets/SituationsOnglet.vue)
+- [pages/regles/ui/onglets/ReglesMjOnglet.vue](../src/pages/regles/ui/onglets/ReglesMjOnglet.vue)
 - [pages/regles/ui/RechercheRegles.vue](../src/pages/regles/ui/RechercheRegles.vue)
 - [pages/regles/ui/ReglesPage.vue](../src/pages/regles/ui/ReglesPage.vue)
 - [pages/regles/ui/TablePR.vue](../src/pages/regles/ui/TablePR.vue)
@@ -331,6 +338,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 
 ### Composant dynamique / registre
 
+- [pages/outils-mj/ui/OutilsMjPage.vue](../src/pages/outils-mj/ui/OutilsMjPage.vue)
 - [pages/regles/ui/ReglesPage.vue](../src/pages/regles/ui/ReglesPage.vue)
 - [shared/ui/BoutonGrand.vue](../src/shared/ui/BoutonGrand.vue)
 - [widgets/sections-article/ui/SectionsArticle.vue](../src/widgets/sections-article/ui/SectionsArticle.vue)
@@ -348,8 +356,12 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/aventurier/ui/creation/CreationAventurier.vue](../src/pages/aventurier/ui/creation/CreationAventurier.vue)
 - [pages/aventurier/ui/fiche/BlocProgression.vue](../src/pages/aventurier/ui/fiche/BlocProgression.vue)
 - [pages/aventurier/ui/fiche/FicheVivante.vue](../src/pages/aventurier/ui/fiche/FicheVivante.vue)
+- [pages/outils-mj/ui/outils/MonstresOutil.vue](../src/pages/outils-mj/ui/outils/MonstresOutil.vue)
+- [pages/outils-mj/ui/outils/RecompensesOutil.vue](../src/pages/outils-mj/ui/outils/RecompensesOutil.vue)
+- [pages/outils-mj/ui/outils/RencontreOutil.vue](../src/pages/outils-mj/ui/outils/RencontreOutil.vue)
+- [pages/outils-mj/ui/outils/SituationOutil.vue](../src/pages/outils-mj/ui/outils/SituationOutil.vue)
+- [pages/outils-mj/ui/outils/TiragesOutil.vue](../src/pages/outils-mj/ui/outils/TiragesOutil.vue)
 - [pages/regles/ui/onglets/CapacitesOnglet.vue](../src/pages/regles/ui/onglets/CapacitesOnglet.vue)
-- [pages/regles/ui/onglets/RencontresOnglet.vue](../src/pages/regles/ui/onglets/RencontresOnglet.vue)
 - [pages/regles/ui/RechercheRegles.vue](../src/pages/regles/ui/RechercheRegles.vue)
 - [widgets/barre-navigation/ui/BarreNavigation.vue](../src/widgets/barre-navigation/ui/BarreNavigation.vue)
 - [widgets/cadre-wiki/ui/FilAriane.vue](../src/widgets/cadre-wiki/ui/FilAriane.vue)
@@ -389,11 +401,9 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/regles/ui/onglets/CreationOnglet.vue](../src/pages/regles/ui/onglets/CreationOnglet.vue)
 - [pages/regles/ui/onglets/EquipementOnglet.vue](../src/pages/regles/ui/onglets/EquipementOnglet.vue)
 - [pages/regles/ui/onglets/FicheRecapOnglet.vue](../src/pages/regles/ui/onglets/FicheRecapOnglet.vue)
-- [pages/regles/ui/onglets/MonsterBuilderOnglet.vue](../src/pages/regles/ui/onglets/MonsterBuilderOnglet.vue)
 - [pages/regles/ui/onglets/MoteurOnglet.vue](../src/pages/regles/ui/onglets/MoteurOnglet.vue)
 - [pages/regles/ui/onglets/PressionOnglet.vue](../src/pages/regles/ui/onglets/PressionOnglet.vue)
-- [pages/regles/ui/onglets/RecompensesOnglet.vue](../src/pages/regles/ui/onglets/RecompensesOnglet.vue)
-- [pages/regles/ui/onglets/SituationsOnglet.vue](../src/pages/regles/ui/onglets/SituationsOnglet.vue)
+- [pages/regles/ui/onglets/ReglesMjOnglet.vue](../src/pages/regles/ui/onglets/ReglesMjOnglet.vue)
 - [pages/regles/ui/TablePR.vue](../src/pages/regles/ui/TablePR.vue)
 - [shared/ui/BoutonGrand.vue](../src/shared/ui/BoutonGrand.vue)
 - [shared/ui/Fleuron.vue](../src/shared/ui/Fleuron.vue)
@@ -428,6 +438,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [entities/aventurier/api/aventuriers.ts](../src/entities/aventurier/api/aventuriers.ts)
 - [entities/aventurier/ui/ParcheminFiche.vue](../src/entities/aventurier/ui/ParcheminFiche.vue)
 - [entities/monstre/ui/BlocStats.vue](../src/entities/monstre/ui/BlocStats.vue)
+- [entities/objet/ui/TableObjets.vue](../src/entities/objet/ui/TableObjets.vue)
 - [features/filtrer-bestiaire/model/useFiltresBestiaire.ts](../src/features/filtrer-bestiaire/model/useFiltresBestiaire.ts)
 - [features/marquer-article/api/marquePages.ts](../src/features/marquer-article/api/marquePages.ts)
 - [features/marquer-article/ui/BoutonMarquePage.vue](../src/features/marquer-article/ui/BoutonMarquePage.vue)
@@ -446,17 +457,21 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/aventurier/ui/fiche/BlocProgression.vue](../src/pages/aventurier/ui/fiche/BlocProgression.vue)
 - [pages/livre/ui/LivrePage.vue](../src/pages/livre/ui/LivrePage.vue)
 - [pages/monstre/ui/MonstrePage.vue](../src/pages/monstre/ui/MonstrePage.vue)
+- [pages/objets/ui/ObjetsPage.vue](../src/pages/objets/ui/ObjetsPage.vue)
+- [pages/outils-mj/model/rencontre.ts](../src/pages/outils-mj/model/rencontre.ts)
+- [pages/outils-mj/ui/outils/MonstresOutil.vue](../src/pages/outils-mj/ui/outils/MonstresOutil.vue)
+- [pages/outils-mj/ui/outils/RecompensesOutil.vue](../src/pages/outils-mj/ui/outils/RecompensesOutil.vue)
+- [pages/outils-mj/ui/outils/RencontreOutil.vue](../src/pages/outils-mj/ui/outils/RencontreOutil.vue)
+- [pages/outils-mj/ui/OutilsMjPage.vue](../src/pages/outils-mj/ui/OutilsMjPage.vue)
 - [pages/regles/ui/onglets/CapacitesOnglet.vue](../src/pages/regles/ui/onglets/CapacitesOnglet.vue)
-- [pages/regles/ui/onglets/MonsterBuilderOnglet.vue](../src/pages/regles/ui/onglets/MonsterBuilderOnglet.vue)
-- [pages/regles/ui/onglets/RecompensesOnglet.vue](../src/pages/regles/ui/onglets/RecompensesOnglet.vue)
-- [pages/regles/ui/onglets/RencontresOnglet.vue](../src/pages/regles/ui/onglets/RencontresOnglet.vue)
-- [pages/regles/ui/onglets/SituationsOnglet.vue](../src/pages/regles/ui/onglets/SituationsOnglet.vue)
+- [pages/regles/ui/onglets/ReglesMjOnglet.vue](../src/pages/regles/ui/onglets/ReglesMjOnglet.vue)
 - [pages/regles/ui/RechercheRegles.vue](../src/pages/regles/ui/RechercheRegles.vue)
 - [pages/regles/ui/ReglesPage.vue](../src/pages/regles/ui/ReglesPage.vue)
 - [pages/wiki-article/ui/ArticlePage.vue](../src/pages/wiki-article/ui/ArticlePage.vue)
 - [pages/wiki-categorie/ui/CategoriePage.vue](../src/pages/wiki-categorie/ui/CategoriePage.vue)
 - [shared/lib/useOngletUrl.ts](../src/shared/lib/useOngletUrl.ts)
 - [widgets/articles-lies/ui/ArticlesLies.vue](../src/widgets/articles-lies/ui/ArticlesLies.vue)
+- [widgets/barre-navigation/ui/BarreNavigation.vue](../src/widgets/barre-navigation/ui/BarreNavigation.vue)
 - [widgets/cadre-wiki/ui/FilAriane.vue](../src/widgets/cadre-wiki/ui/FilAriane.vue)
 - [widgets/cadre-wiki/ui/MenuWiki.vue](../src/widgets/cadre-wiki/ui/MenuWiki.vue)
 
@@ -472,12 +487,16 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/aventurier/ui/fiche/FicheVivante.vue](../src/pages/aventurier/ui/fiche/FicheVivante.vue)
 - [pages/livre/ui/LivrePage.vue](../src/pages/livre/ui/LivrePage.vue)
 - [pages/monstre/ui/MonstrePage.vue](../src/pages/monstre/ui/MonstrePage.vue)
+- [pages/objets/ui/ObjetsPage.vue](../src/pages/objets/ui/ObjetsPage.vue)
+- [pages/outils-mj/ui/outils/RecompensesOutil.vue](../src/pages/outils-mj/ui/outils/RecompensesOutil.vue)
+- [pages/outils-mj/ui/outils/RencontreOutil.vue](../src/pages/outils-mj/ui/outils/RencontreOutil.vue)
+- [pages/outils-mj/ui/OutilsMjPage.vue](../src/pages/outils-mj/ui/OutilsMjPage.vue)
 - [pages/regles/ui/BarreOnglets.vue](../src/pages/regles/ui/BarreOnglets.vue)
-- [pages/regles/ui/onglets/RencontresOnglet.vue](../src/pages/regles/ui/onglets/RencontresOnglet.vue)
 - [pages/regles/ui/ReglesPage.vue](../src/pages/regles/ui/ReglesPage.vue)
 - [pages/wiki-article/ui/ArticlePage.vue](../src/pages/wiki-article/ui/ArticlePage.vue)
 - [pages/wiki-categorie/ui/CategoriePage.vue](../src/pages/wiki-categorie/ui/CategoriePage.vue)
 - [shared/lib/useNavbar.ts](../src/shared/lib/useNavbar.ts)
+- [widgets/barre-navigation/ui/BarreNavigation.vue](../src/widgets/barre-navigation/ui/BarreNavigation.vue)
 
 <a id="cycle-de-vie-fichiers"></a>
 
@@ -487,20 +506,25 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [features/rechercher-article/ui/RechercheArticle.vue](../src/features/rechercher-article/ui/RechercheArticle.vue)
 - [pages/livre/ui/LivrePage.vue](../src/pages/livre/ui/LivrePage.vue)
 - [pages/monstre/ui/MonstrePage.vue](../src/pages/monstre/ui/MonstrePage.vue)
+- [pages/objets/ui/ObjetsPage.vue](../src/pages/objets/ui/ObjetsPage.vue)
+- [pages/outils-mj/ui/outils/RencontreOutil.vue](../src/pages/outils-mj/ui/outils/RencontreOutil.vue)
+- [pages/outils-mj/ui/OutilsMjPage.vue](../src/pages/outils-mj/ui/OutilsMjPage.vue)
 - [pages/regles/ui/BarreOnglets.vue](../src/pages/regles/ui/BarreOnglets.vue)
 - [pages/regles/ui/onglets/CapacitesOnglet.vue](../src/pages/regles/ui/onglets/CapacitesOnglet.vue)
-- [pages/regles/ui/onglets/RencontresOnglet.vue](../src/pages/regles/ui/onglets/RencontresOnglet.vue)
 - [pages/regles/ui/RechercheRegles.vue](../src/pages/regles/ui/RechercheRegles.vue)
 - [pages/regles/ui/ReglesPage.vue](../src/pages/regles/ui/ReglesPage.vue)
 - [pages/wiki-article/ui/ArticlePage.vue](../src/pages/wiki-article/ui/ArticlePage.vue)
+- [widgets/barre-navigation/ui/BarreNavigation.vue](../src/widgets/barre-navigation/ui/BarreNavigation.vue)
 
 <a id="composable-fichiers"></a>
 
 ### Composable (useXxx)
 
 - [entities/aventurier/api/aventuriers.ts](../src/entities/aventurier/api/aventuriers.ts)
+- [entities/seance/api/seance.ts](../src/entities/seance/api/seance.ts)
 - [features/filtrer-bestiaire/model/useFiltresBestiaire.ts](../src/features/filtrer-bestiaire/model/useFiltresBestiaire.ts)
 - [features/marquer-article/api/marquePages.ts](../src/features/marquer-article/api/marquePages.ts)
+- [pages/outils-mj/model/rencontre.ts](../src/pages/outils-mj/model/rencontre.ts)
 - [shared/lib/useNavbar.ts](../src/shared/lib/useNavbar.ts)
 - [shared/lib/useOngletUrl.ts](../src/shared/lib/useOngletUrl.ts)
 
@@ -509,6 +533,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 ### État partagé au niveau du module
 
 - [entities/aventurier/api/aventuriers.ts](../src/entities/aventurier/api/aventuriers.ts)
+- [entities/seance/api/seance.ts](../src/entities/seance/api/seance.ts)
 - [features/marquer-article/api/marquePages.ts](../src/features/marquer-article/api/marquePages.ts)
 - [features/rechercher-article/model/recherche.ts](../src/features/rechercher-article/model/recherche.ts)
 - [features/reveler-secret/api/secretsReveles.ts](../src/features/reveler-secret/api/secretsReveles.ts)
@@ -520,6 +545,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 ### Adaptateur de persistance (localStorage)
 
 - [entities/aventurier/api/aventuriers.ts](../src/entities/aventurier/api/aventuriers.ts)
+- [entities/seance/api/seance.ts](../src/entities/seance/api/seance.ts)
 - [features/marquer-article/api/marquePages.ts](../src/features/marquer-article/api/marquePages.ts)
 - [features/reveler-secret/api/secretsReveles.ts](../src/features/reveler-secret/api/secretsReveles.ts)
 - [features/suivre-lecture/api/articlesLus.ts](../src/features/suivre-lecture/api/articlesLus.ts)
@@ -545,10 +571,12 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [entities/aventurier/lib/normaliser.ts](../src/entities/aventurier/lib/normaliser.ts)
 - [entities/aventurier/model/types.ts](../src/entities/aventurier/model/types.ts)
 - [entities/monstre/lib/stats.ts](../src/entities/monstre/lib/stats.ts)
+- [entities/objet/lib/objets.ts](../src/entities/objet/lib/objets.ts)
 - [entities/regle/lib/fiche.ts](../src/entities/regle/lib/fiche.ts)
 - [entities/regle/lib/pression.ts](../src/entities/regle/lib/pression.ts)
 - [entities/rencontre/lib/butin.ts](../src/entities/rencontre/lib/butin.ts)
 - [entities/rencontre/lib/rencontre.ts](../src/entities/rencontre/lib/rencontre.ts)
+- [entities/seance/lib/seance.ts](../src/entities/seance/lib/seance.ts)
 - [features/creer-aventurier/lib/creation.ts](../src/features/creer-aventurier/lib/creation.ts)
 - [features/faire-evoluer-aventurier/lib/suivi.ts](../src/features/faire-evoluer-aventurier/lib/suivi.ts)
 - [features/filtrer-bestiaire/config/champs.ts](../src/features/filtrer-bestiaire/config/champs.ts)
@@ -612,7 +640,16 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [pages/monstre/index.ts](../src/pages/monstre/index.ts) | API publique (index.ts) |
 | [pages/monstre/ui/MonstrePage.vue](../src/pages/monstre/ui/MonstrePage.vue) | Page (composant de route), Composition API (`<script setup>`), Valeurs calculées (computed), Observateurs (watch), Hooks de cycle de vie |
 | [pages/objets/index.ts](../src/pages/objets/index.ts) | API publique (index.ts) |
-| [pages/objets/ui/ObjetsPage.vue](../src/pages/objets/ui/ObjetsPage.vue) | Page (composant de route), Composition API (`<script setup>`) |
+| [pages/objets/ui/ObjetsPage.vue](../src/pages/objets/ui/ObjetsPage.vue) | Page (composant de route), Composition API (`<script setup>`), Valeurs calculées (computed), Observateurs (watch), Hooks de cycle de vie |
+| [pages/outils-mj/config/outils.ts](../src/pages/outils-mj/config/outils.ts) | Configuration déclarative |
+| [pages/outils-mj/index.ts](../src/pages/outils-mj/index.ts) | API publique (index.ts) |
+| [pages/outils-mj/model/rencontre.ts](../src/pages/outils-mj/model/rencontre.ts) | Valeurs calculées (computed), Composable (useXxx) |
+| [pages/outils-mj/ui/outils/MonstresOutil.vue](../src/pages/outils-mj/ui/outils/MonstresOutil.vue) | Composition API (`<script setup>`), Conteneur (smart component), Valeurs calculées (computed) |
+| [pages/outils-mj/ui/outils/RecompensesOutil.vue](../src/pages/outils-mj/ui/outils/RecompensesOutil.vue) | Composition API (`<script setup>`), Conteneur (smart component), Valeurs calculées (computed), Observateurs (watch) |
+| [pages/outils-mj/ui/outils/RencontreOutil.vue](../src/pages/outils-mj/ui/outils/RencontreOutil.vue) | Composition API (`<script setup>`), Conteneur (smart component), Valeurs calculées (computed), Observateurs (watch), Hooks de cycle de vie |
+| [pages/outils-mj/ui/outils/SituationOutil.vue](../src/pages/outils-mj/ui/outils/SituationOutil.vue) | Composition API (`<script setup>`), Conteneur (smart component) |
+| [pages/outils-mj/ui/outils/TiragesOutil.vue](../src/pages/outils-mj/ui/outils/TiragesOutil.vue) | Composition API (`<script setup>`), Conteneur (smart component) |
+| [pages/outils-mj/ui/OutilsMjPage.vue](../src/pages/outils-mj/ui/OutilsMjPage.vue) | Page (composant de route), Composition API (`<script setup>`), Composant dynamique / registre, Valeurs calculées (computed), Observateurs (watch), Hooks de cycle de vie |
 | [pages/premiere-partie/config/guide.ts](../src/pages/premiere-partie/config/guide.ts) | Configuration déclarative, Logique pure (fonctions sans Vue) |
 | [pages/premiere-partie/index.ts](../src/pages/premiere-partie/index.ts) | API publique (index.ts) |
 | [pages/premiere-partie/ui/PremierePartiePage.vue](../src/pages/premiere-partie/ui/PremierePartiePage.vue) | Page (composant de route), Composition API (`<script setup>`) |
@@ -628,12 +665,9 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [pages/regles/ui/onglets/CreationOnglet.vue](../src/pages/regles/ui/onglets/CreationOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component) |
 | [pages/regles/ui/onglets/EquipementOnglet.vue](../src/pages/regles/ui/onglets/EquipementOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component) |
 | [pages/regles/ui/onglets/FicheRecapOnglet.vue](../src/pages/regles/ui/onglets/FicheRecapOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component) |
-| [pages/regles/ui/onglets/MonsterBuilderOnglet.vue](../src/pages/regles/ui/onglets/MonsterBuilderOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component), Valeurs calculées (computed) |
 | [pages/regles/ui/onglets/MoteurOnglet.vue](../src/pages/regles/ui/onglets/MoteurOnglet.vue) | Présentation (dumb component) |
 | [pages/regles/ui/onglets/PressionOnglet.vue](../src/pages/regles/ui/onglets/PressionOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component) |
-| [pages/regles/ui/onglets/RecompensesOnglet.vue](../src/pages/regles/ui/onglets/RecompensesOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component), Valeurs calculées (computed) |
-| [pages/regles/ui/onglets/RencontresOnglet.vue](../src/pages/regles/ui/onglets/RencontresOnglet.vue) | Composition API (`<script setup>`), Conteneur (smart component), Valeurs calculées (computed), Observateurs (watch), Hooks de cycle de vie |
-| [pages/regles/ui/onglets/SituationsOnglet.vue](../src/pages/regles/ui/onglets/SituationsOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component), Valeurs calculées (computed) |
+| [pages/regles/ui/onglets/ReglesMjOnglet.vue](../src/pages/regles/ui/onglets/ReglesMjOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component), Valeurs calculées (computed) |
 | [pages/regles/ui/RechercheRegles.vue](../src/pages/regles/ui/RechercheRegles.vue) | Composition API (`<script setup>`), Props (données descendantes), Conteneur (smart component), Valeurs calculées (computed), Hooks de cycle de vie |
 | [pages/regles/ui/ReglesPage.vue](../src/pages/regles/ui/ReglesPage.vue) | Page (composant de route), Composition API (`<script setup>`), Composant dynamique / registre, Valeurs calculées (computed), Observateurs (watch), Hooks de cycle de vie |
 | [pages/regles/ui/TablePR.vue](../src/pages/regles/ui/TablePR.vue) | Composition API (`<script setup>`), Présentation (dumb component) |
@@ -651,7 +685,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [widgets/articles-lies/index.ts](../src/widgets/articles-lies/index.ts) | API publique (index.ts) |
 | [widgets/articles-lies/ui/ArticlesLies.vue](../src/widgets/articles-lies/ui/ArticlesLies.vue) | Composition API (`<script setup>`), Props (données descendantes), Présentation (dumb component), Valeurs calculées (computed) |
 | [widgets/barre-navigation/index.ts](../src/widgets/barre-navigation/index.ts) | API publique (index.ts) |
-| [widgets/barre-navigation/ui/BarreNavigation.vue](../src/widgets/barre-navigation/ui/BarreNavigation.vue) | Composition API (`<script setup>`), Conteneur (smart component) |
+| [widgets/barre-navigation/ui/BarreNavigation.vue](../src/widgets/barre-navigation/ui/BarreNavigation.vue) | Composition API (`<script setup>`), Conteneur (smart component), Valeurs calculées (computed), Observateurs (watch), Hooks de cycle de vie |
 | [widgets/cadre-wiki/config/categories.ts](../src/widgets/cadre-wiki/config/categories.ts) | Configuration déclarative, Logique pure (fonctions sans Vue) |
 | [widgets/cadre-wiki/index.ts](../src/widgets/cadre-wiki/index.ts) | API publique (index.ts) |
 | [widgets/cadre-wiki/ui/FilAriane.vue](../src/widgets/cadre-wiki/ui/FilAriane.vue) | Composition API (`<script setup>`), Conteneur (smart component), Valeurs calculées (computed) |
@@ -739,7 +773,8 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [entities/monstre/ui/CarteMonstre.vue](../src/entities/monstre/ui/CarteMonstre.vue) | Composition API (`<script setup>`), Props (données descendantes), Présentation (dumb component) |
 | [entities/objet/api/objets.ts](../src/entities/objet/api/objets.ts) | Dépôt de données (repository) |
 | [entities/objet/index.ts](../src/entities/objet/index.ts) | API publique (index.ts) |
-| [entities/objet/ui/TableObjets.vue](../src/entities/objet/ui/TableObjets.vue) | Composition API (`<script setup>`), Props (données descendantes), Présentation (dumb component) |
+| [entities/objet/lib/objets.ts](../src/entities/objet/lib/objets.ts) | Logique pure (fonctions sans Vue) |
+| [entities/objet/ui/TableObjets.vue](../src/entities/objet/ui/TableObjets.vue) | Composition API (`<script setup>`), Props (données descendantes), Présentation (dumb component), Valeurs calculées (computed) |
 | [entities/regle/@x/aventurier.ts](../src/entities/regle/@x/aventurier.ts) | API croisée (@x) |
 | [entities/regle/index.ts](../src/entities/regle/index.ts) | API publique (index.ts) |
 | [entities/regle/lib/fiche.ts](../src/entities/regle/lib/fiche.ts) | Logique pure (fonctions sans Vue) |
@@ -747,6 +782,9 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [entities/rencontre/index.ts](../src/entities/rencontre/index.ts) | API publique (index.ts) |
 | [entities/rencontre/lib/butin.ts](../src/entities/rencontre/lib/butin.ts) | Logique pure (fonctions sans Vue) |
 | [entities/rencontre/lib/rencontre.ts](../src/entities/rencontre/lib/rencontre.ts) | Logique pure (fonctions sans Vue) |
+| [entities/seance/api/seance.ts](../src/entities/seance/api/seance.ts) | Composable (useXxx), État partagé au niveau du module, Adaptateur de persistance (localStorage) |
+| [entities/seance/index.ts](../src/entities/seance/index.ts) | API publique (index.ts) |
+| [entities/seance/lib/seance.ts](../src/entities/seance/lib/seance.ts) | Logique pure (fonctions sans Vue) |
 
 ### shared — outils et interface sans métier
 
