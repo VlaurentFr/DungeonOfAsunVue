@@ -97,6 +97,10 @@ export const reposLong = (a: Aventurier): Aventurier => ({
   etat: {
     ...a.etat,
     pv: a.etat.corruption < SEUIL_SOMBRE ? pvMax(a) : pvActuels(a),
-    pa: paMax(a)
+    pa: paMax(a),
+    // La Pression retombe et la piste de Gonflé à bloc se remet à zéro
+    pression: 0,
+    gonfles: 0,
+    eclatements: 0
   }
 })

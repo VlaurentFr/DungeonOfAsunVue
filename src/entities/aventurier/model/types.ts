@@ -31,7 +31,18 @@ export type Aventurier = {
   set: string
   equipement: { nom: string; detail: string; qte: number }[]
   ec: number
-  etat: { pv: number | null; pa: number | null; corruption: number; blessures: number }
+  etat: {
+    pv: number | null
+    pa: number | null
+    corruption: number
+    blessures: number
+    /** Module optionnel de la Pression : jauge du combat en cours */
+    pression: number
+    /** Utilisations de Gonflé à bloc depuis le dernier repos long (piste) */
+    gonfles: number
+    /** Éclatements subis dans le combat en cours (escalade du d6) */
+    eclatements: number
+  }
   reponses: Record<string, string>
   notes: string
 }

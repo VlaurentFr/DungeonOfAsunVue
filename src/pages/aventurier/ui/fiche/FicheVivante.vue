@@ -11,6 +11,7 @@
   import BlocCorrections from './BlocCorrections.vue'
   import BlocDons from './BlocDons.vue'
   import BlocEnJeu from './BlocEnJeu.vue'
+  import BlocPression from './BlocPression.vue'
   import BlocEquipement from './BlocEquipement.vue'
   import BlocProgression from './BlocProgression.vue'
   import BlocTete from './BlocTete.vue'
@@ -26,6 +27,9 @@
   const changerPv = (v: number) => (b.value.etat.pv = borne(v, -99, pvMax(b.value)))
   const changerPa = (v: number) => (b.value.etat.pa = borne(v, 0, paMax(b.value)))
   const changerCorruption = (v: number) => (b.value.etat.corruption = borne(v, 0, 99))
+  const changerPression = (
+    p: Partial<Pick<Aventurier['etat'], 'pression' | 'gonfles' | 'eclatements'>>
+  ) => Object.assign(b.value.etat, p)
   const basculerBlessure = (n: number) =>
     (b.value.etat.blessures = b.value.etat.blessures === n ? n - 1 : n)
 
@@ -72,6 +76,10 @@
       :basculer-blessure="basculerBlessure"
       :faire-repos-court="faireReposCourt"
       :faire-repos-long="faireReposLong"
+    />
+    <BlocPression
+      :aventurier="b"
+      :changer-pression="changerPression"
     />
 
     <div class="colonnes">

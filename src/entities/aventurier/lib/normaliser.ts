@@ -28,7 +28,15 @@ export function nouvelAventurier(): Aventurier {
     set: '',
     equipement: [],
     ec: 0,
-    etat: { pv: null, pa: null, corruption: 0, blessures: 0 },
+    etat: {
+      pv: null,
+      pa: null,
+      corruption: 0,
+      blessures: 0,
+      pression: 0,
+      gonfles: 0,
+      eclatements: 0
+    },
     reponses: {},
     notes: ''
   }
@@ -106,7 +114,10 @@ export function normaliser(brut: unknown): Aventurier | null {
           ? entier(brut.etat.pa, -999, 9999, 0)
           : null,
       corruption: entier(estObjet(brut.etat) ? brut.etat.corruption : 0, 0, 99, 0),
-      blessures: entier(estObjet(brut.etat) ? brut.etat.blessures : 0, 0, 6, 0)
+      blessures: entier(estObjet(brut.etat) ? brut.etat.blessures : 0, 0, 6, 0),
+      pression: entier(estObjet(brut.etat) ? brut.etat.pression : 0, 0, 99, 0),
+      gonfles: entier(estObjet(brut.etat) ? brut.etat.gonfles : 0, 0, 99, 0),
+      eclatements: entier(estObjet(brut.etat) ? brut.etat.eclatements : 0, 0, 99, 0)
     },
     reponses: estObjet(brut.reponses)
       ? Object.fromEntries(

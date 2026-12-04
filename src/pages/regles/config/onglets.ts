@@ -56,6 +56,12 @@ export const GROUPES: Groupe[] = [
         court: 'Sorts',
         long: 'VI. Sorts et compétences',
         composant: CapacitesOnglet
+      },
+      {
+        id: 'tab-pressure',
+        court: 'Pression',
+        long: 'VII. La Pression (optionnel)',
+        composant: PressionOnglet
       }
     ]
   },
@@ -65,26 +71,20 @@ export const GROUPES: Groupe[] = [
       {
         id: 'tab-monsters',
         court: 'Monstres',
-        long: 'VII. Créer un monstre',
+        long: 'VIII. Créer un monstre',
         composant: MonsterBuilderOnglet
       },
       {
         id: 'tab-sitreps',
         court: 'Situations',
-        long: 'VIII. Situations de combat',
+        long: 'IX. Situations de combat',
         composant: SituationsOnglet
       },
       {
         id: 'tab-rencontres',
         court: 'Rencontres',
-        long: 'IX. Générateur de rencontres',
+        long: 'X. Générateur de rencontres',
         composant: RencontresOnglet
-      },
-      {
-        id: 'tab-pressure',
-        court: 'Pression',
-        long: 'X. La Pression (optionnel)',
-        composant: PressionOnglet
       },
       {
         id: 'tab-rewards',

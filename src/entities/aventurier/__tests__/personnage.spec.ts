@@ -153,12 +153,18 @@ describe('suivi de campagne', () => {
   it('les repos respectent la Corruption Sombre', () => {
     const a = {
       ...depuisPretire('combattant')!,
-      etat: { pv: 5, pa: 2, corruption: 0, blessures: 0 }
+      etat: { pv: 5, pa: 2, corruption: 0, blessures: 0, pression: 6, gonfles: 3, eclatements: 1 }
     }
     const court = reposCourt(a, () => 0.99)
     expect(court.gain).toEqual({ pv: 6, pa: 4 })
     expect(court.aventurier.etat).toMatchObject({ pv: 11, pa: 6 })
-    expect(reposLong(a).etat).toMatchObject({ pv: 27, pa: 18 })
+    expect(reposLong(a).etat).toMatchObject({
+      pv: 27,
+      pa: 18,
+      pression: 0,
+      gonfles: 0,
+      eclatements: 0
+    })
     const sombre = { ...a, etat: { ...a.etat, corruption: 16 } }
     expect(reposCourt(sombre, () => 0.99).gain.pv).toBe(0)
     expect(reposLong(sombre).etat).toMatchObject({ pv: 5, pa: 18 })

@@ -5,7 +5,7 @@
 
 La détection est heuristique : le script lit des indices dans le code (imports, macros, balises, emplacement FSD), il ne comprend pas l’intention. Les patterns « Conteneur » et « Présentation » en particulier sont une estimation : un composant est compté conteneur s’il va chercher lui-même données, route ou état.
 
-165 fichiers analysés dans `src/` (hors tests, données JSON et images).
+167 fichiers analysés dans `src/` (hors tests, données JSON et images).
 
 ## Résumé
 
@@ -24,9 +24,9 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 
 | Pattern | Fichiers |
 |---|---|
-| [Composition API (`<script setup>`)](patterns-vue.md#script-setup) | [85](#script-setup-fichiers) |
+| [Composition API (`<script setup>`)](patterns-vue.md#script-setup) | [86](#script-setup-fichiers) |
 | [Options API](patterns-vue.md#options-api) | aucun |
-| [Props (données descendantes)](patterns-vue.md#props) | [55](#props-fichiers) |
+| [Props (données descendantes)](patterns-vue.md#props) | [56](#props-fichiers) |
 | [Événements émis (remontée)](patterns-vue.md#evenements) | [6](#evenements-fichiers) |
 | [v-model sur un composant](patterns-vue.md#v-model-composant) | [3](#v-model-composant-fichiers) |
 | [Slots (contenu injecté)](patterns-vue.md#slot) | [4](#slot-fichiers) |
@@ -36,7 +36,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [Provide / Inject](patterns-vue.md#provide-inject) | aucun |
 | [Teleport](patterns-vue.md#teleport) | aucun |
 | [Conteneur (smart component)](patterns-vue.md#conteneur) | [15](#conteneur-fichiers) |
-| [Présentation (dumb component)](patterns-vue.md#presentation) | [59](#presentation-fichiers) |
+| [Présentation (dumb component)](patterns-vue.md#presentation) | [60](#presentation-fichiers) |
 
 ### Réactivité
 
@@ -54,7 +54,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [État partagé au niveau du module](patterns-vue.md#etat-partage) | [6](#etat-partage-fichiers) |
 | [Adaptateur de persistance (localStorage)](patterns-vue.md#persistance) | [5](#persistance-fichiers) |
 | [Dépôt de données (repository)](patterns-vue.md#depot) | [5](#depot-fichiers) |
-| [Logique pure (fonctions sans Vue)](patterns-vue.md#logique-pure) | [21](#logique-pure-fichiers) |
+| [Logique pure (fonctions sans Vue)](patterns-vue.md#logique-pure) | [22](#logique-pure-fichiers) |
 
 ## Fichiers par pattern
 
@@ -182,6 +182,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/aventurier/ui/fiche/BlocDons.vue](../src/pages/aventurier/ui/fiche/BlocDons.vue)
 - [pages/aventurier/ui/fiche/BlocEnJeu.vue](../src/pages/aventurier/ui/fiche/BlocEnJeu.vue)
 - [pages/aventurier/ui/fiche/BlocEquipement.vue](../src/pages/aventurier/ui/fiche/BlocEquipement.vue)
+- [pages/aventurier/ui/fiche/BlocPression.vue](../src/pages/aventurier/ui/fiche/BlocPression.vue)
 - [pages/aventurier/ui/fiche/BlocProgression.vue](../src/pages/aventurier/ui/fiche/BlocProgression.vue)
 - [pages/aventurier/ui/fiche/BlocTete.vue](../src/pages/aventurier/ui/fiche/BlocTete.vue)
 - [pages/aventurier/ui/fiche/FicheVivante.vue](../src/pages/aventurier/ui/fiche/FicheVivante.vue)
@@ -267,6 +268,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/aventurier/ui/fiche/BlocDons.vue](../src/pages/aventurier/ui/fiche/BlocDons.vue)
 - [pages/aventurier/ui/fiche/BlocEnJeu.vue](../src/pages/aventurier/ui/fiche/BlocEnJeu.vue)
 - [pages/aventurier/ui/fiche/BlocEquipement.vue](../src/pages/aventurier/ui/fiche/BlocEquipement.vue)
+- [pages/aventurier/ui/fiche/BlocPression.vue](../src/pages/aventurier/ui/fiche/BlocPression.vue)
 - [pages/aventurier/ui/fiche/BlocProgression.vue](../src/pages/aventurier/ui/fiche/BlocProgression.vue)
 - [pages/aventurier/ui/fiche/BlocTete.vue](../src/pages/aventurier/ui/fiche/BlocTete.vue)
 - [pages/aventurier/ui/fiche/FicheVivante.vue](../src/pages/aventurier/ui/fiche/FicheVivante.vue)
@@ -378,6 +380,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/aventurier/ui/fiche/BlocDons.vue](../src/pages/aventurier/ui/fiche/BlocDons.vue)
 - [pages/aventurier/ui/fiche/BlocEnJeu.vue](../src/pages/aventurier/ui/fiche/BlocEnJeu.vue)
 - [pages/aventurier/ui/fiche/BlocEquipement.vue](../src/pages/aventurier/ui/fiche/BlocEquipement.vue)
+- [pages/aventurier/ui/fiche/BlocPression.vue](../src/pages/aventurier/ui/fiche/BlocPression.vue)
 - [pages/aventurier/ui/fiche/BlocTete.vue](../src/pages/aventurier/ui/fiche/BlocTete.vue)
 - [pages/regles/ui/AccueilRegles.vue](../src/pages/regles/ui/AccueilRegles.vue)
 - [pages/regles/ui/BarreOnglets.vue](../src/pages/regles/ui/BarreOnglets.vue)
@@ -439,12 +442,12 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [pages/aventurier/ui/fiche/BlocAttributs.vue](../src/pages/aventurier/ui/fiche/BlocAttributs.vue)
 - [pages/aventurier/ui/fiche/BlocCapacites.vue](../src/pages/aventurier/ui/fiche/BlocCapacites.vue)
 - [pages/aventurier/ui/fiche/BlocEnJeu.vue](../src/pages/aventurier/ui/fiche/BlocEnJeu.vue)
+- [pages/aventurier/ui/fiche/BlocPression.vue](../src/pages/aventurier/ui/fiche/BlocPression.vue)
 - [pages/aventurier/ui/fiche/BlocProgression.vue](../src/pages/aventurier/ui/fiche/BlocProgression.vue)
 - [pages/livre/ui/LivrePage.vue](../src/pages/livre/ui/LivrePage.vue)
 - [pages/monstre/ui/MonstrePage.vue](../src/pages/monstre/ui/MonstrePage.vue)
 - [pages/regles/ui/onglets/CapacitesOnglet.vue](../src/pages/regles/ui/onglets/CapacitesOnglet.vue)
 - [pages/regles/ui/onglets/MonsterBuilderOnglet.vue](../src/pages/regles/ui/onglets/MonsterBuilderOnglet.vue)
-- [pages/regles/ui/onglets/PressionOnglet.vue](../src/pages/regles/ui/onglets/PressionOnglet.vue)
 - [pages/regles/ui/onglets/RecompensesOnglet.vue](../src/pages/regles/ui/onglets/RecompensesOnglet.vue)
 - [pages/regles/ui/onglets/RencontresOnglet.vue](../src/pages/regles/ui/onglets/RencontresOnglet.vue)
 - [pages/regles/ui/onglets/SituationsOnglet.vue](../src/pages/regles/ui/onglets/SituationsOnglet.vue)
@@ -543,6 +546,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 - [entities/aventurier/model/types.ts](../src/entities/aventurier/model/types.ts)
 - [entities/monstre/lib/stats.ts](../src/entities/monstre/lib/stats.ts)
 - [entities/regle/lib/fiche.ts](../src/entities/regle/lib/fiche.ts)
+- [entities/regle/lib/pression.ts](../src/entities/regle/lib/pression.ts)
 - [entities/rencontre/lib/butin.ts](../src/entities/rencontre/lib/butin.ts)
 - [entities/rencontre/lib/rencontre.ts](../src/entities/rencontre/lib/rencontre.ts)
 - [features/creer-aventurier/lib/creation.ts](../src/features/creer-aventurier/lib/creation.ts)
@@ -593,6 +597,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [pages/aventurier/ui/fiche/BlocDons.vue](../src/pages/aventurier/ui/fiche/BlocDons.vue) | Composition API (`<script setup>`), Props (données descendantes), Présentation (dumb component) |
 | [pages/aventurier/ui/fiche/BlocEnJeu.vue](../src/pages/aventurier/ui/fiche/BlocEnJeu.vue) | Composition API (`<script setup>`), Props (données descendantes), Présentation (dumb component), Valeurs calculées (computed) |
 | [pages/aventurier/ui/fiche/BlocEquipement.vue](../src/pages/aventurier/ui/fiche/BlocEquipement.vue) | Composition API (`<script setup>`), Props (données descendantes), Présentation (dumb component) |
+| [pages/aventurier/ui/fiche/BlocPression.vue](../src/pages/aventurier/ui/fiche/BlocPression.vue) | Composition API (`<script setup>`), Props (données descendantes), Présentation (dumb component), Valeurs calculées (computed) |
 | [pages/aventurier/ui/fiche/BlocProgression.vue](../src/pages/aventurier/ui/fiche/BlocProgression.vue) | Composition API (`<script setup>`), Props (données descendantes), Conteneur (smart component), Valeurs calculées (computed) |
 | [pages/aventurier/ui/fiche/BlocTete.vue](../src/pages/aventurier/ui/fiche/BlocTete.vue) | Composition API (`<script setup>`), Props (données descendantes), Présentation (dumb component) |
 | [pages/aventurier/ui/fiche/FicheVivante.vue](../src/pages/aventurier/ui/fiche/FicheVivante.vue) | Composition API (`<script setup>`), Props (données descendantes), Conteneur (smart component), Observateurs (watch) |
@@ -625,7 +630,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [pages/regles/ui/onglets/FicheRecapOnglet.vue](../src/pages/regles/ui/onglets/FicheRecapOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component) |
 | [pages/regles/ui/onglets/MonsterBuilderOnglet.vue](../src/pages/regles/ui/onglets/MonsterBuilderOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component), Valeurs calculées (computed) |
 | [pages/regles/ui/onglets/MoteurOnglet.vue](../src/pages/regles/ui/onglets/MoteurOnglet.vue) | Présentation (dumb component) |
-| [pages/regles/ui/onglets/PressionOnglet.vue](../src/pages/regles/ui/onglets/PressionOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component), Valeurs calculées (computed) |
+| [pages/regles/ui/onglets/PressionOnglet.vue](../src/pages/regles/ui/onglets/PressionOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component) |
 | [pages/regles/ui/onglets/RecompensesOnglet.vue](../src/pages/regles/ui/onglets/RecompensesOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component), Valeurs calculées (computed) |
 | [pages/regles/ui/onglets/RencontresOnglet.vue](../src/pages/regles/ui/onglets/RencontresOnglet.vue) | Composition API (`<script setup>`), Conteneur (smart component), Valeurs calculées (computed), Observateurs (watch), Hooks de cycle de vie |
 | [pages/regles/ui/onglets/SituationsOnglet.vue](../src/pages/regles/ui/onglets/SituationsOnglet.vue) | Composition API (`<script setup>`), Présentation (dumb component), Valeurs calculées (computed) |
@@ -738,6 +743,7 @@ La détection est heuristique : le script lit des indices dans le code (imports,
 | [entities/regle/@x/aventurier.ts](../src/entities/regle/@x/aventurier.ts) | API croisée (@x) |
 | [entities/regle/index.ts](../src/entities/regle/index.ts) | API publique (index.ts) |
 | [entities/regle/lib/fiche.ts](../src/entities/regle/lib/fiche.ts) | Logique pure (fonctions sans Vue) |
+| [entities/regle/lib/pression.ts](../src/entities/regle/lib/pression.ts) | Logique pure (fonctions sans Vue) |
 | [entities/rencontre/index.ts](../src/entities/rencontre/index.ts) | API publique (index.ts) |
 | [entities/rencontre/lib/butin.ts](../src/entities/rencontre/lib/butin.ts) | Logique pure (fonctions sans Vue) |
 | [entities/rencontre/lib/rencontre.ts](../src/entities/rencontre/lib/rencontre.ts) | Logique pure (fonctions sans Vue) |
