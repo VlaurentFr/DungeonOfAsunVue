@@ -8,7 +8,7 @@ export const REGLES = [
       'Un <strong>1 naturel</strong> est un Critique Héroïque, un <strong>20 naturel</strong> un Échec Sombre.',
       'Avec l’avantage, lancez 2d20 et gardez le plus bas ; avec le désavantage, le plus haut.'
     ],
-    lien: { texte: 'Le moteur de jeu', to: '/regles?tab=tab-engine' }
+    lien: { texte: 'Les bases du jeu', to: '/regles?tab=tab-engine' }
   },
   {
     titre: 'Quatre attributs, de 1 à 10',
@@ -18,7 +18,7 @@ export const REGLES = [
       '<strong>INT</strong> : comprendre, déchiffrer, incanter.',
       '<strong>SAG</strong> : percevoir, survivre, résister à Neien.'
     ],
-    lien: { texte: 'Le moteur de jeu', to: '/regles?tab=tab-engine' }
+    lien: { texte: 'Les bases du jeu', to: '/regles?tab=tab-engine' }
   },
   {
     titre: 'Ce qui vous garde en vie',

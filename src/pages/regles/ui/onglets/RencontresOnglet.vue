@@ -282,11 +282,14 @@
               v-model="melange"
               type="checkbox"
             />
-            <span>Mélange libre (ignorer les familles)</span>
+            <span>Mélange libre (ignorer les groupes de créatures)</span>
           </label>
 
           <details class="avances">
-            <summary>Réglages avancés</summary>
+            <summary>
+              <span class="ouvrir">Afficher les réglages avancés</span
+              ><span class="fermer">Masquer les réglages avancés</span>
+            </summary>
             <div class="champs">
               <label>
                 <span>Usage de la Pression</span>
@@ -368,7 +371,7 @@
           <p class="text-sm">
             Budget = {{ nbPj }} PJ × budget par PJ selon le rang et la difficulté
             <template v-if="sitrep"> × {{ sitrep.modif_budget }} (situation)</template>. Coût d’une
-            créature = Menace × rôle × template.
+            créature = Menace × rôle × modèle.
           </p>
 
           <blockquote
@@ -637,6 +640,9 @@
     align-items: center;
     gap: var(--spacing-2);
     min-height: 44px;
+    padding: 0 var(--spacing-3);
+    border: 1px dashed var(--border-default); /* dépliable = bloc en pointillé (DESIGN.md) */
+    border-radius: var(--radius-sm);
     color: var(--text-link);
     font-size: var(--font-size-sm);
     cursor: pointer;
@@ -656,6 +662,14 @@
   }
   .avances[open] summary::after {
     transform: translateY(2px) rotate(-135deg);
+  }
+  /* Le verbe suit l'état : « Afficher… » fermé, « Masquer… » ouvert */
+  .avances .fermer,
+  .avances[open] .ouvrir {
+    display: none;
+  }
+  .avances[open] .fermer {
+    display: inline;
   }
   .avances[open] .champs {
     margin-top: var(--spacing-2);

@@ -16,7 +16,7 @@
 </script>
 
 <template>
-  <header class="tete">
+  <header class="tete rules-head">
     <div class="ligne">
       <h1 class="orn-title page-title">Les Règles</h1>
       <RouterLink
@@ -223,7 +223,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-3);
-    min-height: 40px;
+    min-height: 44px;
     color: var(--text-secondary);
     font-family: var(--font-family-heading);
     text-decoration: none;

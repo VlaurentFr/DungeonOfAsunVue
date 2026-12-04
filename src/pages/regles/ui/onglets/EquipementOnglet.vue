@@ -8,7 +8,7 @@
     <div class="card card-low">
       <h3 class="title-md mb-4">Armes de contact et de distance</h3>
       <div class="table-responsive">
-        <table class="data-table">
+        <table class="data-table table-armes">
           <thead>
             <tr>
               <th>Arme</th>
@@ -308,7 +308,7 @@
           Cf:
           <RouterLink
             to="/wiki-object"
-            class="text-secondary font-bold"
+            class="text-secondary font-bold lien-wiki"
             >WIKI</RouterLink
           >
           pour liste complète
@@ -317,3 +317,67 @@
     </div>
   </section>
 </template>
+
+<style scoped>
+  /* Lien au fil du texte : zone de toucher de 44 px sans décaler la ligne */
+  .lien-wiki {
+    display: inline-block;
+    padding: 12px 4px;
+    margin: -12px -4px;
+  }
+
+  /* Téléphone : chaque arme devient une fiche (nom, puis dégâts · attribut · prix, puis propriétés)
+     au lieu de 5 colonnes coupées. Libellés repris des en-têtes du tableau (à garder alignés). */
+  @media (max-width: 600px) {
+    .table-armes thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .table-armes,
+    .table-armes tbody {
+      display: block;
+    }
+    .table-armes tr {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-1) var(--spacing-3);
+      padding: var(--spacing-3) 0;
+      border-bottom: 1px solid var(--divider-color);
+      background: transparent;
+    }
+    .table-armes td {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      border: none;
+    }
+    .table-armes td:nth-child(1) {
+      grid-column: 1 / -1;
+      font-family: var(--font-family-heading);
+      font-size: var(--font-size-base);
+    }
+    .table-armes td:nth-child(4) {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+    .table-armes td:not(:first-child)::before {
+      color: var(--text-muted);
+      font-size: var(--font-size-xs);
+    }
+    .table-armes td:nth-child(2)::before {
+      content: 'Dégâts';
+    }
+    .table-armes td:nth-child(3)::before {
+      content: 'Attribut';
+    }
+    .table-armes td:nth-child(4)::before {
+      content: 'Propriétés & atouts';
+    }
+    .table-armes td:nth-child(5)::before {
+      content: 'Prix';
+    }
+  }
+</style>

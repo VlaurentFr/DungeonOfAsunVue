@@ -303,10 +303,10 @@
   ]
   const TIERS = [
     { id: 'all', label: 'Tous' },
-    { id: '1', label: 'Nv 1' },
-    { id: '2', label: 'Nv 2' },
-    { id: '3', label: 'Nv 3' },
-    { id: '4', label: 'Nv 4' }
+    { id: '1', label: 'Niveau 1' },
+    { id: '2', label: 'Niveau 2' },
+    { id: '3', label: 'Niveau 3' },
+    { id: '4', label: 'Niveau 4' }
   ]
 
   // --- État ---

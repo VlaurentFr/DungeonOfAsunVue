@@ -170,7 +170,7 @@
   .sommaire a {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    min-height: 44px;
     padding: 0 var(--spacing-3);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-sm);

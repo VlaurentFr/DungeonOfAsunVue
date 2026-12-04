@@ -106,12 +106,6 @@
 }
 
 /* En-tête */
-.rules-ui .hero-header {
-  background-color: var(--bg-surface-container-lowest);
-  padding: var(--spacing-6);
-  border-radius: var(--card-radius);
-  margin-bottom: var(--spacing-8);
-}
 .rules-ui .badge-group {
   display: flex;
   flex-wrap: wrap;
@@ -170,9 +164,11 @@
 .rules-ui .btn-surface:hover {
   background-color: var(--button-secondary-bg-hover);
 }
+/* Petits boutons des calculateurs : compacts en largeur, mais cible tactile de 44 px */
 .rules-ui .btn-sm {
-  font-size: var(--font-size-xs);
-  padding: 0.375rem var(--spacing-3);
+  min-height: 44px;
+  font-size: var(--font-size-sm);
+  padding: 0 var(--spacing-3);
 }
 
 /* Barre des chapitres : une rangée collée sous la navigation, groupes séparés par un filet ;
@@ -273,18 +269,6 @@
     display: block;
   }
 }
-.rules-ui .hero-header h1 {
-  margin: 0 0 var(--spacing-2);
-  font-size: var(--font-size-3xl);
-}
-@media (max-width: 768px) {
-  .rules-ui .hero-header {
-    padding: var(--spacing-4);
-  }
-  .rules-ui .hero-header h1 {
-    font-size: var(--font-size-xl);
-  }
-}
 
 /* Les colonnes de grille rétrécissent sous leur contenu (sinon un <select> aux longues
    options élargit la page sur mobile) */
@@ -342,9 +326,6 @@
   }
 }
 @media (min-width: 768px) {
-  .rules-ui .hero-header {
-    padding: var(--spacing-10);
-  }
   .rules-ui .grid-2 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -867,17 +848,6 @@
   color: var(--text-accent);
 }
 
-/* En-tête : surface de carte encadrée, pas un bloc noir */
-.rules-ui .hero-header {
-  position: relative;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-}
-.rules-ui .hero-header p {
-  color: var(--text-secondary);
-  max-width: 70ch;
-}
-
 /* Cartes : surface unique, bordure fine, padding régulier */
 .rules-ui .card-container,
 .rules-ui .card-low,
@@ -945,6 +915,15 @@
 }
 .rules-ui .sub-box {
   padding: var(--spacing-3) var(--spacing-4);
+}
+
+/* Pas de contours doublés (DESIGN.md) : dans une carte, un élément se détache par sa surface,
+   sans bordure. Les champs de formulaire et les lignes à filet (.flex-between) gardent la leur. */
+.rules-ui .card :is(.card, .sub-box:not(input, select, .flex-between), .tag-box, .tag-footer) {
+  border-color: transparent;
+}
+.rules-ui .card .card {
+  background: var(--bg-surface-container-high);
 }
 
 /* Formules : encadré à équerres discret, police à chasse fixe */
@@ -1030,9 +1009,15 @@
 }
 .rules-ui .sub-box.flex-between input {
   width: 64px;
-  min-height: 36px;
+  min-height: 44px; /* cible tactile */
 }
 
+/* Téléphone : cellules plus serrées, pour que les tableaux de 4 colonnes tiennent sans défiler */
+@media (max-width: 600px) {
+  .rules-ui .data-table :is(th, td) {
+    padding: var(--spacing-2);
+  }
+}
 /* Tableaux : en-têtes en Cinzel, plus de majuscules criardes */
 .rules-ui .data-table th {
   font-family: var(--font-family-heading);
@@ -1107,7 +1092,7 @@
 }
 .rules-ui .tab-pane:not(.abilities-layout) .sub-box.flex-between input {
   width: 72px;
-  min-height: 36px;
+  min-height: 44px; /* cible tactile */
 }
 /* Sous-titres successifs dans une carte : respiration avant chaque nouvelle partie */
 .rules-ui .card .stack-y > h3:not(:first-child),
@@ -1119,28 +1104,9 @@
    Page des Règles : même langage que le wiki et le suivi de la Pression
    ========================================================== */
 
-/* En-tête façon page du wiki (plus de bloc encadré) */
+/* En-tête de l'accueil des règles, façon page du wiki (plus de bloc encadré) */
 .rules-ui .rules-head {
   margin-bottom: var(--spacing-10);
-}
-.rules-ui .rules-head .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-1);
-  margin-bottom: var(--spacing-3);
-}
-.rules-ui .rules-head .tag {
-  padding: 0 var(--spacing-2);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-size: var(--font-size-xs);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-}
-.rules-ui .rules-head .tag:first-child {
-  border-color: var(--color-primary);
-  color: var(--text-accent);
 }
 .rules-ui .rules-head .page-title {
   margin: 0;
@@ -1151,18 +1117,6 @@
   font-family: var(--font-family-heading);
   font-size: var(--font-size-lg);
   color: var(--text-accent);
-}
-.rules-ui .rules-head-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--spacing-4) var(--spacing-8);
-}
-.rules-ui .rules-head .page-intro {
-  max-width: 65ch;
-  margin: 0;
-  color: var(--text-secondary);
 }
 
 /* Titre de l'onglet ouvert */

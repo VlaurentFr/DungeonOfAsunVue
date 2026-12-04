@@ -12,7 +12,7 @@
     { cle: 'int', nom: 'INT' },
     { cle: 'cha', nom: 'SAG' }
   ]
-  // Onglet Moteur : bonus de touche selon le rang de maîtrise
+  // Onglet Bases du jeu : bonus de touche selon le rang de maîtrise
   const BONUS_RANG: Record<string, number> = { E: 0, D: 1, C: 1, B: 2, A: 2, S: 3, M: 3, H: 4 }
 
   const PERSOS = GUIDE.personnages.map((p) => {

@@ -370,6 +370,69 @@
     background: var(--table-row-hover);
   }
 
+  /* Téléphone : chaque rang devient une fiche « libellé → valeur » au lieu de 8 colonnes
+     à faire défiler. Libellés repris des en-têtes du tableau ci-dessus (à garder alignés). */
+  @media (max-width: 600px) {
+    .rules-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .rules-table,
+    .rules-table tbody,
+    .rules-table tr {
+      display: block;
+    }
+    .rules-table tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 var(--spacing-4);
+      padding: var(--spacing-3) 0;
+      border-bottom: 1px solid var(--divider-color);
+      background: transparent;
+    }
+    .rules-table td {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--spacing-2);
+      padding: var(--spacing-1) 0;
+      border: none;
+      text-align: right;
+    }
+    .rules-table td:first-child {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+      padding-bottom: var(--spacing-2);
+    }
+    .rules-table td:not(:first-child)::before {
+      color: var(--text-muted);
+      text-align: left;
+    }
+    .rules-table td:nth-child(2)::before {
+      content: 'XP cumul.';
+    }
+    .rules-table td:nth-child(3)::before {
+      content: 'Dé bonus';
+    }
+    .rules-table td:nth-child(4)::before {
+      content: 'Bonus touche';
+    }
+    .rules-table td:nth-child(5)::before {
+      content: 'Total PV';
+    }
+    .rules-table td:nth-child(6)::before {
+      content: 'Dons';
+    }
+    .rules-table td:nth-child(7)::before {
+      content: 'Attr. bonus';
+    }
+    .rules-table td:nth-child(8)::before {
+      content: 'Pts comp./mag.';
+    }
+  }
+
   /* Rangs : progression du neutre au cramoisi */
   .rank-pill {
     display: inline-block;

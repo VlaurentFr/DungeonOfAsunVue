@@ -64,11 +64,20 @@
   const ecart = computed(() => (budget.value > 0 ? (total.value - budget.value) / budget.value : 0))
   const verdict = computed(() => verdictRencontre(total.value, budget.value).texte)
 
+  // Dernière ligne retirée, pour pouvoir l'annuler (oubliée dès qu'on ajoute une ligne)
+  const retiree = ref(null)
+
   function ajouterLigne() {
+    retiree.value = null
     lignes.value.push({ menace: 1, role: 'tireur', template: 'pietaille', qte: 1 })
   }
   function retirerLigne(i) {
+    retiree.value = { ligne: lignes.value[i], i }
     lignes.value.splice(i, 1)
+  }
+  function annulerRetrait() {
+    lignes.value.splice(retiree.value.i, 0, retiree.value.ligne)
+    retiree.value = null
   }
 
   // Tirages
@@ -216,7 +225,7 @@
           </div>
           <p class="text-sm">
             Le coût est multiplié par le rôle (Gros Dur ×0,9, Cogneur ×1,3, Cracheur ×0,95,
-            Embrouilleur ×0,7, Dorloteur ×0,5) et par le template (Menu Fretin ×0,7, Vieux Routier
+            Embrouilleur ×0,7, Dorloteur ×0,5) et par le modèle (Menu Fretin ×0,7, Vieux Routier
             ×1,15, Costaud ×2,2, Gros Bonnet ×3, Barbouillé ×1,25).
           </p>
         </div>
@@ -336,6 +345,21 @@
           </button>
         </div>
 
+        <p
+          class="retrait"
+          aria-live="polite"
+        >
+          <template v-if="retiree">
+            Ligne retirée.
+            <button
+              class="btn btn-surface btn-sm"
+              @click="annulerRetrait"
+            >
+              Annuler
+            </button>
+          </template>
+        </p>
+
         <div class="sub-box flex-between">
           <span>Coût total / budget</span>
           <strong class="text-primary">{{ total }} / {{ budget }}</strong>
@@ -363,7 +387,7 @@
               class="btn btn-surface btn-sm"
               @click="terrainTire = SITREPS.terrain[Math.floor(Math.random() * 6)]"
             >
-              Tirer
+              Lancer le d6
             </button>
           </div>
           <div
@@ -392,7 +416,7 @@
               class="btn btn-surface btn-sm"
               @click="twistTire = SITREPS.twists[Math.floor(Math.random() * 6)]"
             >
-              Tirer
+              Lancer le d6
             </button>
           </div>
           <p class="text-sm">À lancer au début des tours 3 et 5, ou quand le combat s'enlise.</p>
@@ -416,3 +440,14 @@
     </div>
   </section>
 </template>
+
+<style scoped>
+  /* Zone d'annulation : vide (hauteur nulle) tant qu'aucune ligne n'a été retirée */
+  .retrait {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    margin: 0;
+    color: var(--text-secondary);
+  }
+</style>

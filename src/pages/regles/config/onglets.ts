@@ -23,8 +23,8 @@ export const GROUPES: Groupe[] = [
     onglets: [
       {
         id: 'tab-engine',
-        court: 'Moteur',
-        long: 'I. Moteur de jeu et attributs',
+        court: 'Bases',
+        long: 'I. Bases du jeu : jets et attributs',
         composant: MoteurOnglet
       },
       {
@@ -47,8 +47,8 @@ export const GROUPES: Groupe[] = [
       },
       {
         id: 'tab-gear',
-        court: 'Arsenal',
-        long: 'V. Arsenal et consommables',
+        court: 'Équipement',
+        long: 'V. Équipement et consommables',
         composant: EquipementOnglet
       },
       {

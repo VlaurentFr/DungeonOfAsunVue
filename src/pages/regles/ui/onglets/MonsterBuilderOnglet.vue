@@ -40,9 +40,9 @@
       <div class="card card-container card-low">
         <div class="stack-y">
           <span class="label text-primary">Outil MJ</span>
-          <h3>Créer un monstre : Menace × Rôle × Template</h3>
+          <h3>Créer un monstre : Menace × Rôle × Modèle</h3>
           <p class="text-sm">
-            Choisis une Menace, un Rôle et un Template : les statistiques se calculent seules. Cet
+            Choisis une Menace, un Rôle et un Modèle : les statistiques se calculent seules. Cet
             outil sert aux créatures originales. Les monstres convertis de D&amp;D gardent leurs
             propres règles de conversion.
           </p>
@@ -83,7 +83,7 @@
             </option>
           </select>
 
-          <label class="text-xs">Template</label>
+          <label class="text-xs">Modèle</label>
           <select
             v-model="template"
             class="sub-box"
@@ -219,7 +219,7 @@
             <li class="sub-box">
               <strong>Coût de rencontre :</strong> coût de la Menace (1, 2, 5, 10, 25 pour les
               Menaces 1 à 5) × facteur du rôle (Gros Dur ×0,9, Cogneur ×1,3, Cracheur ×0,95,
-              Embrouilleur ×0,7, Dorloteur ×0,5) × facteur du template (Menu Fretin ×0,7, Vieux
+              Embrouilleur ×0,7, Dorloteur ×0,5) × facteur du modèle (Menu Fretin ×0,7, Vieux
               Routier ×1,15, Costaud ×2,2, Gros Bonnet ×3, Barbouillé ×1,25). Les capacités des
               rôles ne sont pas comptées dans ces facteurs. Le budget se calcule dans l'onglet «
               Situations de combat ».
