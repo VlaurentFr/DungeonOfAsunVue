@@ -66,7 +66,7 @@
       <div class="stack-y">
         <span class="label text-primary">Outil MJ</span>
         <h3>Récompenses et XP</h3>
-        <ul class="stack-y text-xs">
+        <ul class="stack-y text-sm">
           <li
             v-for="(r, i) in R.regles"
             :key="i"
@@ -123,7 +123,7 @@
               </tbody>
             </table>
           </div>
-          <p class="text-xs">
+          <p class="text-sm">
             Coup d'éclat : D6 × {{ R.xp.eclat.valeur_par_point }} XP,
             {{ R.xp.eclat.max_par_session }} au maximum par session. XP de session plafonnée à
             {{ fmt(R.xp.plafond_session) }}.
@@ -156,7 +156,7 @@
               </tbody>
             </table>
           </div>
-          <p class="text-xs">
+          <p class="text-sm">
             Sessions calculées avec {{ fmt(R.xp.xp_moyenne_session) }} XP par session en moyenne. La
             campagne démarre au rang C ({{ fmt(R.xp.depart) }} XP).
           </p>
@@ -168,7 +168,7 @@
             step="500"
             class="sub-box"
           />
-          <div class="sub-box text-xs">
+          <div class="sub-box text-sm">
             Rang du personnage : <strong class="text-primary">{{ rangDeXp.courant.rang }}</strong>
             <span v-if="rangDeXp.suivant">
               — prochain rang ({{ rangDeXp.suivant.rang }}) dans
@@ -275,7 +275,7 @@
             <span>XP par PJ</span>
             <strong class="text-primary">{{ fmt(xp) }}</strong>
           </div>
-          <p class="text-xs">
+          <p class="text-sm">
             = socle {{ fmt(session.socle) }} + défis {{ fmt(xpDefis) }} + coups d'éclat
             {{ fmt(xpEclats) }}
             <span v-if="plafonne"> (plafonné à {{ fmt(R.xp.plafond_session) }})</span>
@@ -306,7 +306,7 @@
           >
             Le butin dépasse la paie prévue : le groupe est plus riche que le barème.
           </p>
-          <p class="text-xs text-outline">{{ R.ec.note }}</p>
+          <p class="text-sm text-outline">{{ R.ec.note }}</p>
         </div>
       </div>
     </div>

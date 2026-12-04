@@ -35,12 +35,17 @@ describe('sections des règles', () => {
   })
 
   it('le nom de chaque réflexe trouve sa section, sans doublon', () => {
-    const base = REFLEXES.map((r) => ({ id: r.section, titre: `Titre ${r.section}`, onglet: r.onglet }))
+    const base = REFLEXES.map((r) => ({
+      id: r.section,
+      titre: `Titre ${r.section}`,
+      onglet: r.onglet
+    }))
     const sections = enrichir(
       base,
       REFLEXES.map((r) => ({ section: r.section, mots: `${r.titre} ${r.mots}` }))
     )
-    for (const r of REFLEXES) expect(rechercher(sections, r.titre).map((s) => s.id)).toContain(r.section)
+    for (const r of REFLEXES)
+      expect(rechercher(sections, r.titre).map((s) => s.id)).toContain(r.section)
     expect(rechercher(sections, 'absorption').map((s) => s.id)).toEqual(['esquive-et-armure'])
   })
 

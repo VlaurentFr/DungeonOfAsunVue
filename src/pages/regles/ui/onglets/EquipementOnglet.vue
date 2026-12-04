@@ -1,3 +1,7 @@
+<script setup lang="ts">
+  import TablePR from '../TablePR.vue'
+</script>
+
 <template>
   <section class="tab-pane">
     <!-- Armes Blanches -->
@@ -138,10 +142,11 @@
     <!-- Armures -->
     <div class="card card-low mt-8">
       <h3 class="title-md mb-4">Armures et boucliers</h3>
-      <p class="text-xs text-outline mb-4">
-        PR efficace maximale selon votre rang du personnage : E à C 3 · B 4 · A 5 · S 6 · M 7 · H 8.
-        Au-delà, la PR de l'équipement est sans effet.
+      <p class="text-sm text-outline">
+        PR efficace maximale selon le rang du personnage. Au-delà, la PR de l'équipement est sans
+        effet.
       </p>
+      <TablePR class="mb-4" />
       <div class="grid-4">
         <div class="card card-container">
           <div class="flex-between mb-2">
@@ -299,7 +304,7 @@
             <span class="text-xs font-bold">50 EC</span>
           </div>
         </div>
-        <p class="text-xs text-outline">
+        <p class="text-sm text-outline">
           Cf:
           <RouterLink
             to="/wiki-object"

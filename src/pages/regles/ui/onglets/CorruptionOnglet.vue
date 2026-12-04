@@ -69,7 +69,7 @@
             <strong>Éclats de Cristal (EC)</strong>, fragments résiduels d'énergie condensée,
             servent de monnaie d'échange auprès des marchands et clans troglodytes.
           </p>
-          <div class="stack-y text-xs">
+          <div class="stack-y text-sm">
             <div class="sub-box flex-between">
               <span>Ration de survie / Torche</span><strong>2 EC</strong>
             </div>
@@ -92,7 +92,7 @@
           <p>
             Chaque arme et armure possède une réserve de Points de Qualité (généralement 3 à 5 PQ).
           </p>
-          <ul class="stack-y text-xs">
+          <ul class="stack-y text-sm">
             <li class="sub-box">
               <strong class="text-error">• Perte d'1 PQ pour une arme :</strong> survient sur un
               <strong>Échec Sombre (20 naturel)</strong>. À 0 PQ, l'arme se brise définitivement.

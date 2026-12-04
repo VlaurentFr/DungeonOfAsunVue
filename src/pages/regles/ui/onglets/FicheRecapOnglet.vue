@@ -1,3 +1,7 @@
+<script setup lang="ts">
+  import TablePR from '../TablePR.vue'
+</script>
+
 <template>
   <section class="tab-pane">
     <div>
@@ -152,16 +156,19 @@
           <p class="text-sm">
             Absorption (PR) : L'armure réduit les dégâts fixes contre tout type de dégâts. Une
             attaque qui touche inflige toujours au moins 1 dégât, quelle que soit la PR. La PR
-            efficace est plafonnée selon le rang du personnage : 3 + palier (E à C : 3, B : 4, A :
-            5, S : 6, M : 7, H : 8) ; l'excédent n'a aucun effet. Les créatures n'ont pas de PR :
-            leur solidité est dans leurs PV. Avec un bouclier, la parade est automatique : le
-            bouclier augmente la PR de son porteur.
+            efficace est plafonnée selon le rang du personnage (3 + palier) ; l'excédent n'a aucun
+            effet.
+          </p>
+          <TablePR />
+          <p class="text-sm">
+            Les créatures n'ont pas de PR : leur solidité est dans leurs PV. Avec un bouclier, la
+            parade est automatique : le bouclier augmente la PR de son porteur.
           </p>
           <p class="text-sm">
             Un score élevé de DEX rend le personnage insaisissable en imposant un malus direct aux
             attaques adverses :
           </p>
-          <div class="stack-y text-xs">
+          <div class="stack-y text-sm">
             <div class="sub-box flex-between">
               <span>DEX 1 à 4</span><strong>Malus infligé : 0</strong>
             </div>
@@ -196,7 +203,7 @@
             À 0 PV, le personnage est <strong class="text-error">Mourant</strong> au sol. Il subit
             l'état d'Agonie :
           </p>
-          <div class="stack-y text-xs">
+          <div class="stack-y text-sm">
             <div class="sub-box">
               • Vouloir agir ou ramper exige un <strong>jet de FOR</strong> (échec = +1 Blessure).
             </div>
@@ -222,7 +229,7 @@
             Les Blessures ne viennent plus seulement de l'Agonie. Un personnage gagne
             <strong class="text-error">+1 Blessure</strong> quand il subit :
           </p>
-          <div class="stack-y text-xs">
+          <div class="stack-y text-sm">
             <div class="sub-box">
               • <strong>Un Coup Critique</strong> (1 naturel de l'attaquant).
             </div>
@@ -242,7 +249,7 @@
             d'attaque, de sort et d'attribut (y compris le jet de FOR de l'Agonie). L'esquive
             passive n'est pas modifiée.
           </p>
-          <div class="stack-y text-xs">
+          <div class="stack-y text-sm">
             <div class="sub-box flex-between">
               <span>1 à 2 Blessures — Palier I : Égratigné</span>
               <strong class="text-primary">-1 aux seuils</strong>
@@ -262,7 +269,7 @@
           </div>
         </div>
       </div>
-      <p class="text-xs text-outline mt-3">
+      <p class="text-sm text-outline mt-3">
         Récupération : 1 Blessure guérie par repos complet, en lieu sûr et fortifié.
       </p>
     </div>
@@ -335,7 +342,7 @@
   }
   .help-container h3 {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: var(--font-size-base);
     color: var(--text-primary);
   }
   .help-subtitle {
@@ -350,7 +357,7 @@
   .rules-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm); /* donnée de tableau : 14 px */
     text-align: center;
   }
   .rules-table th {

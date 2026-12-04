@@ -104,7 +104,7 @@
         <div class="stack-y">
           <span class="label text-secondary">Résultat</span>
           <h3 data-no-index>{{ monstre.nom || 'Bestiole sans nom' }}</h3>
-          <p class="text-xs">
+          <p class="text-sm">
             {{ monstre.roleNom }} · {{ monstre.templateNom }} · Menace {{ monstre.menace }}
           </p>
 
@@ -203,7 +203,7 @@
       <div class="card card-container card-low">
         <div class="stack-y">
           <span class="label text-secondary">Rappels du bestiaire</span>
-          <ul class="stack-y text-xs">
+          <ul class="stack-y text-sm">
             <li class="sub-box">
               <strong>Pas de PR :</strong> les créatures n'ont ni maîtrise ni PR, leur solidité est
               dans leurs PV.
@@ -241,7 +241,7 @@
             {{ copie ? 'Copié !' : 'Copier le JSON' }}
           </button>
         </div>
-        <p class="text-xs">
+        <p class="text-sm">
           À coller dans <code>data/articles/monstre/article_N.json</code>, puis à compléter
           (famille, habitat, texte, butin) et à ajouter à <code>articles_index.json</code>.
         </p>

@@ -125,7 +125,7 @@
               {{ d.label }}
             </option>
           </select>
-          <p class="text-xs">Victoire visée : environ {{ victoireVisee }} des combats.</p>
+          <p class="text-sm">Victoire visée : environ {{ victoireVisee }} des combats.</p>
 
           <label class="text-xs">Usage de la Pression (module optionnel)</label>
           <select
@@ -183,7 +183,7 @@
             </option>
           </select>
 
-          <p class="text-xs text-outline">
+          <p class="text-sm text-outline">
             Rangs M et H non calibrés. Le budget repose sur des simulations sans capacités ni soins,
             avec la PR plafonnée selon le rang : en jeu, il est juste à environ 15 % près.
           </p>
@@ -197,7 +197,7 @@
             <span>Budget total</span>
             <strong class="text-primary">{{ budget }}</strong>
           </div>
-          <p class="text-xs">
+          <p class="text-sm">
             = {{ nbPj }} PJ × {{ budgetParPj }} ({{ rang.label }}, {{ difficulte.label }}) ×
             {{ sitrep.modif_budget }} (situation, {{ sitrep.calibrage }}) ×
             {{ pressionUsage.mult }} (Pression) × {{ potionsUsage.mult }} (potions) ×
@@ -214,7 +214,7 @@
               ><strong class="text-primary">{{ c }}</strong>
             </div>
           </div>
-          <p class="text-xs">
+          <p class="text-sm">
             Le coût est multiplié par le rôle (Gros Dur ×0,9, Cogneur ×1,3, Cracheur ×0,95,
             Embrouilleur ×0,7, Dorloteur ×0,5) et par le template (Menu Fretin ×0,7, Vieux Routier
             ×1,15, Costaud ×2,2, Gros Bonnet ×3, Barbouillé ×1,25).
@@ -243,7 +243,7 @@
         </div>
 
         <span class="label text-secondary">Règles spéciales</span>
-        <ul class="stack-y text-xs">
+        <ul class="stack-y text-sm">
           <li
             v-for="r in sitrep.regles_speciales"
             :key="r.titre"
@@ -255,7 +255,7 @@
 
         <template v-if="sitrep.renforts.length">
           <span class="label text-secondary">Renforts (part du budget total)</span>
-          <ul class="stack-y text-xs">
+          <ul class="stack-y text-sm">
             <li
               v-for="r in sitrep.renforts"
               :key="r.tour"
@@ -269,7 +269,7 @@
           </ul>
         </template>
 
-        <div class="sub-box text-xs">
+        <div class="sub-box text-sm">
           <strong class="text-error">Secrets du MJ :</strong> {{ sitrep.secrets_mj }}
         </div>
       </div>
@@ -340,13 +340,13 @@
           <span>Coût total / budget</span>
           <strong class="text-primary">{{ total }} / {{ budget }}</strong>
         </div>
-        <div class="sub-box text-xs">
+        <div class="sub-box text-sm">
           <strong>{{ verdict }}</strong>
           <span v-if="total > 0">
             ({{ ecart >= 0 ? '+' : '' }}{{ Math.round(ecart * 100) }} % par rapport au budget)</span
           >
         </div>
-        <p class="text-xs text-outline">
+        <p class="text-sm text-outline">
           La difficulté monte très vite au-dessus du budget : au rang B, 3 monstres de Menace 3
           donnent environ 99 % de victoire, 4 monstres environ 65 %, 5 monstres moins de 10 %.
         </p>
@@ -372,7 +372,7 @@
           >
             <strong>{{ terrainTire.d6 }}. {{ terrainTire.titre }} :</strong> {{ terrainTire.texte }}
           </div>
-          <ul class="stack-y text-xs">
+          <ul class="stack-y text-sm">
             <li
               v-for="t in SITREPS.terrain"
               :key="t.d6"
@@ -395,14 +395,14 @@
               Tirer
             </button>
           </div>
-          <p class="text-xs">À lancer au début des tours 3 et 5, ou quand le combat s'enlise.</p>
+          <p class="text-sm">À lancer au début des tours 3 et 5, ou quand le combat s'enlise.</p>
           <div
             v-if="twistTire"
             class="sub-box text-xs"
           >
             <strong>{{ twistTire.d6 }}. {{ twistTire.titre }} :</strong> {{ twistTire.texte }}
           </div>
-          <ul class="stack-y text-xs">
+          <ul class="stack-y text-sm">
             <li
               v-for="t in SITREPS.twists"
               :key="t.d6"

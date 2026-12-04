@@ -94,7 +94,7 @@
           Tout le monde a de la Pression en soi. La plupart des gens ne la sentent jamais, jusqu'au
           jour où ils poussent un peu fort. Personne ne sait vraiment où va ce qui s'échappe.
         </p>
-        <p class="text-xs">
+        <p class="text-sm">
           Ce module est facultatif. Il ajoute un choix risqué : pousser ses pouvoirs pour agir plus,
           au prix d'une jauge qui monte. Sans lui, tout le reste des règles fonctionne.
         </p>
@@ -108,12 +108,12 @@
         <div class="card card-container card-low">
           <div class="stack-y">
             <span class="label text-secondary">La jauge</span>
-            <div class="sub-box text-xs">
+            <div class="sub-box text-sm">
               <strong>Capacité de Pression = SAG + {{ PRESSION.capacite.base }}</strong
               ><br />
               La Pression commence à 0 à chaque combat et retombe à 0 à la fin du combat.
             </div>
-            <div class="sub-box text-xs">
+            <div class="sub-box text-sm">
               <strong class="text-primary">{{ PRESSION.zone.nom }}</strong> : dès que la Pression
               atteint la moitié de la capacité (arrondie au supérieur), vous gagnez
               <strong>+{{ PRESSION.zone.bonus_seuil }} au seuil</strong> de tous vos jets d'attaque
@@ -125,7 +125,7 @@
         <div class="card card-container card-low">
           <div class="stack-y">
             <span class="label text-error">{{ PRESSION.eclatement.nom }}</span>
-            <p class="text-xs">
+            <p class="text-sm">
               Quand la Pression atteint la capacité, c'est l'{{ PRESSION.eclatement.nom }} : la
               Pression retombe à 0, vous perdez votre <strong>prochaine Action Principale</strong>,
               et vous lancez 1d6. Un Éclatement déjà subi dans le même combat ajoute
@@ -160,7 +160,7 @@
         <div class="card card-container card-low">
           <div class="stack-y">
             <span class="label text-secondary">Gonflé à bloc</span>
-            <p class="text-xs">
+            <p class="text-sm">
               Une fois par tour, vous gagnez une
               <strong>Action Principale supplémentaire</strong> (sans déplacement). En échange, vous
               gagnez de la Pression selon la piste ci-dessous. La piste ne se remet à zéro qu'au
@@ -191,13 +191,13 @@
         <div class="card card-container card-low">
           <div class="stack-y">
             <span class="label text-secondary">{{ PRESSION.decompresser.nom }}</span>
-            <p class="text-xs">
+            <p class="text-sm">
               <strong>Action Principale :</strong> vous retirez la moitié de votre Pression
               (arrondie au supérieur). Le meilleur moyen d'éviter l'Éclatement.
             </p>
             <span class="label text-secondary">Pour le MJ</span>
-            <div class="sub-box text-xs">{{ PRESSION.mj.usage_budget }}</div>
-            <div class="sub-box text-xs">{{ PRESSION.mj.autres_sources }}</div>
+            <div class="sub-box text-sm">{{ PRESSION.mj.usage_budget }}</div>
+            <div class="sub-box text-sm">{{ PRESSION.mj.autres_sources }}</div>
           </div>
         </div>
       </div>
@@ -387,7 +387,7 @@
   }
   .compteur-val {
     font-family: var(--font-family-heading);
-    font-size: 3rem;
+    font-size: var(--font-size-4xl);
     line-height: 1;
     color: var(--text-primary);
   }
@@ -597,9 +597,6 @@
     }
     .reset {
       margin-left: 0;
-    }
-    .compteur-val {
-      font-size: 2.5rem;
     }
   }
 </style>

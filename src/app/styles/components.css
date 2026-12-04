@@ -18,16 +18,34 @@
   font-weight: var(--font-weight-bold);
 }
 .rules-ui .title-md {
-  font-size: 1.1rem;
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
 }
+/* Rôles de texte des règles (passe typeset) : malgré leur nom historique,
+   text-sm = texte de règle (16 px, plancher de DESIGN.md) et
+   text-xs = précision, libellé, donnée de tableau (14 px).
+   Les badges et coûts gardent leurs propres classes en 12 px. */
 .rules-ui .text-sm {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   color: var(--text-secondary);
 }
 .rules-ui .text-xs {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   color: var(--text-secondary);
+}
+/* Paragraphes de règle : mesure de lecture (≈ 65 caractères) et interligne aéré sur fond sombre */
+.rules-ui [data-onglet] p {
+  max-width: 65ch;
+  line-height: var(--line-height-relaxed);
+}
+.rules-ui [data-onglet] li {
+  max-width: 75ch;
+}
+.rules-ui :is(p, li) {
+  text-wrap: pretty;
+}
+.rules-ui :is(h1, h2, h3, h4) {
+  text-wrap: balance;
 }
 .rules-ui .text-outline {
   color: var(--text-primary);
@@ -768,7 +786,6 @@
     display: none;
   }
 }
-
 
 /* Élément pas encore disponible */
 .bientot {

@@ -365,7 +365,7 @@
             <span>Créatures (Menu Fretin : ½)</span>
             <strong>{{ effectif }} / {{ EFFECTIF_MAX }}</strong>
           </div>
-          <p class="text-xs">
+          <p class="text-sm">
             Budget = {{ nbPj }} PJ × budget par PJ selon le rang et la difficulté
             <template v-if="sitrep"> × {{ sitrep.modif_budget }} (situation)</template>. Coût d’une
             créature = Menace × rôle × template.
@@ -530,7 +530,7 @@
           <div class="sub-box"><strong>Objectif des PJ :</strong> {{ sitrep.objectif_pj }}</div>
           <div class="sub-box"><strong>Défaite :</strong> {{ sitrep.defaite }}</div>
         </div>
-        <ul class="stack-y text-xs">
+        <ul class="stack-y text-sm">
           <li
             v-for="r in sitrep.regles_speciales"
             :key="r.titre"
@@ -590,7 +590,7 @@
             </tbody>
           </table>
         </div>
-        <p class="text-xs">
+        <p class="text-sm">
           Prix de revente selon la rareté (barème des Récompenses), par objet trouvé.
         </p>
       </div>

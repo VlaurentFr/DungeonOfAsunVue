@@ -82,7 +82,8 @@
           :to="{ query: { tab: o.id } }"
           class="chapitre"
         >
-          <span class="num">{{ numero(o.long) }}</span>{{ o.long.split('. ').slice(1).join('. ') }}
+          <span class="num">{{ numero(o.long) }}</span
+          >{{ o.long.split('. ').slice(1).join('. ') }}
         </RouterLink>
       </nav>
     </aside>

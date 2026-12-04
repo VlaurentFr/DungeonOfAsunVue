@@ -6,10 +6,7 @@ export type Section = { id: string; titre: string; onglet: string; mots?: string
 
 /** Texte sans accents ni casse, pour comparer « agonie » et « Agonie ». */
 export const normaliser = (texte: string) =>
-  texte
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
+  texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 /** « À 0 PV : l'Agonie » → « a-0-pv-l-agonie » */
 export const ancre = (texte: string) =>

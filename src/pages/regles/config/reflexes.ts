@@ -2,7 +2,13 @@
 // `section` est l'ancre du <h3> visé (voir lib/sections.ts, fonction ancre) ;
 // `mots` rend la section trouvable par la recherche sous ces noms-là.
 
-export type Reflexe = { titre: string; resume: string; onglet: string; section: string; mots: string }
+export type Reflexe = {
+  titre: string
+  resume: string
+  onglet: string
+  section: string
+  mots: string
+}
 
 export const REFLEXES: Reflexe[] = [
   {
