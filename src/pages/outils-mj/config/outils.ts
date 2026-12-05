@@ -3,13 +3,14 @@ import type { Component } from 'vue'
 import MonstresOutil from '../ui/outils/MonstresOutil.vue'
 import RencontreOutil from '../ui/outils/RencontreOutil.vue'
 import SituationOutil from '../ui/outils/SituationOutil.vue'
+import CombatOutil from '../ui/outils/CombatOutil.vue'
 import TiragesOutil from '../ui/outils/TiragesOutil.vue'
 import RecompensesOutil from '../ui/outils/RecompensesOutil.vue'
 
 export type Outil = { id: string; nom: string; aide: string; composant: Component }
 export type Moment = { nom: string; outils: Outil[] }
 
-// `aide` est le sous-titre par défaut ; le rail le remplace par l'état de la séance pour Situation et Rencontre
+// `aide` est le sous-titre par défaut ; le rail le remplace par l'état de la séance pour Situation, Rencontre et Combat
 export const MOMENTS: Moment[] = [
   {
     nom: 'Préparer',
@@ -37,6 +38,12 @@ export const MOMENTS: Moment[] = [
   {
     nom: 'En jeu',
     outils: [
+      {
+        id: 'combat',
+        nom: 'Combat',
+        aide: 'PV, états et butin des monstres',
+        composant: CombatOutil
+      },
       {
         id: 'tirages',
         nom: 'Tirages',

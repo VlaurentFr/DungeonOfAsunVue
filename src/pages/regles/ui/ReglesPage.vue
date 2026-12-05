@@ -247,4 +247,13 @@
       flex-direction: column;
     }
   }
+  /* Très petit écran : la recherche passe sous le retour, sur toute la largeur */
+  @media (max-width: 400px) {
+    .chapitre-tete {
+      flex-wrap: wrap;
+    }
+    .recherche-chapitre {
+      flex-basis: 100%;
+    }
+  }
 </style>

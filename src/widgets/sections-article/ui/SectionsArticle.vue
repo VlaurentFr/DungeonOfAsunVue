@@ -54,6 +54,7 @@
   }
   /* Seul le texte coule autour d'un élément en marge ; les blocs composés passent dessous */
   .wiki-section:not(.type-text):not(.type-image):not(.type-exergue) {
+    margin: 16px 0;
     clear: both;
   }
 

@@ -277,7 +277,7 @@
     align-items: center;
     gap: var(--spacing-2);
     min-height: 44px;
-    padding: 0 var(--spacing-3);
+    padding: 0 var(--spacing-3) 0 0;
     border-radius: var(--radius-sm);
     color: var(--navigation-text);
     font-size: var(--font-size-sm);

@@ -12,7 +12,7 @@
   const LARGEURS: Record<string, string> = {
     Prix: '6.5rem',
     Rareté: '8rem',
-    'Dégâts de base': '7rem',
+    'Dégâts de base': '9.5rem',
     Attribut: '6.5rem',
     'Protection (PR)': '8rem',
     'Malus DEX': '7rem'
@@ -76,11 +76,23 @@
             @click="trierPar(j)"
           >
             {{ colonne }}
-            <span
+            <!-- Deux pointes : celle du sens actif s'allume -->
+            <svg
               class="sens"
+              viewBox="0 0 10 14"
+              width="10"
+              height="14"
               aria-hidden="true"
-              >{{ tri?.colonne === j ? (tri.sens === 'asc' ? '↑' : '↓') : '↕' }}</span
             >
+              <path
+                d="M5 1 9 6H1z"
+                :class="{ on: tri?.colonne === j && tri.sens === 'asc' }"
+              />
+              <path
+                d="M5 13 1 8h8z"
+                :class="{ on: tri?.colonne === j && tri.sens === 'desc' }"
+              />
+            </svg>
           </button>
           <template v-else>{{ colonne }}</template>
         </th>
@@ -153,11 +165,22 @@
     vertical-align: top;
     overflow-wrap: anywhere;
   }
-  thead th {
+  /* En-têtes : même style que les tableaux des Règles (Cinzel cuivré), une seule ligne,
+     centrés verticalement ; les classes de cellule (nom, nombre) ne s'y appliquent pas */
+  thead th,
+  thead th.c-nom,
+  thead th.c-nombre {
+    height: 48px;
     padding: 0 var(--spacing-3);
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow-wrap: normal;
     color: var(--text-accent);
-    font-family: var(--font-family-body);
-    font-weight: var(--font-weight-medium);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: none;
     background: var(--bg-surface-container-high);
   }
   tbody tr:nth-child(odd) {
@@ -211,7 +234,15 @@
     outline-offset: 2px;
   }
   .sens {
+    flex: none;
     color: var(--text-link);
+  }
+  .sens path {
+    fill: currentColor;
+    opacity: 0.35;
+  }
+  .sens path.on {
+    opacity: 1;
   }
 
   .pastille {
@@ -254,9 +285,12 @@
     thead tr {
       display: contents;
     }
-    thead th {
+    thead th,
+    thead th.c-nom,
+    thead th.c-nombre {
       display: none;
       width: auto !important;
+      height: auto;
       background: none;
       padding: 0;
     }

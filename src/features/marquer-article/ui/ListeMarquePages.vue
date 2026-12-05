@@ -17,60 +17,64 @@
     </button>
   </div>
 
-  <transition name="fade">
-    <div
-      v-if="isOpen"
-      class="backdrop"
-    >
-      <OnClickOutside @trigger="closeList">
-        <dialog
-          open
-          class="dialog"
-          aria-modal="true"
-          aria-labelledby="bookmark-title"
-        >
-          <p
-            id="bookmark-title"
-            class="dialog-title orn-title"
+  <!-- Rendue dans <body> : dans la barre de navigation (flou d'arrière-plan, translation),
+       le fond « plein écran » restait enfermé dans la barre -->
+  <Teleport to="body">
+    <transition name="fade">
+      <div
+        v-if="isOpen"
+        class="backdrop"
+      >
+        <OnClickOutside @trigger="closeList">
+          <dialog
+            open
+            class="dialog"
+            aria-modal="true"
+            aria-labelledby="bookmark-title"
           >
-            Articles sauvegardés
-          </p>
-          <ul
-            v-if="articles.length"
-            ref="listeRef"
-            class="list"
-          >
-            <li
-              v-for="article of articles"
-              :key="article.type + article.id"
+            <p
+              id="bookmark-title"
+              class="dialog-title orn-title"
             >
-              <RouterLink :to="article.url + '/' + article.id">
-                <span class="result-head">
-                  <strong>{{ article.title }}</strong>
-                  <span class="result-type">{{ article.type }}</span>
-                </span>
-                <span class="result-desc">
-                  {{ article.description.slice(0, 90)
-                  }}{{ article.description.length > 90 ? '…' : '' }}
-                </span>
-              </RouterLink>
-            </li>
-          </ul>
-          <p
-            v-else
-            class="empty"
-          >
-            Aucun signet pour l'instant. Utilisez l'icône
-            <i
-              class="far fa-bookmark"
-              aria-hidden="true"
-            ></i>
-            d'un article pour le retrouver ici.
-          </p>
-        </dialog>
-      </OnClickOutside>
-    </div>
-  </transition>
+              Articles sauvegardés
+            </p>
+            <ul
+              v-if="articles.length"
+              ref="listeRef"
+              class="list"
+            >
+              <li
+                v-for="article of articles"
+                :key="article.type + article.id"
+              >
+                <RouterLink :to="article.url + '/' + article.id">
+                  <span class="result-head">
+                    <strong>{{ article.title }}</strong>
+                    <span class="result-type">{{ article.type }}</span>
+                  </span>
+                  <span class="result-desc">
+                    {{ article.description.slice(0, 90)
+                    }}{{ article.description.length > 90 ? '…' : '' }}
+                  </span>
+                </RouterLink>
+              </li>
+            </ul>
+            <p
+              v-else
+              class="empty"
+            >
+              Aucun signet pour l'instant. Utilisez l'icône
+              <i
+                class="far fa-bookmark"
+                aria-hidden="true"
+              ></i>
+              d'un article pour le retrouver ici.
+            </p>
+          </dialog>
+        </OnClickOutside>
+      </div>
+    </transition>
+  </Teleport>
 </template>
 
 <script setup lang="ts">

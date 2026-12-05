@@ -49,55 +49,63 @@
             propres règles de conversion.
           </p>
 
-          <label class="text-xs">Nom (facultatif)</label>
-          <input
-            v-model="nom"
-            type="text"
-            class="sub-box"
-            placeholder="Ex. : Rôdeur des galeries"
-          />
+          <label class="champ-saisie">
+            <span>Nom (facultatif)</span>
+            <input
+              v-model="nom"
+              type="text"
+              class="sub-box"
+              placeholder="Ex. : Rôdeur des galeries"
+            />
+          </label>
 
-          <label class="text-xs">Menace</label>
-          <select
-            v-model="menace"
-            class="sub-box"
-          >
-            <option
-              v-for="n in 5"
-              :key="n"
-              :value="n"
+          <label class="champ-saisie">
+            <span>Menace</span>
+            <select
+              v-model="menace"
+              class="sub-box"
             >
-              Menace {{ n }}
-            </option>
-          </select>
+              <option
+                v-for="n in 5"
+                :key="n"
+                :value="n"
+              >
+                Menace {{ n }}
+              </option>
+            </select>
+          </label>
 
-          <label class="text-xs">Rôle</label>
-          <select
-            v-model="role"
-            class="sub-box"
-          >
-            <option
-              v-for="(r, id) in BUILDER.roles"
-              :key="id"
-              :value="id"
+          <label class="champ-saisie">
+            <span>Rôle</span>
+            <select
+              v-model="role"
+              class="sub-box"
             >
-              {{ r.nom }} (×{{ r.cout }}) — {{ r.description }}
-            </option>
-          </select>
+              <option
+                v-for="(r, id) in BUILDER.roles"
+                :key="id"
+                :value="id"
+              >
+                {{ r.nom }} (×{{ r.cout }}) — {{ r.description }}
+              </option>
+            </select>
+          </label>
 
-          <label class="text-xs">Modèle</label>
-          <select
-            v-model="template"
-            class="sub-box"
-          >
-            <option
-              v-for="(t, id) in BUILDER.templates"
-              :key="id"
-              :value="id"
+          <label class="champ-saisie">
+            <span>Modèle</span>
+            <select
+              v-model="template"
+              class="sub-box"
             >
-              {{ t.nom }} (×{{ t.cout }}) — {{ t.description }}
-            </option>
-          </select>
+              <option
+                v-for="(t, id) in BUILDER.templates"
+                :key="id"
+                :value="id"
+              >
+                {{ t.nom }} (×{{ t.cout }}) — {{ t.description }}
+              </option>
+            </select>
+          </label>
         </div>
       </div>
 

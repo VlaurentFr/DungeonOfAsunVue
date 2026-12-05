@@ -12,25 +12,23 @@
   <section class="tab-pane">
     <div class="card card-container card-low mb-6">
       <div class="stack-y">
-        <label
-          class="text-xs"
-          for="situation-seance"
-          >Situation de la séance</label
-        >
-        <select
-          id="situation-seance"
-          v-model="s.sitrepId.value"
-          class="sub-box"
-        >
-          <option value="">Aucune : un combat ordinaire (×1)</option>
-          <option
-            v-for="x in SITREPS.sitreps"
-            :key="x.id"
-            :value="x.id"
+        <label class="champ-saisie">
+          <span>Situation de la séance</span>
+          <select
+            id="situation-seance"
+            v-model="s.sitrepId.value"
+            class="sub-box"
           >
-            {{ x.nom }} (×{{ x.modif_budget }})
-          </option>
-        </select>
+            <option value="">Aucune : un combat ordinaire (×1)</option>
+            <option
+              v-for="x in SITREPS.sitreps"
+              :key="x.id"
+              :value="x.id"
+            >
+              {{ x.nom }} (×{{ x.modif_budget }})
+            </option>
+          </select>
+        </label>
         <div class="sub-box flex-between">
           <span>Budget de la rencontre</span>
           <strong class="text-primary">{{ budget }}</strong>

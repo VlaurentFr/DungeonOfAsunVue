@@ -121,17 +121,17 @@
       </div>
     </div>
 
-    <!-- Le suivi de la jauge vit dans la fiche de l'aventurier : la capacité y vient de sa SAG -->
+    <!-- Le suivi de la jauge vivra dans la fiche de l'aventurier (Builder en pause : pas de lien) -->
     <div class="card card-container card-low suivi-renvoi">
       <span class="label text-primary">Suivi de la Pression</span>
       <p class="text-sm">
-        La jauge se suit dans la fiche de votre aventurier : sa capacité y est calculée d'après
-        votre SAG, et elle se vide d'elle-même au repos long.
+        La jauge se suivra dans la fiche de votre aventurier : sa capacité y sera calculée d'après
+        votre SAG, et elle se videra d'elle-même au repos long.
       </p>
-      <RouterLink
-        to="/builder"
-        class="renvoi"
-        >Ouvrir mes aventuriers</RouterLink
+      <span
+        class="renvoi bientot"
+        aria-disabled="true"
+        >Mes aventuriers <span class="bientot-badge">Bientôt</span></span
       >
     </div>
   </section>
@@ -145,10 +145,7 @@
     color: var(--text-link);
     font-weight: var(--font-weight-medium);
   }
-  .suivi-renvoi .renvoi::after {
-    content: '\00a0→';
-  }
-  .suivi-renvoi .renvoi:hover {
-    color: var(--text-link-hover);
+  .suivi-renvoi .renvoi {
+    gap: var(--spacing-2);
   }
 </style>

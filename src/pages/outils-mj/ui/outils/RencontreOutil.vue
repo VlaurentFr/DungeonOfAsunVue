@@ -245,6 +245,9 @@
             <label>
               <span>Habitat</span>
               <select v-model="habitat">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
                 <option value="">Tous</option>
                 <option
                   v-for="h in HABITATS"
@@ -704,7 +707,7 @@
   .champs label > span,
   .ajout > span {
     color: var(--text-muted);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm);
   }
   .case {
     flex-direction: row;
@@ -894,7 +897,7 @@
   .ajout select {
     width: 100%;
     min-height: 44px;
-    padding: 0 var(--spacing-3);
+    padding: var(--spacing-2) var(--spacing-3);
     background: var(--input-bg);
     color: var(--input-text);
     border: 1px solid var(--input-border);

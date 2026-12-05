@@ -7,11 +7,7 @@
 <template>
   <div class="retenir framed">
     <p class="retenir-titre">
-      <span
-        class="losange plein"
-        aria-hidden="true"
-      ></span
-      >{{ section.label || 'À retenir' }}
+      {{ section.label || 'À retenir' }}
     </p>
     <ul>
       <li
@@ -56,10 +52,10 @@
   .retenir li::before {
     content: '';
     flex: none;
-    width: 11px;
-    height: 11px;
+    width: 24px;
+    height: 24px;
     background: var(--color-secondary);
-    -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
-    mask: var(--noeud-salomon) center / contain no-repeat;
+    -webkit-mask: var(--doa-arrow) center / contain no-repeat;
+    mask: var(--doa-arrow) center / contain no-repeat;
   }
 </style>

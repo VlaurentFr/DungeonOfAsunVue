@@ -479,8 +479,8 @@
     width: 11px;
     height: 11px;
     background: var(--color-secondary-active);
-    -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
-    mask: var(--noeud-salomon) center / contain no-repeat;
+    -webkit-mask: var(--doa-arrow) center / contain no-repeat;
+    mask: var(--doa-arrow) center / contain no-repeat;
   }
   .chip:hover {
     background: var(--state-hover-overlay);
@@ -548,8 +548,8 @@
     width: 11px;
     height: 11px;
     background: var(--color-secondary);
-    -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
-    mask: var(--noeud-salomon) center / contain no-repeat;
+    -webkit-mask: var(--doa-arrow) center / contain no-repeat;
+    mask: var(--doa-arrow) center / contain no-repeat;
   }
   .ab-voie-title {
     margin: 0;
@@ -657,8 +657,8 @@
     width: 11px;
     height: 11px;
     background: var(--border-strong);
-    -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
-    mask: var(--noeud-salomon) center / contain no-repeat;
+    -webkit-mask: var(--doa-arrow) center / contain no-repeat;
+    mask: var(--doa-arrow) center / contain no-repeat;
   }
   .ab-state.on {
     color: var(--text-link);

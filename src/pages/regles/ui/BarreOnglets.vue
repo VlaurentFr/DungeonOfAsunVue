@@ -37,7 +37,7 @@
         v-for="groupe in groupes"
         :key="groupe.nom"
         class="tabgroup"
-        :class="{ mj: groupe.nom === 'MJ' }"
+        :class="{ mj: groupe.nom === 'MJ', memo: groupe.nom === 'Mémo' }"
       >
         <span class="tabgroup-name">{{ groupe.nom }}</span>
         <button

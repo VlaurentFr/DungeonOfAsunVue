@@ -3,6 +3,15 @@ import BUILDER from '@/data/rules/monsterBuilder.json'
 import SITREPS from '@/data/rules/sitreps.json'
 import { MONSTRES } from '@/entities/monstre'
 import type { LigneSurMesure } from '@/entities/rencontre'
+import {
+  ajusterNoms,
+  entier,
+  normaliserButinDonne,
+  normaliserIndividus,
+  objets,
+  type ButinDonne,
+  type Individu
+} from './combat'
 
 const B = BUILDER.budget
 
@@ -14,6 +23,8 @@ export type RencontreSeance = {
 
 export type Seance = {
   nbPj: number
+  /** Noms des PJ, toujours autant que nbPj (« PJ 1 »… par défaut) */
+  nomsPj: string[]
   /** Rang du groupe, au sens du budget de rencontre (debutant = rangs E à C, puis B, A, S) */
   rangId: string
   difficulteId: string
@@ -23,12 +34,17 @@ export type Seance = {
   potionsId: string
   compositionId: string
   rencontre: RencontreSeance
+  /** Combat en cours : un individu par monstre de la rencontre */
+  combat: { individus: Individu[] }
+  /** Objets déjà donnés à un PJ */
+  butinDonne: ButinDonne[]
   /** Outils déjà ouverts dans cette séance (nœuds pleins du rail) */
   visites: string[]
 }
 
 export const nouvelleSeance = (): Seance => ({
   nbPj: 4,
+  nomsPj: ajusterNoms([], 4),
   rangId: B.rangs[0].id,
   difficulteId: 'standard',
   sitrepId: '',
@@ -36,6 +52,8 @@ export const nouvelleSeance = (): Seance => ({
   potionsId: B.potions_usage[0].id,
   compositionId: B.composition_groupe[0].id,
   rencontre: { creatures: [], surMesure: [] },
+  combat: { individus: [] },
+  butinDonne: [],
   visites: []
 })
 
@@ -43,15 +61,6 @@ const parmi = (v: unknown, ids: { id: string }[], defaut: string) =>
   typeof v === 'string' && ids.some((x) => x.id === v) ? v : defaut
 
 const IDS_MONSTRES = new Set(MONSTRES.map((m) => m.id))
-const entier = (v: unknown, min: number, max: number) => {
-  const n = Math.round(Number(v))
-  return v === null || v === '' || !Number.isFinite(n) ? null : Math.min(max, Math.max(min, n))
-}
-const objets = (v: unknown): Record<string, unknown>[] =>
-  Array.isArray(v)
-    ? v.filter((x): x is Record<string, unknown> => !!x && typeof x === 'object').slice(0, 40)
-    : []
-
 function normaliserRencontre(brut: unknown): RencontreSeance {
   const r = (brut && typeof brut === 'object' ? brut : {}) as Record<string, unknown>
   const vus = new Set<string>()
@@ -87,8 +96,10 @@ export function normaliserSeance(brut: unknown): Seance {
   if (!brut || typeof brut !== 'object') return d
   const s = brut as Record<string, unknown>
   const nb = Number(s.nbPj)
+  const nbPj = Number.isFinite(nb) ? Math.min(8, Math.max(1, Math.round(nb))) : d.nbPj
   return {
-    nbPj: Number.isFinite(nb) ? Math.min(8, Math.max(1, Math.round(nb))) : d.nbPj,
+    nbPj,
+    nomsPj: ajusterNoms(s.nomsPj, nbPj),
     rangId: parmi(s.rangId, B.rangs, d.rangId),
     difficulteId: parmi(s.difficulteId, B.difficultes, d.difficulteId),
     sitrepId: s.sitrepId === '' ? '' : parmi(s.sitrepId, SITREPS.sitreps, ''),
@@ -96,6 +107,10 @@ export function normaliserSeance(brut: unknown): Seance {
     potionsId: parmi(s.potionsId, B.potions_usage, d.potionsId),
     compositionId: parmi(s.compositionId, B.composition_groupe, d.compositionId),
     rencontre: normaliserRencontre(s.rencontre),
+    combat: {
+      individus: normaliserIndividus((s.combat as Record<string, unknown> | undefined)?.individus)
+    },
+    butinDonne: normaliserButinDonne(s.butinDonne),
     visites: Array.isArray(s.visites)
       ? s.visites.filter((v): v is string => typeof v === 'string').slice(0, 20)
       : []

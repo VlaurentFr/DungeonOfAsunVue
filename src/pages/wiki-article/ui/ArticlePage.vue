@@ -175,7 +175,8 @@
     border-radius: var(--card-radius);
   }
   .bandeau > div {
-    flex: 1 1 150px;
+    flex: 1 1 auto;
+    min-width: 72px;
     margin: 0 -1px -1px 0;
     padding: var(--spacing-3) var(--spacing-4);
     border-right: 1px solid var(--divider-color);

@@ -118,11 +118,7 @@
       >
         <!-- Famille unique au nom du groupe (Gelées, Blops) : titre redondant -->
         <h3 v-if="fam.famille !== g.groupe">
-          <span
-            class="losange"
-            aria-hidden="true"
-          ></span
-          >{{ fam.famille }}
+          {{ fam.famille }}
           <span class="nb">{{ fam.monstres.length }}</span>
         </h3>
         <ul class="grid-container">

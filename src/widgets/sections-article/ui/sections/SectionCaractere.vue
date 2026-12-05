@@ -25,11 +25,7 @@
       class="psy-col"
     >
       <h3>
-        <span
-          class="losange plein"
-          aria-hidden="true"
-        ></span
-        >{{ col.title }}
+        {{ col.title }}
       </h3>
       <ul>
         <li
@@ -68,8 +64,8 @@
     width: 10px;
     height: 10px;
     background: var(--color-secondary);
-    -webkit-mask: var(--noeud-salomon) center / contain no-repeat;
-    mask: var(--noeud-salomon) center / contain no-repeat;
+    -webkit-mask: var(--doa-arrow) center / contain no-repeat;
+    mask: var(--doa-arrow) center / contain no-repeat;
   }
   .trait.neg::before {
     background: var(--color-primary);

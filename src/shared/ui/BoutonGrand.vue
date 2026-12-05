@@ -3,9 +3,16 @@
 
   // Grand bouton à pointes (styles .btn-grand dans app/styles/components.css).
   // Lien si « to » est fourni, bouton sinon ; disabled, @click et classes passent tels quels.
+  // ornement : fil et nœud des deux côtés (défaut), ou d'un seul ; le côté nu ne réserve pas
+  // la place du fil, pour accoler deux boutons reliés par un fil (accueil).
   withDefaults(
-    defineProps<{ to?: string; variante?: 'primaire' | 'secondaire'; large?: boolean }>(),
-    { to: undefined, variante: 'primaire', large: false }
+    defineProps<{
+      to?: string
+      variante?: 'primaire' | 'secondaire'
+      large?: boolean
+      ornement?: 'deux' | 'gauche' | 'droite'
+    }>(),
+    { to: undefined, variante: 'primaire', large: false, ornement: 'deux' }
   )
 </script>
 
@@ -15,13 +22,18 @@
     :to="to"
     :type="to ? undefined : 'button'"
     class="btn-grand"
-    :class="[variante, { large }]"
+    :class="[
+      variante,
+      { large, 'orn-gauche': ornement === 'gauche', 'orn-droite': ornement === 'droite' }
+    ]"
     ><span
-      class="losange"
+      v-if="ornement !== 'droite'"
+      class="losange gauche"
       aria-hidden="true"
     ></span
     ><slot /><span
-      class="losange"
+      v-if="ornement !== 'gauche'"
+      class="losange droite"
       aria-hidden="true"
     ></span
   ></component>

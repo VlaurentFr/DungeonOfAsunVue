@@ -30,7 +30,67 @@
     ouvertes.value = s
   }
   const toutBasculer = () => {
-    ouvertes.value = new Set(toutOuvert.value ? [] : sections.value.map((s) => s.id))
+    const ouvrir = !toutOuvert.value
+    sections.value.forEach((s) => {
+      if (ouvertes.value.has(s.id) !== ouvrir) deplier(s.id, ouvrir)
+    })
+  }
+
+  /* ---------- Mouvement : ouverture animée et défilement doux ---------- */
+  const reduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const DUREE = 280
+  const animations = new Map<string, Animation>()
+
+  // Anime la hauteur et l'opacité du contenu (API d'animation du navigateur : partout, Safari compris)
+  async function deplier(id: string, ouvrir: boolean) {
+    const contenu = document.querySelector<HTMLElement>(`#${id} > .contenu`)
+    if (!contenu || reduit()) return basculer(id, ouvrir)
+    animations.get(id)?.cancel()
+    if (ouvrir) {
+      basculer(id, true)
+      await nextTick()
+      const h = contenu.scrollHeight
+      animations.set(
+        id,
+        contenu.animate(
+          [
+            { height: '0px', opacity: 0 },
+            { height: `${h}px`, opacity: 1 }
+          ],
+          { duration: DUREE, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+        )
+      )
+    } else {
+      const animation = contenu.animate(
+        [
+          { height: `${contenu.offsetHeight}px`, opacity: 1 },
+          { height: '0px', opacity: 0 }
+        ],
+        { duration: DUREE * 0.8, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
+      )
+      animations.set(id, animation)
+      try {
+        await animation.finished
+        basculer(id, false)
+        // On attend que la section soit vraiment fermée avant de retirer l'animation (sinon éclair)
+        await nextTick()
+        animation.cancel()
+      } catch {
+        // Animation annulée par un nouveau clic : l'état reste ouvert
+      }
+    }
+  }
+
+  // Défilement doux jusqu'au titre ; en remontant, la navigation réapparaît : on garde sa place
+  const defilerVers = (el: HTMLElement) => {
+    const haut = el.getBoundingClientRect().top
+    const nav =
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) ||
+      68
+    window.scrollTo({
+      top: haut + window.scrollY - (haut < 0 ? nav : 0) - 16,
+      behavior: reduit() ? 'auto' : 'smooth'
+    })
   }
   watch([requete, raretes], () => {
     if (filtreActif.value)
@@ -51,18 +111,14 @@
     total.value === 0 ? 'Aucun objet' : `${total.value} objet${total.value > 1 ? 's' : ''}`
   )
 
-  // ?section=armes : ouvre la section et y défile (lien partageable)
+  // ?section=armes : ouvre la section et y défile en douceur (lien partageable)
   const viser = async () => {
     const id = route.query.section
     if (typeof id !== 'string' || !sections.value.some((s) => s.id === id)) return
-    basculer(id, true)
+    if (!ouvertes.value.has(id)) deplier(id, true)
     await nextTick()
     const titre = document.getElementById(id)
-    if (titre)
-      window.scrollTo({
-        top: titre.getBoundingClientRect().top + window.scrollY - 16,
-        behavior: 'instant'
-      })
+    if (titre) defilerVers(titre)
   }
   onMounted(viser)
   watch(() => route.query.section, viser)
@@ -174,6 +230,7 @@
         :key="s.id"
         :to="{ query: { section: s.id } }"
         class="ancre"
+        @click="route.query.section === s.id && viser()"
       >
         {{ s.table.titre }}
       </RouterLink>
@@ -204,7 +261,7 @@
         :open="ouvertes.has(s.id)"
         @toggle="basculer(s.id, ($event.target as HTMLDetailsElement).open)"
       >
-        <summary>
+        <summary @click.prevent="deplier(s.id, !ouvertes.has(s.id))">
           <h2 class="titre">
             {{ s.table.titre }}
             <span class="nb"
@@ -224,10 +281,12 @@
             <span class="s-show">Déplier</span><span class="s-hide">Replier</span>
           </span>
         </summary>
-        <TableObjets
-          :table="s.table"
-          :lignes="s.lignes"
-        />
+        <div class="contenu">
+          <TableObjets
+            :table="s.table"
+            :lignes="s.lignes"
+          />
+        </div>
       </details>
     </template>
 
@@ -492,5 +551,9 @@
     .pastilles .lien-bouton {
       margin-left: 0;
     }
+  }
+  /* Le contenu se replie dans sa propre boîte pendant l'animation */
+  .contenu {
+    overflow: clip;
   }
 </style>

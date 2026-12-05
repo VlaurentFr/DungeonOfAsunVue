@@ -48,11 +48,18 @@
         Un JDR tactique où les gobelins volent tes bottes et les gelées sentent la fraise.
       </p>
       <p class="omen">Les dieux protègent le monde. On ne vous a pas dit à quel prix.</p>
+      <!-- Une seule ligne cuivrée : nœud, bouton, fil, bouton, nœud -->
       <div class="ctas">
-        <BoutonGrand to="/premiere-partie"> Jouer ce soir </BoutonGrand>
+        <BoutonGrand
+          to="/premiere-partie"
+          ornement="gauche"
+        >
+          Jouer ce soir
+        </BoutonGrand>
         <BoutonGrand
           to="/regles"
           variante="secondaire"
+          ornement="droite"
         >
           Lire les règles
         </BoutonGrand>
@@ -138,8 +145,9 @@
   .ctas {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    gap: var(--spacing-4);
+    gap: 16px;
   }
 
   .section-title {
@@ -211,9 +219,10 @@
     .lead {
       font-size: var(--font-size-lg);
     }
-    /* Pleine largeur, moins la place des fils de chaque côté */
-    .ctas .btn-grand {
-      flex: 1 1 calc(100% - 2 * var(--btn-fil));
+    /* Boutons empilés, pleine largeur moins la place de leur fil ; le fil qui les relie devient vertical */
+    .ctas {
+      flex-direction: column;
+      align-items: stretch;
     }
   }
 </style>

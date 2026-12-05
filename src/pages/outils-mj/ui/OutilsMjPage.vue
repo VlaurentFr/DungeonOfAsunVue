@@ -10,11 +10,12 @@
   import { hasNavbar } from '@/shared/lib'
   import { useSeance } from '@/entities/seance'
   import { MOMENTS, OUTILS, type Outil } from '../config/outils'
+  import BlocDepliable from './BlocDepliable.vue'
   import { arrondi, useRencontreSeance } from '../model/rencontre'
 
   const route = useRoute()
   const { seance, reglages, recommencer, marquerVisite } = useSeance()
-  const { nbPj, rangId, difficulteId } = reglages
+  const { nbPj, nomsPj, rangId, difficulteId } = reglages
 
   const actif = computed(() => {
     const id = route.query.outil
@@ -32,7 +33,13 @@
         ? vide.value
           ? 'Vide'
           : `${arrondi(total.value)} / ${budget.value}`
-        : o.aide
+        : o.id === 'combat'
+          ? seance.value.combat.individus.length
+            ? `${seance.value.combat.individus.filter((i) => !i.vaincu).length} / ${
+                seance.value.combat.individus.length
+              } debout`
+            : 'Pas de combat'
+          : o.aide
 
   const vu = (id: string) => seance.value.visites.includes(id)
   // La séance repart à zéro, mais l'outil ouvert compte déjà comme visité
@@ -164,6 +171,27 @@
               </option>
             </select>
           </div>
+          <BlocDepliable
+            libelle="Noms des PJ"
+            ouvrir="Modifier"
+          >
+            <div class="noms">
+              <div
+                v-for="(_, i) in nomsPj"
+                :key="i"
+                class="champ"
+              >
+                <label :for="`seance-nom-${i}`">PJ {{ i + 1 }}</label>
+                <input
+                  :id="`seance-nom-${i}`"
+                  v-model="nomsPj[i]"
+                  type="text"
+                  maxlength="30"
+                  :placeholder="`PJ ${i + 1}`"
+                />
+              </div>
+            </div>
+          </BlocDepliable>
         </div>
       </section>
 
@@ -271,6 +299,11 @@
     grid-template-columns: 5rem minmax(0, 1fr);
     gap: var(--spacing-2);
   }
+  .noms {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
   .champ {
     display: flex;
     flex-direction: column;
@@ -300,7 +333,7 @@
   .seance :is(input, select) {
     width: 100%;
     min-height: 44px;
-    padding: 0 var(--spacing-3);
+    padding: var(--spacing-2) var(--spacing-3);
     background: var(--input-bg);
     color: var(--input-text);
     border: 1px solid var(--input-border);

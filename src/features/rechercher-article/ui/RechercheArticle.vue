@@ -16,71 +16,75 @@
     </button>
   </div>
 
-  <transition name="fade">
-    <div
-      v-if="searchOpenned"
-      class="backdrop"
-    >
-      <OnClickOutside @trigger="closeSearch">
-        <dialog
-          open
-          class="dialog"
-          aria-modal="true"
-          aria-labelledby="search-title"
-        >
-          <p
-            id="search-title"
-            class="dialog-title orn-title"
+  <!-- Rendue dans <body> : dans la barre de navigation (flou d'arrière-plan, translation),
+       le fond « plein écran » restait enfermé dans la barre -->
+  <Teleport to="body">
+    <transition name="fade">
+      <div
+        v-if="searchOpenned"
+        class="backdrop"
+      >
+        <OnClickOutside @trigger="closeSearch">
+          <dialog
+            open
+            class="dialog"
+            aria-modal="true"
+            aria-labelledby="search-title"
           >
-            Rechercher dans le wiki
-          </p>
-          <label
-            for="searchBar"
-            class="sr-only"
-            >Rechercher un article</label
-          >
-          <input
-            v-model="searchQuery"
-            type="search"
-            ref="searchbar"
-            id="searchBar"
-            autocomplete="off"
-            placeholder="Un peuple, une faction, un monstre…"
-          />
-          <ul
-            ref="listeRef"
-            class="list"
-          >
-            <li
-              v-for="article of comp__ARTICLES"
-              :key="article.type + article.id"
+            <p
+              id="search-title"
+              class="dialog-title orn-title"
             >
-              <RouterLink :to="article.url + '/' + article.id">
-                <span class="result-head">
-                  <strong>{{ article.title }}</strong>
-                  <span class="result-type">{{ article.type }}</span>
-                </span>
-                <span class="result-desc">
-                  {{ article.description.slice(0, 90)
-                  }}{{ article.description.length > 90 ? '…' : '' }}
-                </span>
-              </RouterLink>
-            </li>
-          </ul>
-          <p
-            v-if="searchQuery && !comp__ARTICLES.length"
-            class="empty"
-          >
-            Rien dans les archives pour « {{ searchQuery }} ». Essayez un autre mot.
-          </p>
-          <p class="hint">
-            <kbd>↑</kbd> <kbd>↓</kbd> pour parcourir · <kbd>Entrée</kbd> pour ouvrir ·
-            <kbd>Échap</kbd> pour fermer
-          </p>
-        </dialog>
-      </OnClickOutside>
-    </div>
-  </transition>
+              Rechercher dans le wiki
+            </p>
+            <label
+              for="searchBar"
+              class="sr-only"
+              >Rechercher un article</label
+            >
+            <input
+              v-model="searchQuery"
+              type="search"
+              ref="searchbar"
+              id="searchBar"
+              autocomplete="off"
+              placeholder="Un peuple, une faction, un monstre…"
+            />
+            <ul
+              ref="listeRef"
+              class="list"
+            >
+              <li
+                v-for="article of comp__ARTICLES"
+                :key="article.type + article.id"
+              >
+                <RouterLink :to="article.url + '/' + article.id">
+                  <span class="result-head">
+                    <strong>{{ article.title }}</strong>
+                    <span class="result-type">{{ article.type }}</span>
+                  </span>
+                  <span class="result-desc">
+                    {{ article.description.slice(0, 90)
+                    }}{{ article.description.length > 90 ? '…' : '' }}
+                  </span>
+                </RouterLink>
+              </li>
+            </ul>
+            <p
+              v-if="searchQuery && !comp__ARTICLES.length"
+              class="empty"
+            >
+              Rien dans les archives pour « {{ searchQuery }} ». Essayez un autre mot.
+            </p>
+            <p class="hint">
+              <kbd>↑</kbd> <kbd>↓</kbd> pour parcourir · <kbd>Entrée</kbd> pour ouvrir ·
+              <kbd>Échap</kbd> pour fermer
+            </p>
+          </dialog>
+        </OnClickOutside>
+      </div>
+    </transition>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
