@@ -1,11 +1,46 @@
 import 'dotenv/config';
 import express from 'express';
+import cookieParser from 'cookie-parser';
+import rateLimit from 'express-rate-limit';
+import { router as auth, chargerUtilisateur } from './auth.js';
 
 const app = express();
+
+// Le front (domaine principal) appelle l'API (sous-domaine) : seule son origine est autorisée, avec les cookies.
+const origineFront = process.env.FRONT_ORIGIN;
+app.use((req, res, next) => {
+  if (origineFront) {
+    res.set('Access-Control-Allow-Origin', origineFront);
+    res.set('Access-Control-Allow-Credentials', 'true');
+    res.set('Access-Control-Allow-Headers', 'Content-Type');
+    res.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+    res.set('Vary', 'Origin');
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+  }
+  next();
+});
+
 app.use(express.json({ limit: '200kb' }));
+app.use(cookieParser());
+
+// Limitation par IP : création de comptes très lente, connexion limitée pour contrer le devinage.
+const limiteInscription = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: 'draft-7', legacyHeaders: false });
+const limiteConnexion = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false });
+app.use('/auth/inscription', limiteInscription);
+app.use('/auth/connexion', limiteConnexion);
 
 app.get('/health', (_req, res) => {
   res.json({ ok: true });
+});
+
+app.use(chargerUtilisateur);
+app.use('/auth', auth);
+
+app.use((err, _req, res, _next) => {
+  // Erreurs du client (JSON mal formé, par exemple) : 4xx, sans détail interne. Le reste : 500.
+  if (err.status && err.status < 500) return res.status(err.status).json({ erreur: 'Requête invalide.' });
+  console.error(err);
+  res.status(500).json({ erreur: 'Erreur interne.' });
 });
 
 const port = Number(process.env.PORT) || 3000;
