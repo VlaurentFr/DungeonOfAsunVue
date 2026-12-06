@@ -176,7 +176,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "40m",
-    "req": "Soin aquatique & Pics empoisonnés",
+    "req": "Soin aquatique & Pic empoisonné",
     "desc": "Inflige Arme + 2d8 dégâts à une cible unique et soigne le lanceur de 1d8 PV."
   },
   {
@@ -272,7 +272,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "30m",
-    "req": "Immobilisation verte & Pics Empoisonnés",
+    "req": "Immobilisation verte & Pic empoisonné",
     "desc": "Immobilise une cible pendant 1d6 tours et lui inflige 1d12 dégâts perforants par tour."
   },
   {
@@ -440,7 +440,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "40m",
-    "req": "Corruption & Absorption",
+    "req": "Corruption & Absorption de vitalité",
     "desc": "Fait surgir des pointes d'ombre sur un rayon de 12m. Inflige Arme + 2d6 dégâts."
   },
   {
@@ -584,7 +584,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "40m",
-    "req": "Miasme & Soin luminescent",
+    "req": "Miasme & Lumière apaisante",
     "desc": "Convoque la pénombre céleste sur un rayon de 12m. Inflige Arme + 2d6 dégâts hybrides d'ombre et de lumière."
   },
   {
@@ -656,7 +656,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "À définir",
-    "req": "Danse des cendres / Danse du vent",
+    "req": "Danse des cendres & Danse du vent",
     "desc": "Galvanise les alliés dans un rayon de 6m, leur octroyant +1d8 dégâts ou +2 aux jets d'attaque pour leur prochain tour."
   },
   {
@@ -776,7 +776,7 @@
     "tierLabel": "Nv 4",
     "cost": "6 PA",
     "range": "Corps à corps",
-    "req": "Croche-Pied / Percée défensive",
+    "req": "Croche-Pied & Percée défensive",
     "desc": "Contrôle total du champ de bataille pendant 1 tour. Permet d'effectuer une attaque gratuite (Arme + 1d12) à chaque mouvement d'un ennemi dans un rayon de 3m."
   },
   {
@@ -848,7 +848,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "9m",
-    "req": "Pluie de flèches / Visée Mortelle",
+    "req": "Pluie de flèches & Visée Mortelle",
     "desc": "Les alliés dans un rayon de 9m gagnent +2 à leur prochaine attaque et +1d6 dégâts, et vous effectuez immédiatement un tir normal gratuit."
   },
   {
@@ -1076,7 +1076,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "20m",
-    "req": "Attaque Paralysante / Invisibilité",
+    "req": "Attaque Entravante & Invisibilité",
     "desc": "Se téléporte instantanément dans une zone d'ombre et accorde un avantage sur votre prochaine attaque."
   },
   {
@@ -1232,7 +1232,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "Corps à corps",
-    "req": "Poing de Feu / Pas du Typhon",
+    "req": "Poing de Feu & Pas du Typhon",
     "desc": "Assaut électrique traversant la cible pour Arme + 2d6 dégâts et l'étourdissant pendant 1 tour."
   },
   {

@@ -134,11 +134,10 @@ describe('suivi de campagne', () => {
     expect(donsPermis(a)).toBe(2)
   })
 
-  it('les prérequis « & » et « / » sont respectés, sans tenir compte de la casse', () => {
+  it('les prérequis « & » sont tous requis, sans tenir compte de la casse', () => {
     expect(prerequisRemplis('Aucun', [])).toBe(true)
     expect(prerequisRemplis('Boule de feu & Tornade', ['Boule de feu'])).toBe(false)
     expect(prerequisRemplis('Boule de feu & Tornade', ['boule de feu', 'Tornade'])).toBe(true)
-    expect(prerequisRemplis('Croche-Pied / Percée défensive', ['Percée Défensive'])).toBe(true)
   })
 
   it('montée de rang : de nouvelles capacités se débloquent', () => {

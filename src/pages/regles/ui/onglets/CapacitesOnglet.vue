@@ -69,6 +69,23 @@
           </div>
         </div>
 
+        <div
+          v-if="!etroit"
+          class="chips"
+          role="group"
+          aria-label="Affichage"
+        >
+          <span class="chips-label">Affichage</span>
+          <Puce
+            v-for="v in VUES"
+            :key="v.id"
+            :active="vue === v.id"
+            @click="changerVue(v.id)"
+          >
+            {{ v.label }}
+          </Puce>
+        </div>
+
         <p
           class="ab-count"
           aria-live="polite"
@@ -80,6 +97,18 @@
         </p>
       </div>
     </header>
+
+    <ul
+      v-if="vue !== 'liste' && totalResults"
+      class="ab-legende"
+      aria-label="Légende"
+    >
+      <li><i class="appris"></i>Mémorisé</li>
+      <li><i class="accessible"></i>Accessible</li>
+      <li><i class="verrou"></i>Prérequis manquants</li>
+      <li><i class="apex"></i>Palier 4</li>
+      <li>Survol : chemin des prérequis · Clic : fiche du sort</li>
+    </ul>
 
     <p
       v-if="!totalResults"
@@ -104,8 +133,28 @@
         <p class="ab-section-meta">{{ section.meta }}</p>
       </div>
 
+      <template v-if="vue !== 'liste'">
+        <RoueElementaire
+          v-if="vue === 'roue' && section.id === 'elemental'"
+          :appris="learnedSpells"
+          :correspond="correspond"
+          @ouvrir="openInspector"
+        />
+        <template v-else>
+          <ArbreVoie
+            v-for="subCat in section.visibleSubCats"
+            :key="subCat.name"
+            :voie="subCat.name"
+            :etiquette="subCat.label"
+            :appris="learnedSpells"
+            :correspond="correspond"
+            @ouvrir="openInspector"
+          />
+        </template>
+      </template>
+
       <div
-        v-for="subCat in section.visibleSubCats"
+        v-for="subCat in vue === 'liste' ? section.visibleSubCats : []"
         :key="subCat.name"
         class="ab-voie"
       >
@@ -243,7 +292,24 @@
   import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
   import ASUN_ABILITIES from '@/data/rules/spellsAndAbilities.json'
   import ECOLES from '@/data/rules/ecoles.json'
-  import { useStorage } from '@vueuse/core'
+  import { useMediaQuery, useStorage } from '@vueuse/core'
+  import { useOngletUrl } from '@/shared/lib'
+  import { Puce } from '@/shared/ui'
+  import ArbreVoie from '../sorts/ArbreVoie.vue'
+  import RoueElementaire from '../sorts/RoueElementaire.vue'
+
+  // Vue Liste, Roue ou Par voie, dans ?vue= ; le téléphone reste en liste
+  const VUES = [
+    { id: 'liste', label: 'Liste' },
+    { id: 'roue', label: 'Roue' },
+    { id: 'voies', label: 'Par voie' }
+  ]
+  const { actif: vueChoisie, changer: changerVue } = useOngletUrl(
+    VUES.map((v) => v.id),
+    'vue'
+  )
+  const etroit = useMediaQuery('(max-width: 640px)')
+  const vue = computed(() => (etroit.value ? 'liste' : vueChoisie.value))
 
   // Attribut du jet : INT pour les sorts, FOR ou DEX selon l'école martiale
   const LIBELLES = { for: 'FOR', agi: 'DEX', int: 'INT', cha: 'SAG' }
@@ -324,16 +390,17 @@
   let declencheur = null
 
   // --- Filtrage ---
-  function getAbilitiesForSubCat(subCatName) {
+  // Palier et recherche ; dans les arbres, un sort écarté est atténué au lieu de disparaître
+  function correspond(spell) {
     const q = searchQuery.value.toLowerCase()
-    return ASUN_ABILITIES.filter((spell) => {
-      if (spell.subCategory !== subCatName) return false
-      if (activeTier.value !== 'all' && spell.tier.toString() !== activeTier.value) return false
-      if (q && !spell.name.toLowerCase().includes(q) && !spell.desc.toLowerCase().includes(q)) {
-        return false
-      }
-      return true
-    }).sort((a, b) => a.tier - b.tier)
+    if (activeTier.value !== 'all' && spell.tier.toString() !== activeTier.value) return false
+    return !q || spell.name.toLowerCase().includes(q) || spell.desc.toLowerCase().includes(q)
+  }
+
+  function getAbilitiesForSubCat(subCatName) {
+    return ASUN_ABILITIES.filter(
+      (spell) => spell.subCategory === subCatName && correspond(spell)
+    ).sort((a, b) => a.tier - b.tier)
   }
 
   // Sections et voies non vides après filtrage
@@ -474,14 +541,7 @@
     font-size: var(--font-size-sm);
     cursor: pointer;
   }
-  .chip::before {
-    content: '';
-    width: 11px;
-    height: 11px;
-    background: var(--color-secondary-active);
-    -webkit-mask: var(--doa-arrow) center / contain no-repeat;
-    mask: var(--doa-arrow) center / contain no-repeat;
-  }
+
   .chip:hover {
     background: var(--state-hover-overlay);
     color: var(--text-primary);
@@ -796,6 +856,45 @@
   .fade-enter-from,
   .fade-leave-to {
     opacity: 0;
+  }
+
+  /* Légende des vues Roue et Par voie */
+  .ab-legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2) var(--spacing-5);
+    margin: 0 0 var(--spacing-4);
+    padding: 0;
+    list-style: none;
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+  }
+  .ab-legende li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+  .ab-legende i {
+    width: 14px;
+    height: 14px;
+    background: var(--bg-surface-container);
+    border: 1.5px solid var(--border-default);
+    border-radius: 50%;
+  }
+  .ab-legende .appris {
+    background: var(--palette-crimson-950);
+    border-color: var(--color-primary-hover);
+  }
+  .ab-legende .accessible {
+    border-color: var(--palette-copper-400);
+  }
+  .ab-legende .verrou {
+    opacity: 0.45;
+  }
+  .ab-legende .apex {
+    box-shadow:
+      0 0 0 2px var(--bg-surface),
+      0 0 0 3.5px var(--palette-warning);
   }
 
   @media (max-width: 640px) {

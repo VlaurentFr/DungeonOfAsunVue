@@ -1,0 +1,33 @@
+<script setup lang="ts">
+  // Pictogramme d'une voie élémentaire ; losange pour les autres voies
+  withDefaults(defineProps<{ voie: string; taille?: number }>(), { taille: 20 })
+
+  const TRACES: Record<string, string> = {
+    Feu: 'M12 2.5c.8 3.6 5 5.6 5 10.5a5 5 0 0 1-10 0c0-2.6 1.6-3.8 2-5.6 1 1 1.8 2.2 1.8 3.6 1-1.8 1.6-4.6 1.2-8.5z',
+    Eau: 'M12 3l5.6 8.2A6.4 6.4 0 1 1 6.4 11.2z',
+    Air: 'M3 8.5h10.5a2.8 2.8 0 1 0-2.8-2.8M3 12.5h15a3 3 0 1 1-3 3M3 16.5h7',
+    Terre: 'M2.5 19.5l6.5-12 4 6.5 2.8-3.8 5.7 9.3z',
+    Foudre: 'M13.5 2.5L5 13.5h6.2l-1.2 8 8.5-11.2h-6.3z',
+    Druidyque: 'M5 19.5C5 10 10.5 4.5 20 4.5c0 9.5-5.5 15-15 15zM5 19.5l8.5-8.5',
+    Glace: 'M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2',
+    Poison:
+      'M12 3.5a7 7 0 0 0-4 12.7v3.3h8v-3.3A7 7 0 0 0 12 3.5zM9.3 11.3h.01M14.7 11.3h.01M10.5 19.5v-2M13.5 19.5v-2'
+  }
+  const LOSANGE = 'M12 4l7 8-7 8-7-8z'
+</script>
+
+<template>
+  <svg
+    :width="taille"
+    :height="taille"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path :d="TRACES[voie] ?? LOSANGE" />
+  </svg>
+</template>

@@ -35,12 +35,10 @@ export const peutMonter = (a: Aventurier, c: Cle) =>
 export const donsPermis = (a: Aventurier) =>
   nbDons(a) + CREATION.dons.sans_handicap_aux_rangs.filter((r) => rangAtteint(a, r)).length
 
-/** Prérequis d'une capacité : « Aucun », un nom, « A & B » (les deux) ou « A / B » (l'un des deux) */
+/** Prérequis d'une capacité : « Aucun », un nom ou « A & B » (toujours tous requis) */
 export function prerequisRemplis(req: string, connues: string[]) {
   if (req === 'Aucun') return true
-  const sait = (nom: string) => connues.some((c) => plat(c) === plat(nom))
-  if (req.includes(' / ')) return req.split(' / ').some(sait)
-  return req.split(' & ').every(sait)
+  return req.split(' & ').every((nom) => connues.some((c) => plat(c) === plat(nom)))
 }
 const plat = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 
