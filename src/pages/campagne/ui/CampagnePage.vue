@@ -16,6 +16,7 @@
     listerPersonnages,
     reporterFiche,
     retirerFiche,
+    supprimerCampagne,
     type Campagne,
     type FicheCampagne,
     type PersonnageCompte
@@ -79,6 +80,18 @@
     try {
       await accepterInvitation(id)
       await charger()
+    } catch (err) {
+      toast.error(messageErreur(err))
+    }
+  }
+
+  const suppression = ref(false)
+  async function supprimer() {
+    if (!campagne.value) return
+    try {
+      await supprimerCampagne(id)
+      toast.info(`${campagne.value.nom} a été supprimée.`)
+      router.push('/compte')
     } catch (err) {
       toast.error(messageErreur(err))
     }
@@ -414,6 +427,45 @@
           </li>
         </ul>
       </section>
+
+      <!-- MJ : suppression de la campagne, à l'écart en bas ; ouverte, un cadre plein couleur sang -->
+      <section
+        v-if="estMj"
+        class="zone-danger"
+        :class="{ ouverte: suppression }"
+      >
+        <button
+          v-if="!suppression"
+          type="button"
+          class="btn-sobre danger"
+          @click="suppression = true"
+        >
+          Supprimer la campagne…
+        </button>
+        <template v-else>
+          <p>
+            Supprimer {{ campagne.nom }} ? C’est définitif : les invitations, les membres et toutes
+            les copies de fiches de cette campagne seront effacés. Les fiches d’origine des joueurs
+            ne changent pas.
+          </p>
+          <div class="actions-ligne">
+            <button
+              type="button"
+              class="btn-sobre danger"
+              @click="supprimer"
+            >
+              Oui, supprimer la campagne
+            </button>
+            <button
+              type="button"
+              class="btn-sobre"
+              @click="suppression = false"
+            >
+              Annuler
+            </button>
+          </div>
+        </template>
+      </section>
     </template>
   </article>
 </template>
@@ -631,5 +683,27 @@
   .discret {
     margin: 0;
     color: var(--text-secondary);
+  }
+  .zone-danger {
+    margin-top: var(--spacing-4);
+  }
+  .zone-danger.ouverte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    padding: var(--spacing-5);
+    background: var(--color-danger-container);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--card-radius);
+  }
+  .zone-danger p {
+    margin: 0;
+    max-width: 70ch;
+    color: var(--text-primary);
+  }
+  .actions-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
   }
 </style>

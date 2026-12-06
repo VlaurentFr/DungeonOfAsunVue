@@ -63,6 +63,21 @@ router.get('/', async (req, res, next) => {
   }
 });
 
+// Seul le MJ supprime sa campagne. Invitations, membres et copies partent avec (ON DELETE CASCADE) ;
+// les fiches d'origine des joueurs ne sont pas touchées.
+router.delete('/:id', async (req, res, next) => {
+  try {
+    const [resultat] = await pool.query('DELETE FROM campaigns WHERE id = ? AND mj_id = ?', [
+      req.params.id,
+      req.user.id,
+    ]);
+    if (!resultat.affectedRows) return res.status(404).json({ erreur: 'Campagne introuvable.' });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Seul le MJ invite, par pseudo. Le joueur doit accepter : rien ne lui est affiché avant.
 router.post('/:id/invitations', async (req, res, next) => {
   try {

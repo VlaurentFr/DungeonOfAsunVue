@@ -121,9 +121,14 @@
       </p>
 
       <div class="actions">
-        <BoutonGrand @click="nouveau()"> Nouvel aventurier </BoutonGrand>
+        <BoutonGrand
+          ornement="aucun"
+          @click="nouveau()"
+        >
+          Nouvel aventurier
+        </BoutonGrand>
         <details class="pretires">
-          <summary class="btn-grand secondaire">
+          <summary class="btn-grand secondaire orn-aucun">
             Partir d’un prétiré
             <span
               class="chevron"
@@ -445,8 +450,8 @@
     position: absolute;
     z-index: 5;
     top: calc(100% + var(--spacing-2));
-    /* aligné sur l'étiquette du bouton, pas sur ses fils (22px + nœud de 20px, 10px + 20px sur mobile) */
-    inset-inline: 42px;
+    /* même largeur que le bouton (sans ornement, il ne réserve pas de place pour le fil) */
+    inset-inline: 0;
     display: flex;
     flex-direction: column;
     padding: var(--spacing-2);
@@ -733,15 +738,10 @@
       flex: 1 1 100%;
     }
     .actions > .btn-grand {
-      flex: 1 1 calc(100% - 2 * var(--btn-fil));
+      flex: 1 1 100%;
     }
     .pretires summary {
-      width: calc(100% - 2 * var(--btn-fil));
-    }
-  }
-  @media (max-width: 640px) {
-    .pretires-liste {
-      inset-inline: 30px;
+      width: 100%;
     }
   }
 </style>

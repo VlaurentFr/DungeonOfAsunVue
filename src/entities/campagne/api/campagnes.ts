@@ -29,6 +29,9 @@ export const listerCampagnes = () => api<Campagne[]>('/campagnes')
 export const creerCampagne = (nom: string) =>
   api<{ id: number; nom: string }>('/campagnes', { method: 'POST', body: { nom } })
 
+/** Supprime la campagne (MJ seulement) : membres, invitations et copies avec ; les fiches d'origine restent */
+export const supprimerCampagne = (id: number) => api(`/campagnes/${id}`, { method: 'DELETE' })
+
 export const inviter = (id: number, pseudo: string) =>
   api(`/campagnes/${id}/invitations`, { method: 'POST', body: { pseudo } })
 

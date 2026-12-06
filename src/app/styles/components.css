@@ -767,6 +767,13 @@
 .btn-grand.orn-droite {
   margin-inline-start: 0;
 }
+/* Sans ornement : l'étiquette seule, aucune place réservée pour le fil */
+.btn-grand.orn-aucun {
+  margin-inline: 0;
+}
+.btn-grand.large.orn-aucun {
+  width: 100%;
+}
 .btn-grand:hover {
   transform: translateY(-1px);
 }
