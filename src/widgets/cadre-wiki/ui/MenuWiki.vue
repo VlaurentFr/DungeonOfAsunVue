@@ -141,8 +141,8 @@
   }
 
   .menu-title.orn-title::before {
-    width: 16px;
-    height: 16px;
+    width: 28px;
+    height: 28px;
   }
 
   ul {
