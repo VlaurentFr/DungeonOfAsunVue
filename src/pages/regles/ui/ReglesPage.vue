@@ -40,7 +40,13 @@
     const marge = titre ? parseFloat(getComputedStyle(titre).scrollMarginTop) || 0 : 0
     window.scrollTo({ top: titre ? titre.getBoundingClientRect().top + window.scrollY - marge : 0 })
   }
-  watch(() => [route.query.tab, route.query.section], defiler)
+  // Une section visée, ou un autre chapitre ; un autre paramètre (?vue=…) ne fait pas défiler
+  watch(
+    () => [route.query.tab, route.query.section],
+    ([tab, section], [ancienTab, ancienneSection]) => {
+      if (section ? section !== ancienneSection : tab !== ancienTab) defiler()
+    }
+  )
 
   onMounted(() => {
     // Tous les onglets sont montés : leurs titres forment l'index de recherche
@@ -93,7 +99,7 @@
         <RouterLink
           v-for="s in sommaire"
           :key="s.id"
-          :to="{ query: { tab: s.onglet, section: s.id } }"
+          :to="{ query: { ...route.query, section: s.id } }"
           :aria-current="route.query.section === s.id ? 'location' : undefined"
           >{{ s.titre }}</RouterLink
         >

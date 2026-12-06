@@ -121,11 +121,11 @@
       v-for="section in visibleSections"
       :key="section.id"
       class="ab-section"
-      :aria-labelledby="`ab-${section.id}`"
+      :aria-labelledby="ancre(section.title)"
     >
       <div class="ab-section-head">
         <h3
-          :id="`ab-${section.id}`"
+          :id="ancre(section.title)"
           class="orn-title ab-section-title"
         >
           {{ section.title }}
@@ -293,8 +293,11 @@
   import ASUN_ABILITIES from '@/data/rules/spellsAndAbilities.json'
   import ECOLES from '@/data/rules/ecoles.json'
   import { useMediaQuery, useStorage } from '@vueuse/core'
+  import { useRoute, useRouter } from 'vue-router'
   import { useOngletUrl } from '@/shared/lib'
   import { Puce } from '@/shared/ui'
+  // Même ancre que l'index des sections : sinon chaque rendu écrase l'id et casse le sommaire
+  import { ancre } from '../../lib/sections'
   import ArbreVoie from '../sorts/ArbreVoie.vue'
   import RoueElementaire from '../sorts/RoueElementaire.vue'
 
@@ -304,10 +307,17 @@
     { id: 'roue', label: 'Roue' },
     { id: 'voies', label: 'Par voie' }
   ]
-  const { actif: vueChoisie, changer: changerVue } = useOngletUrl(
-    VUES.map((v) => v.id),
-    'vue'
-  )
+  // Le premier identifiant est la vue par défaut : Par voie
+  const { actif: vueChoisie } = useOngletUrl(['voies', 'liste', 'roue'], 'vue')
+  // Changer de vue oublie ?section= : sinon la page redescend aussitôt vers la section visée
+  const route = useRoute()
+  const router = useRouter()
+  function changerVue(id) {
+    if (id === vueChoisie.value) return
+    const query = { ...route.query, vue: id }
+    delete query.section
+    router.push({ query })
+  }
   const etroit = useMediaQuery('(max-width: 640px)')
   const vue = computed(() => (etroit.value ? 'liste' : vueChoisie.value))
 
