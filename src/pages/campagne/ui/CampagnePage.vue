@@ -15,6 +15,7 @@
     listerFiches,
     listerPersonnages,
     reporterFiche,
+    refuserInvitation,
     retirerFiche,
     supprimerCampagne,
     type Campagne,
@@ -80,6 +81,16 @@
     try {
       await accepterInvitation(id)
       await charger()
+    } catch (err) {
+      toast.error(messageErreur(err))
+    }
+  }
+
+  async function refuser() {
+    try {
+      await refuserInvitation(id)
+      toast.info('Invitation refusée.')
+      router.push('/compte')
     } catch (err) {
       toast.error(messageErreur(err))
     }
@@ -192,13 +203,22 @@
       class="bloc invitation carte framed"
     >
       <p>Vous êtes invité à rejoindre cette campagne.</p>
-      <button
-        type="button"
-        class="btn-grand primaire"
-        @click="accepter"
-      >
-        Accepter l’invitation
-      </button>
+      <div class="actions-ligne">
+        <button
+          type="button"
+          class="btn-grand primaire orn-aucun"
+          @click="accepter"
+        >
+          Accepter l’invitation
+        </button>
+        <button
+          type="button"
+          class="btn-sobre"
+          @click="refuser"
+        >
+          Refuser
+        </button>
+      </div>
     </section>
 
     <template v-if="campagne && campagne.role !== 'invitation'">

@@ -8,6 +8,11 @@ import { router as campagnes } from './campagnes.js';
 
 const app = express();
 
+// Derrière le serveur de l'hébergeur, l'adresse du visiteur arrive dans X-Forwarded-For :
+// sans ce réglage, tous les visiteurs auraient l'IP du proxy et partageraient les mêmes limites.
+// TRUST_PROXY = nombre de proxys devant l'API (1 sur un hébergement mutualisé, 0 en local).
+app.set('trust proxy', Number(process.env.TRUST_PROXY) || 0);
+
 // Le front (domaine principal) appelle l'API (sous-domaine) : seule son origine est autorisée, avec les cookies.
 const origineFront = process.env.FRONT_ORIGIN;
 app.use((req, res, next) => {
@@ -26,6 +31,8 @@ app.use(express.json({ limit: '200kb' }));
 app.use(cookieParser());
 
 // Limitation par IP : création de comptes très lente, connexion limitée pour contrer le devinage.
+// Limite générale large (une synchro complète fait quelques dizaines d'appels) contre l'abus en rafale.
+app.use(rateLimit({ windowMs: 60 * 1000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false }));
 const limiteInscription = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: 'draft-7', legacyHeaders: false });
 const limiteConnexion = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false });
 app.use('/auth/inscription', limiteInscription);

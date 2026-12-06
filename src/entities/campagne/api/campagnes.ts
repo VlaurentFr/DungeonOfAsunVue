@@ -38,6 +38,8 @@ export const inviter = (id: number, pseudo: string) =>
 export const accepterInvitation = (id: number) =>
   api(`/campagnes/${id}/accepter`, { method: 'POST' })
 
+export const refuserInvitation = (id: number) => api(`/campagnes/${id}/refuser`, { method: 'POST' })
+
 export const listerFiches = (id: number) => api<FicheCampagne[]>(`/campagnes/${id}/fiches`)
 
 export const ajouterFiche = (id: number, personnageId: number) =>

@@ -7,6 +7,7 @@
     accepterInvitation,
     creerCampagne,
     listerCampagnes,
+    refuserInvitation,
     type Campagne
   } from '@/entities/campagne'
 
@@ -30,6 +31,16 @@
     try {
       await creerCampagne(nom)
       nouveauNom.value = ''
+      await charger()
+    } catch (err) {
+      toast.error(messageErreur(err))
+    }
+  }
+
+  async function refuser(c: Campagne) {
+    try {
+      await refuserInvitation(c.id)
+      toast.info(`Invitation à ${c.nom} refusée.`)
       await charger()
     } catch (err) {
       toast.error(messageErreur(err))
@@ -72,13 +83,22 @@
           <span class="nom">{{ c.nom }}</span>
           <span class="meta">Un MJ vous invite à sa table.</span>
         </span>
-        <button
-          type="button"
-          class="btn-sobre"
-          @click="accepter(c)"
-        >
-          Accepter
-        </button>
+        <span class="choix">
+          <button
+            type="button"
+            class="btn-sobre"
+            @click="accepter(c)"
+          >
+            Accepter
+          </button>
+          <button
+            type="button"
+            class="btn-sobre"
+            @click="refuser(c)"
+          >
+            Refuser
+          </button>
+        </span>
       </li>
     </ul>
 
@@ -231,6 +251,11 @@
     background: var(--bg-surface-container);
     border: 1px solid var(--color-secondary-active);
     border-radius: var(--radius-sm);
+  }
+  .choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
   }
   .invitations li + li {
     margin-top: var(--spacing-2);

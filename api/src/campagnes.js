@@ -10,6 +10,12 @@ router.use(exigerConnexion);
 
 const lireData = (data) => (typeof data === 'string' ? JSON.parse(data) : data);
 
+// Quotas contre le remplissage de la base et le spam d'invitations.
+// shortcut: comptés sans verrou, deux requêtes simultanées peuvent dépasser d'une unité ; à verrouiller si besoin
+const MAX_CAMPAGNES = 20; // campagnes menées par un même MJ
+const MAX_JOUEURS = 30; // joueurs et invitations en attente dans une campagne
+const MAX_COPIES = 10; // copies d'un même joueur dans une campagne
+
 // Vue d'une copie de fiche : complète pour le MJ et son propriétaire, réduite (pseudo + nom) pour les autres joueurs.
 export function vueFiche(copie, role, userId) {
   const reduite = { id: copie.id, pseudo: copie.pseudo, nom: copie.nom };
@@ -35,6 +41,10 @@ router.post('/', async (req, res, next) => {
     const nom = String(req.body?.nom ?? '').trim();
     if (nom.length < 1 || nom.length > 100) {
       return res.status(400).json({ erreur: 'Nom de campagne invalide : 1 à 100 caractères.' });
+    }
+    const [[{ n }]] = await pool.query('SELECT COUNT(*) AS n FROM campaigns WHERE mj_id = ?', [req.user.id]);
+    if (n >= MAX_CAMPAGNES) {
+      return res.status(403).json({ erreur: `Limite de ${MAX_CAMPAGNES} campagnes menées atteinte.` });
     }
     const [resultat] = await pool.query('INSERT INTO campaigns (mj_id, nom) VALUES (?, ?)', [req.user.id, nom]);
     res.status(201).json({ id: resultat.insertId, nom });
@@ -87,6 +97,12 @@ router.post('/:id/invitations', async (req, res, next) => {
     const [joueurs] = await pool.query('SELECT id FROM users WHERE pseudo = ?', [String(req.body?.pseudo ?? '')]);
     if (!joueurs.length) return res.status(404).json({ erreur: 'Joueur introuvable.' });
     if (joueurs[0].id === req.user.id) return res.status(400).json({ erreur: 'Vous êtes déjà le MJ.' });
+    const [[{ n }]] = await pool.query('SELECT COUNT(*) AS n FROM campaign_members WHERE campaign_id = ?', [
+      req.params.id,
+    ]);
+    if (n >= MAX_JOUEURS) {
+      return res.status(403).json({ erreur: `Limite de ${MAX_JOUEURS} joueurs et invitations atteinte.` });
+    }
 
     await pool.query('INSERT INTO campaign_members (campaign_id, user_id) VALUES (?, ?)', [req.params.id, joueurs[0].id]);
     res.status(201).json({ ok: true });
@@ -109,6 +125,20 @@ router.post('/:id/accepter', async (req, res, next) => {
   }
 });
 
+// Refuser une invitation : elle disparaît, le MJ pourra réinviter (dans la limite de MAX_JOUEURS).
+router.post('/:id/refuser', async (req, res, next) => {
+  try {
+    const [resultat] = await pool.query(
+      "DELETE FROM campaign_members WHERE campaign_id = ? AND user_id = ? AND statut = 'invitation'",
+      [req.params.id, req.user.id],
+    );
+    if (!resultat.affectedRows) return res.status(404).json({ erreur: 'Invitation introuvable.' });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Copie de ma fiche d'origine dans la campagne. La copie est indépendante : aucune synchro automatique.
 router.post('/:id/fiches', async (req, res, next) => {
   try {
@@ -121,6 +151,17 @@ router.post('/:id/fiches', async (req, res, next) => {
     ]);
     if (!origines.length) return res.status(404).json({ erreur: 'Personnage introuvable.' });
     const origine = origines[0];
+
+    const [deja] = await pool.query(
+      'SELECT source_character_id FROM campaign_characters WHERE campaign_id = ? AND owner_id = ?',
+      [req.params.id, req.user.id],
+    );
+    if (deja.some((c) => c.source_character_id === Number(req.body.personnage_id))) {
+      return res.status(409).json({ erreur: 'Cette fiche est déjà dans la campagne.' });
+    }
+    if (deja.length >= MAX_COPIES) {
+      return res.status(403).json({ erreur: `Limite de ${MAX_COPIES} fiches par joueur dans une campagne.` });
+    }
 
     const [resultat] = await pool.query(
       `INSERT INTO campaign_characters (campaign_id, owner_id, source_character_id, base_version, nom, data)

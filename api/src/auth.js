@@ -8,8 +8,10 @@ export const router = Router();
 const COOKIE = 'session';
 const DUREE_MS = 30 * 24 * 3600 * 1000;
 const PSEUDO = /^[A-Za-z0-9_-]{3,24}$/;
-// Hash factice pour que la connexion prenne le même temps, que le pseudo existe ou non.
-const HASH_FACTICE = bcrypt.hashSync('mot-de-passe-factice', 10);
+// Coût bcrypt des mots de passe. Le hash factice utilise le même : la connexion prend le même temps,
+// que le pseudo existe ou non.
+const COUT_BCRYPT = 12;
+const HASH_FACTICE = bcrypt.hashSync('mot-de-passe-factice', COUT_BCRYPT);
 
 const hash = (jeton) => crypto.createHash('sha256').update(jeton).digest('hex');
 
@@ -24,6 +26,8 @@ export function valideInscription({ pseudo, password }) {
 }
 
 async function creerSession(res, userId) {
+  // Ménage à chaque connexion : les sessions expirées ne servent plus à rien
+  await pool.query('DELETE FROM sessions WHERE expires_at <= NOW()');
   const jeton = crypto.randomBytes(32).toString('base64url');
   // Date d'expiration calculée par la base : pas de décalage de fuseau entre Node et MySQL.
   await pool.query('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 30 DAY))', [
@@ -66,7 +70,7 @@ router.post('/inscription', async (req, res, next) => {
     const erreur = valideInscription({ pseudo, password });
     if (erreur) return res.status(400).json({ erreur });
 
-    const passwordHash = await bcrypt.hash(password, 12);
+    const passwordHash = await bcrypt.hash(password, COUT_BCRYPT);
     const [resultat] = await pool.query('INSERT INTO users (pseudo, password_hash) VALUES (?, ?)', [
       pseudo,
       passwordHash,
