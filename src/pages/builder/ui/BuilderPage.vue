@@ -7,7 +7,7 @@
   import { ACTES, resume, useAventuriers, type Aventurier } from '@/entities/aventurier'
 
   const router = useRouter()
-  const { liste, creer, dupliquer, supprimer, exporter } = useAventuriers()
+  const { liste, creer, dupliquer, supprimer } = useAventuriers()
 
   const ouvrir = (id: string) => router.push(`/builder/${id}`)
   const nouveau = (pretireId?: string) => ouvrir(creer(pretireId))
@@ -27,26 +27,6 @@
     toast.info(`${a.nom || 'L’aventurier sans nom'} a quitté le registre.`)
   }
 
-  /* ---------- Export (fichiers JSON) ; l'import est désactivé ---------- */
-  const slug = (s: string) =>
-    s
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '') || 'sans-nom'
-  function telecharger(nomFichier: string, contenu: string) {
-    const url = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }))
-    const lien = document.createElement('a')
-    lien.href = url
-    lien.download = nomFichier
-    lien.click()
-    URL.revokeObjectURL(url)
-  }
-  const exporterUn = (a: Aventurier) =>
-    telecharger(`aventurier-${slug(a.nom)}.json`, exporter([a.id]))
-  const exporterTout = () =>
-    telecharger(`aventuriers-asun-${new Date().toISOString().slice(0, 10)}.json`, exporter())
 </script>
 
 <template>
@@ -55,8 +35,7 @@
       <p class="sur-titre">Le registre de la guilde</p>
       <h1 class="orn-title page-title">Mes aventuriers</h1>
       <p class="page-intro">
-        Chaque aventurier inscrit ici est gardé dans ce navigateur. Le scribe ne fait pas de double
-        : exportez vos personnages pour les emporter ou les mettre à l’abri.
+        Chaque aventurier inscrit ici est gardé dans ce navigateur. Le scribe ne fait pas de double.
       </p>
 
       <div class="actions">
@@ -75,16 +54,6 @@
             </button>
           </div>
         </details>
-        <div class="fichiers">
-          <button
-            v-if="liste.length"
-            type="button"
-            class="lien"
-            @click="exporterTout"
-          >
-            Tout exporter
-          </button>
-        </div>
       </div>
     </header>
 
@@ -158,12 +127,6 @@
             @click="dupliquer(a.id)"
           >
             Dupliquer
-          </button>
-          <button
-            type="button"
-            @click="exporterUn(a)"
-          >
-            Exporter
           </button>
           <button
             type="button"

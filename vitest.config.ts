@@ -7,7 +7,8 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: 'jsdom',
-      exclude: [...configDefaults.exclude, 'e2e/*'],
+      // api/ a ses propres tests (node --test), lancés par « npm test » dans api/
+      exclude: [...configDefaults.exclude, 'e2e/*', 'api/**'],
       root: fileURLToPath(new URL('./', import.meta.url))
     }
   })

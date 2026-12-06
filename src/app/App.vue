@@ -3,6 +3,7 @@
   import DefaultLayout from './layouts/DefaultLayout.vue'
   import { ref, watch } from 'vue'
   import { useNavbar } from '@/shared/lib'
+  import { useSynchroPersonnages } from '@/features/synchroniser-personnages'
 
   const route = useRoute()
   // Fondu du logo à l'arrivée sur l'accueil : décoratif, ne bloque pas le site
@@ -24,6 +25,7 @@
   const allerAuContenu = () => document.getElementById('container')?.focus()
 
   useNavbar()
+  useSynchroPersonnages()
 </script>
 
 <template>
