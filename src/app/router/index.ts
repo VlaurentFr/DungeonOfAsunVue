@@ -258,6 +258,11 @@ const router = createRouter({
       path: '/builder/:id',
       name: 'aventurier',
       component: () => import('@/pages/aventurier').then((m) => m.AventurierPage)
+    },
+    {
+      path: '/compte',
+      name: 'compte',
+      component: () => import('@/pages/compte').then((m) => m.ComptePage)
     }
   ]
 })
