@@ -1,7 +1,11 @@
 {
   "citation": "Il a pris ma bague. Puis il est revenu pour le doigt. Je plaisante. Presque.",
   "citation_author": "Plainte au poste de garde",
-  "tags": ["Bête", "Forêts et villages", "Menace 1"],
+  "tags": [
+    "Bête",
+    "Forêts et villages",
+    "Menace 1"
+  ],
   "surname": "Le Petit Chapardeur à plumes",
   "image": "",
   "menace": 1,
@@ -44,7 +48,10 @@
       "value": "Diurne"
     }
   ],
-  "habitats": ["Forêts", "Villes et campagnes"],
+  "habitats": [
+    "Forêts",
+    "Villes et campagnes"
+  ],
   "presentation": [
     "Le corbwack est un jeune corbeau noir et luisant, curieux de tout et propriétaire de rien. Il croasse « wack ! » en volant, chaparde ce qui brille et se moque ouvertement de ceux qui le poursuivent.",
     "Seul, il est une nuisance. En nuée, il devient une tempête de becs et de plumes qui ne lâche pas sa cible avant de lui avoir tout pris."

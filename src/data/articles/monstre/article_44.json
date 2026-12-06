@@ -1,7 +1,11 @@
 {
   "citation": "Il rebondit comme si le sol était trop dur pour lui.",
   "citation_author": "Dicton de cueilleurs",
-  "tags": ["Blop", "Vergers sur les hauteurs", "Menace 2"],
+  "tags": [
+    "Blop",
+    "Vergers sur les hauteurs",
+    "Menace 2"
+  ],
   "surname": "Le Souffleur léger",
   "image": "Blop_pomme.webp",
   "menace": 2,
@@ -44,12 +48,22 @@
       "value": "Diurne, surtout au crépuscule"
     }
   ],
-  "habitats": ["Forêts", "Montagnes et collines", "Villes et campagnes"],
+  "habitats": [
+    "Forêts",
+    "Montagnes et collines",
+    "Villes et campagnes"
+  ],
   "presentation": [
     "Le Blopomme est une boule de gelée vert pâle, surmontée d’une pomme claire et légère. Il rebondit si haut qu’on le croirait fâché avec le sol.",
     "Il est lié à l’élément air, et il préfère souffler ses adversaires au loin plutôt que de les affronter. Il bourgeonne de petits Biblops pour défendre son territoire."
   ],
-  "link_articles": [41, 42, 43, 45, 46],
+  "link_articles": [
+    41,
+    42,
+    43,
+    45,
+    46
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

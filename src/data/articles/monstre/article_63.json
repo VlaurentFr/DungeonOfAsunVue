@@ -1,7 +1,11 @@
 {
   "citation": "Il est rond. Il est dur. Il descend la colline. Écartez-vous.",
   "citation_author": "Dicton de bergers",
-  "tags": ["Bête", "Collines et pentes", "Menace 1"],
+  "tags": [
+    "Bête",
+    "Collines et pentes",
+    "Menace 1"
+  ],
   "surname": "Le Boulet de basse-cour",
   "image": "",
   "menace": 1,
@@ -44,7 +48,9 @@
       "value": "Diurne"
     }
   ],
-  "habitats": ["Montagnes et collines"],
+  "habitats": [
+    "Montagnes et collines"
+  ],
   "presentation": [
     "Le carapoulet est un petit quadrupède à carapace ronde et bombée, avec une tête de poule et des pattes ridiculement courtes. Il picore, il caquette, il a l’air parfaitement inoffensif.",
     "Quand il a peur, il rentre tout dans sa carapace et se laisse dévaler la pente comme un boulet de canon. Il ne sait pas s’arrêter, ni où il va. Vous non plus."

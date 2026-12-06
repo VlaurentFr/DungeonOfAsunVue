@@ -1,7 +1,11 @@
 {
   "citation": "Ne le regardez pas dans les yeux. Ne le touchez pas non plus. Et surtout, ne rigolez pas.",
   "citation_author": "Avertissement de naturalistes",
-  "tags": ["Dragonoïde", "Ruines et pâturages isolés", "Menace 2"],
+  "tags": [
+    "Dragonoïde",
+    "Ruines et pâturages isolés",
+    "Menace 2"
+  ],
   "surname": "Le Pétrificateur",
   "image": "Cocatrix.webp",
   "menace": 2,
@@ -44,7 +48,11 @@
       "value": "Diurne"
     }
   ],
-  "habitats": ["Plaines et prairies", "Ruines et donjons", "Villes et campagnes"],
+  "habitats": [
+    "Plaines et prairies",
+    "Ruines et donjons",
+    "Villes et campagnes"
+  ],
   "presentation": [
     "Le cocotrix est une petite bestiole mi-poule, mi-lézard, qui caquette, gratte la terre et transforme la chair en pierre d’un coup de bec. Il est aussi ridicule que dangereux.",
     "Il attaque par réflexe dès qu'on empiète sur son territoire, c'est-à-dire à peu près partout où il se trouve."

@@ -1,7 +1,11 @@
 {
   "citation": "Il m’a soigné. Puis il a soigné le loup qui m’avait mordu.",
   "citation_author": "Journal d’un chasseur",
-  "tags": ["Plante", "Sous-bois humides", "Menace 1"],
+  "tags": [
+    "Plante",
+    "Sous-bois humides",
+    "Menace 1"
+  ],
   "surname": "Le Petit Soigneur des sous-bois",
   "image": "",
   "menace": 1,
@@ -44,7 +48,9 @@
       "value": "Nocturne"
     }
   ],
-  "habitats": ["Forêts"],
+  "habitats": [
+    "Forêts"
+  ],
   "presentation": [
     "Le champignol est un petit champignon rose et rond, cousin du rigolignon, qui a l’air de sourire en permanence. Contrairement à son cousin, il ne fait pas rire : il soigne.",
     "Ses spores referment les plaies et apaisent la douleur. Il en fait profiter tout le monde autour de lui, y compris, et surtout, les créatures qui vous attaquent."

@@ -1,7 +1,11 @@
 {
   "citation": "Il ne rentrera pas chez les morts avant d'avoir terminé.",
   "citation_author": "Légende populaire",
-  "tags": ["Mort-vivant", "Routes et lieux de vengeance", "Menace 4"],
+  "tags": [
+    "Mort-vivant",
+    "Routes et lieux de vengeance",
+    "Menace 4"
+  ],
   "surname": "Le Vengeur sans repos",
   "image": "Revenant.webp",
   "menace": 4,
@@ -44,7 +48,9 @@
       "value": "Constante"
     }
   ],
-  "habitats": ["Cryptes et cimetières"],
+  "habitats": [
+    "Cryptes et cimetières"
+  ],
   "presentation": [
     "Le revenchard est un mort qui s'est relevé pour régler un compte. Il garde sa mémoire, son esprit et une rancune impeccablement conservée ; il n'a plus qu'un seul but : retrouver celui qui l'a trahi.",
     "Il n'est pas pressé. Il ne dort plus, ne mange plus et ne se fatigue plus, ce qui laisse beaucoup de temps pour marcher. Pour les fidèles de Fauscht, c'est l'une des ruptures les plus graves de l'ordre naturel de la Mort."

@@ -1,7 +1,11 @@
 {
   "citation": "Il n’a pas de souffle. Il a un dard. Et il vise bien.",
   "citation_author": "Dicton de chasseurs de dragons",
-  "tags": ["Dragonoïde", "Montagnes et falaises", "Menace 4"],
+  "tags": [
+    "Dragonoïde",
+    "Montagnes et falaises",
+    "Menace 4"
+  ],
   "surname": "Le Dragon sans souffle",
   "image": "Wyvern.webp",
   "menace": 4,
@@ -44,7 +48,10 @@
       "value": "Diurne"
     }
   ],
-  "habitats": ["Montagnes et collines", "Ruines et donjons"],
+  "habitats": [
+    "Montagnes et collines",
+    "Ruines et donjons"
+  ],
   "presentation": [
     "La wyvern est une cousine des dragons, ailée, reptilienne et vexée de ne pas avoir de souffle. Elle compense avec un dard venimeux et une agilité redoutable en vol.",
     "On la chasse pour ses ailes et son venin, plus faciles à obtenir que ceux d'un vrai dragon. « Plus faciles », pas « faciles »."

@@ -1,7 +1,11 @@
 {
   "citation": "Quand un loup devient grand, les autres le suivent. Quand il devient très grand, ils le suivent de loin.",
   "citation_author": "Dicton de chasseurs",
-  "tags": ["Bête", "Forêts et steppes", "Menace 2"],
+  "tags": [
+    "Bête",
+    "Forêts et steppes",
+    "Menace 2"
+  ],
   "surname": "Le Roi des meutes",
   "image": "Loup_geant.webp",
   "menace": 2,
@@ -44,12 +48,20 @@
       "value": "Surtout nocturne"
     }
   ],
-  "habitats": ["Forêts", "Plaines et prairies", "Montagnes et collines", "Ruines et donjons"],
+  "habitats": [
+    "Forêts",
+    "Plaines et prairies",
+    "Montagnes et collines",
+    "Ruines et donjons"
+  ],
   "presentation": [
     "Le groslouf est un loup qui a beaucoup trop mangé : massif, lourd et assez costaud pour porter un gobelin en selle. Il mène souvent la meute, surtout parce que personne n’ose passer devant.",
     "Sa morsure peut briser un os en un instant. Il le sait, et il prend son temps pour choisir lequel."
   ],
-  "link_articles": [22, 29],
+  "link_articles": [
+    22,
+    29
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

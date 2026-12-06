@@ -1,7 +1,11 @@
 {
   "citation": "On dirait un tronc. Jusqu'à ce qu'il vous regarde.",
   "citation_author": "Dicton de bûcherons",
-  "tags": ["Blop", "Forêts de noyers et vieux vergers", "Menace 2"],
+  "tags": [
+    "Blop",
+    "Forêts de noyers et vieux vergers",
+    "Menace 2"
+  ],
   "surname": "Le Gardien de l'écorce",
   "image": "Blop_noix.webp",
   "menace": 2,
@@ -44,12 +48,21 @@
       "value": "Diurne, surtout au crépuscule"
     }
   ],
-  "habitats": ["Forêts", "Villes et campagnes"],
+  "habitats": [
+    "Forêts",
+    "Villes et campagnes"
+  ],
   "presentation": [
     "Le Blopnoix est une boule de gelée brune, coiffée d’une coque dure comme de l’écorce. Il vit au pied des noyers, lent, têtu et parfaitement convaincu d’être un arbre.",
     "Il est lié à l’élément terre, et il encaisse les coups comme un vieux tronc. Il bourgeonne de petits Biblops pour défendre son territoire."
   ],
-  "link_articles": [41, 42, 44, 45, 46],
+  "link_articles": [
+    41,
+    42,
+    44,
+    45,
+    46
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

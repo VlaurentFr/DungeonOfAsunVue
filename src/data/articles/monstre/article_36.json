@@ -1,7 +1,11 @@
 {
   "citation": "Fraîche, pétillante et un peu piquante.",
   "citation_author": "Dicton d'herboristes",
-  "tags": ["Gelée", "Prairies et jardins", "Menace 1"],
+  "tags": [
+    "Gelée",
+    "Prairies et jardins",
+    "Menace 1"
+  ],
   "surname": "La Fraîche",
   "image": "Gelee_menthe.webp",
   "menace": 1,
@@ -44,12 +48,21 @@
       "value": "Diurne"
     }
   ],
-  "habitats": ["Forêts", "Plaines et prairies", "Villes et campagnes"],
+  "habitats": [
+    "Forêts",
+    "Plaines et prairies",
+    "Villes et campagnes"
+  ],
   "presentation": [
     "La mentholée est une gelée verte qui sent la menthe fraîche et laisse un petit nuage glacé derrière elle. Elle souffle des bouffées d’air froid sur ceux qui la dérangent.",
     "Elle se cache dans les herbes hautes, où on la remarque surtout en marchant dedans."
   ],
-  "link_articles": [35, 37, 38, 39],
+  "link_articles": [
+    35,
+    37,
+    38,
+    39
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

@@ -1,7 +1,11 @@
 {
   "citation": "Elle n'a pas de dents. Mais elle sait se faire collante.",
   "citation_author": "Dicton d'aventuriers débutants",
-  "tags": ["Gelée", "Plaines et rives", "Menace 1"],
+  "tags": [
+    "Gelée",
+    "Plaines et rives",
+    "Menace 1"
+  ],
   "surname": "La Rebondissante",
   "image": "Gelee_bleue.webp",
   "menace": 1,
@@ -44,12 +48,20 @@
       "value": "Diurne"
     }
   ],
-  "habitats": ["Plaines et prairies", "Marais et rivages"],
+  "habitats": [
+    "Plaines et prairies",
+    "Marais et rivages"
+  ],
   "presentation": [
     "La myrtillette est une petite gelée bleue qui sent la myrtille et rebondit partout en faisant « ploc ». Elle asperge les intrus de jets d’eau, puis rebondit un peu plus loin, très contente d’elle.",
     "Peu dangereuse seule, elle est un classique des premiers contrats d’aventuriers. Elle est aussi la cause de beaucoup de premiers échecs."
   ],
-  "link_articles": [36, 37, 38, 39],
+  "link_articles": [
+    36,
+    37,
+    38,
+    39
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

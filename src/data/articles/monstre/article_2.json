@@ -1,7 +1,11 @@
 {
   "citation": "Si un coffre vous sourit, ne lui rendez pas son sourire.",
   "citation_author": "Proverbe d'aventuriers",
-  "tags": ["Aberration", "Donjons et ruines", "Menace 4"],
+  "tags": [
+    "Aberration",
+    "Donjons et ruines",
+    "Menace 4"
+  ],
   "surname": "Le Coffre sans fond",
   "image": "Mimic.webp",
   "menace": 4,
@@ -44,7 +48,10 @@
       "value": "Patiente, sans cycle connu"
     }
   ],
-  "habitats": ["Ruines et donjons", "Cryptes et cimetières"],
+  "habitats": [
+    "Ruines et donjons",
+    "Cryptes et cimetières"
+  ],
   "presentation": [
     "Le coffrignard ressemble à un coffre. Il en a la serrure, les ferrures et l'air innocent. Il en a surtout le couvercle, qui se referme beaucoup plus vite qu'un couvercle ne devrait.",
     "Il ne poursuit jamais personne : il attend. Tôt ou tard, quelqu'un pense avoir trouvé un trésor facile. Le coffrignard pense exactement la même chose."

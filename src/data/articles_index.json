@@ -604,329 +604,376 @@
     "type": "monstre",
     "title": "Hobgobelin",
     "description": "Le hobgobelin est le cousin sérieux du gobelutin : discipliné, belliqueux et terriblement ponctuel. Il combat en formation, obéit à une hiérarchie stricte et range ses armes par taille.",
-    "image": "Hobgobelin.webp"
+    "image": "Hobgobelin.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 9,
     "type": "monstre",
     "title": "Koboulot",
     "description": "Le koboulot est un petit humanoïde à écailles, peureux, fourbe et extraordinairement travailleur. Seul, il s’enfuit. À vingt, il a creusé un labyrinthe, posé quarante pièges et oublié où se trouve la sortie.",
-    "image": "Kobold.webp"
+    "image": "Kobold.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 10,
     "type": "monstre",
     "title": "Gnoll",
     "description": "Le gnoll est un humanoïde à tête de hyène, toujours affamé et toujours en train de ricaner. On ne sait jamais de quoi il rit. Il vaut mieux ne pas le savoir.",
-    "image": "Gnoll.webp"
+    "image": "Gnoll.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 11,
     "type": "monstre",
     "title": "Orc Vert",
     "description": "L'orc vert est un humanoïde robuste, bruyant et belliqueux, organisé en clans menés par le plus fort. Il admire le courage, le bruit des armes et les bonnes bagarres de fin de repas.",
-    "image": "Orc.webp"
+    "image": "Orc.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 12,
     "type": "monstre",
     "title": "Ogrignoteur",
     "description": "L'ogrignoteur est un géant lourdaud, goinfre et d'une force considérable. Il vit pour manger, dort pour digérer et se réveille pour manger encore. Entre les deux, il ne pense pas beaucoup.",
-    "image": "Ogre.webp"
+    "image": "Ogre.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 13,
     "type": "monstre",
     "title": "Troll",
     "description": "Le troll est un géant sauvage et vorace, dont le corps se répare à une vitesse effrayante. Coupez-lui un bras, il en fait repousser un. Coupez-lui la tête, il cherche où vous l'avez mise.",
-    "image": "Troll.webp"
+    "image": "Troll.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 14,
     "type": "monstre",
     "title": "Harpignasse",
     "description": "La harpignasse est mi-femme, mi-oiseau, et entièrement de mauvais caractère. Elle chante divinement, se dispute avec tout le monde et ne digère que la viande fraîche.",
-    "image": "Harpie.webp"
+    "image": "Harpie.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 15,
     "type": "monstre",
     "title": "Osquelette",
     "description": "L'osquelette est un mort réduit à ses os et remis debout par une magie funeste. Il claque des dents en marchant, se démonte quand il tombe et obéit sans discuter à celui qui l'a relevé.",
-    "image": "Osquelette.webp"
+    "image": "Squelette.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 16,
     "type": "monstre",
     "title": "Zombidon",
     "description": "Le zombidon est un cadavre ranimé par la nécromancie : lent, vorace et têtu. Il avance sans se soucier des coups, des obstacles ni de la bienséance, et perd parfois un morceau en route.",
-    "image": "Zombie.webp"
+    "image": "Zombie.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 17,
     "type": "monstre",
     "title": "Goulafe",
     "description": "La goulafe est une morte-vivante affamée de chair, qui fait les cimetières comme d'autres font les marchés. Elle a de longues griffes, un appétit sans fond et aucune notion de politesse à table.",
-    "image": "Goule.webp"
+    "image": "Goule.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 18,
     "type": "monstre",
     "title": "Spectre",
     "description": "Le spectre est l'esprit d'un mort que la rancune ou la douleur empêche de partir. Il traverse les murs, refroidit les pièces et vide de leur vie ceux qu'il touche.",
-    "image": "Spectre.webp"
+    "image": "Spectre.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 19,
     "type": "monstre",
     "title": "Revenchard",
     "description": "Le revenchard est un mort qui s'est relevé pour régler un compte. Il garde sa mémoire, son esprit et une rancune impeccablement conservée ; il n'a plus qu'un seul but : retrouver celui qui l'a trahi.",
-    "image": "Revenant.webp"
+    "image": "Revenant.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 20,
     "type": "monstre",
     "title": "Hurlequine",
     "description": "La hurlequine est l'esprit d'une femme morte dans la douleur ou le chagrin. Elle flotte dans un voile de brume, très pâle et très théâtrale, et son cri annonce une mort prochaine.",
-    "image": "Banshee.webp"
+    "image": "Banshee.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 21,
     "type": "monstre",
     "title": "Vampire",
     "description": "Le vampire est un mort-vivant raffiné, puissant et d'une politesse irréprochable. Il se nourrit du sang des vivants, avec de très bonnes manières, et mêle force, magie et charme.",
-    "image": "Vampire.webp"
+    "image": "Vampire.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 22,
     "type": "monstre",
     "title": "Loupignol",
     "description": "Le loupignol est un petit loup gris, court sur pattes, au derrière rond et aux oreilles trop grandes. On le trouve adorable jusqu'au moment où ils sont quinze.",
-    "image": "Loup.webp"
+    "image": "Loup.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 23,
     "type": "monstre",
     "title": "Groslouf",
     "description": "Le groslouf est un loup qui a beaucoup trop mangé : massif, lourd et assez costaud pour porter un gobelin en selle. Il mène souvent la meute, surtout parce que personne n’ose passer devant.",
-    "image": "Loup_geant.webp"
+    "image": "Loup_geant.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 24,
     "type": "monstre",
     "title": "Ours des cavernes",
     "description": "L'ours des cavernes est un grand prédateur massif qui passe l'hiver à ronfler au fond d'une grotte. Il est puissant, territorial, et d'une humeur exécrable au réveil.",
-    "image": "Ours_des_cavernes.webp"
+    "image": "Ours_des_cavernes.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 25,
     "type": "monstre",
     "title": "Bourrasson",
     "description": "Le bourrasson est une boule de muscles poilue, montée sur quatre pattes trop courtes et deux défenses trop longues. Il n'a pas de mauvaises intentions : il n'a qu'une intention, et elle fonce droit devant.",
-    "image": "Sanglier.webp"
+    "image": "Sanglier.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 26,
     "type": "monstre",
     "title": "Araignouille",
     "description": "L'araignouille est une araignée géante, velue et patiente, avec huit yeux qui ont l'air de vous juger. Elle tisse des toiles grandes comme des salles et attend que le dîner vienne s'y prendre.",
-    "image": "Araignee_geante.webp"
+    "image": "Araignee_geante.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 27,
     "type": "monstre",
     "title": "Serpent géant",
     "description": "Le serpent géant est un prédateur discret, long comme une charrette et patient comme un notaire. Il enserre ses proies, les étouffe, puis les avale entières.",
-    "image": "Serpent_geant.webp"
+    "image": "Serpent_geant.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 28,
     "type": "monstre",
     "title": "Krocodalle",
     "description": "Le krocodalle est un prédateur d'eau douce, lent, plat et parfaitement immobile. Il passe ses journées à ressembler à un tronc, et il est très doué pour ça.",
-    "image": "Crocodile.webp"
+    "image": "Crocodile.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 29,
     "type": "monstre",
     "title": "Frimaloup",
     "description": "Le frimaloup est un grand loup blanc des terres glacées, si bien camouflé dans la neige qu’on le prend pour une congère jusqu’à ce que la congère ait des dents.",
-    "image": "Loup_des_neiges.webp"
+    "image": "Loup_des_neiges.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 30,
     "type": "monstre",
     "title": "Mamouflard",
     "description": "Le mamouflard est une montagne de poils qui marche. Placide, lent et plutôt gentil, il passe ses journées à brouter la toundra en troupeau et à barrir pour rien.",
-    "image": "Mammouth.webp"
+    "image": "Mammouth.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 31,
     "type": "monstre",
     "title": "Ourskimo",
     "description": "L'ourskimo est un ours blanc énorme, emmitouflé dans une fourrure si épaisse qu'on le dirait habillé pour l'hiver toute l'année. Il a l'air doux. Il ne l'est pas.",
-    "image": "Ours_polaire.webp"
+    "image": "Ours_polaire.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 32,
     "type": "monstre",
     "title": "Wyvern",
     "description": "La wyvern est une cousine des dragons, ailée, reptilienne et vexée de ne pas avoir de souffle. Elle compense avec un dard venimeux et une agilité redoutable en vol.",
-    "image": "Wyvern.webp"
+    "image": "Wyvern.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 33,
     "type": "monstre",
     "title": "Drake",
     "description": "Le drake ressemble à un jeune dragon à qui on aurait oublié de donner des ailes. Il compense en étant cuirassé, têtu et très pressé de vous rentrer dedans.",
-    "image": "Drake.webp"
+    "image": "Drake.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 34,
     "type": "monstre",
     "title": "Cocotrix",
     "description": "Le cocotrix est une petite bestiole mi-poule, mi-lézard, qui caquette, gratte la terre et transforme la chair en pierre d’un coup de bec. Il est aussi ridicule que dangereux.",
-    "image": "Cocatrix.webp"
+    "image": "Cocatrix.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 35,
     "type": "monstre",
     "title": "Myrtillette",
     "description": "La myrtillette est une petite gelée bleue qui sent la myrtille et rebondit partout en faisant « ploc ». Elle asperge les intrus de jets d’eau, puis rebondit un peu plus loin, très contente d’elle.",
-    "image": "Gelee_bleue.webp"
+    "image": "Gelee_bleue.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 36,
     "type": "monstre",
     "title": "Mentholée",
     "description": "La mentholée est une gelée verte qui sent la menthe fraîche et laisse un petit nuage glacé derrière elle. Elle souffle des bouffées d’air froid sur ceux qui la dérangent.",
-    "image": "Gelee_menthe.webp"
+    "image": "Gelee_menthe.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 37,
     "type": "monstre",
     "title": "Fraisouille",
     "description": "La fraisouille est une gelée rouge à l’odeur de fruit mûr, qui crache de petites boules de flammes en faisant des bulles. Elle est mignonne. Elle met aussi le feu aux granges.",
-    "image": "Gelee_fraise.webp"
+    "image": "Gelee_fraise.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 38,
     "type": "monstre",
     "title": "Citronouille",
     "description": "La citronouille est une gelée jaune qui sent l’agrume et pique les yeux. Elle asperge les intrus de giclées acides et ronge le métal avec un plaisir évident.",
-    "image": "gelee_citron.webp"
+    "image": "Gelee_citron.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 39,
     "type": "monstre",
     "title": "Gélajesté",
     "description": "La gélajesté est une gelée énorme et très consciente de sa propre importance, coiffée d’un halo coloré qui change avec son humeur. Les autres gelées lui obéissent, lui apportent des fruits et ne la contredisent jamais.",
-    "image": "Gelee_royale.webp"
+    "image": "Gelee_royale.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 40,
     "type": "monstre",
     "title": "Rakthar",
     "description": "Les Rakthar sont des créatures mi-rat, mi-humanoïdes, créées dans les laboratoires des gnomes chercheurs de Tirwar, qui voulaient une main-d'œuvre et des cobayes peu coûteux.",
-    "image": "Rakthar.webp"
+    "image": "Rakthar.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 41,
     "type": "monstre",
     "title": "Blopcerise",
     "description": "Le Blopcerise est une boule de gelée rouge sombre, surmontée d’une petite cerise luisante. Il vit dans les sous-bois et les vergers sauvages, se nourrit de fruits tombés et rougit pour un rien.",
-    "image": "Blop_cerise.webp"
+    "image": "Blop_cerise.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 42,
     "type": "monstre",
     "title": "Bloprune",
     "description": "Le Bloprune est une boule de gelée violette, surmontée d’une prune lourde et couverte de buée. Il vit près des mares et des sous-bois humides, où il se fond dans les flaques.",
-    "image": "Blop_prune.webp"
+    "image": "Blop_prune.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 43,
     "type": "monstre",
     "title": "Blopnoix",
     "description": "Le Blopnoix est une boule de gelée brune, coiffée d’une coque dure comme de l’écorce. Il vit au pied des noyers, lent, têtu et parfaitement convaincu d’être un arbre.",
-    "image": "Blop_noix.webp"
+    "image": "Blop_noix.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 44,
     "type": "monstre",
     "title": "Blopomme",
     "description": "Le Blopomme est une boule de gelée vert pâle, surmontée d’une pomme claire et légère. Il rebondit si haut qu’on le croirait fâché avec le sol.",
-    "image": "Blop_pomme.webp"
+    "image": "Blop_pomme.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 45,
     "type": "monstre",
     "title": "Biblop",
     "description": "Le Biblop est un petit bourgeon gélatineux détaché d'un Blop, qui prend la couleur et l'élément de son parent. Il est plus doux et plus fragile que lui.",
-    "image": "Biblop.webp"
+    "image": "Biblop.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 46,
     "type": "monstre",
     "title": "Blopicolore",
     "description": "La Blopicolore est une énorme gelée couronnée de pétales de toutes les couleurs. Elle règne sur les Blops de tous les éléments, qui l’adorent, la nourrissent et meurent pour elle sans se poser de questions.",
-    "image": "Blop_royal_multicolore.webp"
+    "image": "Blop_royal_multicolore.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 47,
     "type": "monstre",
     "title": "Ossoldat",
     "description": "L'ossoldat est un squelette discipliné, encore sanglé dans les restes de son armure, relevé pour servir dans une armée de morts. Contrairement à un osquelette ordinaire, il marche au pas, salue ses supérieurs et garde sa lance bien droite.",
-    "image": "Legionnaire_dos.webp"
+    "image": "Legionnaire_dos.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 48,
     "type": "monstre",
     "title": "Barbesouche",
     "description": "La barbesouche est un vieil arbre que la forêt a réveillé, avec une barbe de mousse jusqu’aux racines et une très longue mémoire. Elle semble immobile, et un peu endormie, jusqu’à ce qu’on marche sur ses racines.",
-    "image": "Ancien_des_bois.webp"
+    "image": "Ancien_des_bois.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 49,
     "type": "monstre",
     "title": "Gardien de pierre",
     "description": "Le gardien de pierre est une sentinelle de roche taillée, éveillée pour garder un lieu, un objet ou un secret. Il ne cherche pas à tuer : il empêche de passer, avec la patience d’un mur et la conviction d’un douanier.",
-    "image": "Gardien_de_pierre.webp"
+    "image": "Gardien_de_pierre.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 50,
     "type": "monstre",
     "title": "Mouflard",
     "description": "Le mouflard est un mouton cornu et carnassier, au regard borné et aux cornes redoutables. Il charge sans réfléchir et sans jamais se demander pourquoi.",
-    "image": "Mouflard.webp"
+    "image": "Mouflard.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 51,
     "type": "monstre",
     "title": "Plumeron",
     "description": "Le plumeron est un tout petit oiseau aux plumes ébouriffées, d'une agressivité sans rapport avec sa taille. Il vit en volée organisée en véritable monarchie.",
-    "image": "Plumeron.webp"
+    "image": "Plumeron.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 52,
     "type": "monstre",
     "title": "Pétardelle",
     "description": "La pétardelle désigne toutes les fleurs devenues carnivores : tournesols gloutons, pissenlits sournois, roses maudites. Elles ont l’air parfaitement ordinaires, et elles en sont très fières.",
-    "image": "Plante_vicieuse.webp"
+    "image": "Plante_vicieuse.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 53,
     "type": "monstre",
     "title": "Rigolignon",
     "description": "Le rigolignon est un champignon au chapeau rond et au teint de bonne humeur. Quand on s’approche, il libère des spores qui déclenchent un fou rire impossible à retenir. C’est d’abord très drôle.",
-    "image": "Champignon_hilare.webp"
+    "image": "Champignon_hilare.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 54,
     "type": "monstre",
     "title": "Porcodrake",
     "description": "Le porcodrake est un hybride improbable entre un dragon et un cochon, doté d'écailles, de petites ailes inutiles et d'un appétit sans limite. Il fouille la terre à la recherche de tout ce qui se mange.",
-    "image": "Porcodrake.webp"
+    "image": "Porcodrake.webp",
+    "url": "/wiki-monstre"
   },
   {
     "id": 55,

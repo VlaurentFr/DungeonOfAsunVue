@@ -143,3 +143,16 @@ npm run articles
 - `wip: true` : la note n'apparaît que comme carte dans la liste, sans article.
 - `npm run articles -- --essai` : affiche le bilan sans rien écrire.
 - Le bilan signale les images introuvables et les lignes de callout mal formées : corrige la note et relance.
+
+---
+
+## Bestiaire (créatures)
+
+Les créatures ont leur propre format et leur propre script : `npm run creatures`. Une note par créature dans `10 - Bestiaire/<Groupe>/`, avec `type: creature`.
+
+- **Modèle** : copie une note existante (par exemple `Humanoïdes/Gobelutin.md`) et garde les titres `##` tels quels : le script s'appuie dessus.
+- **Frontmatter** : statistiques (`menace`, `pv`, `for`, `agi`, `int`, `cha`, `attaque-bonus`, `attaque-degats`, `role`, `template`). `etiquettes` sont séparées par des `;`, pas de crochets.
+- **Lignes de liste** : `- **Intitulé** : texte`. Capacités : `**Type — Nom**` (Action, Attaque, Invocation, Passive, Réaction). Butin : `**Nom** (Type, Rareté, Fréquence)`. Les couleurs viennent du type ou de la rareté.
+- **`Milieux (filtre)`** dans la fiche : les milieux du filtre du bestiaire, séparés par des `;`.
+- Une créature sans note garde son JSON : rien n'est supprimé.
+- `npm run creatures -- --essai` affiche le bilan sans rien écrire. `npm run creatures -- --exporter` crée les notes des créatures qui n'en ont pas encore, sans jamais écraser une note.

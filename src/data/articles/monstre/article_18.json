@@ -1,7 +1,11 @@
 {
   "citation": "Il ne frappe pas avec une arme. Il vous prend ce qui vous fait vivre.",
   "citation_author": "Récit de veillée",
-  "tags": ["Mort-vivant", "Maisons hantées et ruines", "Menace 3"],
+  "tags": [
+    "Mort-vivant",
+    "Maisons hantées et ruines",
+    "Menace 3"
+  ],
   "surname": "L'Ombre vengeresse",
   "image": "Spectre.webp",
   "menace": 3,
@@ -44,7 +48,10 @@
       "value": "Nocturne"
     }
   ],
-  "habitats": ["Ruines et donjons", "Cryptes et cimetières"],
+  "habitats": [
+    "Ruines et donjons",
+    "Cryptes et cimetières"
+  ],
   "presentation": [
     "Le spectre est l'esprit d'un mort que la rancune ou la douleur empêche de partir. Il traverse les murs, refroidit les pièces et vide de leur vie ceux qu'il touche.",
     "Pour les fidèles de Fauscht, il représente un mort que personne n’a su guider vers son repos. Pour les autres, c’est surtout un très mauvais voisin."

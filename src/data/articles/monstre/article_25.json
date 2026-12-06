@@ -1,7 +1,11 @@
 {
   "citation": "Un bourrasson n'a qu'une idée. Ne soyez pas dessus.",
   "citation_author": "Dicton de chasseurs",
-  "tags": ["Bête", "Forêts et marais", "Menace 1"],
+  "tags": [
+    "Bête",
+    "Forêts et marais",
+    "Menace 1"
+  ],
   "surname": "Le Charge-têtue",
   "image": "Sanglier.webp",
   "menace": 1,
@@ -44,7 +48,10 @@
       "value": "Crépusculaire"
     }
   ],
-  "habitats": ["Forêts", "Marais et rivages"],
+  "habitats": [
+    "Forêts",
+    "Marais et rivages"
+  ],
   "presentation": [
     "Le bourrasson est une boule de muscles poilue, montée sur quatre pattes trop courtes et deux défenses trop longues. Il n'a pas de mauvaises intentions : il n'a qu'une intention, et elle fonce droit devant.",
     "Seul ou en harde, il fait la terreur des potagers, des clôtures et des chasseurs trop sûrs d'eux. On raconte qu'il ne s'arrête que lorsqu'il ne reste plus rien debout."

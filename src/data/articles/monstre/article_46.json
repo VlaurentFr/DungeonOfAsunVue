@@ -1,7 +1,11 @@
 {
   "citation": "Quand elle change de couleur, c'est qu'elle a déjà choisi sa proie.",
   "citation_author": "Dicton de cueilleurs",
-  "tags": ["Blop", "Clairières et vergers anciens", "Menace 4"],
+  "tags": [
+    "Blop",
+    "Clairières et vergers anciens",
+    "Menace 4"
+  ],
   "surname": "La Souveraine des quatre sèves",
   "image": "Blop_royal_multicolore.webp",
   "menace": 4,
@@ -44,12 +48,21 @@
       "value": "Diurne"
     }
   ],
-  "habitats": ["Forêts", "Villes et campagnes"],
+  "habitats": [
+    "Forêts",
+    "Villes et campagnes"
+  ],
   "presentation": [
     "La Blopicolore est une énorme gelée couronnée de pétales de toutes les couleurs. Elle règne sur les Blops de tous les éléments, qui l’adorent, la nourrissent et meurent pour elle sans se poser de questions.",
     "À chaque instant, elle prend la teinte d’un seul élément, et cette teinte change sans cesse. C’est très joli. C’est aussi ce qui la rend imprévisible."
   ],
-  "link_articles": [41, 42, 43, 44, 45],
+  "link_articles": [
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

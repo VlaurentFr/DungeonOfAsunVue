@@ -1,7 +1,11 @@
 {
   "citation": "Dans la neige, vous ne les voyez que quand c'est trop tard.",
   "citation_author": "Dicton des terres froides",
-  "tags": ["Bête", "Terres glacées", "Menace 3"],
+  "tags": [
+    "Bête",
+    "Terres glacées",
+    "Menace 3"
+  ],
   "surname": "Le Spectre blanc",
   "image": "Loup_des_neiges.webp",
   "menace": 3,
@@ -44,7 +48,10 @@
       "value": "Surtout nocturne"
     }
   ],
-  "habitats": ["Montagnes et collines", "Terres glacées"],
+  "habitats": [
+    "Montagnes et collines",
+    "Terres glacées"
+  ],
   "presentation": [
     "Le frimaloup est un grand loup blanc des terres glacées, si bien camouflé dans la neige qu’on le prend pour une congère jusqu’à ce que la congère ait des dents.",
     "Il chasse en meute et crache un souffle de froid mortel. Les voyageurs qui l’ont croisé décrivent surtout le silence, juste avant."

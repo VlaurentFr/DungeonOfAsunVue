@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test:unit": "vitest",
     "articles": "node scripts/obsidian-vers-json.mjs",
+    "creatures": "node scripts/creatures.mjs",
     "patterns": "node scripts/patterns.mjs",
     "build-only": "vite build",
     "type-check": "vue-tsc --noEmit -p tsconfig.app.json",

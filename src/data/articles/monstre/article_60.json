@@ -1,7 +1,11 @@
 {
   "citation": "Il gonfle, il gonfle. Ne restez pas devant quand il a fini.",
   "citation_author": "Dicton de bateliers",
-  "tags": ["Bête", "Marais et mares", "Menace 2"],
+  "tags": [
+    "Bête",
+    "Marais et mares",
+    "Menace 2"
+  ],
   "surname": "Le Gonflé des marais",
   "image": "",
   "menace": 2,
@@ -44,7 +48,9 @@
       "value": "Crépusculaire"
     }
   ],
-  "habitats": ["Marais et rivages"],
+  "habitats": [
+    "Marais et rivages"
+  ],
   "presentation": [
     "Le crôapule est un gros amphibien pustuleux, couvert de mousse, au teint de vieille soupe. Quand on l’approche, il se gonfle jusqu’à doubler de volume, en espérant que ça suffise à vous faire partir.",
     "Si ça ne suffit pas, il crache. Sa bave est irritante, collante et tenace, et son odeur reste sur les vêtements plusieurs jours."

@@ -1,7 +1,11 @@
 {
   "citation": "Il n'a pas besoin de vous tuer. Il lui suffit d'attendre.",
   "citation_author": "Dicton d'érudits",
-  "tags": ["Mort-vivant", "Manoirs et citadelles", "Menace 5"],
+  "tags": [
+    "Mort-vivant",
+    "Manoirs et citadelles",
+    "Menace 5"
+  ],
   "surname": "Le Prince de la nuit",
   "image": "Vampire.webp",
   "menace": 5,
@@ -44,7 +48,10 @@
       "value": "Nocturne"
     }
   ],
-  "habitats": ["Ruines et donjons", "Cryptes et cimetières"],
+  "habitats": [
+    "Ruines et donjons",
+    "Cryptes et cimetières"
+  ],
   "presentation": [
     "Le vampire est un mort-vivant raffiné, puissant et d'une politesse irréprochable. Il se nourrit du sang des vivants, avec de très bonnes manières, et mêle force, magie et charme.",
     "Dans les récits d'Asun, il est souvent associé à Archombre, dieu des Vampires et de la nuit éternelle. Il a tout son temps, et il le dit souvent."

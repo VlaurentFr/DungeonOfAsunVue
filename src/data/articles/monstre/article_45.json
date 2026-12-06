@@ -1,7 +1,11 @@
 {
   "citation": "Ce n'est pas un enfant. C'est un morceau qui a appris à bouger.",
   "citation_author": "Dicton de cueilleurs",
-  "tags": ["Blop", "Sous-bois et vergers", "Menace 1"],
+  "tags": [
+    "Blop",
+    "Sous-bois et vergers",
+    "Menace 1"
+  ],
   "surname": "Le Petit Bourgeon",
   "image": "Biblop.webp",
   "menace": 1,
@@ -44,12 +48,21 @@
       "value": "Diurne"
     }
   ],
-  "habitats": ["Forêts", "Villes et campagnes"],
+  "habitats": [
+    "Forêts",
+    "Villes et campagnes"
+  ],
   "presentation": [
     "Le Biblop est un petit bourgeon gélatineux détaché d'un Blop, qui prend la couleur et l'élément de son parent. Il est plus doux et plus fragile que lui.",
     "Il n'existe jamais seul : sans son Blop, il perd ses repères et cherche à fuir."
   ],
-  "link_articles": [41, 42, 43, 44, 46],
+  "link_articles": [
+    41,
+    42,
+    43,
+    44,
+    46
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

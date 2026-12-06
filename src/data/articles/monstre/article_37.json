@@ -1,7 +1,11 @@
 {
   "citation": "Rouge, sucrée et brûlante.",
   "citation_author": "Dicton d'aventuriers débutants",
-  "tags": ["Gelée", "Prairies sèches et lisières", "Menace 1"],
+  "tags": [
+    "Gelée",
+    "Prairies sèches et lisières",
+    "Menace 1"
+  ],
   "surname": "La Brûlante",
   "image": "Gelee_fraise.webp",
   "menace": 1,
@@ -44,12 +48,21 @@
       "value": "Diurne"
     }
   ],
-  "habitats": ["Forêts", "Plaines et prairies", "Ruines et donjons"],
+  "habitats": [
+    "Forêts",
+    "Plaines et prairies",
+    "Ruines et donjons"
+  ],
   "presentation": [
     "La fraisouille est une gelée rouge à l’odeur de fruit mûr, qui crache de petites boules de flammes en faisant des bulles. Elle est mignonne. Elle met aussi le feu aux granges.",
     "Elle aime les endroits chauds et se déplace d’un rebond à l’autre, en roussissant tout ce qu’elle touche."
   ],
-  "link_articles": [35, 36, 38, 39],
+  "link_articles": [
+    35,
+    36,
+    38,
+    39
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

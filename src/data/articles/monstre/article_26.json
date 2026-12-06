@@ -1,7 +1,11 @@
 {
   "citation": "Si vous voyez de la soie, rebroussez chemin. Si la soie vous voit, courez.",
   "citation_author": "Avertissement de forestiers",
-  "tags": ["Bête", "Forêts sombres et grottes", "Menace 3"],
+  "tags": [
+    "Bête",
+    "Forêts sombres et grottes",
+    "Menace 3"
+  ],
   "surname": "La Tisseuse de pièges",
   "image": "Araignee_geante.webp",
   "menace": 3,
@@ -44,7 +48,11 @@
       "value": "Surtout nocturne"
     }
   ],
-  "habitats": ["Forêts", "Souterrains", "Ruines et donjons"],
+  "habitats": [
+    "Forêts",
+    "Souterrains",
+    "Ruines et donjons"
+  ],
   "presentation": [
     "L'araignouille est une araignée géante, velue et patiente, avec huit yeux qui ont l'air de vous juger. Elle tisse des toiles grandes comme des salles et attend que le dîner vienne s'y prendre.",
     "Sa morsure empoisonnée immobilise ses proies, qu'elle emmaillote pour plus tard. Elle a toujours beaucoup de « plus tard » en réserve."

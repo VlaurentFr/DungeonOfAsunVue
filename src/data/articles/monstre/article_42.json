@@ -1,7 +1,11 @@
 {
   "citation": "Il ne bouge pas. Il attend que vous marchiez dedans.",
   "citation_author": "Dicton de cueilleurs",
-  "tags": ["Blop", "Mares et sous-bois humides", "Menace 2"],
+  "tags": [
+    "Blop",
+    "Mares et sous-bois humides",
+    "Menace 2"
+  ],
   "surname": "Le Dormeur des mares",
   "image": "Blop_prune.webp",
   "menace": 2,
@@ -44,12 +48,22 @@
       "value": "Diurne, surtout au crépuscule"
     }
   ],
-  "habitats": ["Forêts", "Marais et rivages", "Villes et campagnes"],
+  "habitats": [
+    "Forêts",
+    "Marais et rivages",
+    "Villes et campagnes"
+  ],
   "presentation": [
     "Le Bloprune est une boule de gelée violette, surmontée d’une prune lourde et couverte de buée. Il vit près des mares et des sous-bois humides, où il se fond dans les flaques.",
     "Il est lié à l’élément eau, et il prend soin des siens avec une tendresse un peu étouffante. Il bourgeonne de petits Biblops pour défendre son territoire."
   ],
-  "link_articles": [41, 43, 44, 45, 46],
+  "link_articles": [
+    41,
+    43,
+    44,
+    45,
+    46
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

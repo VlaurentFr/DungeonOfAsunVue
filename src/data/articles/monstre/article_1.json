@@ -1,7 +1,11 @@
 {
   "citation": "Il m'a pris ma botte gauche. Le lendemain, il est revenu chercher la droite. Je dormais encore dedans.",
   "citation_author": "Plainte déposée au poste de garde",
-  "tags": ["Humanoïde", "Grottes et ruines", "Menace 2"],
+  "tags": [
+    "Humanoïde",
+    "Grottes et ruines",
+    "Menace 2"
+  ],
   "surname": "Le Chapardeur en bande",
   "image": "Gobelin.webp",
   "menace": 2,
@@ -44,7 +48,11 @@
       "value": "Surtout nocturne"
     }
   ],
-  "habitats": ["Forêts", "Souterrains", "Ruines et donjons"],
+  "habitats": [
+    "Forêts",
+    "Souterrains",
+    "Ruines et donjons"
+  ],
   "presentation": [
     "Le gobelutin est un petit humanoïde vert, aux oreilles en pointe et au sourire trop large pour sa tête. Seul, il chaparde, se trompe de chemin et s'excuse en mentant. En bande, il devient une embuscade qui ricane.",
     "Il ne construit presque rien : il occupe les grottes, les ruines et les campements abandonnés, qu'il remplit de bric-à-brac volé et de pièges approximatifs. Approximatifs, mais nombreux."

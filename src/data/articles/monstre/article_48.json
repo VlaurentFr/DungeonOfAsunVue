@@ -1,7 +1,11 @@
 {
   "citation": "Chaque anneau de son tronc est un mort que la forêt a gardé.",
   "citation_author": "Dicton de bûcherons",
-  "tags": ["Plante", "Forêts anciennes", "Menace 4"],
+  "tags": [
+    "Plante",
+    "Forêts anciennes",
+    "Menace 4"
+  ],
   "surname": "L'Arbre qui n'a rien oublié",
   "image": "Ancien_des_bois.webp",
   "menace": 4,
@@ -44,12 +48,18 @@
       "value": "Constante, très lente"
     }
   ],
-  "habitats": ["Forêts", "Cryptes et cimetières"],
+  "habitats": [
+    "Forêts",
+    "Cryptes et cimetières"
+  ],
   "presentation": [
     "La barbesouche est un vieil arbre que la forêt a réveillé, avec une barbe de mousse jusqu’aux racines et une très longue mémoire. Elle semble immobile, et un peu endormie, jusqu’à ce qu’on marche sur ses racines.",
     "Elle se souvient de tout, y compris des batailles livrées sur son sol. Elle s’est nourrie de tout ce qui est tombé à son pied, et chaque nouvelle victime épaissit sa mémoire et son écorce."
   ],
-  "link_articles": [52, 53],
+  "link_articles": [
+    52,
+    53
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

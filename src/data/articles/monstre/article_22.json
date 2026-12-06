@@ -1,7 +1,11 @@
 {
   "citation": "Un loupignol hurle pour appeler. Les autres répondent. Ensuite, ils mordent les chevilles.",
   "citation_author": "Dicton de chasseurs",
-  "tags": ["Bête", "Forêts et plaines", "Menace 1"],
+  "tags": [
+    "Bête",
+    "Forêts et plaines",
+    "Menace 1"
+  ],
   "surname": "Le Petit Rôdeur",
   "image": "Loup.webp",
   "menace": 1,
@@ -44,12 +48,20 @@
       "value": "Surtout crépusculaire et nocturne"
     }
   ],
-  "habitats": ["Forêts", "Plaines et prairies", "Montagnes et collines", "Villes et campagnes"],
+  "habitats": [
+    "Forêts",
+    "Plaines et prairies",
+    "Montagnes et collines",
+    "Villes et campagnes"
+  ],
   "presentation": [
     "Le loupignol est un petit loup gris, court sur pattes, au derrière rond et aux oreilles trop grandes. On le trouve adorable jusqu'au moment où ils sont quinze.",
     "Il chasse en meute et vise bas : les chevilles, les mollets, les jarrets. Isolé, il fuit presque toujours. En meute, il ne fuit jamais."
   ],
-  "link_articles": [23, 29],
+  "link_articles": [
+    23,
+    29
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",

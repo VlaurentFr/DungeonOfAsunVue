@@ -1,7 +1,11 @@
 {
   "citation": "Quand le sol tremble, ce n'est pas un tremblement de terre.",
   "citation_author": "Dicton de chasseurs de l'hiver",
-  "tags": ["Bête", "Toundras et steppes glacées", "Menace 4"],
+  "tags": [
+    "Bête",
+    "Toundras et steppes glacées",
+    "Menace 4"
+  ],
   "surname": "Le Titan de glace",
   "image": "Mammouth.webp",
   "menace": 4,
@@ -44,7 +48,10 @@
       "value": "Diurne"
     }
   ],
-  "habitats": ["Plaines et prairies", "Terres glacées"],
+  "habitats": [
+    "Plaines et prairies",
+    "Terres glacées"
+  ],
   "presentation": [
     "Le mamouflard est une montagne de poils qui marche. Placide, lent et plutôt gentil, il passe ses journées à brouter la toundra en troupeau et à barrir pour rien.",
     "Il devient terrifiant quand on menace ses petits. Sa charge peut renverser une maison, et il ne vérifie pas toujours s'il y a quelqu'un dedans."

@@ -1,7 +1,11 @@
 {
   "citation": "Un orc ne demande pas la paix. Il demande ce que vous avez.",
   "citation_author": "Proverbe de frontaliers",
-  "tags": ["Humanoïde", "Badlands", "Menace 2"],
+  "tags": [
+    "Humanoïde",
+    "Badlands",
+    "Menace 2"
+  ],
   "surname": "Le Guerrier des clans",
   "image": "Orc.webp",
   "menace": 2,
@@ -44,7 +48,10 @@
       "value": "Diurne et nocturne"
     }
   ],
-  "habitats": ["Ruines et donjons", "Terres brûlées"],
+  "habitats": [
+    "Ruines et donjons",
+    "Terres brûlées"
+  ],
   "presentation": [
     "L'orc vert est un humanoïde robuste, bruyant et belliqueux, organisé en clans menés par le plus fort. Il admire le courage, le bruit des armes et les bonnes bagarres de fin de repas.",
     "Tous les orcs ne sont pas des pillards, mais beaucoup vivent de la guerre et de la razzia, et ils en parlent avec beaucoup d’enthousiasme."

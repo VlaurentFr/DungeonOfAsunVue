@@ -1,7 +1,11 @@
 {
   "citation": "Si vous entendez son cri, mettez vos affaires en ordre.",
   "citation_author": "Proverbe d'anciens",
-  "tags": ["Mort-vivant", "Landes et manoirs en ruine", "Menace 4"],
+  "tags": [
+    "Mort-vivant",
+    "Landes et manoirs en ruine",
+    "Menace 4"
+  ],
   "surname": "Le Cri qui annonce la mort",
   "image": "Banshee.webp",
   "menace": 4,

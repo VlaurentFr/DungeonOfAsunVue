@@ -1,7 +1,11 @@
 {
   "citation": "Elle ne chasse pas : elle vient chercher ce qui est déjà mort ou presque.",
   "citation_author": "Dicton de fossoyeurs",
-  "tags": ["Mort-vivant", "Cimetières et catacombes", "Menace 2"],
+  "tags": [
+    "Mort-vivant",
+    "Cimetières et catacombes",
+    "Menace 2"
+  ],
   "surname": "La Charognarde",
   "image": "Goule.webp",
   "menace": 2,
@@ -44,7 +48,11 @@
       "value": "Surtout nocturne"
     }
   ],
-  "habitats": ["Souterrains", "Cryptes et cimetières", "Villes et campagnes"],
+  "habitats": [
+    "Souterrains",
+    "Cryptes et cimetières",
+    "Villes et campagnes"
+  ],
   "presentation": [
     "La goulafe est une morte-vivante affamée de chair, qui fait les cimetières comme d'autres font les marchés. Elle a de longues griffes, un appétit sans fond et aucune notion de politesse à table.",
     "Ses griffes paralysent ses victimes, qu’elle dévore ensuite sans se presser. Elle n’aime pas ce qui gigote : elle préfère quand ça ne bouge plus."

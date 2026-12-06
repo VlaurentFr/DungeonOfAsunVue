@@ -1,7 +1,11 @@
 {
   "citation": "Un serpent ne court pas. Il attend.",
   "citation_author": "Proverbe de marais",
-  "tags": ["Bête", "Marais et jungles", "Menace 3"],
+  "tags": [
+    "Bête",
+    "Marais et jungles",
+    "Menace 3"
+  ],
   "surname": "L'Étrangleur silencieux",
   "image": "Serpent_geant.webp",
   "menace": 3,
@@ -44,7 +48,11 @@
       "value": "Surtout nocturne"
     }
   ],
-  "habitats": ["Forêts", "Marais et rivages", "Souterrains"],
+  "habitats": [
+    "Forêts",
+    "Marais et rivages",
+    "Souterrains"
+  ],
   "presentation": [
     "Le serpent géant est un prédateur discret, long comme une charrette et patient comme un notaire. Il enserre ses proies, les étouffe, puis les avale entières.",
     "Il évite l’effort inutile et choisit toujours son moment. Ensuite, il digère pendant des semaines, et on sait très bien où il a dîné."

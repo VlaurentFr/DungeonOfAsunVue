@@ -1,7 +1,11 @@
 {
   "citation": "Même un dragonnet crache déjà du feu. Il ne sait juste pas encore où viser.",
   "citation_author": "Dicton de chasseurs",
-  "tags": ["Dragon", "Montagnes volcaniques", "Menace 3"],
+  "tags": [
+    "Dragon",
+    "Montagnes volcaniques",
+    "Menace 3"
+  ],
   "surname": "Le Petit Brasier",
   "image": "Dragonnet_rouge.webp",
   "menace": 3,
@@ -44,12 +48,20 @@
       "value": "Vigilant, surtout quand on approche de son or"
     }
   ],
-  "habitats": ["Montagnes et collines", "Souterrains", "Terres brûlées"],
+  "habitats": [
+    "Montagnes et collines",
+    "Souterrains",
+    "Terres brûlées"
+  ],
   "presentation": [
     "Le dragonnet rouge est un dragon tout juste sorti de l'œuf : la taille d'un gros chien, des écailles déjà dures et un souffle qui brûle aussi bien que celui de ses aînés.",
     "Il a déjà l'orgueil et la cupidité de son espèce, sans la prudence que l'âge apporte. Il collectionne tout ce qui brille, y compris les boucles de ceinture de ceux qui s'approchent trop."
   ],
-  "link_articles": [5, 6, 7],
+  "link_articles": [
+    5,
+    6,
+    7
+  ],
   "sections": [
     {
       "title": "Habitat et comportement",
