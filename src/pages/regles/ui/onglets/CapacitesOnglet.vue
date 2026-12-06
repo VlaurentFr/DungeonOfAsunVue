@@ -95,6 +95,12 @@
             · {{ learnedSpells.length }} mémorisée{{ learnedSpells.length > 1 ? 's' : '' }}</span
           >
         </p>
+        <p
+          v-if="vue === 'liste'"
+          class="ab-count"
+        >
+          Clic : fiche du sort · Double-clic : mémoriser ou oublier
+        </p>
       </div>
     </header>
 
@@ -107,7 +113,9 @@
       <li><i class="accessible"></i>Accessible</li>
       <li><i class="verrou"></i>Prérequis manquants</li>
       <li><i class="apex"></i>Palier 4</li>
-      <li>Survol : chemin des prérequis · Clic : fiche du sort</li>
+      <li>
+        Survol : chemin des prérequis · Clic : fiche du sort · Double-clic : mémoriser ou oublier
+      </li>
     </ul>
 
     <p
@@ -134,11 +142,13 @@
       </div>
 
       <template v-if="vue !== 'liste'">
-        <RoueElementaire
-          v-if="vue === 'roue' && section.id === 'elemental'"
+        <RoueVoies
+          v-if="vue === 'roue' && ROUES[section.id]"
+          :roue="ROUES[section.id]"
           :appris="learnedSpells"
           :correspond="correspond"
-          @ouvrir="openInspector"
+          @ouvrir="surClic"
+          @apprendre="memoriser"
         />
         <template v-else>
           <ArbreVoie
@@ -148,7 +158,8 @@
             :etiquette="subCat.label"
             :appris="learnedSpells"
             :correspond="correspond"
-            @ouvrir="openInspector"
+            @ouvrir="surClic"
+            @apprendre="memoriser"
           />
         </template>
       </template>
@@ -178,7 +189,8 @@
             type="button"
             class="ab-card"
             :class="{ learned: isLearned(spell.id) }"
-            @click="openInspector(spell, $event)"
+            @click="surClic(spell, $event)"
+            @dblclick="memoriser(spell)"
           >
             <span class="ab-card-head">
               <strong class="ab-card-name">{{ spell.name }}</strong>
@@ -269,6 +281,13 @@
 
           <div class="ab-modal-foot">
             <span
+              v-if="manquants.length"
+              id="ab-manquants"
+              class="ab-state"
+              >À mémoriser d’abord : {{ manquants.join(', ') }}</span
+            >
+            <span
+              v-else
               class="ab-state"
               :class="{ on: isLearned(currentSpell.id) }"
               >{{ isLearned(currentSpell.id) ? 'Mémorisé' : 'Non mémorisé' }}</span
@@ -277,6 +296,8 @@
               type="button"
               class="ab-learn"
               :class="{ learned: isLearned(currentSpell.id) }"
+              :disabled="manquants.length > 0"
+              :aria-describedby="manquants.length ? 'ab-manquants' : undefined"
               @click="toggleLearnSpell"
             >
               {{ isLearned(currentSpell.id) ? 'Oublier' : 'Mémoriser' }}
@@ -298,8 +319,10 @@
   import { Puce } from '@/shared/ui'
   // Même ancre que l'index des sections : sinon chaque rendu écrase l'id et casse le sommaire
   import { ancre } from '../../lib/sections'
+  import { toast } from 'vue3-toastify'
+  import { ROUES, dependants, parents } from '../../lib/arbre-sorts'
   import ArbreVoie from '../sorts/ArbreVoie.vue'
-  import RoueElementaire from '../sorts/RoueElementaire.vue'
+  import RoueVoies from '../sorts/RoueVoies.vue'
 
   // Vue Liste, Roue ou Par voie, dans ?vue= ; le téléphone reste en liste
   const VUES = [
@@ -459,13 +482,62 @@
     declencheur?.focus()
   }
 
+  // Prérequis pas encore mémorisés : on ne peut pas mémoriser le sort avant eux
+  const manquantsDe = (spell) =>
+    isLearned(spell.id)
+      ? []
+      : parents(spell)
+          .filter((p) => !isLearned(p.id))
+          .map((p) => p.name)
+  const manquants = computed(() => (currentSpell.value ? manquantsDe(currentSpell.value) : []))
+
+  // Clic : la fiche, un instant plus tard pour laisser la place au double-clic, qui mémorise
+  let attente = null
+  function surClic(spell, event) {
+    clearTimeout(attente)
+    if (event.detail === 0) return openInspector(spell, event) // Entrée ou Espace : tout de suite
+    if (event.detail > 1) return
+    const cible = event.currentTarget
+    attente = setTimeout(() => openInspector(spell, { currentTarget: cible }), 250)
+  }
+
+  // Oublier un prérequis oublie aussi les sorts mémorisés qui en dépendent
+  function oublier(spell) {
+    const aussi = dependants(spell.id, learnedSpells.value)
+    const retires = new Set([spell.id, ...aussi.map((s) => s.id)])
+    learnedSpells.value = learnedSpells.value.filter((x) => !retires.has(x))
+    return aussi
+  }
+
+  // Double-clic : mémorise le sort, ou l'oublie s'il l'est déjà
+  function memoriser(spell) {
+    clearTimeout(attente)
+    const manque = manquantsDe(spell)
+    if (isLearned(spell.id)) {
+      const aussi = oublier(spell)
+      toast.info(
+        `${spell.name} oublié${
+          aussi.length ? `, avec ${aussi.map((s) => s.name).join(', ')}` : ''
+        }.`
+      )
+    } else if (manque.length)
+      toast.warning(`Pour ${spell.name}, mémorisez d’abord : ${manque.join(', ')}.`)
+    else {
+      learnedSpells.value = [...learnedSpells.value, spell.id]
+      toast.success(`${spell.name} mémorisé.`)
+    }
+  }
+
   function toggleLearnSpell() {
-    if (!currentSpell.value) return
-    const id = currentSpell.value.id
-    const newSet = new Set(learnedSpells.value)
-    if (newSet.has(id)) newSet.delete(id)
-    else newSet.add(id)
-    learnedSpells.value = Array.from(newSet)
+    if (!currentSpell.value || manquants.value.length) return
+    const spell = currentSpell.value
+    if (!isLearned(spell.id)) learnedSpells.value = [...learnedSpells.value, spell.id]
+    else {
+      const aussi = oublier(spell)
+      if (aussi.length)
+        toast.info(`Oublié aussi, faute de prérequis : ${aussi.map((s) => s.name).join(', ')}.`)
+    }
+    closeInspector()
   }
 
   const handleKeydown = (e) => {
@@ -850,8 +922,12 @@
     font-weight: var(--font-weight-semibold);
     cursor: pointer;
   }
-  .ab-learn:hover {
+  .ab-learn:hover:not(:disabled) {
     background: var(--button-primary-bg-hover);
+  }
+  .ab-learn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
   .ab-learn.learned {
     background: transparent;

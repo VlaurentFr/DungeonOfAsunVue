@@ -17,7 +17,7 @@
     appris: string[]
     correspond: (s: Sort) => boolean
   }>()
-  const emit = defineEmits<{ ouvrir: [sort: Sort, event: Event] }>()
+  const emit = defineEmits<{ ouvrir: [sort: Sort, event: Event]; apprendre: [sort: Sort] }>()
 
   const arbre = computed(() => placerVoie(props.voie))
   const survole = ref<Sort | null>(null)
@@ -104,6 +104,7 @@
           @focus="survole = n.sort"
           @blur="survole = null"
           @click="emit('ouvrir', n.sort, $event)"
+          @dblclick="emit('apprendre', n.sort)"
         >
           <span
             class="noeud-icone"

@@ -1,39 +1,45 @@
 <script setup lang="ts">
-  // Roue des voies élémentaires : un anneau par palier, une part par voie.
+  // Roue de voies : un anneau par palier, une part par voie (élémentaires, occultes…).
   import { computed, ref } from 'vue'
   import SORTS from '@/data/rules/spellsAndAbilities.json'
   import {
     ANNEAUX,
-    PRIMAIRES,
     TAILLE_ROUE,
-    VOIES_ROUE,
     ancetres,
     angleVoie,
     couleurVoie,
     etatSort,
+    largeurPart,
     placerRoue,
     polaire,
+    type Roue,
     type Sort
   } from '../../lib/arbre-sorts'
   import IconeVoie from './IconeVoie.vue'
 
-  const props = defineProps<{ appris: string[]; correspond: (s: Sort) => boolean }>()
-  const emit = defineEmits<{ ouvrir: [sort: Sort, event: Event] }>()
+  const props = defineProps<{
+    roue: Roue
+    appris: string[]
+    correspond: (s: Sort) => boolean
+  }>()
+  const emit = defineEmits<{ ouvrir: [sort: Sort, event: Event]; apprendre: [sort: Sort] }>()
 
-  const SORTS_ROUE = SORTS.filter((s) => VOIES_ROUE.includes(s.subCategory))
-  const { pos, aretes } = placerRoue(SORTS_ROUE)
+  // La roue ne change pas pendant la vie du composant : calculée une fois
+  const SORTS_ROUE = SORTS.filter((s) => props.roue.voies.includes(s.subCategory))
+  const { pos, aretes } = placerRoue(SORTS_ROUE, props.roue)
   const pct = (v: number) => `${(v / TAILLE_ROUE) * 100}%`
 
-  const DEMI = (22.5 * Math.PI) / 180
+  const DEMI = largeurPart(props.roue) / 2
   const pt = (r: number, a: number) => {
     const p = polaire(r, a)
     return `${p.x} ${p.y}`
   }
-  const parts = VOIES_ROUE.map((v) => {
-    const a = angleVoie(v)
+  const parts = props.roue.voies.map((v) => {
+    const a = angleVoie(props.roue, v)
     return {
       voie: v,
-      primaire: PRIMAIRES.includes(v),
+      nom: props.roue.courts?.[v] ?? v,
+      primaire: props.roue.primaires.includes(v),
       fond: `M${pt(50, a - DEMI)} L${pt(372, a - DEMI)} A372 372 0 0 1 ${pt(372, a + DEMI)} L${pt(
         50,
         a + DEMI
@@ -42,7 +48,9 @@
       etiquette: polaire(392, a)
     }
   })
-  const reperes = ANNEAUX.slice(1).map((r, i) => ({ r, n: i + 1, ...polaire(r, -1.18) }))
+  // Numéros des paliers, sur la séparation entre la première et la deuxième part
+  const angleReperes = angleVoie(props.roue, props.roue.voies[0]) + DEMI
+  const reperes = ANNEAUX.slice(1).map((r, i) => ({ r, n: i + 1, ...polaire(r, angleReperes) }))
 
   // Sort survolé ou focalisé : nom en bulle et chemin de prérequis surligné
   const survole = ref<Sort | null>(null)
@@ -80,7 +88,7 @@
           :class="{ primaire: p.primaire }"
           :fill="couleurVoie(p.voie)"
         >
-          {{ p.voie }}
+          {{ p.nom }}
         </text>
       </g>
       <g
@@ -144,6 +152,7 @@
       @focus="survole = s"
       @blur="survole = null"
       @click="emit('ouvrir', s, $event)"
+      @dblclick="emit('apprendre', s)"
     >
       <IconeVoie :voie="s.subCategory" />
     </button>

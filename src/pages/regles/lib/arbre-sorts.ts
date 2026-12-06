@@ -31,6 +31,26 @@ export function ancetres(s: Sort | null) {
   return vus
 }
 
+/** Sorts mémorisés qui dépendent, même de loin, de `id` : on les oublie avec lui */
+export function dependants(id: string, appris: string[]) {
+  const oublies = new Set([id])
+  let ajout = true
+  while (ajout) {
+    ajout = false
+    for (const s of SORTS)
+      if (
+        appris.includes(s.id) &&
+        !oublies.has(s.id) &&
+        parents(s).some((p) => oublies.has(p.id))
+      ) {
+        oublies.add(s.id)
+        ajout = true
+      }
+  }
+  oublies.delete(id)
+  return SORTS.filter((s) => oublies.has(s.id))
+}
+
 /** Couleur de chaque voie élémentaire (les autres voies prennent le cuivre) */
 export const COULEUR_VOIE: Record<string, string> = {
   Feu: 'var(--palette-crimson-400)',
@@ -40,7 +60,10 @@ export const COULEUR_VOIE: Record<string, string> = {
   Eau: 'var(--palette-info)',
   Poison: '#a995c4', // pas de violet dans la palette
   Terre: 'var(--palette-success-light)',
-  Druidyque: 'var(--palette-success)'
+  Druidyque: 'var(--palette-success)',
+  'Voie Noire & Nécromancie': 'var(--palette-crimson-600)',
+  'Voie Céleste': 'var(--palette-copper-200)',
+  'Voie Stellaire': 'var(--palette-info-light)'
 }
 export const couleurVoie = (v: string) => COULEUR_VOIE[v] ?? 'var(--palette-copper-600)'
 
@@ -50,18 +73,39 @@ const courbeH = (x1: number, y1: number, x2: number, y2: number) => {
   return `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`
 }
 
-/* ---------- Roue élémentaire ---------- */
+/* ---------- Roues ---------- */
+
+/** Une part égale par voie, dans l'ordre ; les voies « primaires » ont un fond teinté */
+export type Roue = { voies: string[]; primaires: string[]; courts?: Record<string, string> }
 
 // Chaque voie mixte est entre ses deux voies mères (Foudre = Feu + Air…) : les liens restent courts
-export const VOIES_ROUE = ['Feu', 'Foudre', 'Air', 'Glace', 'Eau', 'Poison', 'Terre', 'Druidyque']
-export const PRIMAIRES = ['Feu', 'Air', 'Eau', 'Terre']
+export const ROUE_ELEMENTAIRE: Roue = {
+  voies: ['Feu', 'Foudre', 'Air', 'Glace', 'Eau', 'Poison', 'Terre', 'Druidyque'],
+  primaires: ['Feu', 'Air', 'Eau', 'Terre']
+}
+// La Voie Stellaire naît de la Noire et de la Céleste : elle est entre les deux
+export const ROUE_OCCULTE: Roue = {
+  voies: ['Voie Stellaire', 'Voie Céleste', 'Voie Noire & Nécromancie'],
+  primaires: ['Voie Céleste', 'Voie Noire & Nécromancie'],
+  courts: { 'Voie Noire & Nécromancie': 'Voie Noire' }
+}
+/** Section de la liste → roue qui l'affiche */
+export const ROUES: Record<string, Roue> = {
+  elemental: ROUE_ELEMENTAIRE,
+  occult_celestial: ROUE_OCCULTE
+}
+
 export const TAILLE_ROUE = 860
 const C = TAILLE_ROUE / 2
 /** Rayon de chaque anneau, index = palier */
 export const ANNEAUX = [0, 92, 178, 262, 340]
 const RAYON_NOEUD = 19
 
-export const angleVoie = (v: string) => ((-90 + VOIES_ROUE.indexOf(v) * 45) * Math.PI) / 180
+/** Largeur d'une part, en radians */
+export const largeurPart = (roue: Roue) => (2 * Math.PI) / roue.voies.length
+/** Angle du milieu de la part d'une voie ; la première est en haut */
+export const angleVoie = (roue: Roue, v: string) =>
+  -Math.PI / 2 + roue.voies.indexOf(v) * largeurPart(roue)
 export const polaire = (r: number, a: number) => ({
   x: C + r * Math.cos(a),
   y: C + r * Math.sin(a)
@@ -69,11 +113,11 @@ export const polaire = (r: number, a: number) => ({
 
 type Point = { x: number; y: number; a: number; r: number }
 
-export function placerRoue(sorts: Sort[]) {
+export function placerRoue(sorts: Sort[], roue: Roue) {
   const pos = new Map<string, Point>()
   for (const t of [1, 2, 3, 4])
-    for (const v of VOIES_ROUE) {
-      const a0 = angleVoie(v)
+    for (const v of roue.voies) {
+      const a0 = angleVoie(roue, v)
       // Deux sorts dans la même case : celui dont les parents penchent à gauche passe à gauche
       const penche = (s: Sort) => {
         const p = parents(s).flatMap((x) => pos.get(x.id) ?? [])
@@ -85,7 +129,8 @@ export function placerRoue(sorts: Sort[]) {
       const grp = sorts
         .filter((s) => s.tier === t && s.subCategory === v)
         .sort((a, b) => penche(a) - penche(b))
-      const pas = ((15 * Math.PI) / 180) * (ANNEAUX[3] / ANNEAUX[t])
+      // Les sorts d'une même case se partagent les trois quarts de la part
+      const pas = (largeurPart(roue) * 0.75) / grp.length
       grp.forEach((s, i) => {
         const a = a0 + (i - (grp.length - 1) / 2) * pas
         pos.set(s.id, { a, r: ANNEAUX[t], ...polaire(ANNEAUX[t], a) })

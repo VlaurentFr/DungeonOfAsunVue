@@ -32,7 +32,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "40m",
-    "req": "Bolganone",
+    "req": "Bolganone & Puissance bestiale",
     "desc": "Invoque 4 feux follets qui explosent un par tour sur un rayon de 6m, infligeant (Arme + 1d12)/2 dégâts chacun."
   },
   {
@@ -128,7 +128,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "30m",
-    "req": "Souffle Ascendant",
+    "req": "Souffle Ascendant & Cristaux de glace",
     "desc": "Crée une illusion majeure (zone 6-12m) pour tromper ou distraire les ennemis."
   },
   {
@@ -560,7 +560,7 @@
     "tierLabel": "Nv 3",
     "cost": "4 PA",
     "range": "25m",
-    "req": "Fortification",
+    "req": "Lumière Brûlante",
     "desc": "Fait pleuvoir des flèches de lumière depuis le ciel sur un rayon de 6m. Inflige Arme + 1d10 dégâts."
   },
   {
