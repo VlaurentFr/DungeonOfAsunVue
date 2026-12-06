@@ -4,6 +4,7 @@ import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
 import { router as auth, chargerUtilisateur } from './auth.js';
 import { router as personnages } from './personnages.js';
+import { router as campagnes } from './campagnes.js';
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.get('/health', (_req, res) => {
 app.use(chargerUtilisateur);
 app.use('/auth', auth);
 app.use('/personnages', personnages);
+app.use('/campagnes', campagnes);
 
 app.use((err, _req, res, _next) => {
   // Erreurs du client (JSON mal formé, par exemple) : 4xx, sans détail interne. Le reste : 500.
