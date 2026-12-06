@@ -1,0 +1,183 @@
+{
+  "citation": "Un porckoi, c'est mignon. Douze porckois, c'est un problème. Et il y en a toujours douze.",
+  "citation_author": "Dicton de porchers",
+  "tags": [
+    "Bête",
+    "Prés et fermes",
+    "Menace 1"
+  ],
+  "surname": "Le Pourquoi sur pattes",
+  "image": "",
+  "menace": 1,
+  "role": "Cogneur",
+  "template": "Menu Fretin",
+  "pv": 8,
+  "attributs": {
+    "for": 5,
+    "agi": 6,
+    "int": 1,
+    "cha": 3
+  },
+  "attaque": {
+    "bonus": 4,
+    "degats": "1d8+2"
+  },
+  "infos": [
+    {
+      "label": "Groupe",
+      "value": "Bêtes"
+    },
+    {
+      "label": "Famille",
+      "value": "Bêtes de charge"
+    },
+    {
+      "label": "Habitat",
+      "value": "Prés, fermes, sous-bois, abords des villages"
+    },
+    {
+      "label": "Taille",
+      "value": "Petite (à hauteur de genou)"
+    },
+    {
+      "label": "Mode de vie",
+      "value": "En portée bruyante"
+    },
+    {
+      "label": "Activité",
+      "value": "Diurne"
+    }
+  ],
+  "habitats": [
+    "Plaines et prairies",
+    "Villes et campagnes",
+    "Forêts"
+  ],
+  "presentation": [
+    "Le porckoi est un petit cochon rose et rond, aux oreilles tombantes et au groin toujours en mouvement. Seul, il est adorable. Il n'est jamais seul.",
+    "Les porckois vivent en portées bruyantes qui fouillent tout, renversent tout et chargent tout ce qui bouge en couinant. Puis ils s'arrêtent net, et semblent se demander pourquoi."
+  ],
+  "link_articles": [
+    54,
+    25
+  ],
+  "sections": [
+    {
+      "title": "Habitat et comportement",
+      "title_border": "#34D399",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Où",
+          "title": "Habitat",
+          "content": "Prés, fermes, sous-bois et abords des villages, partout où la terre est meuble et les clôtures mal fermées.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Comment",
+          "title": "Comportement",
+          "content": "Ils fouillent en groupe, se disputent la moindre racine et chargent tête baissée quand on les dérange. Ensuite, ils oublient pourquoi.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Indices",
+          "title": "Signes de présence",
+          "content": "Terre retournée par plaques, clôtures renversées, potagers ravagés, couinements à toute heure.",
+          "color": "#6f9fd8"
+        }
+      ]
+    },
+    {
+      "title": "Forces et faiblesses",
+      "type": "cards",
+      "content": [
+        {
+          "headline": "Faiblesses",
+          "title": "",
+          "content": "Leur mémoire courte : une diversion bruyante ou un seau d'épluchures disperse la portée.",
+          "color": "#c2660a"
+        },
+        {
+          "headline": "Résistances",
+          "title": "",
+          "content": "Aucune résistance notable.",
+          "color": "#6f9fd8"
+        },
+        {
+          "headline": "Immunités",
+          "title": "",
+          "content": "Aucune immunité notable.",
+          "color": "#a3a9b1"
+        }
+      ]
+    },
+    {
+      "title": "Capacités",
+      "type": "politique_list_long",
+      "content": [
+        {
+          "headline": "Attaque",
+          "title": "Coup de groin",
+          "content": "Une charge à hauteur de genou. Ça fait plus mal qu'on ne croit.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Tête la première",
+          "content": "Si elle se déplace d'au moins 4,5 m en ligne droite avant d'attaquer, l'attaque inflige 1 dégât supplémentaire.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Réaction",
+          "title": "Sauve-qui-peut",
+          "content": "Quand l'un d'eux tombe, les autres s'éparpillent en couinant dans toutes les directions. Puis ils reviennent.",
+          "color": "#c2660a"
+        }
+      ]
+    },
+    {
+      "title": "Butin et dépouilles",
+      "type": "loot",
+      "content": [
+        {
+          "title": "Lard de porckoi",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Consommable",
+          "rate": "Fréquent",
+          "content": "Peu de viande, beaucoup de goût.",
+          "link_article": null
+        },
+        {
+          "title": "Queue en tire-bouchon",
+          "rarity": "Commun",
+          "color": "#5fb37c",
+          "kind": "Trophée",
+          "rate": "Occasionnel",
+          "content": "Un porte-bonheur de foire, à ce qu'on dit.",
+          "link_article": null
+        },
+        {
+          "title": "Truffe déterrée",
+          "rarity": "Peu commun",
+          "color": "#6f9fd8",
+          "kind": "Consommable",
+          "rate": "Rare",
+          "content": "Ce que la portée cherchait. Elle l'avait trouvé avant vous.",
+          "link_article": null
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "banner",
+      "subtitle": "Conseil de chasseur",
+      "content": "Fermez les barrières. Comptez les porckois. Recomptez."
+    },
+    {
+      "title": "Secrets",
+      "type": "dm-banner",
+      "content": "On ne voit jamais la mère d'une portée de porckois. Les vieux porchers jurent qu'ils sortent tout faits d'une souille, au fond des bois, les nuits d'orage."
+    }
+  ]
+}

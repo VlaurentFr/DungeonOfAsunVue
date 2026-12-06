@@ -1,5 +1,10 @@
 {
-  "tags": ["Histoire", "Neien", "Lance Noire", "Mystère"],
+  "tags": [
+    "Histoire",
+    "Neien",
+    "Lance Noire",
+    "Mystère"
+  ],
   "sections": [
     {
       "type": "text",

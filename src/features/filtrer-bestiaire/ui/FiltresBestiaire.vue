@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+  import { ListeDeroulante } from '@/shared/ui'
   import { NIVEAUX, SELECTS, type Champ, type Filtres } from '../config/champs'
 
   defineProps<{
@@ -36,9 +37,9 @@
       class="champ"
     >
       <span class="libelle">{{ s.libelle }}</span>
-      <select
-        :value="filtres[s.champ]"
-        @change="emit('maj', s.champ, lire($event))"
+      <ListeDeroulante
+        :model-value="filtres[s.champ]"
+        @update:model-value="(v: unknown) => emit('maj', s.champ, v as string)"
       >
         <option value="">{{ s.tous }}</option>
         <option
@@ -48,7 +49,7 @@
         >
           {{ o }}
         </option>
-      </select>
+      </ListeDeroulante>
     </label>
   </div>
 

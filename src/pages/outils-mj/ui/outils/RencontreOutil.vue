@@ -1,7 +1,7 @@
 <script setup lang="ts">
   // Une seule liste de rencontre : créatures du bestiaire (générées ou ajoutées) et lignes sur mesure.
   // Elle vit dans la séance : elle survit au rechargement et suit « Nouvelle séance ».
-  import { BoutonGrand } from '@/shared/ui'
+  import { BoutonGrand, ListeDeroulante } from '@/shared/ui'
   import { computed, onMounted, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import BUILDER from '@/data/rules/monsterBuilder.json'
@@ -244,10 +244,7 @@
           <div class="champs">
             <label>
               <span>Habitat</span>
-              <select v-model="habitat">
-                <button>
-                  <selectedcontent></selectedcontent>
-                </button>
+              <ListeDeroulante v-model="habitat">
                 <option value="">Tous</option>
                 <option
                   v-for="h in HABITATS"
@@ -256,11 +253,11 @@
                 >
                   {{ h }}
                 </option>
-              </select>
+              </ListeDeroulante>
             </label>
             <label>
               <span>Groupe de créatures</span>
-              <select v-model="groupe">
+              <ListeDeroulante v-model="groupe">
                 <option value="">Tous</option>
                 <option
                   v-for="g in GROUPES"
@@ -269,7 +266,7 @@
                 >
                   {{ g }}
                 </option>
-              </select>
+              </ListeDeroulante>
             </label>
           </div>
 
@@ -289,7 +286,7 @@
             <div class="champs">
               <label>
                 <span>Usage de la Pression</span>
-                <select v-model="pressionId">
+                <ListeDeroulante v-model="pressionId">
                   <option
                     v-for="u in B.pression_usage"
                     :key="u.id"
@@ -297,11 +294,11 @@
                   >
                     {{ u.label }} (×{{ u.mult }})
                   </option>
-                </select>
+                </ListeDeroulante>
               </label>
               <label>
                 <span>Potions de soin</span>
-                <select v-model="potionsId">
+                <ListeDeroulante v-model="potionsId">
                   <option
                     v-for="u in B.potions_usage"
                     :key="u.id"
@@ -309,11 +306,11 @@
                   >
                     {{ u.label }} (×{{ u.mult }})
                   </option>
-                </select>
+                </ListeDeroulante>
               </label>
               <label>
                 <span>Composition du groupe</span>
-                <select v-model="compositionId">
+                <ListeDeroulante v-model="compositionId">
                   <option
                     v-for="g in B.composition_groupe"
                     :key="g.id"
@@ -321,7 +318,7 @@
                   >
                     {{ g.label }} (×{{ g.mult }})
                   </option>
-                </select>
+                </ListeDeroulante>
               </label>
             </div>
           </details>
@@ -398,8 +395,8 @@
         <div class="ajouts">
           <label class="ajout">
             <span>Ajouter une créature du bestiaire</span>
-            <select
-              :value="''"
+            <ListeDeroulante
+              model-value=""
               @change="ajouterCreature"
             >
               <option value="">Choisir…</option>
@@ -410,7 +407,7 @@
               >
                 {{ m.title }} (Menace {{ m.menace }})
               </option>
-            </select>
+            </ListeDeroulante>
           </label>
           <button
             type="button"
@@ -578,7 +575,7 @@
               </button>
             </div>
             <div class="profil-menus">
-              <select
+              <ListeDeroulante
                 v-model.number="l.menace"
                 aria-label="Menace"
               >
@@ -589,8 +586,8 @@
                 >
                   Menace {{ n }}
                 </option>
-              </select>
-              <select
+              </ListeDeroulante>
+              <ListeDeroulante
                 v-model="l.role"
                 aria-label="Rôle"
               >
@@ -601,8 +598,8 @@
                 >
                   {{ r.nom }}
                 </option>
-              </select>
-              <select
+              </ListeDeroulante>
+              <ListeDeroulante
                 v-model="l.template"
                 aria-label="Modèle"
               >
@@ -613,7 +610,7 @@
                 >
                   {{ t.nom }}
                 </option>
-              </select>
+              </ListeDeroulante>
             </div>
           </li>
         </ul>
@@ -743,6 +740,7 @@
   .avances summary {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--spacing-2);
     min-height: 44px;
     padding: 0 var(--spacing-3);

@@ -2,8 +2,7 @@
 type: faction
 statut: canon établi
 titre: La Lance Noire
-image: Lance_Noire_logo.webp
-banniere: LanceNoire.png
+image: LanceNoire.png
 zone: Autres
 etiquettes: [Faction, Guilde]
 publier: true

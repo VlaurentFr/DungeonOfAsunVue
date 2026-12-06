@@ -1,5 +1,10 @@
 {
-  "tags": ["Culte & Religion", "Nature", "Lythari", "Virelith"],
+  "tags": [
+    "Culte & Religion",
+    "Nature",
+    "Lythari",
+    "Virelith"
+  ],
   "sections": [
     {
       "type": "text",

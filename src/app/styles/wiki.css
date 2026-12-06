@@ -54,14 +54,7 @@
   color: var(--text-secondary);
   cursor: pointer;
 }
-.wiki-list .chip::before {
-  content: '';
-  width: 11px;
-  height: 11px;
-  background: var(--color-secondary-active);
-  -webkit-mask: var(--doa-arrow) center / contain no-repeat;
-  mask: var(--doa-arrow) center / contain no-repeat;
-}
+
 .wiki-list .chip:hover {
   background: var(--state-hover-overlay);
   color: var(--text-primary);
@@ -69,18 +62,9 @@
 /* Actif : surface claire + losange plein, comme les onglets */
 .wiki-list .chip[aria-pressed='true'] {
   background: var(--bg-surface-container-high);
-  color: var(--text-primary);
+  color: var(--color-secondary);
   font-weight: var(--font-weight-semibold);
-}
-.wiki-list .chip[aria-pressed='true']::before {
-  background: var(--color-secondary);
-}
-/* Filtre réservé au MJ : losange cramoisi */
-.wiki-list .chip.mj::before {
-  background: var(--color-primary-active);
-}
-.wiki-list .chip.mj[aria-pressed='true']::before {
-  background: var(--color-primary);
+  border: 1px solid var(--color-secondary);
 }
 
 /* ---------- Grille de cartes (colonnes façon mosaïque) ---------- */

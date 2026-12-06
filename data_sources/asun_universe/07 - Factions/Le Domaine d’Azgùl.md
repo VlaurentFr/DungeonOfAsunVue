@@ -3,7 +3,6 @@ type: faction
 statut: canon établi
 titre: Le Domaine d’Azgùl
 image: Azgul.png
-banniere: Azgul.png
 zone: Nouveau Monde
 etiquettes: [Faction, Domaine]
 publier: true

@@ -25,7 +25,7 @@ export type Seance = {
   nbPj: number
   /** Noms des PJ, toujours autant que nbPj (« PJ 1 »… par défaut) */
   nomsPj: string[]
-  /** Rang du groupe, au sens du budget de rencontre (debutant = rangs E à C, puis B, A, S) */
+  /** Rang du groupe, au sens du budget de rencontre (debutant = rangs E à C, puis B, A, S, M, H) */
   rangId: string
   difficulteId: string
   /** Situation de combat ; '' = aucune */

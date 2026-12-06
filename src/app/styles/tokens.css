@@ -555,22 +555,32 @@ select > button {
 
 /* On applique l'ellipse sur le contenu sélectionné */
 selectedcontent {
-  display: block; /* Indispensable : ellipsis ne marche pas sur un flex/inline */
+  /* inline-block (et non block) : le chevron reste sur la même ligne même quand le select
+     est en display: block ; la largeur lui laisse sa place */
+  display: inline-block;
+  vertical-align: middle;
+  align-self: center; /* même alignement quand le select est en flex */
+  width: calc(100% - 2em);
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+/* Chevron dessiné (masque) plutôt qu'un caractère : sa boîte colle au dessin, donc il se
+   centre avec le texte et tourne sur lui-même sans décalage */
 ::picker-icon {
-   content: "\2304";
+   content: "";
    display: inline-block;
-   line-height: 1;
+   vertical-align: middle;
+   align-self: center;
+   width: 0.75em;
+   height: 0.75em;
+   margin-left: auto;
    margin-right: 4px;
-   transform-origin: 50% 65%;
-   translate: 0 -4px;
+   background-color: currentColor;
+   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
    transition: 0.4s rotate;
-   font-size: var(--font-size-xl);
 }
 
 select:open::picker-icon {
@@ -614,6 +624,9 @@ option:last-of-type {
 }
 
 ::picker(select) {
+  /* Toujours sous le champ : sans ça le navigateur bascule la liste au-dessus quand la place
+     manque en bas ; elle défile à la place */
+  position-try-fallbacks: none;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-interactive);
 }

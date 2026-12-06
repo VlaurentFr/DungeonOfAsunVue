@@ -1,5 +1,9 @@
 {
-  "tags": ["Personnage", "Valm", "Empereur"],
+  "tags": [
+    "Personnage",
+    "Valm",
+    "Empereur"
+  ],
   "sections": [
     {
       "type": "exergue",
@@ -55,11 +59,15 @@
         },
         {
           "title": "Ce qu'il craint",
-          "items": ["Un monde divisé le jour où le ciel retombera."]
+          "items": [
+            "Un monde divisé le jour où le ciel retombera."
+          ]
         },
         {
           "title": "Ce qu'il accepte de payer",
-          "items": ["Imposer l'Empire à des populations qui ne l'ont pas toutes choisi."]
+          "items": [
+            "Imposer l'Empire à des populations qui ne l'ont pas toutes choisi."
+          ]
         }
       ]
     },

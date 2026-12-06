@@ -2,6 +2,7 @@
 type: personnage
 statut: canon établi
 titre: Davok Finn
+image: Davok.png
 zone: Autres
 etiquettes: [Personnage, Ancien elfe noir, Érudit]
 publier: true

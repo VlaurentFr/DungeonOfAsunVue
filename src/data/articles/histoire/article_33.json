@@ -1,5 +1,9 @@
 {
-  "tags": ["Histoire", "Ères", "Calendriers"],
+  "tags": [
+    "Histoire",
+    "Ères",
+    "Calendriers"
+  ],
   "sections": [
     {
       "type": "text",

@@ -1,5 +1,8 @@
 {
-  "tags": ["Faction", "Académie"],
+  "tags": [
+    "Faction",
+    "Académie"
+  ],
   "sections": [
     {
       "type": "text",

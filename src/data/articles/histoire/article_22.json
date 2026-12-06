@@ -1,5 +1,9 @@
 {
-  "tags": ["Histoire", "Lorus", "Justice"],
+  "tags": [
+    "Histoire",
+    "Lorus",
+    "Justice"
+  ],
   "sections": [
     {
       "type": "text",

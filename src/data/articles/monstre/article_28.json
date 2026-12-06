@@ -1,26 +1,26 @@
 {
-  "citation": "Ce n'est pas un tronc. Ne marchez pas dessus.",
+  "citation": "Il ne vous chasse pas. Il passe à table, et vous êtes au menu.",
   "citation_author": "Dicton de bateliers",
   "tags": [
     "Bête",
     "Rivières et marais",
-    "Menace 1"
+    "Menace 3"
   ],
-  "surname": "Le Tronc qui mord",
+  "surname": "Le Ventre qui marche",
   "image": "Crocodile.webp",
-  "menace": 1,
+  "menace": 3,
   "role": "Gros Dur",
   "template": "Ordinaire",
-  "pv": 27,
+  "pv": 112,
   "attributs": {
-    "for": 7,
+    "for": 8,
     "agi": 3,
     "int": 1,
     "cha": 2
   },
   "attaque": {
-    "bonus": 2,
-    "degats": "1d6"
+    "bonus": 4,
+    "degats": "1d6+4"
   },
   "infos": [
     {
@@ -37,23 +37,23 @@
     },
     {
       "label": "Taille",
-      "value": "Grande"
+      "value": "Grande (plus de 2 m, surtout en largeur)"
     },
     {
       "label": "Mode de vie",
-      "value": "Solitaire"
+      "value": "En petites bandes, autour du garde-manger"
     },
     {
       "label": "Activité",
-      "value": "Crépusculaire"
+      "value": "Toute la journée, entre deux repas"
     }
   ],
   "habitats": [
     "Marais et rivages"
   ],
   "presentation": [
-    "Le krocodalle est un prédateur d'eau douce, lent, plat et parfaitement immobile. Il passe ses journées à ressembler à un tronc, et il est très doué pour ça.",
-    "Il attaque les imprudents qui s'approchent des berges, les saisit et les entraîne sous l'eau. Il ne lâche pas : il n'a jamais appris comment."
+    "Le krocodalle est un reptile qui marche debout sur deux pattes trapues, porté par un ventre énorme qu'il promène partout avec fierté. Il a la gueule d'un crocodile et l'appétit de dix.",
+    "Il mange trop, tout le temps, et n'importe quoi : poissons, récoltes, bétail, bottes, voyageurs. Repu, il somnole sur la berge. Affamé, ce qui arrive une heure plus tard, il charge le ventre en avant."
   ],
   "link_articles": [],
   "sections": [
@@ -65,19 +65,19 @@
         {
           "headline": "Où",
           "title": "Habitat",
-          "content": "Rivières, marais, lacs et estuaires.",
+          "content": "Rivières, marais, lacs et estuaires, jamais loin d'un garde-manger : verger, ferme, campement ou bac de passeur.",
           "color": "#e8553d"
         },
         {
           "headline": "Comment",
           "title": "Comportement",
-          "content": "Il guette sous la surface, saisit sa proie, puis la noie sans se presser.",
+          "content": "Il vit pour manger. Il pille, dévore sur place, puis part chercher le repas suivant. Il se bat ventre en avant et ne lâche jamais une proie qui a l'air comestible.",
           "color": "#c2660a"
         },
         {
           "headline": "Indices",
           "title": "Signes de présence",
-          "content": "Empreintes sur les berges, troncs un peu trop immobiles, silence des oiseaux, ossements flottants.",
+          "content": "Larges empreintes de deux pieds sur les berges, garde-mangers vidés, arêtes et os rongés partout, rots qui portent loin sur l'eau.",
           "color": "#6f9fd8"
         }
       ]
@@ -89,7 +89,7 @@
         {
           "headline": "Faiblesses",
           "title": "",
-          "content": "Sa lenteur hors de l'eau : on le sème facilement sur la terre ferme.",
+          "content": "Sa gourmandise : il abandonne n'importe quel combat pour un repas posé à portée de gueule. Le ventre plein, il digère au soleil et peine à se relever.",
           "color": "#c2660a"
         },
         {
@@ -112,14 +112,20 @@
       "content": [
         {
           "headline": "Passive",
-          "title": "Retenue du souffle",
-          "content": "Le krocodalle peut rester immergé très longtemps sans bouger.",
+          "title": "Estomac de fer",
+          "content": "Il avale à peu près n'importe quoi sans dommage, y compris ce qui ne devrait pas se manger.",
           "color": "#6f9fd8"
         },
         {
           "headline": "Attaque",
-          "title": "Morsure",
-          "content": "Une morsure qui saisit la proie et la maintient sous l'eau.",
+          "title": "Morsure gloutonne",
+          "content": "Une morsure qui saisit la proie. Tant qu'il la tient, il ne mord personne d'autre : il mâche.",
+          "color": "#e8553d"
+        },
+        {
+          "headline": "Attaque",
+          "title": "Coup de bedaine",
+          "content": "Il charge ventre en avant et renverse ce qui se trouve sur son passage.",
           "color": "#e8553d"
         },
         {
@@ -140,7 +146,7 @@
           "color": "#6f9fd8",
           "kind": "Matériau",
           "rate": "Fréquent",
-          "content": "Un cuir solide, prisé des maroquiniers.",
+          "content": "Un cuir solide, prisé des maroquiniers. Il en faut beaucoup pour le ventre.",
           "link_article": null
         },
         {
@@ -149,16 +155,16 @@
           "color": "#5fb37c",
           "kind": "Trophée",
           "rate": "Fréquent",
-          "content": "Une dent conique et acérée. Il en repousse une à chaque fois.",
+          "content": "Une dent conique et acérée, usée à force de mâcher.",
           "link_article": null
         },
         {
-          "title": "Viande de krocodalle",
-          "rarity": "Commun",
+          "title": "Contenu d'estomac",
+          "rarity": "Variable",
           "color": "#5fb37c",
-          "kind": "Consommable",
-          "rate": "Fréquent",
-          "content": "Une viande maigre et ferme, qui a vaguement le goût de ce qu'il a mangé.",
+          "kind": "Objets divers",
+          "rate": "Selon ses repas",
+          "content": "Ce qu'il a avalé sans le digérer : boucles, clés, pièces, et une botte presque toujours.",
           "link_article": null
         }
       ]
@@ -167,7 +173,7 @@
       "title": "",
       "type": "banner",
       "subtitle": "Conseil de chasseur",
-      "content": "Restez loin des berges et ne traversez jamais à gué sans éclaireur."
+      "content": "Ne vous battez pas : nourrissez-le. Un chariot de navets vous fera traverser son marais plus sûrement qu'une escorte."
     },
     {
       "title": "Secrets",

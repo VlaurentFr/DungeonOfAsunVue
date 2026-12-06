@@ -1,5 +1,9 @@
 {
-  "tags": ["Histoire", "Âge des Explorations", "Déclin"],
+  "tags": [
+    "Histoire",
+    "Âge des Explorations",
+    "Déclin"
+  ],
   "sections": [
     {
       "type": "text",

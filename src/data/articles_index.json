@@ -730,8 +730,8 @@
   {
     "id": 24,
     "type": "monstre",
-    "title": "Ours des cavernes",
-    "description": "L'ours des cavernes est un grand prédateur massif qui passe l'hiver à ronfler au fond d'une grotte. Il est puissant, territorial, et d'une humeur exécrable au réveil.",
+    "title": "Oursumo",
+    "description": "L'oursumo est un grand prédateur massif qui passe l'hiver à ronfler au fond d'une grotte. Il est puissant, territorial, et d'une humeur exécrable au réveil.",
     "image": "Ours_des_cavernes.webp",
     "url": "/wiki-monstre"
   },
@@ -763,7 +763,7 @@
     "id": 28,
     "type": "monstre",
     "title": "Krocodalle",
-    "description": "Le krocodalle est un prédateur d'eau douce, lent, plat et parfaitement immobile. Il passe ses journées à ressembler à un tronc, et il est très doué pour ça.",
+    "description": "Le krocodalle est un reptile qui marche debout sur deux pattes trapues, porté par un ventre énorme qu'il promène partout avec fierté. Il a la gueule d'un crocodile et l'appétit de dix.",
     "image": "Crocodile.webp",
     "url": "/wiki-monstre"
   },
@@ -1072,11 +1072,19 @@
     "url": "/wiki-monstre"
   },
   {
+    "id": 67,
+    "type": "monstre",
+    "title": "Porckoi",
+    "description": "Le porckoi est un petit cochon rose et rond, aux oreilles tombantes et au groin toujours en mouvement. Seul, il est adorable. Il n'est jamais seul.",
+    "image": "",
+    "url": "/wiki-monstre"
+  },
+  {
     "id": 1,
     "type": "personnage",
     "title": "Davok Finn",
     "description": "Davok Finn est un érudit dont l'existence traverse bien plus de générations qu'il n'est poli de le dire. Chercheur et aventurier, il apparaît en marge des récits qui touchent aux civilisations disparues, aux savoirs que les peuples modernes ont perdus et aux mystères qu'ils ne comprennent plus. À la différence de beaucoup d'érudits, il ne cherche pas à préserver le passé : il cherche à le comprendre. Et il a un avantage sur ses collègues : il y était.",
-    "image": "",
+    "image": "Davok.png",
     "area": "Autres",
     "url": "/wiki-personnages"
   },
@@ -1172,7 +1180,7 @@
     "type": "peuple",
     "title": "Les Morndal",
     "description": "Les Morndal sont un peuple ancien des montagnes de Nordheim, et leur corps est de pierre, au sens le plus littéral. Ils se déplacent, pensent, parlent et ressentent comme n'importe quel peuple conscient, ce qui n'a pas empêché les explorateurs du Vieux Monde de chercher une comparaison dans leurs légendes de nains. La comparaison n'a pas survécu à la première poignée de main. Personne ne sait d'où ils viennent, et eux-mêmes n'ont pas l'air pressés de le dire.",
-    "image": "Morndal.webp",
+    "image": "Morndal.png",
     "area": "Nordheim",
     "url": "/wiki-peuples"
   },

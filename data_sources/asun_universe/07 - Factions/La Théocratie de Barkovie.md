@@ -2,8 +2,7 @@
 type: faction
 statut: canon établi
 titre: La Théocratie de Barkovie
-image: Barkovie_logo.webp
-banniere: Barkovie.png
+image: Barkovie.png
 zone: Nordheim
 etiquettes: [Faction, Théocratie]
 publier: true

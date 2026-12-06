@@ -1,5 +1,8 @@
 {
-  "tags": ["Culte & Religion", "Informations générales"],
+  "tags": [
+    "Culte & Religion",
+    "Informations générales"
+  ],
   "sections": [
     {
       "type": "text",
@@ -107,7 +110,9 @@
     },
     {
       "type": "text",
-      "content": ["Un culte peut prendre de nombreuses formes :"],
+      "content": [
+        "Un culte peut prendre de nombreuses formes :"
+      ],
       "title": "Les formes d'un culte"
     },
     {

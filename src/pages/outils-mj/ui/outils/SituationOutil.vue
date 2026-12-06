@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { ListeDeroulante } from '@/shared/ui'
   // Situation de combat de la séance : elle se choisit avant la rencontre, car elle fixe le budget
   import SITREPS from '@/data/rules/sitreps.json'
   import { useRencontreSeance } from '../../model/rencontre'
@@ -14,7 +15,7 @@
       <div class="stack-y">
         <label class="champ-saisie">
           <span>Situation de la séance</span>
-          <select
+          <ListeDeroulante
             id="situation-seance"
             v-model="s.sitrepId.value"
             class="sub-box"
@@ -27,7 +28,7 @@
             >
               {{ x.nom }} (×{{ x.modif_budget }})
             </option>
-          </select>
+          </ListeDeroulante>
         </label>
         <div class="sub-box flex-between">
           <span>Budget de la rencontre</span>

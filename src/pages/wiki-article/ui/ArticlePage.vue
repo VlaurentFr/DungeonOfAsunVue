@@ -113,6 +113,7 @@
       <div
         v-for="b in ARTICLE.bandeau"
         :key="b.label"
+        :class="{ long: b.value.length > 40 }"
       >
         <dt>{{ b.label }}</dt>
         <dd>{{ b.value }}</dd>
@@ -175,12 +176,29 @@
     border-radius: var(--card-radius);
   }
   .bandeau > div {
-    flex: 1 1 auto;
-    min-width: 72px;
+    flex: 1 1 9.5rem;
     margin: 0 -1px -1px 0;
     padding: var(--spacing-3) var(--spacing-4);
     border-right: 1px solid var(--divider-color);
     border-bottom: 1px solid var(--divider-color);
+  }
+  /* Valeur longue (> 40 caractères) : en pied, sur toute la largeur, comme une légende.
+     L'intitulé passe au-dessus quand la place manque. */
+  .bandeau > .long {
+    flex-basis: 100%;
+    order: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px var(--spacing-4);
+    align-items: baseline;
+    background: var(--bg-surface-container-low);
+  }
+  .bandeau > .long dd {
+    flex: 1 1 20ch;
+    margin: 0;
+    font-family: var(--font-family-body);
+    font-style: italic;
+    color: var(--text-secondary);
   }
   .bandeau dt {
     font-size: var(--font-size-xs);

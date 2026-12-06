@@ -1,5 +1,8 @@
 {
-  "tags": ["Faction", "Guilde"],
+  "tags": [
+    "Faction",
+    "Guilde"
+  ],
   "sections": [
     {
       "type": "text",
@@ -202,7 +205,7 @@
         "text": "Officielle, et pas tout à fait vraie"
       }
     ],
-    "image": "Lance_Noire_logo.webp"
+    "image": "LanceNoire.png"
   },
   "presentation": [
     "La Lance Noire est une guilde indépendante d'aventuriers, de mercenaires, de chasseurs de monstres et d'explorateurs, qui accepte les missions que les royaumes et les particuliers ne peuvent ou ne veulent pas accomplir eux-mêmes. Elle n'appartient officiellement à aucun royaume : ses membres traversent les frontières, travaillent pour des puissances rivales et vont là où les armées officielles ne peuvent pas aller. Son siège est à Catania. Sa devise : « Quand personne ne peut s'en charger. » Elle ne dit pas ce qui arrive quand quelqu'un s'en charge."

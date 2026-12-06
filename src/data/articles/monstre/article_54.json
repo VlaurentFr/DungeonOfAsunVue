@@ -4,14 +4,14 @@
   "tags": [
     "Dragonoïde",
     "Prés, fermes et marais",
-    "Menace 3"
+    "Menace 4"
   ],
   "surname": "Le Dragon qui sent le jambon",
   "image": "Porcodrake.webp",
-  "menace": 3,
+  "menace": 4,
   "role": "Cracheur",
   "template": "Ordinaire",
-  "pv": 60,
+  "pv": 85,
   "attributs": {
     "for": 8,
     "agi": 5,
@@ -19,8 +19,8 @@
     "cha": 3
   },
   "attaque": {
-    "bonus": 5,
-    "degats": "2d6+4"
+    "bonus": 7,
+    "degats": "3d8+5"
   },
   "infos": [
     {
@@ -124,13 +124,13 @@
         {
           "headline": "Attaque",
           "title": "Coup de défenses",
-          "content": "Une charge brutale qui inflige 2d6+3 dégâts.",
+          "content": "Une charge brutale qui inflige 3d8+5 dégâts.",
           "color": "#e8553d"
         },
         {
           "headline": "Attaque",
           "title": "Souffle fumant",
-          "content": "Une fois par combat, un cône de flammes de 4,5 m infligeant 4d6 dégâts de feu, qui sent le lard grillé.",
+          "content": "Une fois par combat, un cône de flammes de 4,5 m infligeant 6d6 dégâts de feu, qui sent le lard grillé.",
           "color": "#e8553d"
         },
         {

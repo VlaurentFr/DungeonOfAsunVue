@@ -1,5 +1,9 @@
 {
-  "tags": ["Histoire", "Âge des Dragons", "Ère"],
+  "tags": [
+    "Histoire",
+    "Âge des Dragons",
+    "Ère"
+  ],
   "sections": [
     {
       "type": "text",

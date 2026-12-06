@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { ListeDeroulante } from '@/shared/ui'
   // En jeu : les monstres de la rencontre, un par un (PV, états, vaincu), et le butin à distribuer.
   // Tout vit dans la séance : le combat survit au rechargement et suit « Nouvelle séance ».
   import { computed, ref, watch } from 'vue'
@@ -358,7 +359,7 @@
               </label>
               <label class="champ-saisie">
                 <span>Donner à</span>
-                <select
+                <ListeDeroulante
                   v-model.number="saisieDe(p.cle).pj"
                   class="sub-box"
                 >
@@ -369,7 +370,7 @@
                   >
                     {{ nomPj(nomsPj, k) }}
                   </option>
-                </select>
+                </ListeDeroulante>
               </label>
               <button
                 type="submit"
@@ -404,7 +405,7 @@
           >
             <label class="champ-saisie">
               <span>Objet</span>
-              <select
+              <ListeDeroulante
                 v-model="choixCatalogue"
                 class="sub-box"
                 required
@@ -423,14 +424,14 @@
                     {{ e.nom }}{{ e.rarete ? ` (${e.rarete})` : '' }}
                   </option>
                 </optgroup>
-              </select>
+              </ListeDeroulante>
             </label>
             <label
               v-if="entree && !entree.rarete"
               class="champ-saisie"
             >
               <span>Rareté (ce catalogue n'en donne pas)</span>
-              <select
+              <ListeDeroulante
                 v-model="rareteCatalogue"
                 class="sub-box"
               >
@@ -440,7 +441,7 @@
                 >
                   {{ r }}
                 </option>
-              </select>
+              </ListeDeroulante>
             </label>
             <label class="champ-saisie">
               <span>Quantité</span>
@@ -454,7 +455,7 @@
             </label>
             <label class="champ-saisie">
               <span>Donner à</span>
-              <select
+              <ListeDeroulante
                 v-model.number="pjCatalogue"
                 class="sub-box"
               >
@@ -465,7 +466,7 @@
                 >
                   {{ nomPj(nomsPj, k) }}
                 </option>
-              </select>
+              </ListeDeroulante>
             </label>
             <button
               type="submit"
@@ -497,7 +498,7 @@
             </label>
             <label class="champ-saisie">
               <span>Rareté</span>
-              <select
+              <ListeDeroulante
                 v-model="rareteLibre"
                 class="sub-box"
               >
@@ -507,7 +508,7 @@
                 >
                   {{ r }}
                 </option>
-              </select>
+              </ListeDeroulante>
             </label>
             <label class="champ-saisie">
               <span>Quantité</span>
@@ -521,7 +522,7 @@
             </label>
             <label class="champ-saisie">
               <span>Donner à</span>
-              <select
+              <ListeDeroulante
                 v-model.number="pjLibre"
                 class="sub-box"
               >
@@ -532,7 +533,7 @@
                 >
                   {{ nomPj(nomsPj, k) }}
                 </option>
-              </select>
+              </ListeDeroulante>
             </label>
             <button
               type="submit"

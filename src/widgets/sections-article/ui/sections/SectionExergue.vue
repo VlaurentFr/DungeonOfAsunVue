@@ -35,6 +35,11 @@
     margin-bottom: var(--spacing-3);
     color: var(--color-secondary-active);
   }
+
+  .exergue-orn .losange {
+    transform: rotate(90deg);
+  }
+
   .exergue-orn::before,
   .exergue-orn::after {
     content: '';

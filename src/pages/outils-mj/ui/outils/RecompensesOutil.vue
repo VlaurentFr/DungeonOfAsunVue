@@ -1,4 +1,5 @@
 <script setup>
+  import { ListeDeroulante } from '@/shared/ui'
   import { ref, computed, watch } from 'vue'
   import R from '@/data/rules/rewards.json'
   import { nomPj, rangRecompenses, useSeance } from '@/entities/seance'
@@ -84,7 +85,7 @@
 
           <label class="champ-saisie">
             <span>Rang du personnage (repris de la séance, modifiable)</span>
-            <select
+            <ListeDeroulante
               v-model="rangId"
               class="sub-box"
             >
@@ -95,7 +96,7 @@
               >
                 {{ r.label }}
               </option>
-            </select>
+            </ListeDeroulante>
           </label>
 
           <!-- Le nombre de PJ se règle une seule fois, dans la séance -->
@@ -106,7 +107,7 @@
 
           <label class="champ-saisie">
             <span>Type de session</span>
-            <select
+            <ListeDeroulante
               v-model="sessionId"
               class="sub-box"
             >
@@ -117,7 +118,7 @@
               >
                 {{ s.label }}
               </option>
-            </select>
+            </ListeDeroulante>
           </label>
 
           <fieldset class="groupe-champs">

@@ -3,17 +3,17 @@ type: creature
 titre: Porcodrake
 surnom: Le Dragon qui sent le jambon
 image: Porcodrake.webp
-menace: 3
+menace: 4
 role: Cracheur
 template: Ordinaire
-pv: 60
+pv: 85
 for: 8
 agi: 5
 int: 2
 cha: 3
-attaque-bonus: 5
-attaque-degats: 2d6+4
-etiquettes: Dragonoïde ; Prés, fermes et marais ; Menace 3
+attaque-bonus: 7
+attaque-degats: 3d8+5
+etiquettes: Dragonoïde ; Prés, fermes et marais ; Menace 4
 publier: true
 site-id: 54
 tags: [asun/creature]
@@ -49,8 +49,8 @@ Il crache du feu, ce qui rend la chose sérieuse, mais le jet sent immanquableme
 
 ## Capacités
 - **Passive — Grouin flaireur** : Il repère la nourriture et les objets précieux à une grande distance.
-- **Attaque — Coup de défenses** : Une charge brutale qui inflige 2d6+3 dégâts.
-- **Attaque — Souffle fumant** : Une fois par combat, un cône de flammes de 4,5 m infligeant 4d6 dégâts de feu, qui sent le lard grillé.
+- **Attaque — Coup de défenses** : Une charge brutale qui inflige 3d8+5 dégâts.
+- **Attaque — Souffle fumant** : Une fois par combat, un cône de flammes de 4,5 m infligeant 6d6 dégâts de feu, qui sent le lard grillé.
 - **Passive — Estomac sans fond** : Il garde dans son ventre ce qu'il a avalé : un bon tri fait souvent la fortune des chasseurs.
 - **Attaque — Crachat longue portée** : Attaque à 18 m. Si un ennemi se trouve au corps à corps avec elle, son attaque à distance est faite avec désavantage.
 

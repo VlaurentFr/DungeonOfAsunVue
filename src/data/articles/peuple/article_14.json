@@ -1,5 +1,8 @@
 {
-  "tags": ["Peuple & Lignée", "Draconiques"],
+  "tags": [
+    "Peuple & Lignée",
+    "Draconiques"
+  ],
   "sections": [
     {
       "type": "text",
@@ -197,7 +200,9 @@
         },
         {
           "title": "Ce qu'ils ont obtenu",
-          "items": ["Une rébellion, une extermination, et une réputation de tyrans."]
+          "items": [
+            "Une rébellion, une extermination, et une réputation de tyrans."
+          ]
         }
       ]
     },

@@ -1,5 +1,10 @@
 {
-  "tags": ["Divinité", "Grand dieu", "Vampires", "Nuit"],
+  "tags": [
+    "Divinité",
+    "Grand dieu",
+    "Vampires",
+    "Nuit"
+  ],
   "sections": [
     {
       "type": "text",

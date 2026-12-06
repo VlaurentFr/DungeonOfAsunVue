@@ -1,5 +1,10 @@
 {
-  "tags": ["Histoire", "Âge des Explorations", "Lance Noire", "Neien"],
+  "tags": [
+    "Histoire",
+    "Âge des Explorations",
+    "Lance Noire",
+    "Neien"
+  ],
   "sections": [
     {
       "type": "text",

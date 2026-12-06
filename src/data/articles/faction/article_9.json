@@ -1,5 +1,8 @@
 {
-  "tags": ["Faction", "Dynastie"],
+  "tags": [
+    "Faction",
+    "Dynastie"
+  ],
   "sections": [
     {
       "type": "text",

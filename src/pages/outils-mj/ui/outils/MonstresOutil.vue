@@ -1,4 +1,5 @@
 <script setup>
+  import { ListeDeroulante } from '@/shared/ui'
   import { ref, computed } from 'vue'
   import BUILDER from '@/data/rules/monsterBuilder.json'
   import { useRouter } from 'vue-router'
@@ -61,7 +62,7 @@
 
           <label class="champ-saisie">
             <span>Menace</span>
-            <select
+            <ListeDeroulante
               v-model="menace"
               class="sub-box"
             >
@@ -72,12 +73,12 @@
               >
                 Menace {{ n }}
               </option>
-            </select>
+            </ListeDeroulante>
           </label>
 
           <label class="champ-saisie">
             <span>Rôle</span>
-            <select
+            <ListeDeroulante
               v-model="role"
               class="sub-box"
             >
@@ -88,12 +89,12 @@
               >
                 {{ r.nom }} (×{{ r.cout }}) — {{ r.description }}
               </option>
-            </select>
+            </ListeDeroulante>
           </label>
 
           <label class="champ-saisie">
             <span>Modèle</span>
-            <select
+            <ListeDeroulante
               v-model="template"
               class="sub-box"
             >
@@ -104,7 +105,7 @@
               >
                 {{ t.nom }} (×{{ t.cout }}) — {{ t.description }}
               </option>
-            </select>
+            </ListeDeroulante>
           </label>
         </div>
       </div>

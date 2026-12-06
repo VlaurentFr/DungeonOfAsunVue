@@ -245,15 +245,7 @@
   color: var(--text-primary);
   font-weight: var(--font-weight-semibold);
 }
-.rules-ui .tab[aria-current='page']::before {
-  content: '';
-  flex: none;
-  width: 24px;
-  height: 24px;
-  background: var(--color-secondary);
-  -webkit-mask: var(--doa-arrow) center / contain no-repeat;
-  mask: var(--doa-arrow) center / contain no-repeat;
-}
+
 .rules-ui .tabselect {
   display: none;
   width: 100%;

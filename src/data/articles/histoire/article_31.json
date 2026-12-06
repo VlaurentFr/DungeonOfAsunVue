@@ -1,5 +1,9 @@
 {
-  "tags": ["Histoire", "Vhaerith", "Mystère"],
+  "tags": [
+    "Histoire",
+    "Vhaerith",
+    "Mystère"
+  ],
   "sections": [
     {
       "type": "text",

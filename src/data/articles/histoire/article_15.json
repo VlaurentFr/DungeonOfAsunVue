@@ -1,5 +1,9 @@
 {
-  "tags": ["Histoire", "Âge des Explorations", "Empire Cytanique"],
+  "tags": [
+    "Histoire",
+    "Âge des Explorations",
+    "Empire Cytanique"
+  ],
   "sections": [
     {
       "type": "text",

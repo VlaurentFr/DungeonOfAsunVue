@@ -1,5 +1,8 @@
 {
-  "tags": ["Peuple & Lignée", "Peuple de la Pierre"],
+  "tags": [
+    "Peuple & Lignée",
+    "Peuple de la Pierre"
+  ],
   "sections": [
     {
       "type": "text",
@@ -184,7 +187,9 @@
         },
         {
           "title": "Ce qu'ils évitent",
-          "items": ["S'étendre, coloniser, se hâter."]
+          "items": [
+            "S'étendre, coloniser, se hâter."
+          ]
         }
       ]
     },
@@ -245,7 +250,7 @@
         "text": "Rares, mais ils étaient là avant tout le monde"
       }
     ],
-    "image": "Morndal.webp"
+    "image": "Morndal.png"
   },
   "presentation": [
     "Les Morndal sont un peuple ancien des montagnes de Nordheim, et leur corps est de pierre, au sens le plus littéral. Ils se déplacent, pensent, parlent et ressentent comme n'importe quel peuple conscient, ce qui n'a pas empêché les explorateurs du Vieux Monde de chercher une comparaison dans leurs légendes de nains. La comparaison n'a pas survécu à la première poignée de main. Personne ne sait d'où ils viennent, et eux-mêmes n'ont pas l'air pressés de le dire."

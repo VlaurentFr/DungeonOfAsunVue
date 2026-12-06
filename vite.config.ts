@@ -6,7 +6,8 @@ import vueJsx from '@vitejs/plugin-vue-jsx'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [vue(), vueJsx()],
+  // <selectedcontent> (select personnalisable) est un élément natif, pas un composant
+  plugins: [vue({ template: { compilerOptions: { isCustomElement: (t) => t === 'selectedcontent' } } }), vueJsx()],
   base: '/DungeonOfAsunVue/',
   resolve: {
     alias: {

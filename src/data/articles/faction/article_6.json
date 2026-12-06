@@ -1,5 +1,8 @@
 {
-  "tags": ["Faction", "Théocratie"],
+  "tags": [
+    "Faction",
+    "Théocratie"
+  ],
   "sections": [
     {
       "type": "text",
@@ -209,7 +212,7 @@
         "text": "Une bonne réserve de bois vaut mieux qu'une bonne prière"
       }
     ],
-    "image": "Barkovie_logo.webp"
+    "image": "Barkovie.png"
   },
   "presentation": [
     "Barkovie est le royaume des Valm de Nordheim et le plus ancien des royaumes humains connus : ses fondateurs ont fui les Dragons bien avant la fondation de Lorus. Ses habitants se disent les enfants de Kyhara, déesse de l'Hiver, et la tiennent pour leur protectrice et leur souveraine spirituelle. La croyance n'est pas qu'une affaire de temple : elle règle la société, le rapport à la terre, et la manière de ne pas mourir de froid, qui est la préoccupation numéro un. Barkovie compte les années en hivers, et c'est la seule unité qui compte vraiment."

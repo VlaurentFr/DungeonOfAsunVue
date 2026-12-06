@@ -281,6 +281,28 @@
           "boss": 10.2,
           "extreme": 10.9
         }
+      },
+      {
+        "id": "M",
+        "label": "Rang M",
+        "budgets": {
+          "facile": 11.0,
+          "standard": 12.6,
+          "difficile": 14.4,
+          "boss": 14.7,
+          "extreme": 15.8
+        }
+      },
+      {
+        "id": "H",
+        "label": "Rang H",
+        "budgets": {
+          "facile": 14.8,
+          "standard": 17.1,
+          "difficile": 19.8,
+          "boss": 20.2,
+          "extreme": 21.5
+        }
       }
     ],
     "pression_usage": [
@@ -305,7 +327,7 @@
         "mult": 1.2
       }
     ],
-    "note": "Budget par PJ, calibré par simulation (4 PJ, attaques de base seulement, PR plafonnée selon le rang du personnage, monstres sans PR). Budget d'une rencontre = nb de PJ x budget par PJ du rang le plus élevé du groupe, pour la difficulté voulue. Coût d'un monstre = coût de sa Menace x facteur de son rôle x facteur de son template. Rangs M et H non calibrés. Précision : environ plus ou moins 15 %.",
+    "note": "Budget par PJ, calibré par simulation (4 PJ, attaques de base seulement, PR plafonnée selon le rang du personnage, monstres sans PR). Budget d'une rencontre = nb de PJ x budget par PJ du rang le plus élevé du groupe, pour la difficulté voulue. Coût d'un monstre = coût de sa Menace x facteur de son rôle x facteur de son template. Rangs M et H calibrés au même taux de victoire simulé que B, A et S (scripts/calibration/simulerRencontres.mjs). Précision : environ plus ou moins 15 %.",
     "potions_usage": [
       {
         "id": "aucune",

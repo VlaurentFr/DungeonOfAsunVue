@@ -1,5 +1,8 @@
 {
-  "tags": ["Faction", "Domaine"],
+  "tags": [
+    "Faction",
+    "Domaine"
+  ],
   "sections": [
     {
       "type": "text",

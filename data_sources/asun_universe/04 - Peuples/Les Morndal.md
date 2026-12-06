@@ -2,7 +2,7 @@
 type: peuple
 statut: canon établi
 titre: Les Morndal
-image: Morndal.webp
+image: Morndal.png
 zone: Nordheim
 etiquettes: [Peuple & Lignée, Peuple de la Pierre]
 publier: true

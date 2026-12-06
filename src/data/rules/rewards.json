@@ -48,9 +48,11 @@
       { "id": "C", "label": "Rang C (début de campagne)", "taux": 2 },
       { "id": "B", "label": "Rang B", "taux": 4 },
       { "id": "A", "label": "Rang A", "taux": 6.5 },
-      { "id": "S", "label": "Rang S", "taux": 10 }
+      { "id": "S", "label": "Rang S", "taux": 10 },
+      { "id": "M", "label": "Rang M", "taux": 15 },
+      { "id": "H", "label": "Rang H", "taux": 20 }
     ],
-    "note": "Taux = Éclats de Cristal pour 100 XP gagnés, par PJ. Rangs M et H non calibrés."
+    "note": "Taux = Éclats de Cristal pour 100 XP gagnés, par PJ. Rangs M et H : même rapport au budget de rencontre Standard que le rang S (taux ≈ 1,18 × budget par PJ)."
   },
   "butin": [
     { "rarete": "Commun", "valeur": 5 },

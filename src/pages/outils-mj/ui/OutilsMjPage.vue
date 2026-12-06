@@ -6,7 +6,7 @@
   import { useRoute } from 'vue-router'
   import { useMediaQuery } from '@vueuse/core'
   import BUILDER from '@/data/rules/monsterBuilder.json'
-  import { BoutonGrand, Fleuron } from '@/shared/ui'
+  import { BoutonGrand, Fleuron, ListeDeroulante } from '@/shared/ui'
   import { hasNavbar } from '@/shared/lib'
   import { useSeance } from '@/entities/seance'
   import { MOMENTS, OUTILS, type Outil } from '../config/outils'
@@ -142,7 +142,7 @@
             </div>
             <div class="champ">
               <label for="seance-diff">Difficulté</label>
-              <select
+              <ListeDeroulante
                 id="seance-diff"
                 v-model="difficulteId"
               >
@@ -153,12 +153,12 @@
                 >
                   {{ d.label }}
                 </option>
-              </select>
+              </ListeDeroulante>
             </div>
           </div>
           <div class="champ">
             <label for="seance-rang">Rang du groupe</label>
-            <select
+            <ListeDeroulante
               id="seance-rang"
               v-model="rangId"
             >
@@ -169,7 +169,7 @@
               >
                 {{ r.label }}
               </option>
-            </select>
+            </ListeDeroulante>
           </div>
           <BlocDepliable
             libelle="Noms des PJ"

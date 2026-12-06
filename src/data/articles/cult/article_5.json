@@ -1,5 +1,9 @@
 {
-  "tags": ["Culte & Religion", "Amour", "Vie"],
+  "tags": [
+    "Culte & Religion",
+    "Amour",
+    "Vie"
+  ],
   "sections": [
     {
       "type": "text",
@@ -23,7 +27,9 @@
     },
     {
       "type": "text",
-      "content": ["Une idée traverse les traditions de Metona."],
+      "content": [
+        "Une idée traverse les traditions de Metona."
+      ],
       "title": "Les liens"
     },
     {
@@ -53,7 +59,9 @@
     },
     {
       "type": "text",
-      "content": ["Les rites de Metona sont simples et tiennent à la vie quotidienne."],
+      "content": [
+        "Les rites de Metona sont simples et tiennent à la vie quotidienne."
+      ],
       "title": "Les rites"
     },
     {
@@ -84,7 +92,9 @@
     },
     {
       "type": "text",
-      "content": ["On peut donc pratiquer la religion de Metona sans temple."]
+      "content": [
+        "On peut donc pratiquer la religion de Metona sans temple."
+      ]
     },
     {
       "type": "text",

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { ListeDeroulante } from '@/shared/ui'
   // Barre des chapitres d'une rangée, collée sous la navigation (bureau) ;
   // menu déroulant collé lui aussi sous 768 px. Styles .tabbar dans app/styles/components.css
   import { nextTick, onMounted, ref, watch } from 'vue'
@@ -58,11 +59,11 @@
       for="tab-select"
       >Chapitre des règles</label
     >
-    <select
+    <ListeDeroulante
       id="tab-select"
       class="tabselect"
-      :value="actif"
-      @change="emit('changer', ($event.target as HTMLSelectElement).value)"
+      :model-value="actif"
+      @update:model-value="(v: unknown) => emit('changer', v as string)"
     >
       <optgroup
         v-for="groupe in groupes"
@@ -77,6 +78,6 @@
           {{ onglet.long }}
         </option>
       </optgroup>
-    </select>
+    </ListeDeroulante>
   </div>
 </template>

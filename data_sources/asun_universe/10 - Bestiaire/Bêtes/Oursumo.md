@@ -1,6 +1,6 @@
 ---
 type: creature
-titre: Ours des cavernes
+titre: Oursumo
 surnom: Le Gardien de la grotte
 image: Ours_des_cavernes.webp
 menace: 2
@@ -18,7 +18,7 @@ publier: true
 site-id: 24
 tags: [asun/creature]
 ---
-# Ours des cavernes
+# Oursumo
 
 > [!citation] Dicton de montagnards
 > On ne dérange pas un ours qui dort. Encore moins s'il a des petits. Encore moins s'il a faim.
@@ -33,7 +33,7 @@ tags: [asun/creature]
 > - Milieux (filtre) : Forêts ; Montagnes et collines ; Souterrains
 
 ## Présentation
-L'ours des cavernes est un grand prédateur massif qui passe l'hiver à ronfler au fond d'une grotte. Il est puissant, territorial, et d'une humeur exécrable au réveil.
+L'oursumo est un grand prédateur massif qui passe l'hiver à ronfler au fond d'une grotte. Il est puissant, territorial, et d'une humeur exécrable au réveil.
 
 Il ne cherche pas la bagarre. Mais il ne recule devant personne, et il a un avis très tranché sur les visiteurs.
 

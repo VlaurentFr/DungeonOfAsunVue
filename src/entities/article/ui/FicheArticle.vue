@@ -137,8 +137,7 @@
   .portrait {
     display: grid;
     place-items: center;
-    aspect-ratio: 16 / 10;
-    max-height: 220px;
+    min-height: 196px;
     overflow: hidden;
     border-radius: var(--radius-sm);
     background: radial-gradient(

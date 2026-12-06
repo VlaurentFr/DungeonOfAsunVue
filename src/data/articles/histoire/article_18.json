@@ -1,5 +1,10 @@
 {
-  "tags": ["Histoire", "Âge des Explorations", "Mystère", "Neien"],
+  "tags": [
+    "Histoire",
+    "Âge des Explorations",
+    "Mystère",
+    "Neien"
+  ],
   "sections": [
     {
       "type": "text",

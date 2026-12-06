@@ -1,5 +1,9 @@
 {
-  "tags": ["Personnage", "Ancien elfe noir", "Érudit"],
+  "tags": [
+    "Personnage",
+    "Ancien elfe noir",
+    "Érudit"
+  ],
   "sections": [
     {
       "type": "text",
@@ -148,7 +152,8 @@
         "label": "Statut",
         "value": "presque une légende ; son existence est parfois mise en doute"
       }
-    ]
+    ],
+    "image": "Davok.png"
   },
   "presentation": [
     "Davok Finn est un érudit dont l'existence traverse bien plus de générations qu'il n'est poli de le dire. Chercheur et aventurier, il apparaît en marge des récits qui touchent aux civilisations disparues, aux savoirs que les peuples modernes ont perdus et aux mystères qu'ils ne comprennent plus. À la différence de beaucoup d'érudits, il ne cherche pas à préserver le passé : il cherche à le comprendre. Et il a un avantage sur ses collègues : il y était."
