@@ -36,5 +36,16 @@ export function useCompte() {
     compte.value = null
   }
 
-  return { compte, chargerSession, inscrire, connecter, deconnecter }
+  // Suppression définitive, confirmée par le mot de passe (le serveur efface tout le compte)
+  async function supprimerCompte(motDePasse: string) {
+    await api('/auth/compte', { method: 'DELETE', body: { password: motDePasse } })
+    compte.value = null
+  }
+
+  // Session expirée côté serveur : on quitte l'état connecté, sans appel réseau
+  const oublierSession = () => {
+    compte.value = null
+  }
+
+  return { compte, chargerSession, inscrire, connecter, deconnecter, supprimerCompte, oublierSession }
 }

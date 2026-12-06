@@ -1,13 +1,20 @@
 <script setup lang="ts">
-  import { onMounted, ref } from 'vue'
+  import { computed, onMounted, ref } from 'vue'
   import { RouterLink } from 'vue-router'
   import { toast } from 'vue3-toastify'
   import { ApiError } from '@/shared/api'
-  import { accepterInvitation, creerCampagne, listerCampagnes, type Campagne } from '@/entities/campagne'
+  import {
+    accepterInvitation,
+    creerCampagne,
+    listerCampagnes,
+    type Campagne
+  } from '@/entities/campagne'
 
   const campagnes = ref<Campagne[]>([])
   const nouveauNom = ref('')
-  const libelles = { mj: 'Vous êtes MJ', membre: 'Joueur', invitation: 'Invitation en attente' }
+  // Les invitations passent devant : c'est la seule chose qui attend une réponse
+  const invitations = computed(() => campagnes.value.filter((c) => c.role === 'invitation'))
+  const tables = computed(() => campagnes.value.filter((c) => c.role !== 'invitation'))
 
   const messageErreur = (err: unknown) =>
     err instanceof ApiError ? err.message : 'Impossible de joindre le serveur.'
@@ -32,6 +39,7 @@
   async function accepter(c: Campagne) {
     try {
       await accepterInvitation(c.id)
+      toast.success(`Vous avez rejoint ${c.nom}.`)
       await charger()
     } catch (err) {
       toast.error(messageErreur(err))
@@ -40,41 +48,71 @@
 </script>
 
 <template>
-  <section class="bloc">
-    <h2 class="titre-bloc">Mes campagnes</h2>
-
-    <p
-      v-if="!campagnes.length"
-      class="discret"
+  <section
+    class="panneau carte framed"
+    aria-labelledby="t-campagnes"
+  >
+    <h2
+      id="t-campagnes"
+      class="orn-title"
     >
-      Aucune campagne pour le moment. Créez la vôtre, ou attendez qu'un MJ vous invite.
-    </p>
+      Mes campagnes <span class="nb">{{ tables.length }}</span>
+    </h2>
+
     <ul
-      v-else
-      class="liste"
+      v-if="invitations.length"
+      class="invitations"
+      aria-label="Invitations en attente"
     >
       <li
-        v-for="c in campagnes"
+        v-for="c in invitations"
         :key="c.id"
       >
-        <div>
+        <span class="texte">
           <span class="nom">{{ c.nom }}</span>
-          <span class="role">{{ libelles[c.role] }}</span>
-        </div>
+          <span class="meta">Un MJ vous invite à sa table.</span>
+        </span>
         <button
-          v-if="c.role === 'invitation'"
           type="button"
-          class="btn-grand primaire"
+          class="btn-sobre"
           @click="accepter(c)"
         >
           Accepter
         </button>
+      </li>
+    </ul>
+
+    <p
+      v-if="!tables.length && !invitations.length"
+      class="discret"
+    >
+      Aucune campagne pour le moment. Créez la vôtre, ou attendez qu’un MJ vous invite.
+    </p>
+    <ul
+      v-if="tables.length"
+      class="lignes"
+    >
+      <li
+        v-for="c in tables"
+        :key="c.id"
+      >
         <RouterLink
-          v-else
           :to="`/compte/campagnes/${c.id}`"
-          class="lien"
-          >Ouvrir</RouterLink
+          class="ligne"
         >
+          <span class="texte">
+            <span class="nom">{{ c.nom }}</span>
+          </span>
+          <span
+            class="role"
+            :class="c.role"
+            >{{ c.role === 'mj' ? 'MJ' : 'Joueur' }}</span
+          >
+          <span
+            class="aller"
+            aria-hidden="true"
+          ></span>
+        </RouterLink>
       </li>
     </ul>
 
@@ -83,7 +121,7 @@
       @submit.prevent="creer"
     >
       <label>
-        Nouvelle campagne
+        Mener une nouvelle campagne
         <input
           v-model="nouveauNom"
           maxlength="100"
@@ -92,77 +130,139 @@
       </label>
       <button
         type="submit"
-        class="btn-grand secondaire"
+        class="btn-sobre"
+        :disabled="!nouveauNom.trim()"
       >
-        Créer la campagne
+        Créer
       </button>
     </form>
   </section>
 </template>
 
 <style scoped>
-  .bloc {
+  /* Panneau du compte : carte à équerres, lignes réglées entièrement cliquables */
+  .panneau {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-4);
+    gap: var(--spacing-3);
+    padding: var(--spacing-5);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
   }
-  .titre-bloc {
-    margin: 0;
-    font-family: var(--font-family-heading);
-    font-weight: var(--font-weight-semibold);
-    font-size: var(--font-size-2xl);
+  .panneau h2 {
+    margin: 0 0 var(--spacing-1);
+    font-size: var(--font-size-xl);
   }
-  .liste {
+  .nb {
+    color: var(--text-muted);
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-sm);
+  }
+  .lignes,
+  .invitations {
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .lignes li + li {
+    border-top: 1px solid var(--divider-color);
+  }
+  .ligne {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    min-height: 56px;
+    padding: var(--spacing-2);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .ligne:hover {
+    background: var(--state-hover-overlay);
+  }
+  .texte {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-2);
-  }
-  .liste li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--spacing-4);
-    padding: var(--spacing-4);
-    background: var(--card-bg);
-    border: 1px solid var(--border-default);
-    border-radius: 4px;
   }
   .nom {
-    display: block;
-    font-weight: var(--font-weight-semibold);
+    font-family: var(--font-family-decorative);
+    font-size: var(--font-size-lg);
+    overflow-wrap: anywhere;
   }
-  .role {
+  .meta {
+    color: var(--text-muted);
     font-size: var(--font-size-sm);
-    color: var(--text-secondary);
   }
-  .lien {
-    color: var(--text-accent);
-    white-space: nowrap;
+  /* Rôle à cette table : le sang marque ce qui revient au MJ */
+  .role {
+    flex: none;
+    padding: 2px var(--spacing-2);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xs);
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+  }
+  .role.mj {
+    border-color: var(--color-primary);
+    color: var(--color-danger-text);
+  }
+  .aller {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-right: var(--spacing-2);
+    border-top: 2px solid var(--text-link);
+    border-right: 2px solid var(--text-link);
+    transform: rotate(45deg);
+    transition: transform var(--transition-fast);
+  }
+  .ligne:hover .aller {
+    transform: translateX(3px) rotate(45deg);
+  }
+  /* Invitation : un cadre cuivré, la seule ligne qui attend une réponse */
+  .invitations li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-3);
+    background: var(--bg-surface-container);
+    border: 1px solid var(--color-secondary-active);
+    border-radius: var(--radius-sm);
+  }
+  .invitations li + li {
+    margin-top: var(--spacing-2);
   }
   .nouvelle {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: var(--spacing-4);
+    gap: var(--spacing-2);
+    margin-top: auto;
+    padding-top: var(--spacing-3);
+    border-top: 1px dashed var(--border-default);
   }
   .nouvelle label {
-    flex: 1 1 16rem;
+    flex: 1 1 12rem;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-2);
-    color: var(--text-secondary);
+    gap: var(--spacing-1);
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
   }
   .nouvelle input {
-    height: 44px;
-    padding: 0 var(--spacing-4);
+    min-height: 44px;
+    padding: 0 var(--spacing-3);
     background: var(--input-bg);
-    border: 1px solid var(--border-default);
-    border-radius: 4px;
-    color: var(--text-primary);
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+    color: var(--input-text);
     font: inherit;
+  }
+  .nouvelle input:hover {
+    border-color: var(--color-secondary-active);
   }
   .discret {
     margin: 0;

@@ -1,10 +1,13 @@
 <script setup lang="ts">
   import { computed, onMounted, ref } from 'vue'
-  import { RouterLink, useRoute } from 'vue-router'
+  import { RouterLink, useRoute, useRouter } from 'vue-router'
   import { toast } from 'vue3-toastify'
   import { ApiError } from '@/shared/api'
+  import { useCompte } from '@/entities/compte'
+  import { normaliser, resume, synchroniser } from '@/entities/aventurier'
   import {
     accepterInvitation,
+    actualiserFiche,
     ajouterFiche,
     differences,
     inviter,
@@ -12,6 +15,7 @@
     listerFiches,
     listerPersonnages,
     reporterFiche,
+    retirerFiche,
     type Campagne,
     type FicheCampagne,
     type PersonnageCompte
@@ -19,6 +23,7 @@
 
   const route = useRoute()
   const id = Number(route.params.id)
+  const { compte } = useCompte()
 
   const campagne = ref<Campagne | null>(null)
   const fiches = ref<FicheCampagne[]>([])
@@ -34,6 +39,29 @@
   const messageErreur = (err: unknown) =>
     err instanceof ApiError ? err.message : 'Impossible de joindre le serveur.'
   const valeur = (v: unknown) => (v === undefined ? '—' : JSON.stringify(v))
+  // Ma copie : c'est moi qui peux la modifier et la reporter
+  const estMienne = (f: FicheCampagne) =>
+    !!compte.value && compte.value.pseudo.toLowerCase() === f.pseudo.toLowerCase()
+
+  const router = useRouter()
+  // Ma copie d'abord, puis celles des autres joueurs
+  const triees = computed(() =>
+    [...fiches.value].sort((a, b) => Number(estMienne(b)) - Number(estMienne(a)))
+  )
+  // Résumé de chaque carte ; null quand le détail n'est pas envoyé (fiche d'un autre joueur)
+  const resumes = computed(
+    () =>
+      new Map(
+        fiches.value.map((f) => {
+          const a = f.data ? normaliser(f.data) : null
+          return [f.id, a ? resume(a) : null]
+        })
+      )
+  )
+  const meta = (f: FicheCampagne) => {
+    const r = resumes.value.get(f.id)
+    return r ? [r.peuple, `Rang ${r.rang}`, r.principale].filter(Boolean).join(' · ') : ''
+  }
 
   async function charger() {
     try {
@@ -79,11 +107,20 @@
     }
   }
 
-  async function reporter(fiche: FicheCampagne) {
+  async function reporter(fiche: FicheCampagne, forcer = false) {
+    if (
+      forcer &&
+      !window.confirm(
+        'Remplacer la fiche d’origine par votre copie ? Les différences listées seront écrasées.'
+      )
+    )
+      return
     apercu.value = null
     try {
-      await reporterFiche(id, fiche.id)
+      await reporterFiche(id, fiche.id, forcer)
       toast.success('Votre fiche d’origine est à jour.')
+      // La fiche d'origine a changé sur le compte : ce navigateur la récupère
+      await synchroniser()
     } catch (err) {
       if (err instanceof ApiError && err.status === 409 && err.donnees.origine && fiche.data) {
         // Conflit : on montre ce qui différerait, sans rien écraser
@@ -93,23 +130,53 @@
       toast.error(messageErreur(err))
     }
   }
+
+  const aRetirer = ref<number | null>(null)
+  async function retirer(fiche: FicheCampagne) {
+    try {
+      await retirerFiche(id, fiche.id)
+      aRetirer.value = null
+      if (apercu.value?.ficheId === fiche.id) apercu.value = null
+      toast.info(`${fiche.nom || 'La fiche'} a quitté la campagne.`)
+      await charger()
+    } catch (err) {
+      toast.error(messageErreur(err))
+    }
+  }
+
+  async function reprendre(fiche: FicheCampagne) {
+    if (
+      !window.confirm(
+        'Vos modifications de cette copie seront remplacées par la fiche d’origine. Continuer ?'
+      )
+    )
+      return
+    apercu.value = null
+    try {
+      await actualiserFiche(id, fiche.id)
+      toast.success('Votre copie reprend la version d’origine.')
+      await charger()
+    } catch (err) {
+      toast.error(messageErreur(err))
+    }
+  }
 </script>
 
 <template>
   <article class="campagne">
+    <RouterLink
+      to="/compte"
+      class="retour"
+      >Mon compte</RouterLink
+    >
     <header>
-      <RouterLink
-        to="/compte"
-        class="retour"
-        >← Retour au compte</RouterLink
-      >
-      <p class="sur-titre">{{ campagne ? (estMj ? 'Vous êtes le MJ' : 'Campagne') : 'Campagne' }}</p>
+      <p class="sur-titre">{{ estMj ? 'Vous êtes le MJ' : 'Campagne' }}</p>
       <h1 class="orn-title page-title">{{ campagne?.nom ?? 'Campagne introuvable' }}</h1>
     </header>
 
     <section
       v-if="campagne?.role === 'invitation'"
-      class="bloc"
+      class="bloc invitation carte framed"
     >
       <p>Vous êtes invité à rejoindre cette campagne.</p>
       <button
@@ -125,14 +192,20 @@
       <section
         v-if="estMj"
         class="bloc"
+        aria-labelledby="t-inviter"
       >
-        <h2 class="titre-bloc">Inviter un joueur</h2>
+        <h2
+          id="t-inviter"
+          class="orn-title"
+        >
+          Inviter un joueur
+        </h2>
         <form
           class="ligne"
           @submit.prevent="inviterJoueur"
         >
           <label>
-            Pseudo
+            Pseudo du joueur
             <input
               v-model="pseudoInvite"
               maxlength="24"
@@ -140,7 +213,8 @@
           </label>
           <button
             type="submit"
-            class="btn-grand secondaire"
+            class="btn-sobre"
+            :disabled="!pseudoInvite.trim()"
           >
             Inviter
           </button>
@@ -150,8 +224,14 @@
       <section
         v-if="estMembre"
         class="bloc"
+        aria-labelledby="t-ajouter"
       >
-        <h2 class="titre-bloc">Ajouter une de mes fiches</h2>
+        <h2
+          id="t-ajouter"
+          class="orn-title"
+        >
+          Ajouter une de mes fiches
+        </h2>
         <form
           class="ligne"
           @submit.prevent="ajouter"
@@ -176,7 +256,7 @@
           </label>
           <button
             type="submit"
-            class="btn-grand secondaire"
+            class="btn-sobre"
             :disabled="choix === null"
           >
             Ajouter à la campagne
@@ -184,8 +264,16 @@
         </form>
       </section>
 
-      <section class="bloc">
-        <h2 class="titre-bloc">Les fiches</h2>
+      <section
+        class="bloc"
+        aria-labelledby="t-fiches"
+      >
+        <h2
+          id="t-fiches"
+          class="orn-title"
+        >
+          Les fiches
+        </h2>
         <p
           v-if="!fiches.length"
           class="discret"
@@ -194,36 +282,77 @@
         </p>
         <ul
           v-else
-          class="liste"
+          class="cartes"
         >
           <li
-            v-for="f in fiches"
+            v-for="f in triees"
             :key="f.id"
-            class="fiche"
+            class="carte framed"
+            :class="{ large: apercu?.ficheId === f.id, mienne: estMienne(f) }"
           >
-            <div class="fiche-tete">
-              <div>
-                <span class="nom">{{ f.nom || 'Sans nom' }}</span>
-                <span class="discret">{{ f.pseudo }}</span>
-              </div>
-              <button
-                v-if="estMembre && f.data"
-                type="button"
-                class="btn-grand secondaire"
-                @click="reporter(f)"
+            <component
+              :is="estMienne(f) && f.data ? 'button' : 'div'"
+              :type="estMienne(f) && f.data ? 'button' : undefined"
+              class="ouvrir"
+              @click="
+                estMienne(f) && f.data && router.push(`/compte/campagnes/${id}/fiches/${f.id}`)
+              "
+            >
+              <span class="statut">{{ estMienne(f) ? 'Votre copie' : f.pseudo }}</span>
+              <span
+                class="nom"
+                :class="{ anonyme: !f.nom }"
+                >{{ f.nom || 'Sans nom' }}</span
               >
-                Reporter sur ma fiche
-              </button>
+              <template v-if="resumes.get(f.id)">
+                <span class="meta">{{ meta(f) }}</span>
+                <span class="jauges">
+                  <span><small>PV</small> {{ resumes.get(f.id)!.pv }}</span>
+                  <span><small>PA</small> {{ resumes.get(f.id)!.pa }}</span>
+                </span>
+              </template>
+              <span
+                v-else
+                class="reserve"
+                >Seuls son joueur et le MJ en voient le détail.</span
+              >
+            </component>
+
+            <!-- Confirmation dans la carte, comme la suppression dans Mes aventuriers -->
+            <div
+              v-if="aRetirer === f.id"
+              class="confirmer"
+              role="alert"
+            >
+              <p v-if="estMienne(f)">
+                Retirer {{ f.nom || 'cette fiche' }} de la campagne ? Votre copie et ses
+                modifications seront perdues ; votre fiche d’origine ne change pas.
+              </p>
+              <p v-else>
+                Retirer {{ f.nom || 'cette fiche' }} ({{ f.pseudo }}) de la campagne ? Sa copie sera
+                effacée ; la fiche d’origine du joueur ne change pas.
+              </p>
+              <div>
+                <button
+                  type="button"
+                  class="danger"
+                  @click="retirer(f)"
+                >
+                  Oui, retirer
+                </button>
+                <button
+                  type="button"
+                  @click="aRetirer = null"
+                >
+                  Annuler
+                </button>
+              </div>
             </div>
 
-            <details v-if="f.data">
-              <summary class="discret">Voir la fiche complète</summary>
-              <pre class="donnees">{{ JSON.stringify(f.data, null, 2) }}</pre>
-            </details>
-
+            <!-- Report refusé : l'origine a changé, la carte s'élargit pour montrer les différences -->
             <div
-              v-if="apercu && apercu.ficheId === f.id"
-              class="apercu"
+              v-else-if="apercu?.ficheId === f.id"
+              class="confirmer apercu"
               role="alert"
             >
               <p>
@@ -240,6 +369,47 @@
                   campagne {{ valeur(l.nouveau) }}
                 </li>
               </ul>
+              <div>
+                <button
+                  type="button"
+                  class="danger"
+                  @click="reporter(f, true)"
+                >
+                  Reporter quand même
+                </button>
+                <button
+                  type="button"
+                  @click="reprendre(f)"
+                >
+                  Reprendre la version d’origine
+                </button>
+                <button
+                  type="button"
+                  @click="apercu = null"
+                >
+                  Garder ma copie telle quelle
+                </button>
+              </div>
+            </div>
+
+            <div
+              v-else-if="estMienne(f) || estMj"
+              class="outils"
+            >
+              <button
+                v-if="f.data && estMienne(f)"
+                type="button"
+                @click="reporter(f)"
+              >
+                Reporter sur ma fiche
+              </button>
+              <button
+                type="button"
+                :aria-label="`Retirer ${f.nom || 'cette fiche'} de la campagne`"
+                @click="aRetirer = f.id"
+              >
+                Retirer de la campagne
+              </button>
             </div>
           </li>
         </ul>
@@ -258,12 +428,26 @@
     gap: var(--spacing-8);
     padding-bottom: var(--spacing-16);
   }
+  /* Même lien de retour que la fiche d'un aventurier */
   .retour {
-    color: var(--text-accent);
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    margin-bottom: calc(-1 * var(--spacing-6));
+    color: var(--text-link);
     font-size: var(--font-size-sm);
+    text-decoration: none;
+  }
+  .retour::before {
+    content: '←';
+    margin-right: var(--spacing-1);
+  }
+  .retour:hover {
+    color: var(--text-link-hover);
   }
   .sur-titre {
-    margin: var(--spacing-4) 0 var(--spacing-1);
+    margin: 0 0 var(--spacing-1);
     font-family: var(--font-family-heading);
     font-size: var(--font-size-sm);
     letter-spacing: var(--letter-spacing-wide);
@@ -278,82 +462,174 @@
     flex-direction: column;
     gap: var(--spacing-4);
   }
-  .titre-bloc {
+  .bloc h2 {
     margin: 0;
-    font-family: var(--font-family-heading);
-    font-weight: var(--font-weight-semibold);
-    font-size: var(--font-size-2xl);
+    font-size: var(--font-size-xl);
+  }
+  .invitation {
+    align-items: flex-start;
+    padding: var(--spacing-5);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+  }
+  .invitation p {
+    margin: 0;
   }
   .ligne {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: var(--spacing-4);
+    gap: var(--spacing-2);
   }
   .ligne label {
     flex: 1 1 16rem;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-2);
-    color: var(--text-secondary);
+    gap: var(--spacing-1);
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
   }
   .ligne input,
   .ligne select {
-    height: 44px;
-    padding: 0 var(--spacing-4);
+    min-height: 44px;
+    padding: 0 var(--spacing-3);
     background: var(--input-bg);
-    border: 1px solid var(--border-default);
-    border-radius: 4px;
-    color: var(--text-primary);
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+    color: var(--input-text);
     font: inherit;
   }
-  .liste {
+  .ligne :is(input, select):hover {
+    border-color: var(--color-secondary-active);
+  }
+  /* Le select est une boîte flex : sans ça, le texte de l'option reste en haut */
+  .ligne select {
+    align-items: center;
+  }
+  /* Fiches de la table : mêmes cartes que Mes aventuriers */
+  .cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-4);
     margin: 0;
     padding: 0;
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-3);
   }
-  .fiche {
+  .carte {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-3);
-    padding: var(--spacing-4);
     background: var(--card-bg);
-    border: 1px solid var(--border-default);
-    border-radius: 4px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
   }
-  .fiche-tete {
+  /* Un report refusé déplie la carte sur toute la largeur pour lire les différences */
+  .carte.large {
+    grid-column: 1 / -1;
+  }
+  .ouvrir {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--spacing-4);
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    padding: var(--spacing-5) var(--spacing-5) var(--spacing-3);
+    background: transparent;
+    border: 0;
+    color: var(--text-secondary);
+    font: inherit;
+    text-align: left;
   }
-  .fiche-tete .discret {
-    margin-left: var(--spacing-3);
+  button.ouvrir {
+    cursor: pointer;
+  }
+  .carte:has(button.ouvrir):hover {
+    background: var(--card-bg-hover);
+    border-color: var(--card-border-hover);
+  }
+  .statut {
+    color: var(--text-link);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-spacing-wide);
+  }
+  .carte:not(.mienne) .statut {
+    color: var(--text-muted);
   }
   .nom {
-    font-weight: var(--font-weight-semibold);
+    font-family: var(--font-family-decorative);
+    font-size: var(--font-size-2xl);
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
   }
-  .discret {
-    color: var(--text-secondary);
+  .nom.anonyme {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .meta,
+  .reserve {
     font-size: var(--font-size-sm);
   }
-  .donnees {
-    overflow-x: auto;
-    font-size: var(--font-size-xs);
-    color: var(--text-secondary);
+  .reserve {
+    color: var(--text-muted);
   }
-  .apercu {
-    padding: var(--spacing-4);
-    border: 1px solid var(--color-danger-text);
-    border-radius: 4px;
+  .jauges {
+    display: flex;
+    gap: var(--spacing-4);
+    margin: var(--spacing-1) 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    color: var(--text-accent);
+  }
+  .jauges small {
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+  }
+  .outils,
+  .confirmer > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-1);
+    padding: 0 var(--spacing-3) var(--spacing-3);
+    margin-top: auto;
+  }
+  .outils button,
+  .confirmer button {
+    min-height: 44px;
+    padding: 0 var(--spacing-3);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-link);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+  }
+  .outils button:hover,
+  .confirmer button:hover {
+    background: var(--state-hover-overlay);
+    color: var(--text-link-hover);
+  }
+  .confirmer {
+    margin-top: auto;
+    border-top: 1px solid var(--divider-color);
+  }
+  .confirmer p {
+    margin: 0;
+    padding: var(--spacing-3) var(--spacing-4) var(--spacing-1);
     color: var(--text-primary);
+    font-size: var(--font-size-sm);
+  }
+  .confirmer .danger {
+    border-color: var(--color-primary);
+    color: var(--text-accent);
   }
   .apercu ul {
-    margin: var(--spacing-2) 0 0;
-    padding-left: var(--spacing-5);
+    margin: 0;
+    padding: var(--spacing-1) var(--spacing-4) var(--spacing-2) var(--spacing-8);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+  }
+  .discret {
+    margin: 0;
+    color: var(--text-secondary);
   }
 </style>

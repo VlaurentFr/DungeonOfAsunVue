@@ -1,6 +1,7 @@
 export {
   capacitesAccessibles,
   donsPermis,
+  nomsCapacites,
   peutMonter,
   pointsCapacitesRestants,
   pointsLibresRestants,

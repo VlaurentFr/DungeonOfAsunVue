@@ -268,6 +268,29 @@ const router = createRouter({
       path: '/compte/campagnes/:id',
       name: 'campagne',
       component: () => import('@/pages/campagne').then((m) => m.CampagnePage)
+    },
+    {
+      path: '/mentions-legales',
+      name: 'mentions',
+      component: () => import('@/pages/legal').then((m) => m.LegalPage),
+      props: { document: 'mentions' }
+    },
+    {
+      path: '/confidentialite',
+      name: 'confidentialite',
+      component: () => import('@/pages/legal').then((m) => m.LegalPage),
+      props: { document: 'confidentialite' }
+    },
+    {
+      path: '/cgu',
+      name: 'cgu',
+      component: () => import('@/pages/legal').then((m) => m.LegalPage),
+      props: { document: 'cgu' }
+    },
+    {
+      path: '/compte/campagnes/:id/fiches/:fid',
+      name: 'fiche-campagne',
+      component: () => import('@/pages/campagne').then((m) => m.FicheCampagnePage)
     }
   ]
 })

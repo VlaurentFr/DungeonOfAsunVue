@@ -2,9 +2,8 @@
   import { computed, ref } from 'vue'
   import { toast } from 'vue3-toastify'
   import CREATION from '@/data/rules/creation.json'
-  import { manqueDon, rangPourXp, type Aventurier } from '@/entities/aventurier'
+  import { rangPourXp, type Aventurier } from '@/entities/aventurier'
   import {
-    capacitesAccessibles,
     donsPermis,
     pointsCapacitesRestants,
     pointsLibresRestants
@@ -14,36 +13,43 @@
   const props = defineProps<{
     aventurier: Aventurier
     changerXp: (m: string, v: number) => void
-    apprendre: (id: string) => void
-    ajouterDon: (nom: string) => void
+    ouvrirPersonnage: () => void
   }>()
 
-  // Dans le script plutôt que dans le template : Prettier y casse « ([…] as const) »
-  const TYPES_CAPACITE = ['pc', 'pm'] as const
   const ajoutXp = ref<Record<string, number | null>>({})
-  function ajouterXp(m: string) {
-    const n = Number(ajoutXp.value[m]) || 0
-    if (!n) return
+  // Gain ou correction : un changement de rang de maîtrise est annoncé
+  function poserXp(m: string, total: number) {
     const avant = rangPourXp(props.aventurier.maitrises[m]).rang
-    props.changerXp(m, props.aventurier.maitrises[m] + n)
-    ajoutXp.value[m] = null
+    props.changerXp(m, total)
     const apres = rangPourXp(props.aventurier.maitrises[m]).rang
     if (apres !== avant) toast.success(`${m} passe au rang ${apres}.`)
   }
+  function ajouterXp(m: string) {
+    const n = Number(ajoutXp.value[m]) || 0
+    if (!n) return
+    poserXp(m, props.aventurier.maitrises[m] + n)
+    ajoutXp.value[m] = null
+  }
+  // Le total s’affiche avec des espaces (« 20 000 ») : on ne garde que les chiffres
+  function corrigerXp(m: string, e: Event) {
+    const champ = e.target as HTMLInputElement
+    const v = Number(champ.value.replace(/D/g, ''))
+    poserXp(m, v)
+    champ.value = fr(props.aventurier.maitrises[m])
+  }
+
   const libres = computed(() => pointsLibresRestants(props.aventurier))
-  const restantsCapacites = computed(() => pointsCapacitesRestants(props.aventurier))
-  const donsRestants = computed(() => donsPermis(props.aventurier) - props.aventurier.dons.length)
-  const aDepenser = computed(
-    () =>
-      libres.value > 0 ||
-      donsRestants.value > 0 ||
-      restantsCapacites.value.pc > 0 ||
-      restantsCapacites.value.pm > 0
-  )
-  const donsProposables = computed(() =>
-    CREATION.dons.liste.filter(
-      (d) => !props.aventurier.dons.includes(d.nom) && !manqueDon(props.aventurier, d.nom).length
-    )
+  const capacites = computed(() => pointsCapacitesRestants(props.aventurier))
+  const dons = computed(() => donsPermis(props.aventurier) - props.aventurier.dons.length)
+  const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`
+  const aDepenser = computed(() =>
+    [
+      libres.value > 0 &&
+        `${pluriel(libres.value, 'point')} d’attribut (« +1 rang » sur Attributs)`,
+      capacites.value.pc > 0 && `${pluriel(capacites.value.pc, 'point')} de compétence`,
+      capacites.value.pm > 0 && `${pluriel(capacites.value.pm, 'point')} de magie`,
+      dons.value > 0 && pluriel(dons.value, 'don')
+    ].filter((x): x is string => !!x)
   )
 </script>
 
@@ -59,8 +65,8 @@
       Progression
     </h2>
     <p class="aide">
-      L’XP gagnée se place aussitôt dans les maîtrises de votre choix. Le rang du personnage suit
-      l’XP totale.
+      L’XP gagnée se place aussitôt dans les maîtrises de votre choix. Pour corriger un total,
+      cliquez dessus. Le rang du personnage suit l’XP totale.
     </p>
     <ul class="maitrises">
       <li
@@ -71,7 +77,17 @@
           ><strong>{{ m }}</strong
           >{{ ' ' }}<span class="rang">{{ rangPourXp(aventurier.maitrises[m]).rang }}</span></span
         >
-        <span class="m-xp">{{ fr(aventurier.maitrises[m]) }} XP</span>
+        <label class="m-xp">
+          <input
+            :value="fr(aventurier.maitrises[m])"
+            type="text"
+            inputmode="numeric"
+            :aria-label="`XP totale en ${m}`"
+            @change="corrigerXp(m, $event)"
+            @keydown.enter="($event.target as HTMLInputElement).blur()"
+          />
+          XP
+        </label>
         <form
           class="m-ajout"
           @submit.prevent="ajouterXp(m)"
@@ -94,53 +110,26 @@
     </ul>
 
     <div
-      v-if="aDepenser"
+      v-if="aDepenser.length"
       class="a-depenser"
       role="status"
     >
       <h3>À dépenser</h3>
-      <p v-if="libres > 0">
-        {{ libres }} point{{ libres > 1 ? 's' : '' }} d’attribut libre{{ libres > 1 ? 's' : '' }} :
-        utilisez le +1 sur la carte Attributs.
-      </p>
-      <template v-if="donsRestants > 0">
-        <p>{{ donsRestants }} don{{ donsRestants > 1 ? 's' : '' }} à choisir :</p>
-        <div class="puces">
-          <button
-            v-for="d in donsProposables"
-            :key="d.nom"
-            type="button"
-            class="puce"
-            :title="d.texte"
-            @click="ajouterDon(d.nom)"
-          >
-            {{ d.nom }}
-          </button>
-        </div>
-      </template>
-      <template
-        v-for="type in TYPES_CAPACITE"
-        :key="type"
+      <ul>
+        <li
+          v-for="ligne in aDepenser"
+          :key="ligne"
+        >
+          {{ ligne }}
+        </li>
+      </ul>
+      <button
+        type="button"
+        class="vers-perso"
+        @click="ouvrirPersonnage"
       >
-        <template v-if="restantsCapacites[type] > 0">
-          <p>
-            {{ restantsCapacites[type] }} point{{ restantsCapacites[type] > 1 ? 's' : '' }} de
-            {{ type === 'pc' ? 'compétence' : 'magie' }} :
-          </p>
-          <div class="puces">
-            <button
-              v-for="s in capacitesAccessibles(aventurier, type)"
-              :key="s.id"
-              type="button"
-              class="puce"
-              :title="s.desc"
-              @click="apprendre(s.id)"
-            >
-              {{ s.name }} <small>{{ s.subCategory }} · {{ s.tierLabel }}</small>
-            </button>
-          </div>
-        </template>
-      </template>
+        Placer dans l’onglet Personnage
+      </button>
     </div>
   </section>
 </template>
@@ -195,8 +184,28 @@
     font-family: var(--font-family-heading);
   }
   .m-xp {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--spacing-1);
     color: var(--text-secondary);
     white-space: nowrap;
+    cursor: text;
+  }
+  .m-xp input {
+    width: 7ch;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px dashed transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .m-xp input:hover,
+  .m-xp input:focus {
+    border-bottom-color: var(--divider-ornamental);
+    color: var(--text-primary);
   }
   .m-ajout {
     display: flex;
@@ -234,33 +243,22 @@
     border-radius: var(--radius-sm);
     font-size: var(--font-size-sm);
   }
-  .a-depenser p {
+  .a-depenser ul {
     margin: 0;
+    padding-left: var(--spacing-5);
     color: var(--text-secondary);
   }
-  .puces {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-1);
-  }
-  .puce {
+  .vers-perso {
+    align-self: flex-start;
     min-height: 44px;
-    padding: var(--spacing-1) var(--spacing-3);
-    background: transparent;
+    padding: 0 var(--spacing-3);
+    background: var(--bg-surface-container);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-sm);
-    color: var(--text-primary);
-    font-size: var(--font-size-sm);
-    text-align: left;
+    color: var(--text-link);
     cursor: pointer;
   }
-  .puce small {
-    display: block;
-    color: var(--text-muted);
-    font-size: var(--font-size-xs);
-  }
-  .puce:hover {
-    background: var(--state-hover-overlay);
+  .vers-perso:hover {
     border-color: var(--color-secondary-active);
   }
 

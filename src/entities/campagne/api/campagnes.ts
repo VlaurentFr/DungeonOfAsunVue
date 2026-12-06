@@ -32,15 +32,40 @@ export const creerCampagne = (nom: string) =>
 export const inviter = (id: number, pseudo: string) =>
   api(`/campagnes/${id}/invitations`, { method: 'POST', body: { pseudo } })
 
-export const accepterInvitation = (id: number) => api(`/campagnes/${id}/accepter`, { method: 'POST' })
+export const accepterInvitation = (id: number) =>
+  api(`/campagnes/${id}/accepter`, { method: 'POST' })
 
 export const listerFiches = (id: number) => api<FicheCampagne[]>(`/campagnes/${id}/fiches`)
 
 export const ajouterFiche = (id: number, personnageId: number) =>
-  api<{ id: number }>(`/campagnes/${id}/fiches`, { method: 'POST', body: { personnage_id: personnageId } })
+  api<{ id: number }>(`/campagnes/${id}/fiches`, {
+    method: 'POST',
+    body: { personnage_id: personnageId }
+  })
 
-export const reporterFiche = (id: number, ficheId: number) =>
-  api<{ version: number }>(`/campagnes/${id}/fiches/${ficheId}/reporter`, { method: 'POST' })
+/** forcer : écrase la fiche d'origine même si elle a changé (à faire après avoir vu les différences) */
+export const reporterFiche = (id: number, ficheId: number, forcer = false) =>
+  api<{ version: number }>(`/campagnes/${id}/fiches/${ficheId}/reporter`, {
+    method: 'POST',
+    body: { forcer }
+  })
+
+/** Remplace ma copie par la fiche d'origine actuelle */
+export const actualiserFiche = (id: number, ficheId: number) =>
+  api<{ data: Record<string, unknown>; version: number }>(
+    `/campagnes/${id}/fiches/${ficheId}/actualiser`,
+    {
+      method: 'POST'
+    }
+  )
+
+/** Retire une copie de la campagne (son propriétaire ou le MJ) ; la fiche d'origine reste intacte */
+export const retirerFiche = (id: number, ficheId: number) =>
+  api(`/campagnes/${id}/fiches/${ficheId}`, { method: 'DELETE' })
+
+/** Enregistre les modifications faites sur ma copie */
+export const modifierFiche = (id: number, ficheId: number, data: unknown) =>
+  api(`/campagnes/${id}/fiches/${ficheId}`, { method: 'PUT', body: { data } })
 
 export const listerPersonnages = () => api<PersonnageCompte[]>('/personnages')
 

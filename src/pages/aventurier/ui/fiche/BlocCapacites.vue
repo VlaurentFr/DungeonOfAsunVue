@@ -1,11 +1,17 @@
 <script setup lang="ts">
-  import { computed } from 'vue'
+  import { computed, ref } from 'vue'
   import SORTS from '@/data/rules/spellsAndAbilities.json'
   import ECOLES from '@/data/rules/ecoles.json'
   import { LIBELLES, type Aventurier, type Cle } from '@/entities/aventurier'
+  import {
+    nomsCapacites,
+    pointsCapacitesRestants,
+    prerequisRemplis
+  } from '@/features/faire-evoluer-aventurier'
 
   const props = defineProps<{
     aventurier: Aventurier
+    apprendre: (id: string) => void
     oublier: (id: string) => void
   }>()
 
@@ -15,6 +21,30 @@
   const capacites = computed(() =>
     props.aventurier.capacites.map((id) => SORTS.find((s) => s.id === id)).filter((s) => !!s)
   )
+
+  const restants = computed(() => pointsCapacitesRestants(props.aventurier))
+  // Tout reste apprenable : un prérequis manquant est seulement signalé (le joueur tient sa fiche)
+  const groupes = computed(() => {
+    const connues = nomsCapacites(props.aventurier)
+    const libres = SORTS.filter((s) => !props.aventurier.capacites.includes(s.id))
+    return [...new Set(libres.map((s) => s.category))].map((cat) => ({
+      nom: cat === 'elemental' ? 'Magie élémentaire' : cat,
+      sorts: libres
+        .filter((s) => s.category === cat)
+        .map((s) => ({
+          id: s.id,
+          libelle:
+            `${s.name} · ${s.tierLabel}` +
+            (prerequisRemplis(s.req, connues) ? '' : ` (demande ${s.req})`)
+        }))
+    }))
+  })
+  const choix = ref('')
+  function ajouter() {
+    if (!choix.value) return
+    props.apprendre(choix.value)
+    choix.value = ''
+  }
 </script>
 
 <template>
@@ -54,6 +84,48 @@
         Aucune pour l’instant.
       </li>
     </ul>
+    <p
+      v-if="restants.pc > 0 || restants.pm > 0"
+      class="indication"
+    >
+      Selon les règles, à placer :
+      <strong v-if="restants.pc > 0"
+        >{{ restants.pc }} point{{ restants.pc > 1 ? 's' : '' }} de compétence</strong
+      ><template v-if="restants.pc > 0 && restants.pm > 0"> et </template
+      ><strong v-if="restants.pm > 0"
+        >{{ restants.pm }} point{{ restants.pm > 1 ? 's' : '' }} de magie</strong
+      >.
+    </p>
+    <form
+      class="ajout"
+      @submit.prevent="ajouter"
+    >
+      <select
+        v-model="choix"
+        aria-label="Sort ou compétence à apprendre"
+      >
+        <option value="">Choisir un sort ou une compétence…</option>
+        <optgroup
+          v-for="g in groupes"
+          :key="g.nom"
+          :label="g.nom"
+        >
+          <option
+            v-for="s in g.sorts"
+            :key="s.id"
+            :value="s.id"
+          >
+            {{ s.libelle }}
+          </option>
+        </optgroup>
+      </select>
+      <button
+        type="submit"
+        :disabled="!choix"
+      >
+        Apprendre
+      </button>
+    </form>
   </section>
 </template>
 
@@ -116,5 +188,57 @@
   .retirer:hover {
     border-color: var(--border-default);
     color: var(--text-accent);
+  }
+  .indication {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+  }
+  .indication strong {
+    color: var(--text-accent);
+    font-weight: var(--font-weight-semibold);
+  }
+  .ajout {
+    display: flex;
+    gap: var(--spacing-1);
+  }
+  .ajout select {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 var(--spacing-2);
+    background: var(--input-bg);
+    color: var(--input-text);
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    /* les select du site sont en flex : sans ça, le texte colle en haut */
+    align-items: center;
+  }
+  .ajout button {
+    min-height: 44px;
+    padding: 0 var(--spacing-3);
+    background: var(--bg-surface-container);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-link);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .ajout :is(select, button):hover:not(:disabled) {
+    border-color: var(--color-secondary-active);
+  }
+  .ajout button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  @media (max-width: 640px) {
+    .ajout {
+      flex-wrap: wrap;
+    }
+    .ajout select {
+      flex-basis: 100%;
+    }
   }
 </style>

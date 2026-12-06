@@ -635,6 +635,43 @@
   }
 }
 
+/* Bouton sobre : les petites actions d'une ligne ou d'une carte (l'apparat reste à l'action de la page) */
+.btn-sobre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  min-height: 44px;
+  padding: 0 var(--spacing-4);
+  background: var(--bg-surface-container);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-link);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-sobre:hover:not(:disabled) {
+  background: var(--bg-surface-container-high);
+  border-color: var(--color-secondary-active);
+  color: var(--text-link-hover);
+}
+.btn-sobre:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-sobre.danger {
+  border-color: var(--color-primary);
+  color: var(--color-danger-text);
+}
+.btn-sobre.danger:hover:not(:disabled) {
+  background: var(--color-danger-container);
+  border-color: var(--color-primary);
+  color: var(--text-primary);
+}
+
 /* Bouton d'apparat : étiquette à pointes suspendue à un fil cuivré.
    La forme est dessinée par ::before (liseré) et ::after (fond), découpés en pointe :
    le bouton lui-même n'est pas découpé, ses deux .losange peuvent donc sortir sur les côtés. */

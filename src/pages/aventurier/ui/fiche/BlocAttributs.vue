@@ -20,6 +20,9 @@
   const f = computed(() => attributsFinaux(props.aventurier))
   const sang = computed(() => bonusSang(props.aventurier))
   const ATTR_MAITRISE = CREATION.maitrises.attribut as Record<string, Cle>
+  // Le joueur règle la base lui-même ; les bornes évitent seulement une valeur absurde
+  const changerBase = (c: Cle, pas: number) =>
+    (props.aventurier.attributs[c] = Math.max(0, Math.min(20, props.aventurier.attributs[c] + pas)))
   const esquive = computed(() => CREATION.esquive.find((e) => f.value.agi >= e.dex_min)?.malus ?? 0)
 </script>
 
@@ -34,6 +37,9 @@
     >
       Attributs
     </h2>
+    <p class="aide">
+      Réglez la valeur de base avec − et +. Le total ajoute le bonus de sang et les points de rang.
+    </p>
     <dl class="attributs">
       <div
         v-for="c in CLES"
@@ -41,8 +47,29 @@
       >
         <dt>{{ LIBELLES[c] }}</dt>
         <dd>{{ f[c] }}</dd>
-        <small
-          >{{ aventurier.attributs[c] }}<template v-if="sang[c]"> +{{ sang[c] }} Sang</template
+        <span
+          class="base"
+          role="group"
+          :aria-label="`${LIBELLES[c]} de base`"
+        >
+          <button
+            type="button"
+            :aria-label="`${LIBELLES[c]} de base −1`"
+            @click="changerBase(c, -1)"
+          >
+            −
+          </button>
+          <span>{{ aventurier.attributs[c] }}</span>
+          <button
+            type="button"
+            :aria-label="`${LIBELLES[c]} de base +1`"
+            @click="changerBase(c, 1)"
+          >
+            +
+          </button>
+        </span>
+        <small v-if="sang[c] || aventurier.pointsLibres[c]"
+          ><template v-if="sang[c]">+{{ sang[c] }} Sang</template
           ><template v-if="aventurier.pointsLibres[c]">
             +{{ aventurier.pointsLibres[c] }} rang</template
           ></small
@@ -51,10 +78,10 @@
           v-if="peutMonter(aventurier, c)"
           type="button"
           class="monter"
-          :aria-label="`Placer un point libre en ${LIBELLES[c]}`"
+          :aria-label="`Placer un point de rang en ${LIBELLES[c]}`"
           @click="aventurier.pointsLibres[c]++"
         >
-          +1
+          +1 rang
         </button>
       </div>
     </dl>
@@ -105,7 +132,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--spacing-1);
+    gap: var(--spacing-2);
     padding: var(--spacing-2);
     background: var(--bg-surface-container);
     border: 1px solid var(--border-default);
@@ -125,6 +152,37 @@
   .attributs small {
     color: var(--text-muted);
     font-size: var(--font-size-xs);
+    text-align: center;
+  }
+  .aide {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+  }
+  .base {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+  }
+  .base button {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  .base button:hover {
+    background: var(--state-hover-overlay);
+  }
+  .base span {
+    min-width: 2ch;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
     text-align: center;
   }
   .monter {

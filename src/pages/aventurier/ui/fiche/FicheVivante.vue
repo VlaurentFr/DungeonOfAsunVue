@@ -1,14 +1,19 @@
 <script setup lang="ts">
   // Fiche de suivi : tout se modifie au fil de la campagne, les règles calculent le reste.
-  import { ref, watch } from 'vue'
+  import { computed, ref, watch } from 'vue'
   import { toast } from 'vue3-toastify'
   import CREATION from '@/data/rules/creation.json'
   import { paMax, pvMax, useAventuriers, type Aventurier } from '@/entities/aventurier'
-  import { reposCourt, reposLong } from '@/features/faire-evoluer-aventurier'
+  import {
+    donsPermis,
+    pointsCapacitesRestants,
+    pointsLibresRestants,
+    reposCourt,
+    reposLong
+  } from '@/features/faire-evoluer-aventurier'
   import BlocAttributs from './BlocAttributs.vue'
   import BlocCapacites from './BlocCapacites.vue'
   import BlocCarnet from './BlocCarnet.vue'
-  import BlocCorrections from './BlocCorrections.vue'
   import BlocDons from './BlocDons.vue'
   import BlocEnJeu from './BlocEnJeu.vue'
   import BlocPression from './BlocPression.vue'
@@ -16,10 +21,11 @@
   import BlocProgression from './BlocProgression.vue'
   import BlocTete from './BlocTete.vue'
 
-  const props = defineProps<{ aventurier: Aventurier }>()
+  // sauver : où envoyer les modifications (par défaut, le registre local ; une copie de campagne passe la sienne)
+  const props = defineProps<{ aventurier: Aventurier; sauver?: (a: Aventurier) => void }>()
   const { enregistrer } = useAventuriers()
   const b = ref<Aventurier>(JSON.parse(JSON.stringify(props.aventurier)))
-  watch(b, (v) => enregistrer(v), { deep: true })
+  watch(b, (v) => (props.sauver ?? enregistrer)(v), { deep: true })
 
   /* ---------- En jeu ---------- */
   const borne = (v: number, min: number, max: number) =>
@@ -51,17 +57,37 @@
     )
   }
 
-  /* ---------- Progression ---------- */
+  /* ---------- Progression, capacités, dons ---------- */
   const changerXp = (m: string, v: number) => (b.value.maitrises[m] = borne(v, 0, 1_000_000))
   const apprendre = (id: string) => (b.value.capacites = [...b.value.capacites, id])
   const oublier = (id: string) => (b.value.capacites = b.value.capacites.filter((x) => x !== id))
-  const ajouterDon = (nom: string) => (b.value.dons = [...b.value.dons, nom])
 
-  /* ---------- Corrections du MJ ---------- */
-  const basculerHandicap = (nom: string) =>
-    (b.value.handicaps = b.value.handicaps.includes(nom)
-      ? b.value.handicaps.filter((h) => h !== nom)
-      : [...b.value.handicaps, nom])
+  /* ---------- Onglets ---------- */
+  type Onglet = 'perso' | 'prog' | 'equip' | 'carnet'
+  const ONGLETS: { id: Onglet; nom: string }[] = [
+    { id: 'perso', nom: 'Personnage' },
+    { id: 'prog', nom: 'Progression' },
+    { id: 'equip', nom: 'Équipement' },
+    { id: 'carnet', nom: 'Carnet' }
+  ]
+  const onglet = ref<Onglet>('perso')
+  const boutons = ref<HTMLButtonElement[]>([])
+  // Le focus ne suit que la navigation au clavier (au clic, il est déjà sur l’onglet)
+  function choisir(id: Onglet, suivreFocus = false) {
+    onglet.value = id
+    if (suivreFocus) boutons.value[ONGLETS.findIndex((o) => o.id === id)]?.focus()
+  }
+  // Flèches gauche et droite entre les onglets (motif ARIA des onglets)
+  function clavier(e: KeyboardEvent, i: number) {
+    const pas = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    if (pas) choisir(ONGLETS[(i + pas + ONGLETS.length) % ONGLETS.length].id, true)
+  }
+  // Ce qui reste à placer : la pastille de l’onglet Personnage le signale où qu’on soit
+  const aPlacer = computed(() => {
+    const r = pointsCapacitesRestants(b.value)
+    const dons = donsPermis(b.value) - b.value.dons.length
+    return [pointsLibresRestants(b.value), r.pc, r.pm, dons].reduce((t, n) => t + Math.max(0, n), 0)
+  })
 </script>
 
 <template>
@@ -82,42 +108,132 @@
       :changer-pression="changerPression"
     />
 
-    <div class="colonnes">
-      <div class="col">
-        <BlocAttributs :aventurier="b" />
-        <BlocCapacites
-          :aventurier="b"
-          :oublier="oublier"
-        />
-        <BlocDons :aventurier="b" />
+    <section class="sections">
+      <div
+        class="onglets"
+        role="tablist"
+        aria-label="Sections de la fiche"
+      >
+        <button
+          v-for="(o, i) in ONGLETS"
+          :id="`onglet-${o.id}`"
+          :key="o.id"
+          ref="boutons"
+          type="button"
+          role="tab"
+          :aria-selected="onglet === o.id"
+          :aria-controls="`panneau-${o.id}`"
+          :tabindex="onglet === o.id ? 0 : -1"
+          @click="choisir(o.id)"
+          @keydown="clavier($event, i)"
+        >
+          {{ o.nom }}
+          <span
+            v-if="o.id === 'perso' && aPlacer > 0"
+            class="pastille"
+            :aria-label="`${aPlacer} à placer`"
+            >{{ aPlacer }}</span
+          >
+        </button>
       </div>
 
-      <div class="col">
+      <div
+        v-show="onglet === 'perso'"
+        id="panneau-perso"
+        role="tabpanel"
+        aria-labelledby="onglet-perso"
+        class="colonnes"
+      >
+        <div class="col">
+          <BlocAttributs :aventurier="b" />
+          <BlocCapacites
+            :aventurier="b"
+            :apprendre="apprendre"
+            :oublier="oublier"
+          />
+        </div>
+        <div class="col">
+          <BlocDons :aventurier="b" />
+        </div>
+      </div>
+      <div
+        v-show="onglet === 'prog'"
+        id="panneau-prog"
+        role="tabpanel"
+        aria-labelledby="onglet-prog"
+      >
         <BlocProgression
           :aventurier="b"
           :changer-xp="changerXp"
-          :apprendre="apprendre"
-          :ajouter-don="ajouterDon"
+          :ouvrir-personnage="() => choisir('perso', true)"
         />
+      </div>
+      <div
+        v-show="onglet === 'equip'"
+        id="panneau-equip"
+        role="tabpanel"
+        aria-labelledby="onglet-equip"
+      >
         <BlocEquipement :aventurier="b" />
       </div>
-    </div>
-
-    <BlocCarnet :aventurier="b" />
-
-    <BlocCorrections
-      :aventurier="b"
-      :changer-xp="changerXp"
-      :basculer-handicap="basculerHandicap"
-    />
+      <div
+        v-show="onglet === 'carnet'"
+        id="panneau-carnet"
+        role="tabpanel"
+        aria-labelledby="onglet-carnet"
+      >
+        <BlocCarnet :aventurier="b" />
+      </div>
+    </section>
   </div>
 </template>
 
 <style scoped>
-  .fiche-vivante {
+  .fiche-vivante,
+  .sections {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-6);
+  }
+  /* Onglets de la page de compte, en plus haut pour le doigt */
+  .onglets {
+    display: flex;
+    gap: var(--spacing-2);
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-default);
+    scrollbar-width: none;
+  }
+  .onglets button {
+    flex: none;
+    min-height: 44px;
+    padding: var(--spacing-2) var(--spacing-4);
+    background: none;
+    border: 0;
+    color: var(--text-secondary);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .onglets button:hover {
+    color: var(--text-primary);
+  }
+  .onglets button[aria-selected='true'] {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-semibold);
+    box-shadow: inset 0 -2px 0 var(--color-secondary);
+  }
+  .pastille {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    margin-left: var(--spacing-1);
+    padding: 0 6px;
+    border-radius: 10px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
   }
   .colonnes {
     display: grid;

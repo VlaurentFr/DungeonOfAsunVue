@@ -155,6 +155,22 @@ router.put('/:id/fiches/:fid', async (req, res, next) => {
   }
 });
 
+// Retirer une copie de la campagne : son propriétaire ou le MJ. La fiche d'origine n'est pas touchée.
+router.delete('/:id/fiches/:fid', async (req, res, next) => {
+  try {
+    const role = await roleDans(req.params.id, req.user.id);
+    if (!role) return res.status(404).json({ erreur: 'Campagne introuvable.' });
+    const [resultat] = await pool.query(
+      'DELETE FROM campaign_characters WHERE id = ? AND campaign_id = ? AND (owner_id = ? OR ?)',
+      [req.params.fid, req.params.id, req.user.id, role === 'mj'],
+    );
+    if (!resultat.affectedRows) return res.status(404).json({ erreur: 'Fiche introuvable.' });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Action volontaire du joueur : reporter sa copie sur sa fiche d'origine.
 // Refusé si l'origine a changé depuis la copie : la réponse contient l'origine pour que le front affiche l'aperçu.
 router.post('/:id/fiches/:fid/reporter', async (req, res, next) => {
@@ -171,7 +187,9 @@ router.post('/:id/fiches/:fid/reporter', async (req, res, next) => {
     if (copie.source_character_id === null) {
       return res.status(409).json({ erreur: "La fiche d'origine n'existe plus." });
     }
-    if (copie.origine_version !== copie.base_version) {
+    // forcer : le joueur a vu les différences et choisit d'écraser l'origine (version actuelle)
+    const forcer = req.body?.forcer === true;
+    if (!forcer && copie.origine_version !== copie.base_version) {
       return res.status(409).json({
         erreur: "La fiche d'origine a changé depuis la copie.",
         version_origine: copie.origine_version,
@@ -180,16 +198,46 @@ router.post('/:id/fiches/:fid/reporter', async (req, res, next) => {
     }
 
     // Mise à jour conditionnelle : échoue si la fiche d'origine a bougé entre-temps.
+    const attendue = forcer ? copie.origine_version : copie.base_version;
     const [resultat] = await pool.query(
       'UPDATE characters SET nom = ?, data = ?, version = version + 1 WHERE id = ? AND owner_id = ? AND version = ?',
-      [copie.nom, JSON.stringify(lireData(copie.data)), copie.source_character_id, req.user.id, copie.base_version],
+      [copie.nom, JSON.stringify(lireData(copie.data)), copie.source_character_id, req.user.id, attendue],
     );
     if (!resultat.affectedRows) {
       return res.status(409).json({ erreur: "La fiche d'origine vient d'être modifiée. Rechargez la page." });
     }
-    const nouvelleVersion = copie.base_version + 1;
+    const nouvelleVersion = attendue + 1;
     await pool.query('UPDATE campaign_characters SET base_version = ? WHERE id = ?', [nouvelleVersion, req.params.fid]);
     res.json({ version: nouvelleVersion });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Reprendre la version d'origine : la copie est remplacée par la fiche d'origine (les modifications de la copie sont perdues).
+router.post('/:id/fiches/:fid/actualiser', async (req, res, next) => {
+  try {
+    const [copies] = await pool.query(
+      `SELECT cc.source_character_id, c.nom, c.data, c.version AS origine_version
+       FROM campaign_characters cc
+       LEFT JOIN characters c ON c.id = cc.source_character_id AND c.owner_id = cc.owner_id
+       WHERE cc.id = ? AND cc.campaign_id = ? AND cc.owner_id = ?`,
+      [req.params.fid, req.params.id, req.user.id],
+    );
+    const copie = copies[0];
+    if (!copie) return res.status(404).json({ erreur: 'Fiche introuvable.' });
+    if (copie.source_character_id === null) {
+      return res.status(409).json({ erreur: "La fiche d'origine n'existe plus." });
+    }
+
+    const data = lireData(copie.data);
+    await pool.query('UPDATE campaign_characters SET nom = ?, data = ?, base_version = ? WHERE id = ?', [
+      copie.nom,
+      JSON.stringify(data),
+      copie.origine_version,
+      req.params.fid,
+    ]);
+    res.json({ data, version: copie.origine_version });
   } catch (err) {
     next(err);
   }

@@ -1,13 +1,90 @@
 <script setup lang="ts">
   import { BoutonGrand } from '@/shared/ui'
-  import { ref } from 'vue'
-  import { useRouter } from 'vue-router'
+  import { ref, watch } from 'vue'
+  import { RouterLink, useRouter } from 'vue-router'
   import { toast } from 'vue3-toastify'
   import PRETIRES from '@/data/guide/pretires.json'
-  import { ACTES, resume, useAventuriers, type Aventurier } from '@/entities/aventurier'
+  import { useCompte } from '@/entities/compte'
+  import { ApiError } from '@/shared/api'
+  import {
+    ACTES,
+    normaliser,
+    resume,
+    synchroniser,
+    useAventuriers,
+    type Aventurier
+  } from '@/entities/aventurier'
+  import {
+    differences,
+    listerCampagnes,
+    listerFiches,
+    reporterFiche,
+    retirerFiche,
+    type Campagne,
+    type FicheCampagne
+  } from '@/entities/campagne'
 
   const router = useRouter()
   const { liste, creer, dupliquer, supprimer } = useAventuriers()
+  const { compte } = useCompte()
+
+  /* ---------- Mes copies dans les campagnes (seulement celles où je suis joueur) ---------- */
+  // r : résumé de la copie pour sa carte (null si ses données sont illisibles)
+  type Copie = FicheCampagne & { r: ReturnType<typeof resume> | null }
+  const copies = ref<{ campagne: Campagne; fiches: Copie[] }[]>([])
+  const avecResume = (f: FicheCampagne): Copie => {
+    const a = f.data ? normaliser(f.data) : null
+    return { ...f, r: a ? resume(a) : null }
+  }
+  const mienne = (f: FicheCampagne) =>
+    !!compte.value && compte.value.pseudo.toLowerCase() === f.pseudo.toLowerCase()
+  async function chargerCopies() {
+    if (!compte.value) return (copies.value = [])
+    try {
+      const joueur = (await listerCampagnes()).filter((c) => c.role === 'membre')
+      copies.value = await Promise.all(
+        joueur.map(async (campagne) => ({
+          campagne,
+          fiches: (await listerFiches(campagne.id)).filter(mienne).map(avecResume)
+        }))
+      )
+    } catch {
+      toast.error('Impossible de charger vos campagnes.')
+    }
+  }
+  watch(compte, chargerCopies, { immediate: true })
+
+  /* ---------- Retirer une copie de sa campagne : confirmé sur la carte ---------- */
+  const aRetirer = ref<number | null>(null)
+  async function retirer(campagne: Campagne, f: FicheCampagne) {
+    try {
+      await retirerFiche(campagne.id, f.id)
+      aRetirer.value = null
+      toast.info(`${f.nom || 'La fiche'} a quitté ${campagne.nom}.`)
+      await chargerCopies()
+    } catch (err) {
+      toast.error(err instanceof ApiError ? err.message : 'Impossible de joindre le serveur.')
+    }
+  }
+
+  /* ---------- Reporter une copie sur la fiche d'origine (comme depuis la campagne) ---------- */
+  const conflit = ref<{ id: number; cles: string[] } | null>(null)
+  async function reporter(campagne: Campagne, f: FicheCampagne, forcer = false) {
+    try {
+      await reporterFiche(campagne.id, f.id, forcer)
+      conflit.value = null
+      toast.success(`La fiche d’origine de ${f.nom || 'ce personnage'} est à jour.`)
+      // La fiche d'origine a changé sur le compte : ce navigateur la récupère
+      await synchroniser()
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 409 && err.donnees.origine && f.data) {
+        const origine = err.donnees.origine as Record<string, unknown>
+        conflit.value = { id: f.id, cles: differences(origine, f.data).map((l) => l.cle) }
+        return
+      }
+      toast.error(err instanceof ApiError ? err.message : 'Impossible de joindre le serveur.')
+    }
+  }
 
   const ouvrir = (id: string) => router.push(`/builder/${id}`)
   const nouveau = (pretireId?: string) => ouvrir(creer(pretireId))
@@ -26,7 +103,6 @@
     aSupprimer.value = null
     toast.info(`${a.nom || 'L’aventurier sans nom'} a quitté le registre.`)
   }
-
 </script>
 
 <template>
@@ -35,13 +111,25 @@
       <p class="sur-titre">Le registre de la guilde</p>
       <h1 class="orn-title page-title">Mes aventuriers</h1>
       <p class="page-intro">
-        Chaque aventurier inscrit ici est gardé dans ce navigateur. Le scribe ne fait pas de double.
+        <template v-if="compte">
+          Chaque aventurier inscrit ici est gardé dans ce navigateur et recopié sur votre compte.
+        </template>
+        <template v-else>
+          Chaque aventurier inscrit ici est gardé dans ce navigateur. Le scribe ne fait pas de
+          double : <RouterLink to="/compte">créez un compte</RouterLink> pour le retrouver ailleurs.
+        </template>
       </p>
 
       <div class="actions">
         <BoutonGrand @click="nouveau()"> Nouvel aventurier </BoutonGrand>
         <details class="pretires">
-          <summary class="btn-grand secondaire">Partir d’un prétiré</summary>
+          <summary class="btn-grand secondaire">
+            Partir d’un prétiré
+            <span
+              class="chevron"
+              aria-hidden="true"
+            ></span>
+          </summary>
           <div class="pretires-liste">
             <button
               v-for="p in PRETIRES.personnages"
@@ -57,86 +145,247 @@
       </div>
     </header>
 
-    <p
-      v-if="!liste.length"
-      class="vide"
+    <details
+      class="accordeon"
+      open
     >
-      Le registre est vide. Le scribe taille sa plume en attendant.
-    </p>
-
-    <ul
-      v-else
-      class="cartes"
-    >
-      <li
-        v-for="a in liste"
-        :key="a.id"
-        class="carte framed"
-      >
-        <button
-          type="button"
-          class="ouvrir"
-          @click="ouvrir(a.id)"
-        >
-          <span class="statut">{{ statut(a) }}</span>
+      <summary>
+        <h2 class="orn-title">
+          Mes fiches d’origine <span class="compte-nb">{{ liste.length }}</span>
           <span
-            class="nom"
-            :class="{ anonyme: !a.nom }"
-            >{{ a.nom || 'Sans nom' }}</span
-          >
-          <span class="meta">
-            <template v-if="resume(a).peuple">{{ resume(a).peuple }} · </template>Rang
-            {{ resume(a).rang
-            }}<template v-if="resume(a).principale"> · {{ resume(a).principale }}</template>
-          </span>
-          <span class="jauges">
-            <span><small>PV</small> {{ resume(a).pv }}</span>
-            <span><small>PA</small> {{ resume(a).pa }}</span>
-          </span>
-          <span class="date">Modifié le {{ date(a.modifieLe) }}</span>
-        </button>
+            class="chevron"
+            aria-hidden="true"
+          ></span>
+        </h2>
+      </summary>
 
-        <div
-          v-if="aSupprimer === a.id"
-          class="confirmer"
-          role="alert"
+      <p
+        v-if="!liste.length"
+        class="vide"
+      >
+        Le registre est vide. Le scribe taille sa plume en attendant.
+      </p>
+
+      <ul
+        v-else
+        class="cartes"
+      >
+        <li
+          v-for="a in liste"
+          :key="a.id"
+          class="carte framed"
         >
-          <p>Supprimer {{ a.nom || 'cet aventurier' }} du registre ? C’est définitif.</p>
-          <div>
+          <button
+            type="button"
+            class="ouvrir"
+            @click="ouvrir(a.id)"
+          >
+            <span class="statut">{{ statut(a) }}</span>
+            <span
+              class="nom"
+              :class="{ anonyme: !a.nom }"
+              >{{ a.nom || 'Sans nom' }}</span
+            >
+            <span class="meta">
+              <template v-if="resume(a).peuple">{{ resume(a).peuple }} · </template>Rang
+              {{ resume(a).rang
+              }}<template v-if="resume(a).principale"> · {{ resume(a).principale }}</template>
+            </span>
+            <span class="jauges">
+              <span><small>PV</small> {{ resume(a).pv }}</span>
+              <span><small>PA</small> {{ resume(a).pa }}</span>
+            </span>
+            <span class="date">Modifié le {{ date(a.modifieLe) }}</span>
+          </button>
+
+          <div
+            v-if="aSupprimer === a.id"
+            class="confirmer"
+            role="alert"
+          >
+            <p>Supprimer {{ a.nom || 'cet aventurier' }} du registre ? C’est définitif.</p>
+            <div>
+              <button
+                type="button"
+                class="danger"
+                @click="confirmerSuppression(a)"
+              >
+                Oui, supprimer
+              </button>
+              <button
+                type="button"
+                @click="aSupprimer = null"
+              >
+                Annuler
+              </button>
+            </div>
+          </div>
+          <div
+            v-else
+            class="outils"
+          >
             <button
               type="button"
-              class="danger"
-              @click="confirmerSuppression(a)"
+              @click="dupliquer(a.id)"
             >
-              Oui, supprimer
+              Dupliquer
             </button>
             <button
               type="button"
-              @click="aSupprimer = null"
+              @click="aSupprimer = a.id"
             >
-              Annuler
+              Supprimer
             </button>
           </div>
-        </div>
-        <div
-          v-else
-          class="outils"
-        >
-          <button
-            type="button"
-            @click="dupliquer(a.id)"
+        </li>
+      </ul>
+    </details>
+
+    <!-- Mes copies, rangées par table de campagne : mêmes cartes que les fiches d'origine -->
+    <section
+      v-if="copies.length"
+      class="campagnes"
+      aria-labelledby="t-campagnes"
+    >
+      <h2
+        id="t-campagnes"
+        class="orn-title"
+      >
+        Dans mes campagnes
+      </h2>
+      <p class="aide">
+        Chaque campagne garde sa propre copie de vos fiches. La modifier ne touche pas à l’origine.
+      </p>
+
+      <section
+        v-for="{ campagne, fiches } in copies"
+        :key="campagne.id"
+        class="table"
+        :aria-label="campagne.nom"
+      >
+        <header class="table-tete">
+          <h3>{{ campagne.nom }}</h3>
+          <RouterLink
+            :to="`/compte/campagnes/${campagne.id}`"
+            class="vers-table"
+            >Voir la campagne</RouterLink
           >
-            Dupliquer
-          </button>
-          <button
-            type="button"
-            @click="aSupprimer = a.id"
+        </header>
+
+        <ul class="cartes">
+          <li
+            v-for="f in fiches"
+            :key="f.id"
+            class="carte framed"
           >
-            Supprimer
-          </button>
-        </div>
-      </li>
-    </ul>
+            <button
+              type="button"
+              class="ouvrir"
+              @click="router.push(`/compte/campagnes/${campagne.id}/fiches/${f.id}`)"
+            >
+              <span class="statut">Copie de campagne</span>
+              <span
+                class="nom"
+                :class="{ anonyme: !f.nom }"
+                >{{ f.nom || 'Sans nom' }}</span
+              >
+              <template v-if="f.r">
+                <span class="meta">
+                  <template v-if="f.r.peuple">{{ f.r.peuple }} · </template>Rang {{ f.r.rang
+                  }}<template v-if="f.r.principale"> · {{ f.r.principale }}</template>
+                </span>
+                <span class="jauges">
+                  <span><small>PV</small> {{ f.r.pv }}</span>
+                  <span><small>PA</small> {{ f.r.pa }}</span>
+                </span>
+              </template>
+            </button>
+
+            <div
+              v-if="aRetirer === f.id"
+              class="confirmer"
+              role="alert"
+            >
+              <p>
+                Retirer {{ f.nom || 'cette fiche' }} de {{ campagne.nom }} ? La copie et ses
+                modifications seront perdues ; la fiche d’origine ne change pas.
+              </p>
+              <div>
+                <button
+                  type="button"
+                  class="danger"
+                  @click="retirer(campagne, f)"
+                >
+                  Oui, retirer
+                </button>
+                <button
+                  type="button"
+                  @click="aRetirer = null"
+                >
+                  Annuler
+                </button>
+              </div>
+            </div>
+            <!-- Report refusé : l'origine a changé depuis la copie, le joueur choisit -->
+            <div
+              v-else-if="conflit?.id === f.id"
+              class="confirmer"
+              role="alert"
+            >
+              <p>
+                La fiche d’origine a changé depuis cette copie<template v-if="conflit.cles.length">
+                  ({{ conflit.cles.join(', ') }})</template
+                >. Reporter quand même écrasera ces changements.
+              </p>
+              <div>
+                <button
+                  type="button"
+                  class="danger"
+                  @click="reporter(campagne, f, true)"
+                >
+                  Reporter quand même
+                </button>
+                <button
+                  type="button"
+                  @click="conflit = null"
+                >
+                  Annuler
+                </button>
+              </div>
+            </div>
+            <div
+              v-else
+              class="outils"
+            >
+              <button
+                v-if="f.data"
+                type="button"
+                @click="reporter(campagne, f)"
+              >
+                Reporter sur ma fiche
+              </button>
+              <button
+                type="button"
+                @click="aRetirer = f.id"
+              >
+                Retirer de la campagne
+              </button>
+            </div>
+          </li>
+
+          <!-- Place libre : pointillé, comme tout ce qui reste à remplir -->
+          <li
+            v-if="!fiches.length"
+            class="place-libre"
+          >
+            <RouterLink :to="`/compte/campagnes/${campagne.id}`">
+              <span>Aucune fiche à cette table.</span>
+              <strong>Y ajouter un aventurier</strong>
+            </RouterLink>
+          </li>
+        </ul>
+      </section>
+    </section>
   </article>
 </template>
 
@@ -184,31 +433,27 @@
   .pretires summary::-webkit-details-marker {
     display: none;
   }
-  .pretires summary::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: translateY(-2px) rotate(45deg);
-    transition: transform var(--transition-normal);
+  /* Chevron dans un élément à part : ::before et ::after dessinent la forme du bouton d'apparat */
+  .pretires .chevron {
+    order: 0;
+    border-color: currentColor;
   }
-  .pretires[open] summary::before {
+  .pretires[open] .chevron {
     transform: translateY(2px) rotate(-135deg);
   }
   .pretires-liste {
     position: absolute;
     z-index: 5;
     top: calc(100% + var(--spacing-2));
-    left: 0;
+    /* aligné sur l'étiquette du bouton, pas sur ses fils (22px + nœud de 20px, 10px + 20px sur mobile) */
+    inset-inline: 42px;
     display: flex;
     flex-direction: column;
-    min-width: 100%;
     padding: var(--spacing-2);
-    background: var(--bg-surface-container-high);
+    /* une marche de charbon plus claire que la page, sans ombre */
+    background: var(--bg-surface-container-highest);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-lg);
   }
   .pretires-liste button {
     display: flex;
@@ -229,25 +474,11 @@
   .pretires-liste small {
     color: var(--text-muted);
   }
-  .fichiers {
-    display: flex;
-    gap: var(--spacing-4);
-    align-self: center;
-  }
-  .lien {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0;
-    background: none;
-    border: 0;
+  .page-intro a {
     color: var(--text-link);
-    font-size: var(--font-size-sm);
-    text-decoration: underline;
     text-underline-offset: 3px;
-    cursor: pointer;
   }
-  .lien:hover {
+  .page-intro a:hover {
     color: var(--text-link-hover);
   }
 
@@ -255,6 +486,143 @@
     margin: 0;
     color: var(--text-muted);
     font-style: italic;
+  }
+
+  /* ---------- Accordéons ---------- */
+  .accordeon {
+    /* permet d'animer la hauteur jusqu'à « auto » */
+    interpolate-size: allow-keywords;
+  }
+  /* padding et non marge : l'espace se replie avec le contenu, sans saut à la fermeture */
+  .accordeon > :not(summary) {
+    padding-top: var(--spacing-4);
+  }
+  /* Ouverture en douceur : le contenu se déplie et apparaît (sans effet là où ce n'est pas pris en charge) */
+  .accordeon::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    overflow-clip-margin: 6px;
+    transition:
+      block-size 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 240ms ease-out,
+      content-visibility 320ms allow-discrete;
+  }
+  .accordeon[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  /* Le titre de section est le titre orné du site ; le chevron ferme la ligne, après le filet */
+  .accordeon > summary {
+    min-height: 44px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .accordeon > summary::-webkit-details-marker {
+    display: none;
+  }
+  .accordeon h2 {
+    margin: 0;
+    font-size: var(--font-size-xl);
+  }
+  .accordeon > summary:hover h2 {
+    color: var(--text-link-hover);
+  }
+  .chevron {
+    order: 1;
+    width: 8px;
+    height: 8px;
+    margin: 0 var(--spacing-2);
+    border-right: 2px solid var(--text-link);
+    border-bottom: 2px solid var(--text-link);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--transition-normal);
+  }
+  .accordeon[open] .chevron {
+    transform: translateY(2px) rotate(-135deg);
+  }
+  .compte-nb {
+    color: var(--text-muted);
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-sm);
+  }
+  /* ---------- Dans mes campagnes : une table par campagne, sous un intertitre fileté ---------- */
+  .campagnes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+  .campagnes > h2 {
+    margin: 0;
+    font-size: var(--font-size-xl);
+  }
+  .aide {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+  }
+  .table {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-4);
+  }
+  .table-tete {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--spacing-2) var(--spacing-4);
+    padding-bottom: var(--spacing-2);
+    border-bottom: 1px solid var(--divider-color);
+  }
+  .table-tete h3 {
+    flex: 1;
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+  }
+  .vers-table {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-link);
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+  }
+  .vers-table::after {
+    content: '→';
+    margin-left: var(--spacing-1);
+  }
+  .vers-table:hover {
+    color: var(--text-link-hover);
+  }
+  .place-libre a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-1);
+    height: 100%;
+    min-height: 120px;
+    padding: var(--spacing-5);
+    border: 1px dashed var(--border-default);
+    border-radius: var(--card-radius);
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+  }
+  .place-libre strong {
+    color: var(--text-link);
+    font-weight: var(--font-weight-medium);
+  }
+  .place-libre a:hover {
+    border-color: var(--color-secondary-active);
+    background: var(--state-hover-overlay);
+  }
+  .place-libre a:hover strong {
+    color: var(--text-link-hover);
   }
 
   /* ---------- Cartes ---------- */
@@ -369,6 +737,11 @@
     }
     .pretires summary {
       width: calc(100% - 2 * var(--btn-fil));
+    }
+  }
+  @media (max-width: 640px) {
+    .pretires-liste {
+      inset-inline: 30px;
     }
   }
 </style>

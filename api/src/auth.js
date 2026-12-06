@@ -116,3 +116,19 @@ router.get('/moi', (req, res) => {
   if (!req.user) return res.status(401).json({ erreur: 'Connexion requise.' });
   res.json(req.user);
 });
+
+// Suppression définitive : la base efface en cascade fiches, campagnes, invitations et sessions.
+router.delete('/compte', async (req, res, next) => {
+  try {
+    if (!req.user) return res.status(401).json({ erreur: 'Connexion requise.' });
+    const [rows] = await pool.query('SELECT password_hash FROM users WHERE id = ?', [req.user.id]);
+    const ok = await bcrypt.compare(String(req.body?.password ?? ''), rows[0]?.password_hash ?? HASH_FACTICE);
+    if (!ok) return res.status(403).json({ erreur: 'Mot de passe incorrect.' });
+
+    await pool.query('DELETE FROM users WHERE id = ?', [req.user.id]);
+    res.clearCookie(COOKIE);
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});

@@ -330,7 +330,7 @@
   }
   .btn-surface {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--spacing-2);
     min-height: 44px;
     padding: 0 var(--spacing-4);

@@ -1,1 +1,5 @@
-export { useSynchroPersonnages } from './model/useSynchroPersonnages'
+export {
+  useSynchroPersonnages,
+  seDeconnecter,
+  supprimerCompteEtDonnees
+} from './model/useSynchroPersonnages'
