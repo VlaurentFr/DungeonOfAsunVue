@@ -5,7 +5,9 @@ const BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://loc
 export class ApiError extends Error {
   constructor(
     public status: number,
-    message: string
+    message: string,
+    /** Corps de la réponse d'erreur, par exemple l'état de la fiche d'origine en cas de conflit */
+    public donnees: Record<string, unknown> = {}
   ) {
     super(message)
   }
@@ -19,7 +21,9 @@ export async function api<T>(chemin: string, options: { method?: string; body?: 
     body: options.body === undefined ? undefined : JSON.stringify(options.body)
   })
   // Une réponse non JSON (limitation de débit, par exemple) donne un message générique.
-  const json = (await reponse.json().catch(() => ({}))) as { erreur?: string }
-  if (!reponse.ok) throw new ApiError(reponse.status, json.erreur ?? 'Erreur de communication avec le serveur.')
+  const json = (await reponse.json().catch(() => ({}))) as { erreur?: string } & Record<string, unknown>
+  if (!reponse.ok) {
+    throw new ApiError(reponse.status, json.erreur ?? 'Erreur de communication avec le serveur.', json)
+  }
   return json as T
 }

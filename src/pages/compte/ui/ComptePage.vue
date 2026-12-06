@@ -3,6 +3,8 @@
   import { useCompte } from '@/entities/compte'
   import { ApiError } from '@/shared/api'
   import { BoutonGrand } from '@/shared/ui'
+  import MesPersonnages from './MesPersonnages.vue'
+  import MesCampagnes from './MesCampagnes.vue'
 
   const { compte, inscrire, connecter, deconnecter } = useCompte()
 
@@ -37,7 +39,7 @@
       <p class="sur-titre">Le compte du joueur</p>
       <h1 class="orn-title page-title">Mon compte</h1>
       <p class="page-intro">
-        <template v-if="compte">Vos personnages et vos campagnes apparaîtront ici.</template>
+        <template v-if="compte">Vos personnages et vos campagnes, au même endroit.</template>
         <template v-else>
           Connectez-vous pour garder vos aventuriers sur votre compte, et les retrouver sur tous vos
           appareils.
@@ -68,6 +70,11 @@
         </div>
       </div>
     </section>
+
+    <template v-if="compte">
+      <MesPersonnages />
+      <MesCampagnes />
+    </template>
 
     <!-- Déconnecté : connexion et inscription -->
     <form
