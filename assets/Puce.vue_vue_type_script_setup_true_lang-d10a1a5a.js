@@ -1,0 +1,1 @@
+import{d as o,o as s,c as a,I as t,n}from"./index-538b0f71.js";const r=["aria-pressed"],i=o({__name:"Puce",props:{active:{type:Boolean},mj:{type:Boolean}},setup(p){return(e,c)=>(s(),a("button",{type:"button",class:n(["chip",{mj:e.mj}]),"aria-pressed":e.active},[t(e.$slots,"default")],10,r))}});export{i as _};
