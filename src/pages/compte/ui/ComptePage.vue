@@ -5,7 +5,7 @@
   import { seDeconnecter, supprimerCompteEtDonnees } from '@/features/synchroniser-personnages'
   import { ApiError } from '@/shared/api'
   import MesPersonnages from './MesPersonnages.vue'
-  import MesCampagnes from './MesCampagnes.vue'
+  import { MesCampagnes } from '@/widgets/mes-campagnes'
 
   const { compte, inscrire, connecter, changerMotDePasse } = useCompte()
 

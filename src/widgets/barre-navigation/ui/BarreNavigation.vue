@@ -34,7 +34,8 @@
   // Les outils pour jouer, regroupés dans un menu (le Builder reste en pause)
   const OUTILS: { url: string; name: string; aide: string; bientot?: boolean }[] = [
     { url: '/outils-mj', name: 'Outils du MJ', aide: 'Préparer et mener la séance' },
-    { url: '/builder', name: 'Mes aventuriers', aide: 'Fiches et suivi en jeu' }
+    { url: '/builder', name: 'Mes aventuriers', aide: 'Fiches et suivi en jeu' },
+    { url: '/campagnes', name: 'Mes campagnes', aide: 'Tables, invitations et joueurs' }
   ]
 
   const actif = (url: string) => route.path.startsWith(url)

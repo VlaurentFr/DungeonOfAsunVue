@@ -12,6 +12,9 @@
     type Campagne
   } from '@/entities/campagne'
 
+  // Titre du panneau : la page Mes campagnes en prend un autre pour ne pas se répéter
+  withDefaults(defineProps<{ titre?: string }>(), { titre: 'Mes campagnes' })
+
   const campagnes = ref<Campagne[]>([])
   const nouveauNom = ref('')
   // Les invitations passent devant : c'est la seule chose qui attend une réponse
@@ -70,7 +73,7 @@
       id="t-campagnes"
       class="orn-title"
     >
-      Mes campagnes <span class="nb">{{ tables.length }}</span>
+      {{ titre }} <span class="nb">{{ tables.length }}</span>
     </h2>
 
     <ul

@@ -326,6 +326,7 @@
           <BoutonGrand
             @click="composerRencontre"
             large
+            ornement="aucun"
           >
             {{ creatures.length ? 'Relancer' : 'Générer la rencontre' }}
           </BoutonGrand>

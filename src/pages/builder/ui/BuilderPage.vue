@@ -69,7 +69,9 @@
 
   /* ---------- Reporter une copie sur la fiche d'origine (comme depuis la campagne) ---------- */
   const conflit = ref<{ id: number; cles: string[] } | null>(null)
+  const aReporter = ref<number | null>(null)
   async function reporter(campagne: Campagne, f: FicheCampagne, forcer = false) {
+    aReporter.value = null
     try {
       await reporterFiche(campagne.id, f.id, forcer)
       conflit.value = null
@@ -229,16 +231,44 @@
             v-else
             class="outils"
           >
+            <!-- Un mot et une icône ; la phrase complète en infobulle (title) -->
+            <RouterLink
+              :to="`/builder/${a.id}`"
+              class="principal"
+              :title="`Modifier ${a.nom || 'cet aventurier'}`"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+              </svg>
+              Modifier
+            </RouterLink>
             <button
               type="button"
+              :title="`Dupliquer ${a.nom || 'cet aventurier'} dans le registre`"
               @click="dupliquer(a.id)"
             >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
+              </svg>
               Dupliquer
             </button>
             <button
               type="button"
+              :title="`Supprimer ${a.nom || 'cet aventurier'} du registre`"
               @click="aSupprimer = a.id"
             >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+              </svg>
               Supprimer
             </button>
           </div>
@@ -331,6 +361,33 @@
                 </button>
               </div>
             </div>
+            <!-- Report : il écrase la fiche d'origine, on confirme sur la carte -->
+            <div
+              v-else-if="aReporter === f.id"
+              class="confirmer"
+              role="alert"
+            >
+              <p>
+                Remplacer la fiche d’origine par cette copie ?
+                {{ f.nom || 'Ce personnage' }} prendra l’état de sa copie dans {{ campagne.nom }},
+                et ce remplacement ne peut pas être annulé.
+              </p>
+              <div>
+                <button
+                  type="button"
+                  class="danger"
+                  @click="reporter(campagne, f)"
+                >
+                  Oui, reporter
+                </button>
+                <button
+                  type="button"
+                  @click="aReporter = null"
+                >
+                  Annuler
+                </button>
+              </div>
+            </div>
             <!-- Report refusé : l'origine a changé depuis la copie, le joueur choisit -->
             <div
               v-else-if="conflit?.id === f.id"
@@ -362,18 +419,46 @@
               v-else
               class="outils"
             >
+              <RouterLink
+                v-if="f.data"
+                :to="`/compte/campagnes/${campagne.id}/fiches/${f.id}`"
+                class="principal"
+                :title="`Modifier la copie de ${campagne.nom}`"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+                </svg>
+                Modifier
+              </RouterLink>
               <button
                 v-if="f.data"
                 type="button"
-                @click="reporter(campagne, f)"
+                title="Reporter cette copie sur ma fiche d’origine"
+                @click="aReporter = f.id"
               >
-                Reporter sur ma fiche
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
+                </svg>
+                Reporter
               </button>
               <button
                 type="button"
+                :title="`Retirer ${f.nom || 'cette fiche'} de ${campagne.nom}`"
                 @click="aRetirer = f.id"
               >
-                Retirer de la campagne
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+                Retirer
               </button>
             </div>
           </li>
@@ -703,7 +788,11 @@
     margin-top: auto;
   }
   .outils button,
+  .outils .principal,
   .confirmer button {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
     min-height: 44px;
     padding: 0 var(--spacing-3);
     background: transparent;
@@ -714,9 +803,29 @@
     cursor: pointer;
   }
   .outils button:hover,
+  .outils .principal:hover,
   .confirmer button:hover {
     background: var(--state-hover-overlay);
     color: var(--text-link-hover);
+  }
+  /* Modifier : l'action principale de la carte, filet cuivré comme sur la page de campagne */
+  .outils .principal {
+    border-color: var(--color-secondary-active);
+  }
+  /* Trois actions sur une ligne, même dans une carte étroite */
+  .outils button,
+  .outils .principal {
+    padding: 0 var(--spacing-2);
+  }
+  .outils svg {
+    width: 16px;
+    height: 16px;
+    margin-right: var(--spacing-1);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .confirmer {
     margin-top: auto;

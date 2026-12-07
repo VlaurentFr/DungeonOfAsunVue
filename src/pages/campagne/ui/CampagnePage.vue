@@ -53,6 +53,11 @@
     !!compte.value && compte.value.pseudo.toLowerCase() === f.pseudo.toLowerCase()
 
   const router = useRouter()
+  // Retour vers la liste d'où l'on vient : Mes campagnes (menu Outils), sinon Mon compte
+  const retour =
+    window.history.state?.back === '/campagnes'
+      ? { to: '/campagnes', nom: 'Mes campagnes' }
+      : { to: '/compte', nom: 'Mon compte' }
   // Ma copie d'abord, puis celles des autres joueurs
   const triees = computed(() =>
     [...fiches.value].sort((a, b) => Number(estMienne(b)) - Number(estMienne(a)))
@@ -120,7 +125,7 @@
     try {
       await refuserInvitation(id)
       toast.info('Invitation refusée.')
-      router.push('/compte')
+      router.push(retour.to)
     } catch (err) {
       toast.error(messageErreur(err))
     }
@@ -132,7 +137,7 @@
     try {
       await supprimerCampagne(id)
       toast.info(`${campagne.value.nom} a été supprimée.`)
-      router.push('/compte')
+      router.push(retour.to)
     } catch (err) {
       toast.error(messageErreur(err))
     }
@@ -161,7 +166,7 @@
     try {
       await retirerMembre(id, compte.value.id)
       toast.info(`Vous avez quitté ${campagne.value.nom}.`)
-      router.push('/compte')
+      router.push(retour.to)
     } catch (err) {
       toast.error(messageErreur(err))
     }
@@ -191,7 +196,9 @@
     }
   }
 
+  const aReporter = ref<number | null>(null)
   async function reporter(fiche: FicheCampagne, forcer = false) {
+    aReporter.value = null
     if (
       forcer &&
       !window.confirm(
@@ -249,9 +256,9 @@
 <template>
   <article class="campagne">
     <RouterLink
-      to="/compte"
+      :to="retour.to"
       class="retour"
-      >Mon compte</RouterLink
+      >{{ retour.nom }}</RouterLink
     >
     <header>
       <p class="sur-titre">{{ estMj ? 'Vous êtes le MJ' : 'Campagne' }}</p>
@@ -550,6 +557,33 @@
               </div>
             </div>
 
+            <!-- Report : il écrase la fiche d'origine, on confirme dans la carte -->
+            <div
+              v-else-if="aReporter === f.id"
+              class="confirmer"
+              role="alert"
+            >
+              <p>
+                Remplacer votre fiche d’origine par cette copie ? Elle prendra l’état de la copie de
+                campagne, et ce remplacement ne peut pas être annulé.
+              </p>
+              <div>
+                <button
+                  type="button"
+                  class="danger"
+                  @click="reporter(f)"
+                >
+                  Oui, reporter
+                </button>
+                <button
+                  type="button"
+                  @click="aReporter = null"
+                >
+                  Annuler
+                </button>
+              </div>
+            </div>
+
             <!-- Report refusé : l'origine a changé, la carte s'élargit pour montrer les différences -->
             <div
               v-else-if="apercu?.ficheId === f.id"
@@ -597,19 +631,49 @@
               v-else-if="estMienne(f) || estMj"
               class="outils"
             >
+              <!-- La carte entière ouvre aussi l'éditeur, mais ce lien le rend visible -->
+              <!-- Un mot et une icône ; la phrase complète en infobulle (title) -->
+              <RouterLink
+                v-if="f.data && estMienne(f)"
+                :to="`/compte/campagnes/${id}/fiches/${f.id}`"
+                class="ouvrir-fiche"
+                title="Modifier ma copie dans cette campagne"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+                </svg>
+                Modifier
+              </RouterLink>
               <button
                 v-if="f.data && estMienne(f)"
                 type="button"
-                @click="reporter(f)"
+                title="Reporter cette copie sur ma fiche d’origine"
+                @click="aReporter = f.id"
               >
-                Reporter sur ma fiche
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
+                </svg>
+                Reporter
               </button>
               <button
                 type="button"
+                :title="`Retirer ${f.nom || 'cette fiche'} de la campagne`"
                 :aria-label="`Retirer ${f.nom || 'cette fiche'} de la campagne`"
                 @click="aRetirer = f.id"
               >
-                Retirer de la campagne
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+                Retirer
               </button>
             </div>
           </li>
@@ -898,7 +962,11 @@
     margin-top: auto;
   }
   .outils button,
+  .outils .ouvrir-fiche,
   .confirmer button {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
     min-height: 44px;
     padding: 0 var(--spacing-3);
     background: transparent;
@@ -910,9 +978,24 @@
     cursor: pointer;
   }
   .outils button:hover,
+  .outils .ouvrir-fiche:hover,
   .confirmer button:hover {
     background: var(--state-hover-overlay);
     color: var(--text-link-hover);
+  }
+  /* Action principale de ma carte : un filet cuivré la distingue des autres outils */
+  .outils .ouvrir-fiche {
+    border-color: var(--color-secondary-active);
+  }
+  .outils svg {
+    width: 16px;
+    height: 16px;
+    margin-right: var(--spacing-1);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .confirmer {
     margin-top: auto;
