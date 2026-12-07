@@ -6,8 +6,9 @@ import {
   placerRoue,
   placerVoie,
   ROUE_ELEMENTAIRE,
+  ROUE_MARTIALE,
   ROUE_OCCULTE
-} from '../lib/arbre-sorts'
+} from '..'
 
 describe('arbres de sorts', () => {
   it('chaque prérequis du JSON désigne un sort existant', () => {
@@ -19,7 +20,8 @@ describe('arbres de sorts', () => {
 
   it.each([
     ['élémentaire', ROUE_ELEMENTAIRE, 32],
-    ['occulte', ROUE_OCCULTE, 18]
+    ['occulte', ROUE_OCCULTE, 18],
+    ['martiale', ROUE_MARTIALE, 67]
   ])('la roue %s place tous ses sorts, sans doublon de position', (_, roue, total) => {
     const sorts = SORTS.filter((s) => roue.voies.includes(s.subCategory))
     const { pos, aretes } = placerRoue(sorts, roue)

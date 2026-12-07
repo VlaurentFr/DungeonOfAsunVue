@@ -14,7 +14,7 @@
     polaire,
     type Roue,
     type Sort
-  } from '../../lib/arbre-sorts'
+  } from '../lib/arbre-sorts'
   import IconeVoie from './IconeVoie.vue'
 
   const props = defineProps<{
@@ -40,6 +40,7 @@
       voie: v,
       nom: props.roue.courts?.[v] ?? v,
       primaire: props.roue.primaires.includes(v),
+      teinte: (props.roue.fonds ?? props.roue.primaires).includes(v),
       fond: `M${pt(50, a - DEMI)} L${pt(372, a - DEMI)} A372 372 0 0 1 ${pt(372, a + DEMI)} L${pt(
         50,
         a + DEMI
@@ -69,7 +70,7 @@
         :key="p.voie"
       >
         <path
-          v-if="p.primaire"
+          v-if="p.teinte"
           :d="p.fond"
           :fill="couleurVoie(p.voie)"
           class="part"

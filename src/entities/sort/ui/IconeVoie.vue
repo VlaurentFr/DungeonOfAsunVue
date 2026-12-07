@@ -19,6 +19,18 @@
   TRACES['Voie Céleste'] =
     'M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8zM12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8'
   TRACES['Voie Stellaire'] = 'M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.1 6.1-.7z'
+  // Écoles martiales : marteau, hache, rapière, bouclier, tourbillon, poing, dague, arc
+  Object.assign(TRACES, {
+    Impact: 'M5 20l8-8M9.5 4.5l6-1.5 3 3-1.5 6z',
+    Berserker: 'M5 20L15 7M12 4.5c4-1 7.5 2.5 6.5 6.5-2.5.5-5-1-6.5-3z',
+    Tactique: 'M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z',
+    Finesse: 'M4 20L17 7M17 7l3-3M14 4.5l5.5 5.5M6.5 14.5l3 3',
+    'Danse de combat': 'M12 12a1 1 0 0 1 2 0a3 3 0 0 1-6 0a5 5 0 0 1 10 0a7 7 0 0 1-14 0',
+    'Arts Martiaux':
+      'M7 11V8a1.5 1.5 0 0 1 3 0v2M10 10V7a1.5 1.5 0 0 1 3 0v3M13 10V8a1.5 1.5 0 0 1 3 0v4M7 11v3a5 5 0 0 0 5 5h.5a4.5 4.5 0 0 0 4.5-4.5V12',
+    Assassinat: 'M12 2.5l1.5 11h-3zM8 13.5h8M12 13.5v7',
+    Archerie: 'M6 3.5c7 1 12.5 6.5 14.5 14.5M6 3.5L20.5 18M4 20l9-9M4 20h4M4 20v-4'
+  })
   const LOSANGE = 'M12 4l7 8-7 8-7-8z'
 </script>
 

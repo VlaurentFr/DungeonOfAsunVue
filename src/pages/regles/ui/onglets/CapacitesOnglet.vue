@@ -8,7 +8,7 @@
       <p class="ab-intro ab-regle">
         <strong>Toucher</strong> : d20 ≤ attribut + bonus de la maîtrise. Les sorts magiques se
         lancent sur l'INT, voie sacrée comprise. Les compétences martiales se jettent sur la FOR
-        (Berserker, Impact, Tactique) ou sur la DEX (Archerie, Assassinat, Finesse, Danse de combat,
+        (Berserker, Impact, Finesse) ou sur la DEX (Archerie, Assassinat, Tactique, Danse de combat,
         Arts Martiaux). <strong>« Arme »</strong> dans les dégâts : pour une compétence martiale, le
         dé de l'arme plus le dé bonus de la maîtrise ; pour un sort, le dé bonus de la maîtrise
         Magie seul, les focalisateurs n'ayant pas de dé. On y ajoute le dé du sort ou de la
@@ -125,194 +125,126 @@
       Aucune capacité ne correspond. Essayez un autre mot-clé ou un autre palier.
     </p>
 
-    <section
-      v-for="section in visibleSections"
-      :key="section.id"
-      class="ab-section"
-      :aria-labelledby="ancre(section.title)"
+    <div
+      class="ab-sections"
+      :class="{ 'en-roues': vue === 'roue' }"
     >
-      <div class="ab-section-head">
-        <h3
-          :id="ancre(section.title)"
-          class="orn-title ab-section-title"
-        >
-          {{ section.title }}
-        </h3>
-        <p class="ab-section-meta">{{ section.meta }}</p>
-      </div>
+      <section
+        v-for="(section, i) in visibleSections"
+        :key="section.id"
+        class="ab-section"
+        :class="{
+          seule: vue === 'roue' && visibleSections.length % 2 && i === visibleSections.length - 1
+        }"
+        :aria-labelledby="ancre(section.title)"
+      >
+        <div class="ab-section-head">
+          <h3
+            :id="ancre(section.title)"
+            class="orn-title ab-section-title"
+          >
+            {{ section.title }}
+          </h3>
+          <p class="ab-section-meta">{{ section.meta }}</p>
+        </div>
 
-      <template v-if="vue !== 'liste'">
-        <RoueVoies
-          v-if="vue === 'roue' && ROUES[section.id]"
-          :roue="ROUES[section.id]"
-          :appris="learnedSpells"
-          :correspond="correspond"
-          @ouvrir="surClic"
-          @apprendre="memoriser"
-        />
-        <template v-else>
-          <ArbreVoie
-            v-for="subCat in section.visibleSubCats"
-            :key="subCat.name"
-            :voie="subCat.name"
-            :etiquette="subCat.label"
+        <template v-if="vue !== 'liste'">
+          <RoueVoies
+            v-if="vue === 'roue' && ROUES[section.id]"
+            :roue="ROUES[section.id]"
             :appris="learnedSpells"
             :correspond="correspond"
             @ouvrir="surClic"
             @apprendre="memoriser"
           />
+          <template v-else>
+            <ArbreVoie
+              v-for="subCat in section.visibleSubCats"
+              :key="subCat.name"
+              :voie="subCat.name"
+              :etiquette="subCat.label"
+              :appris="learnedSpells"
+              :correspond="correspond"
+              @ouvrir="surClic"
+              @apprendre="memoriser"
+            />
+          </template>
         </template>
-      </template>
 
-      <div
-        v-for="subCat in vue === 'liste' ? section.visibleSubCats : []"
-        :key="subCat.name"
-        class="ab-voie"
-      >
-        <div class="ab-voie-head">
-          <span class="ab-eyebrow">{{ subCat.label }}</span>
-          <h4 class="ab-voie-title">{{ subCat.name }}</h4>
-          <span
-            v-if="subCat.badge"
-            class="ab-badge"
-            >{{ subCat.badge }}</span
-          >
-          <span class="ab-voie-count"
-            >{{ subCat.spells.length }} formule{{ subCat.spells.length > 1 ? 's' : '' }}</span
-          >
-        </div>
+        <div
+          v-for="subCat in vue === 'liste' ? section.visibleSubCats : []"
+          :key="subCat.name"
+          class="ab-voie"
+        >
+          <div class="ab-voie-head">
+            <span class="ab-eyebrow">{{ subCat.label }}</span>
+            <h4 class="ab-voie-title">{{ subCat.name }}</h4>
+            <span
+              v-if="subCat.badge"
+              class="ab-badge"
+              >{{ subCat.badge }}</span
+            >
+            <span class="ab-voie-count"
+              >{{ subCat.spells.length }} formule{{ subCat.spells.length > 1 ? 's' : '' }}</span
+            >
+          </div>
 
-        <div class="ab-grid">
-          <button
-            v-for="spell in subCat.spells"
-            :key="spell.id"
-            type="button"
-            class="ab-card"
-            :class="{ learned: isLearned(spell.id) }"
-            @click="surClic(spell, $event)"
-            @dblclick="memoriser(spell)"
-          >
-            <span class="ab-card-head">
-              <strong class="ab-card-name">{{ spell.name }}</strong>
-              <span
-                class="ab-tier"
-                :class="{ apex: spell.tier === 4 }"
-                >{{ spell.tierLabel }}</span
-              >
-            </span>
-            <span class="ab-card-meta">
-              <span class="ab-cost">{{ spell.cost }}</span>
-              <span aria-hidden="true">·</span>
-              <span>{{ spell.range }}</span>
-            </span>
-            <span class="ab-card-desc">{{ spell.desc }}</span>
-            <span class="ab-card-foot">
-              <span
-                class="ab-state"
-                :class="{ on: isLearned(spell.id) }"
-                >{{ isLearned(spell.id) ? 'Mémorisé' : 'Non mémorisé' }}</span
-              >
-              <span class="ab-go">Détails</span>
-            </span>
-          </button>
+          <div class="ab-grid">
+            <button
+              v-for="spell in subCat.spells"
+              :key="spell.id"
+              type="button"
+              class="ab-card"
+              :class="{ learned: isLearned(spell.id) }"
+              @click="surClic(spell, $event)"
+              @dblclick="memoriser(spell)"
+            >
+              <span class="ab-card-head">
+                <strong class="ab-card-name">{{ spell.name }}</strong>
+                <span
+                  class="ab-tier"
+                  :class="{ apex: spell.tier === 4 }"
+                  >{{ spell.tierLabel }}</span
+                >
+              </span>
+              <span class="ab-card-meta">
+                <span class="ab-cost">{{ spell.cost }}</span>
+                <span aria-hidden="true">·</span>
+                <span>{{ spell.range }}</span>
+              </span>
+              <span class="ab-card-desc">{{ spell.desc }}</span>
+              <span class="ab-card-foot">
+                <span
+                  class="ab-state"
+                  :class="{ on: isLearned(spell.id) }"
+                  >{{ isLearned(spell.id) ? 'Mémorisé' : 'Non mémorisé' }}</span
+                >
+                <span class="ab-go">Détails</span>
+              </span>
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- Fiche détaillée -->
     <transition name="fade">
-      <div
+      <FicheSort
         v-if="inspectorOpen"
-        class="ab-backdrop"
-        @click.self="closeInspector"
-      >
-        <div
-          class="ab-modal framed"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="ab-modal-title"
-        >
-          <div class="ab-modal-head">
-            <div>
-              <span class="ab-eyebrow">{{ currentSpell.subCategory }}</span>
-              <h3
-                id="ab-modal-title"
-                class="ab-modal-title"
-              >
-                {{ currentSpell.name }}
-              </h3>
-            </div>
-            <button
-              ref="closeBtn"
-              type="button"
-              class="ab-close"
-              aria-label="Fermer la fiche"
-              @click="closeInspector"
-            >
-              ×
-            </button>
-          </div>
-
-          <dl class="ab-specs">
-            <div>
-              <dt>Palier</dt>
-              <dd :class="{ apex: currentSpell.tier === 4 }">{{ currentSpell.tierLabel }}</dd>
-            </div>
-            <div>
-              <dt>Jet de toucher</dt>
-              <dd>d20 ≤ {{ jetDe(currentSpell) }} + maîtrise</dd>
-            </div>
-            <div>
-              <dt>Coût</dt>
-              <dd>{{ currentSpell.cost }}</dd>
-            </div>
-            <div>
-              <dt>Portée / zone</dt>
-              <dd>{{ currentSpell.range }}</dd>
-            </div>
-            <div class="ab-spec-large">
-              <dt>Prérequis</dt>
-              <dd>{{ currentSpell.req }}</dd>
-            </div>
-          </dl>
-
-          <h4 class="orn-title ab-desc-title">Effets</h4>
-          <p class="ab-desc">{{ currentSpell.desc }}</p>
-
-          <div class="ab-modal-foot">
-            <span
-              v-if="manquants.length"
-              id="ab-manquants"
-              class="ab-state"
-              >À mémoriser d’abord : {{ manquants.join(', ') }}</span
-            >
-            <span
-              v-else
-              class="ab-state"
-              :class="{ on: isLearned(currentSpell.id) }"
-              >{{ isLearned(currentSpell.id) ? 'Mémorisé' : 'Non mémorisé' }}</span
-            >
-            <button
-              type="button"
-              class="ab-learn"
-              :class="{ learned: isLearned(currentSpell.id) }"
-              :disabled="manquants.length > 0"
-              :aria-describedby="manquants.length ? 'ab-manquants' : undefined"
-              @click="toggleLearnSpell"
-            >
-              {{ isLearned(currentSpell.id) ? 'Oublier' : 'Mémoriser' }}
-            </button>
-          </div>
-        </div>
-      </div>
+        :sort="currentSpell"
+        :appris="isLearned(currentSpell.id)"
+        :manquants="manquants"
+        bloquant
+        @fermer="closeInspector"
+        @basculer="toggleLearnSpell"
+      />
     </transition>
   </section>
 </template>
 
 <script setup>
-  import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
+  import { ref, computed } from 'vue'
   import ASUN_ABILITIES from '@/data/rules/spellsAndAbilities.json'
-  import ECOLES from '@/data/rules/ecoles.json'
   import { useMediaQuery, useStorage } from '@vueuse/core'
   import { useRoute, useRouter } from 'vue-router'
   import { useOngletUrl } from '@/shared/lib'
@@ -320,9 +252,7 @@
   // Même ancre que l'index des sections : sinon chaque rendu écrase l'id et casse le sommaire
   import { ancre } from '../../lib/sections'
   import { toast } from 'vue3-toastify'
-  import { ROUES, dependants, parents } from '../../lib/arbre-sorts'
-  import ArbreVoie from '../sorts/ArbreVoie.vue'
-  import RoueVoies from '../sorts/RoueVoies.vue'
+  import { ArbreVoie, FicheSort, ROUES, RoueVoies, dependants, parents } from '@/entities/sort'
 
   // Vue Liste, Roue ou Par voie, dans ?vue= ; le téléphone reste en liste
   const VUES = [
@@ -330,12 +260,20 @@
     { id: 'roue', label: 'Roue' },
     { id: 'voies', label: 'Par voie' }
   ]
-  // Le premier identifiant est la vue par défaut : Par voie
-  const { actif: vueChoisie } = useOngletUrl(['voies', 'liste', 'roue'], 'vue')
+  // Sans ?vue= dans l'adresse : la dernière vue choisie (Par voie au tout premier passage)
+  const derniereVue = useStorage('asun-regles-vue-sorts', 'voies')
+  const IDS_VUES = ['voies', 'liste', 'roue']
+  const { actif: vueChoisie } = useOngletUrl(
+    [derniereVue.value, ...IDS_VUES.filter((v) => v !== derniereVue.value)].filter((v) =>
+      IDS_VUES.includes(v)
+    ),
+    'vue'
+  )
   // Changer de vue oublie ?section= : sinon la page redescend aussitôt vers la section visée
   const route = useRoute()
   const router = useRouter()
   function changerVue(id) {
+    derniereVue.value = id
     if (id === vueChoisie.value) return
     const query = { ...route.query, vue: id }
     delete query.section
@@ -343,12 +281,6 @@
   }
   const etroit = useMediaQuery('(max-width: 640px)')
   const vue = computed(() => (etroit.value ? 'liste' : vueChoisie.value))
-
-  // Attribut du jet : INT pour les sorts, FOR ou DEX selon l'école martiale
-  const LIBELLES = { for: 'FOR', agi: 'DEX', int: 'INT', cha: 'SAG' }
-  const jetDe = (s) =>
-    LIBELLES[s.category === 'Compétence Martiale' ? ECOLES.martial[s.subCategory] : ECOLES.sorts] ??
-    '—'
 
   // Structure des sections (libellés et méta inchangés)
   const SECTIONS_DEF = [
@@ -419,7 +351,6 @@
 
   const inspectorOpen = ref(false)
   const currentSpell = ref(null)
-  const closeBtn = ref(null)
   let declencheur = null
 
   // --- Filtrage ---
@@ -467,13 +398,11 @@
     return learnedSpells.value.includes(id)
   }
 
-  // --- Fiche détaillée : focus sur Fermer, retour du focus à la carte ---
-  async function openInspector(spell, event) {
+  // --- Fiche détaillée (elle prend le focus) ; à la fermeture, le focus revient à la carte ---
+  function openInspector(spell, event) {
     declencheur = event?.currentTarget ?? null
     currentSpell.value = spell
     inspectorOpen.value = true
-    await nextTick()
-    closeBtn.value?.focus()
   }
 
   function closeInspector() {
@@ -539,13 +468,6 @@
     }
     closeInspector()
   }
-
-  const handleKeydown = (e) => {
-    if (e.key === 'Escape' && inspectorOpen.value) closeInspector()
-  }
-
-  onMounted(() => window.addEventListener('keydown', handleKeydown))
-  onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 </script>
 
 <style scoped>
@@ -652,6 +574,21 @@
   .ab-section + .ab-section {
     margin-top: var(--spacing-12);
   }
+  /* Vue Roue : deux roues par rangée ; une roue seule (la martiale, très dense) prend toute la rangée */
+  @media (min-width: 1024px) {
+    .ab-sections.en-roues {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-12) var(--spacing-8);
+    }
+    .en-roues .ab-section {
+      min-width: 0;
+      margin-top: 0;
+    }
+    .en-roues .ab-section.seule {
+      grid-column: 1 / -1;
+    }
+  }
   .ab-section-head {
     margin-bottom: var(--spacing-4);
   }
@@ -755,8 +692,7 @@
     font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
   }
-  .ab-tier.apex,
-  dd.apex {
+  .ab-tier.apex {
     border-color: var(--color-primary);
     color: var(--text-accent);
   }
@@ -821,120 +757,6 @@
     transform: translateX(3px);
   }
 
-  /* Fiche détaillée (même fenêtre que la recherche) */
-  .ab-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 1500;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 12vh var(--spacing-4) 0;
-    background: var(--bg-overlay);
-  }
-  .ab-modal {
-    width: 100%;
-    max-width: 560px;
-    padding: var(--spacing-6);
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: var(--card-radius);
-    box-shadow: var(--shadow-xl);
-  }
-  .ab-modal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--spacing-4);
-  }
-  .ab-modal-title {
-    margin: var(--spacing-1) 0 0;
-    font-family: var(--font-family-heading);
-    font-size: var(--font-size-2xl);
-    color: var(--text-primary);
-  }
-  .ab-close {
-    flex: none;
-    width: 44px;
-    height: 44px;
-    background: transparent;
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
-    color: var(--text-secondary);
-    font-size: var(--font-size-2xl);
-    line-height: 1;
-    cursor: pointer;
-  }
-  .ab-close:hover {
-    background: var(--state-hover-overlay);
-    color: var(--text-primary);
-  }
-  .ab-specs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-3);
-    margin: var(--spacing-6) 0;
-  }
-  .ab-spec-large {
-    grid-column: 1 / -1;
-  }
-  .ab-specs div {
-    padding: var(--spacing-2) var(--spacing-3);
-    background: var(--bg-surface-container-low);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-  }
-  .ab-specs dt {
-    font-size: var(--font-size-xs);
-    color: var(--text-muted);
-  }
-  .ab-specs dd {
-    margin: 0;
-    color: var(--text-primary);
-  }
-  .ab-desc-title {
-    margin: 0 0 var(--spacing-2);
-    font-family: var(--font-family-heading);
-    font-size: var(--font-size-lg);
-    color: var(--text-primary);
-  }
-  .ab-desc {
-    margin: 0;
-    color: var(--text-secondary);
-    line-height: var(--line-height-relaxed);
-  }
-  .ab-modal-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--spacing-3);
-    margin-top: var(--spacing-6);
-    padding-top: var(--spacing-4);
-    border-top: 1px solid var(--divider-color);
-  }
-  .ab-learn {
-    min-height: 44px;
-    padding: 0 var(--spacing-5);
-    background: var(--button-primary-bg);
-    color: var(--button-primary-text);
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    font-weight: var(--font-weight-semibold);
-    cursor: pointer;
-  }
-  .ab-learn:hover:not(:disabled) {
-    background: var(--button-primary-bg-hover);
-  }
-  .ab-learn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-  .ab-learn.learned {
-    background: transparent;
-    border-color: var(--border-default);
-    color: var(--text-secondary);
-  }
-
   .fade-enter-active,
   .fade-leave-active {
     transition: opacity var(--transition-normal);
@@ -981,14 +803,5 @@
     box-shadow:
       0 0 0 2px var(--bg-surface),
       0 0 0 3.5px var(--palette-warning);
-  }
-
-  @media (max-width: 640px) {
-    .ab-specs {
-      grid-template-columns: 1fr;
-    }
-    .ab-modal {
-      padding: var(--spacing-4);
-    }
   }
 </style>

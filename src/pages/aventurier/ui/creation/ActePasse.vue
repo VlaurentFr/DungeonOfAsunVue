@@ -17,6 +17,7 @@
     libre.value = ''
     // le métier est modifié en place, comme dans le reste de l'acte
     props.aventurier.metier = nom
+    props.aventurier.metierTexte = ''
   }
   const QUESTIONS = [
     'Qu’avez-vous laissé derrière vous ?',
@@ -49,6 +50,18 @@
       type="text"
       maxlength="80"
       placeholder="Fossoyeur, ménestrel, contrebandier…"
+    />
+  </label>
+  <label
+    v-if="libre.trim()"
+    class="champ"
+  >
+    <span>Son avantage : le type de jet où il donne l’Avantage</span>
+    <input
+      v-model="aventurier.metierTexte"
+      type="text"
+      maxlength="200"
+      placeholder="Creuser, négocier un passage, repérer une marchandise volée…"
     />
   </label>
 

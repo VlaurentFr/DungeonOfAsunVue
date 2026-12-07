@@ -141,7 +141,7 @@ src/
 │   ├── reveler-secret/     filtrer-articles/    filtrer-bestiaire/
 │   ├── creer-aventurier/   faire-evoluer-aventurier/
 ├── entities/
-│   ├── article/  monstre/  objet/  regle/  rencontre/  aventurier/  livre/
+│   ├── article/  monstre/  objet/  regle/  rencontre/  aventurier/  livre/  sort/
 ├── shared/
 │   ├── ui/   lib/
 ├── assets/images/  (images)

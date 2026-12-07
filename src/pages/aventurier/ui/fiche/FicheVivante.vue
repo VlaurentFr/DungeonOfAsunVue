@@ -63,9 +63,10 @@
   const oublier = (id: string) => (b.value.capacites = b.value.capacites.filter((x) => x !== id))
 
   /* ---------- Onglets ---------- */
-  type Onglet = 'perso' | 'prog' | 'equip' | 'carnet'
+  type Onglet = 'perso' | 'sorts' | 'prog' | 'equip' | 'carnet'
   const ONGLETS: { id: Onglet; nom: string }[] = [
     { id: 'perso', nom: 'Personnage' },
+    { id: 'sorts', nom: 'Sorts' },
     { id: 'prog', nom: 'Progression' },
     { id: 'equip', nom: 'Équipement' },
     { id: 'carnet', nom: 'Carnet' }
@@ -82,11 +83,14 @@
     const pas = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
     if (pas) choisir(ONGLETS[(i + pas + ONGLETS.length) % ONGLETS.length].id, true)
   }
-  // Ce qui reste à placer : la pastille de l’onglet Personnage le signale où qu’on soit
-  const aPlacer = computed(() => {
+  // Ce qui reste à placer : la pastille de l’onglet concerné le signale où qu’on soit
+  const somme = (...n: number[]) => n.reduce((t, x) => t + Math.max(0, x), 0)
+  const aPlacer = computed<Partial<Record<Onglet, number>>>(() => {
     const r = pointsCapacitesRestants(b.value)
-    const dons = donsPermis(b.value) - b.value.dons.length
-    return [pointsLibresRestants(b.value), r.pc, r.pm, dons].reduce((t, n) => t + Math.max(0, n), 0)
+    return {
+      perso: somme(pointsLibresRestants(b.value), donsPermis(b.value) - b.value.dons.length),
+      sorts: somme(r.pc, r.pm)
+    }
   })
 </script>
 
@@ -129,10 +133,10 @@
         >
           {{ o.nom }}
           <span
-            v-if="o.id === 'perso' && aPlacer > 0"
+            v-if="aPlacer[o.id]"
             class="pastille"
-            :aria-label="`${aPlacer} à placer`"
-            >{{ aPlacer }}</span
+            :aria-label="`${aPlacer[o.id]} à placer`"
+            >{{ aPlacer[o.id] }}</span
           >
         </button>
       </div>
@@ -146,15 +150,22 @@
       >
         <div class="col">
           <BlocAttributs :aventurier="b" />
-          <BlocCapacites
-            :aventurier="b"
-            :apprendre="apprendre"
-            :oublier="oublier"
-          />
         </div>
         <div class="col">
           <BlocDons :aventurier="b" />
         </div>
+      </div>
+      <div
+        v-show="onglet === 'sorts'"
+        id="panneau-sorts"
+        role="tabpanel"
+        aria-labelledby="onglet-sorts"
+      >
+        <BlocCapacites
+          :aventurier="b"
+          :apprendre="apprendre"
+          :oublier="oublier"
+        />
       </div>
       <div
         v-show="onglet === 'prog'"
@@ -165,7 +176,7 @@
         <BlocProgression
           :aventurier="b"
           :changer-xp="changerXp"
-          :ouvrir-personnage="() => choisir('perso', true)"
+          :ouvrir="(o) => choisir(o, true)"
         />
       </div>
       <div

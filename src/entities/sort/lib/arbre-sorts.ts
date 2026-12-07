@@ -1,6 +1,7 @@
 // Arbres de prérequis des sorts : liens, roue élémentaire et arbre par voie.
 import SORTS from '@/data/rules/spellsAndAbilities.json'
-import { normaliser } from './sections'
+// Sans accents ni casse : « Boule de feu » et « boule de Feu » désignent le même sort
+const normaliser = (texte: string) => texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 export type Sort = (typeof SORTS)[number]
 
@@ -63,7 +64,16 @@ export const COULEUR_VOIE: Record<string, string> = {
   Druidyque: 'var(--palette-success)',
   'Voie Noire & Nécromancie': 'var(--palette-crimson-600)',
   'Voie Céleste': 'var(--palette-copper-200)',
-  'Voie Stellaire': 'var(--palette-info-light)'
+  'Voie Stellaire': 'var(--palette-info-light)',
+  // Écoles martiales : la FOR dans les rouges et cuivres, la DEX dans les autres teintes
+  Impact: 'var(--palette-crimson-400)',
+  Berserker: 'var(--palette-crimson-600)',
+  Finesse: 'var(--palette-copper-200)',
+  Tactique: 'var(--palette-parchment-300)',
+  'Danse de combat': 'var(--palette-warning-light)',
+  'Arts Martiaux': 'var(--palette-success-light)',
+  Assassinat: '#a995c4',
+  Archerie: 'var(--palette-info-light)'
 }
 export const couleurVoie = (v: string) => COULEUR_VOIE[v] ?? 'var(--palette-copper-600)'
 
@@ -75,8 +85,14 @@ const courbeH = (x1: number, y1: number, x2: number, y2: number) => {
 
 /* ---------- Roues ---------- */
 
-/** Une part égale par voie, dans l'ordre ; les voies « primaires » ont un fond teinté */
-export type Roue = { voies: string[]; primaires: string[]; courts?: Record<string, string> }
+/** Une part égale par voie, dans l'ordre ; les voies « primaires » ont un nom plus grand et un fond
+ *  teinté (`fonds` : parts teintées, si elles diffèrent des primaires) */
+export type Roue = {
+  voies: string[]
+  primaires: string[]
+  fonds?: string[]
+  courts?: Record<string, string>
+}
 
 // Chaque voie mixte est entre ses deux voies mères (Foudre = Feu + Air…) : les liens restent courts
 export const ROUE_ELEMENTAIRE: Roue = {
@@ -89,10 +105,28 @@ export const ROUE_OCCULTE: Roue = {
   primaires: ['Voie Céleste', 'Voie Noire & Nécromancie'],
   courts: { 'Voie Noire & Nécromancie': 'Voie Noire' }
 }
+// Écoles sans lien entre elles : celles de la FOR d'un côté, celles de la DEX de l'autre ;
+// une part sur deux teintée pour les distinguer
+export const ROUE_MARTIALE: Roue = {
+  voies: [
+    'Impact',
+    'Berserker',
+    'Finesse',
+    'Tactique',
+    'Danse de combat',
+    'Arts Martiaux',
+    'Assassinat',
+    'Archerie'
+  ],
+  primaires: [],
+  fonds: ['Impact', 'Finesse', 'Danse de combat', 'Assassinat'],
+  courts: { 'Danse de combat': 'Danse', 'Arts Martiaux': 'Arts martiaux' }
+}
 /** Section de la liste → roue qui l'affiche */
 export const ROUES: Record<string, Roue> = {
   elemental: ROUE_ELEMENTAIRE,
-  occult_celestial: ROUE_OCCULTE
+  occult_celestial: ROUE_OCCULTE,
+  martial: ROUE_MARTIALE
 }
 
 export const TAILLE_ROUE = 860
@@ -129,8 +163,9 @@ export function placerRoue(sorts: Sort[], roue: Roue) {
       const grp = sorts
         .filter((s) => s.tier === t && s.subCategory === v)
         .sort((a, b) => penche(a) - penche(b))
-      // Les sorts d'une même case se partagent les trois quarts de la part
-      const pas = (largeurPart(roue) * 0.75) / grp.length
+      // Les sorts d'une même case se partagent les trois quarts de la part ; à trois (écoles
+      // martiales), presque toute la part, sinon ils se chevauchent sur l'anneau 2
+      const pas = (largeurPart(roue) * (grp.length > 2 ? 0.95 : 0.75)) / grp.length
       grp.forEach((s, i) => {
         const a = a0 + (i - (grp.length - 1) / 2) * pas
         pos.set(s.id, { a, r: ANNEAUX[t], ...polaire(ANNEAUX[t], a) })

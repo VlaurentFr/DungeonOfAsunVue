@@ -5,10 +5,10 @@
   "martial": {
     "Berserker": "for",
     "Impact": "for",
-    "Tactique": "for",
+    "Finesse": "for",
     "Archerie": "agi",
     "Assassinat": "agi",
-    "Finesse": "agi",
+    "Tactique": "agi",
     "Danse de combat": "agi",
     "Arts Martiaux": "agi"
   }

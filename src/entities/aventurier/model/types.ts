@@ -27,7 +27,11 @@ export type Aventurier = {
   capacites: string[]
   dons: string[]
   handicaps: string[]
+  /** Dons et handicaps inventés par le joueur : nom → description (le nom figure aussi dans dons ou handicaps) */
+  textesPerso: Record<string, string>
   metier: string
+  /** Avantage d'un métier inventé (les métiers officiels ont le leur dans les règles) */
+  metierTexte: string
   set: string
   equipement: { nom: string; detail: string; qte: number }[]
   ec: number

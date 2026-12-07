@@ -24,7 +24,9 @@ export function nouvelAventurier(): Aventurier {
     capacites: [],
     dons: [],
     handicaps: [],
+    textesPerso: {},
     metier: '',
+    metierTexte: '',
     set: '',
     equipement: [],
     ec: 0,
@@ -64,6 +66,20 @@ export function normaliser(brut: unknown): Aventurier | null {
       CLES.map((c) => [c, entier(estObjet(src) ? src[c] : undefined, min, max, defaut)])
     ) as Attributs
   const peuples = CREATION.peuples.map((p) => p.id)
+  // Dons et handicaps inventés : un nom court qui ne recouvre pas un nom officiel
+  const officiels = [
+    ...CREATION.dons.liste.map((d) => d.nom),
+    ...CREATION.handicaps.map((h) => h.nom)
+  ]
+  const textesPerso: Record<string, string> = estObjet(brut.textesPerso)
+    ? Object.fromEntries(
+        Object.entries(brut.textesPerso)
+          .filter(([nom]) => nom.trim() && nom.length <= 80 && !officiels.includes(nom))
+          .slice(0, 30)
+          .map(([nom, t]) => [nom, texte(t, 1000)])
+      )
+    : {}
+  const perso = Object.keys(textesPerso)
   return {
     ...base,
     id: texte(brut.id, 80) || base.id,
@@ -82,15 +98,11 @@ export function normaliser(brut: unknown): Aventurier | null {
       ])
     ),
     capacites: textes(brut.capacites),
-    dons: textes(
-      brut.dons,
-      CREATION.dons.liste.map((d) => d.nom)
-    ),
-    handicaps: textes(
-      brut.handicaps,
-      CREATION.handicaps.map((h) => h.nom)
-    ),
+    dons: textes(brut.dons, [...CREATION.dons.liste.map((d) => d.nom), ...perso]),
+    handicaps: textes(brut.handicaps, [...CREATION.handicaps.map((h) => h.nom), ...perso]),
+    textesPerso,
     metier: texte(brut.metier, 80),
+    metierTexte: texte(brut.metierTexte, 200),
     set: texte(brut.set, 40),
     equipement: Array.isArray(brut.equipement)
       ? brut.equipement

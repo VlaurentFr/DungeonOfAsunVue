@@ -191,6 +191,18 @@ describe('données enregistrées', () => {
     expect(a.etat.blessures).toBe(6)
   })
 
+  it('garde les dons et handicaps inventés qui ont leur description, sans écraser un nom officiel', () => {
+    const a = normaliser({
+      attributs: { for: 5, agi: 5, int: 5, cha: 5 },
+      dons: ['Chanceux', 'Œil du faucon', 'Sans texte'],
+      handicaps: ['Peur du noir'],
+      textesPerso: { 'Œil du faucon': 'Voit loin.', 'Peur du noir': 'Tremble.', Chanceux: 'piège' }
+    })!
+    expect(a.dons).toEqual(['Chanceux', 'Œil du faucon'])
+    expect(a.handicaps).toEqual(['Peur du noir'])
+    expect(a.textesPerso).toEqual({ 'Œil du faucon': 'Voit loin.', 'Peur du noir': 'Tremble.' })
+  })
+
   it('l’export se relit à l’identique', () => {
     const liste = [depuisPretire('tireuse')!, depuisPretire('soigneuse')!]
     expect(JSON.parse(versJson(liste)).aventuriers.map(normaliser)).toEqual(liste)

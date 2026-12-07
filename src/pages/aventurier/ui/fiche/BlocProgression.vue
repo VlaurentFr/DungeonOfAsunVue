@@ -13,7 +13,7 @@
   const props = defineProps<{
     aventurier: Aventurier
     changerXp: (m: string, v: number) => void
-    ouvrirPersonnage: () => void
+    ouvrir: (onglet: 'perso' | 'sorts') => void
   }>()
 
   const ajoutXp = ref<Record<string, number | null>>({})
@@ -33,7 +33,7 @@
   // Le total s’affiche avec des espaces (« 20 000 ») : on ne garde que les chiffres
   function corrigerXp(m: string, e: Event) {
     const champ = e.target as HTMLInputElement
-    const v = Number(champ.value.replace(/D/g, ''))
+    const v = Number(champ.value.replace(/\D/g, ''))
     poserXp(m, v)
     champ.value = fr(props.aventurier.maitrises[m])
   }
@@ -123,13 +123,24 @@
           {{ ligne }}
         </li>
       </ul>
-      <button
-        type="button"
-        class="vers-perso"
-        @click="ouvrirPersonnage"
-      >
-        Placer dans l’onglet Personnage
-      </button>
+      <div class="vers">
+        <button
+          v-if="libres > 0 || dons > 0"
+          type="button"
+          class="vers-perso"
+          @click="ouvrir('perso')"
+        >
+          Placer dans l’onglet Personnage
+        </button>
+        <button
+          v-if="capacites.pc > 0 || capacites.pm > 0"
+          type="button"
+          class="vers-perso"
+          @click="ouvrir('sorts')"
+        >
+          Placer dans l’onglet Sorts
+        </button>
+      </div>
     </div>
   </section>
 </template>
@@ -248,8 +259,12 @@
     padding-left: var(--spacing-5);
     color: var(--text-secondary);
   }
+  .vers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+  }
   .vers-perso {
-    align-self: flex-start;
     min-height: 44px;
     padding: 0 var(--spacing-3);
     background: var(--bg-surface-container);

@@ -548,7 +548,7 @@
     "tierLabel": "Nv 4",
     "cost": "6 PA",
     "range": "40m",
-    "req": "Fortification & Sagitae",
+    "req": "Fortification",
     "desc": "Frappe depuis le ciel sur un rayon de 6m pour Arme + 1d12 dégâts et soigne le lanceur de la moitié des dégâts infligés."
   },
   {
@@ -776,7 +776,7 @@
     "tierLabel": "Nv 4",
     "cost": "6 PA",
     "range": "Corps à corps",
-    "req": "Croche-Pied & Percée défensive",
+    "req": "Croche-Pied",
     "desc": "Contrôle total du champ de bataille pendant 1 tour. Permet d'effectuer une attaque gratuite (Arme + 1d12) à chaque mouvement d'un ennemi dans un rayon de 3m."
   },
   {

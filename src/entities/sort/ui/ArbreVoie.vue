@@ -1,14 +1,7 @@
 <script setup lang="ts">
   // Arbre de prérequis d'une voie : colonnes par palier, renvois vers les autres voies.
   import { computed, ref } from 'vue'
-  import {
-    NOEUD,
-    ancetres,
-    couleurVoie,
-    etatSort,
-    placerVoie,
-    type Sort
-  } from '../../lib/arbre-sorts'
+  import { NOEUD, ancetres, couleurVoie, etatSort, placerVoie, type Sort } from '../lib/arbre-sorts'
   import IconeVoie from './IconeVoie.vue'
 
   const props = defineProps<{
@@ -17,17 +10,24 @@
     appris: string[]
     correspond: (s: Sort) => boolean
   }>()
-  const emit = defineEmits<{ ouvrir: [sort: Sort, event: Event]; apprendre: [sort: Sort] }>()
+  const emit = defineEmits<{
+    ouvrir: [sort: Sort, event: Event]
+    apprendre: [sort: Sort]
+    aller: [voie: string]
+  }>()
 
   const arbre = computed(() => placerVoie(props.voie))
   const survole = ref<Sort | null>(null)
   const chemin = computed(() => ancetres(survole.value))
 
-  // Les renvois « Mène aussi à » font défiler jusqu'à l'arbre de la voie visée
-  const allerA = (voie: string) =>
+  // Les renvois « Mène aussi à » font défiler jusqu'à l'arbre de la voie visée, s'il est affiché ;
+  // sinon le parent peut l'afficher (événement aller)
+  function allerA(voie: string) {
+    emit('aller', voie)
     document
       .getElementById(`arbre-${encodeURIComponent(voie)}`)
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 </script>
 
 <template>

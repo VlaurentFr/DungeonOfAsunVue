@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed } from 'vue'
+  import { computed, ref } from 'vue'
   import CREATION from '@/data/rules/creation.json'
   import {
     CLES,
@@ -20,9 +20,13 @@
   const f = computed(() => attributsFinaux(props.aventurier))
   const sang = computed(() => bonusSang(props.aventurier))
   const ATTR_MAITRISE = CREATION.maitrises.attribut as Record<string, Cle>
-  // Le joueur règle la base lui-même ; les bornes évitent seulement une valeur absurde
+  // Hors correction, seuls les « +1 rang » s’affichent ; le crayon ouvre la correction de la base et des rangs
+  const edition = ref(false)
+  // Le joueur règle tout lui-même ; les bornes évitent seulement une valeur absurde
   const changerBase = (c: Cle, pas: number) =>
     (props.aventurier.attributs[c] = Math.max(0, Math.min(20, props.aventurier.attributs[c] + pas)))
+  const changerRang = (c: Cle, pas: number) =>
+    (props.aventurier.pointsLibres[c] = Math.max(0, props.aventurier.pointsLibres[c] + pas))
   const esquive = computed(() => CREATION.esquive.find((e) => f.value.agi >= e.dex_min)?.malus ?? 0)
 </script>
 
@@ -31,51 +35,86 @@
     class="carte framed"
     aria-labelledby="t-attr"
   >
-    <h2
-      id="t-attr"
-      class="orn-title"
+    <div class="entete">
+      <h2
+        id="t-attr"
+        class="orn-title"
+      >
+        Attributs
+      </h2>
+      <button
+        type="button"
+        class="crayon"
+        :aria-pressed="edition"
+        :title="edition ? 'Terminer la correction' : 'Corriger la base ou les points de rang'"
+        @click="edition = !edition"
+      >
+        <svg
+          v-if="!edition"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+        </svg>
+        {{ edition ? 'Terminer' : 'Corriger' }}
+      </button>
+    </div>
+    <p
+      v-if="edition"
+      class="aide"
     >
-      Attributs
-    </h2>
-    <p class="aide">
-      Réglez la valeur de base avec − et +. Le total ajoute le bonus de sang et les points de rang.
+      Corrigez la valeur de base et les points de rang avec − et +. Le total ajoute aussi le bonus
+      de sang.
     </p>
-    <dl class="attributs">
+    <dl
+      class="attributs"
+      :class="{ edition }"
+    >
       <div
         v-for="c in CLES"
         :key="c"
       >
         <dt>{{ LIBELLES[c] }}</dt>
         <dd>{{ f[c] }}</dd>
-        <span
-          class="base"
-          role="group"
-          :aria-label="`${LIBELLES[c]} de base`"
-        >
-          <button
-            type="button"
-            :aria-label="`${LIBELLES[c]} de base −1`"
-            @click="changerBase(c, -1)"
+        <template v-if="edition">
+          <span
+            v-for="r in [
+              { nom: 'Base', val: aventurier.attributs[c], changer: changerBase },
+              { nom: 'Rang', val: aventurier.pointsLibres[c], changer: changerRang }
+            ]"
+            :key="r.nom"
+            class="base"
+            role="group"
+            :aria-label="`${LIBELLES[c]}, ${r.nom.toLowerCase()}`"
           >
-            −
-          </button>
-          <span>{{ aventurier.attributs[c] }}</span>
-          <button
-            type="button"
-            :aria-label="`${LIBELLES[c]} de base +1`"
-            @click="changerBase(c, 1)"
-          >
-            +
-          </button>
-        </span>
-        <small v-if="sang[c] || aventurier.pointsLibres[c]"
-          ><template v-if="sang[c]">+{{ sang[c] }} Sang</template
+            <small>{{ r.nom }}</small>
+            <button
+              type="button"
+              :aria-label="`${LIBELLES[c]}, ${r.nom.toLowerCase()} −1`"
+              @click="r.changer(c, -1)"
+            >
+              −
+            </button>
+            <span>{{ r.val }}</span>
+            <button
+              type="button"
+              :aria-label="`${LIBELLES[c]}, ${r.nom.toLowerCase()} +1`"
+              @click="r.changer(c, 1)"
+            >
+              +
+            </button>
+          </span>
+          <small v-if="sang[c]">+{{ sang[c] }} Sang</small>
+        </template>
+        <small v-else-if="sang[c] || aventurier.pointsLibres[c]"
+          >{{ aventurier.attributs[c] }} de base<template v-if="sang[c]">
+            +{{ sang[c] }} Sang</template
           ><template v-if="aventurier.pointsLibres[c]">
             +{{ aventurier.pointsLibres[c] }} rang</template
           ></small
         >
         <button
-          v-if="peutMonter(aventurier, c)"
+          v-if="!edition && peutMonter(aventurier, c)"
           type="button"
           class="monter"
           :aria-label="`Placer un point de rang en ${LIBELLES[c]}`"
@@ -154,6 +193,42 @@
     font-size: var(--font-size-xs);
     text-align: center;
   }
+  .entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+  .crayon {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    min-height: 36px;
+    padding: 0 var(--spacing-3);
+    background: transparent;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-link);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+  }
+  .crayon:hover {
+    border-color: var(--color-secondary-active);
+  }
+  .crayon[aria-pressed='true'] {
+    background: var(--bg-surface-container-high);
+    border-color: var(--color-secondary);
+  }
+  .crayon svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   .aide {
     margin: 0;
     color: var(--text-muted);
@@ -177,6 +252,19 @@
   }
   .base button:hover {
     background: var(--state-hover-overlay);
+  }
+  /* En correction : libellé au-dessus de chaque réglage, sinon la carte déborde à quatre colonnes */
+  .attributs .base {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .base small {
+    flex-basis: 100%;
+  }
+  @media (max-width: 640px) {
+    .attributs.edition {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .base span {
     min-width: 2ch;

@@ -2,6 +2,7 @@
   // Suivi de la Pression (module optionnel) : capacité tirée de la SAG de l'aventurier.
   // Jauge, piste et Éclatements sont enregistrés avec la fiche ; le journal reste le temps de la visite.
   import { computed, ref } from 'vue'
+  import { useStorage } from '@vueuse/core'
   import PRESSION from '@/data/rules/pressure.json'
   import { attributsFinaux, type Aventurier } from '@/entities/aventurier'
   import {
@@ -26,6 +27,9 @@
   const seuil = computed(() => seuilZone(capacite.value))
   const enZone = computed(() => etat.value.pression >= seuil.value)
   const prochain = computed(() => etapeGonfle(etat.value.gonfles))
+
+  // Module optionnel : le joueur peut le replier, le choix vaut pour toutes ses fiches
+  const replie = useStorage('asun-fiche-pression-repliee', false)
 
   const actionPerdue = ref(false)
   const journal = ref<string[]>([])
@@ -80,138 +84,167 @@
     class="carte framed pression"
     aria-labelledby="t-pression"
   >
-    <h2
-      id="t-pression"
-      class="orn-title"
+    <div class="entete">
+      <h2
+        id="t-pression"
+        class="orn-title"
+      >
+        Pression
+      </h2>
+      <span
+        v-if="replie"
+        class="mini"
+        :class="{ zone: enZone }"
+        >{{ etat.pression }} / {{ capacite }}</span
+      >
+      <button
+        type="button"
+        class="bascule"
+        :aria-expanded="!replie"
+        aria-controls="pression-corps"
+        @click="replie = !replie"
+      >
+        {{ replie ? 'Déplier' : 'Replier' }}
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+    </div>
+    <div
+      v-show="!replie"
+      id="pression-corps"
+      class="corps"
     >
-      Pression
-    </h2>
-    <p class="intro">
-      Module optionnel. Capacité = SAG {{ sag }} + {{ PRESSION.capacite.base }}. La piste de Gonflé
-      à bloc ne se vide qu'au repos long.
-    </p>
+      <p class="intro">
+        Module optionnel. Capacité = SAG {{ sag }} + {{ PRESSION.capacite.base }}. La piste de
+        Gonflé à bloc ne se vide qu'au repos long.
+      </p>
 
-    <div class="suivi-grid">
-      <div>
-        <div class="compteur">
-          <span
-            class="compteur-val"
-            :class="{ zone: enZone }"
-            >{{ etat.pression }}</span
+      <div class="suivi-grid">
+        <div>
+          <div class="compteur">
+            <span
+              class="compteur-val"
+              :class="{ zone: enZone }"
+              >{{ etat.pression }}</span
+            >
+            <span class="compteur-cap">/ {{ capacite }}</span>
+            <span
+              class="etat"
+              :class="{ zone: enZone }"
+              >{{ enZone ? PRESSION.zone.nom : 'Au calme' }}</span
+            >
+          </div>
+          <div
+            class="jauge"
+            role="meter"
+            :aria-valuenow="etat.pression"
+            aria-valuemin="0"
+            :aria-valuemax="capacite"
+            :aria-label="`Pression ${etat.pression} sur ${capacite}`"
           >
-          <span class="compteur-cap">/ {{ capacite }}</span>
-          <span
-            class="etat"
-            :class="{ zone: enZone }"
-            >{{ enZone ? PRESSION.zone.nom : 'Au calme' }}</span
+            <span
+              v-for="n in capacite"
+              :key="n"
+              class="seg"
+              :class="{ on: n <= etat.pression, zone: n >= seuil }"
+            ></span>
+          </div>
+          <div class="jauge-legende">
+            <span>0</span>
+            <span>{{ PRESSION.zone.nom }} dès {{ seuil }}</span>
+            <span>{{ capacite }}</span>
+          </div>
+          <p
+            v-if="enZone || actionPerdue"
+            class="alerte"
           >
+            <span v-if="enZone"
+              >+{{ PRESSION.zone.bonus_seuil }} au seuil de vos attaques et sorts.</span
+            >
+            <strong v-if="actionPerdue"> Prochaine Action Principale perdue.</strong>
+          </p>
         </div>
-        <div
-          class="jauge"
-          role="meter"
-          :aria-valuenow="etat.pression"
-          aria-valuemin="0"
-          :aria-valuemax="capacite"
-          :aria-label="`Pression ${etat.pression} sur ${capacite}`"
-        >
-          <span
-            v-for="n in capacite"
-            :key="n"
-            class="seg"
-            :class="{ on: n <= etat.pression, zone: n >= seuil }"
-          ></span>
-        </div>
-        <div class="jauge-legende">
-          <span>0</span>
-          <span>{{ PRESSION.zone.nom }} dès {{ seuil }}</span>
-          <span>{{ capacite }}</span>
-        </div>
-        <p
-          v-if="enZone || actionPerdue"
-          class="alerte"
-        >
-          <span v-if="enZone"
-            >+{{ PRESSION.zone.bonus_seuil }} au seuil de vos attaques et sorts.</span
-          >
-          <strong v-if="actionPerdue"> Prochaine Action Principale perdue.</strong>
-        </p>
+
+        <dl class="reperes">
+          <div>
+            <dt>Prochain Gonflé à bloc</dt>
+            <dd class="accent">{{ prochain.texte }}</dd>
+          </div>
+          <div>
+            <dt>Utilisations depuis le repos long</dt>
+            <dd>{{ etat.gonfles }}</dd>
+          </div>
+          <div>
+            <dt>Éclatements ce combat</dt>
+            <dd :class="{ accent: etat.eclatements }">{{ etat.eclatements }}</dd>
+          </div>
+        </dl>
       </div>
 
-      <dl class="reperes">
-        <div>
-          <dt>Prochain Gonflé à bloc</dt>
-          <dd class="accent">{{ prochain.texte }}</dd>
-        </div>
-        <div>
-          <dt>Utilisations depuis le repos long</dt>
-          <dd>{{ etat.gonfles }}</dd>
-        </div>
-        <div>
-          <dt>Éclatements ce combat</dt>
-          <dd :class="{ accent: etat.eclatements }">{{ etat.eclatements }}</dd>
-        </div>
-      </dl>
-    </div>
-
-    <div class="actions">
-      <button
-        type="button"
-        class="act act-main"
-        @click="gonfler"
-      >
-        Gonflé à bloc <small>{{ prochain.texte }}</small>
-      </button>
-      <button
-        type="button"
-        class="act"
-        @click="decompresser"
-      >
-        Décompresser <small>÷ 2</small>
-      </button>
-      <span
-        class="ajust"
-        role="group"
-        aria-label="Ajuster la Pression"
-      >
+      <div class="actions">
         <button
           type="button"
-          class="act act-mini"
-          aria-label="Retirer 1 Pression"
-          @click="ajuster(-1)"
+          class="act act-main"
+          @click="gonfler"
         >
-          −1
+          Gonflé à bloc <small>{{ prochain.texte }}</small>
         </button>
         <button
           type="button"
-          class="act act-mini"
-          aria-label="Ajouter 1 Pression"
-          @click="ajuster(1)"
+          class="act"
+          @click="decompresser"
         >
-          +1
+          Décompresser <small>÷ 2</small>
         </button>
-      </span>
-      <button
-        type="button"
-        class="act act-ghost"
-        @click="finDeCombat"
-      >
-        Fin de combat
-      </button>
-    </div>
+        <span
+          class="ajust"
+          role="group"
+          aria-label="Ajuster la Pression"
+        >
+          <button
+            type="button"
+            class="act act-mini"
+            aria-label="Retirer 1 Pression"
+            @click="ajuster(-1)"
+          >
+            −1
+          </button>
+          <button
+            type="button"
+            class="act act-mini"
+            aria-label="Ajouter 1 Pression"
+            @click="ajuster(1)"
+          >
+            +1
+          </button>
+        </span>
+        <button
+          type="button"
+          class="act act-ghost"
+          @click="finDeCombat"
+        >
+          Fin de combat
+        </button>
+      </div>
 
-    <ol
-      v-if="journal.length"
-      class="journal"
-      aria-live="polite"
-    >
-      <li
-        v-for="(ligne, i) in journal"
-        :key="ligne + i"
-        :class="{ recent: i === 0 }"
+      <ol
+        v-if="journal.length"
+        class="journal"
+        aria-live="polite"
       >
-        {{ ligne }}
-      </li>
-    </ol>
+        <li
+          v-for="(ligne, i) in journal"
+          :key="ligne + i"
+          :class="{ recent: i === 0 }"
+        >
+          {{ ligne }}
+        </li>
+      </ol>
+    </div>
   </section>
 </template>
 
@@ -228,6 +261,58 @@
   .carte h2 {
     margin: 0;
     font-size: var(--font-size-xl);
+  }
+  .corps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+  .entete {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+  .entete h2 {
+    flex: 1 1 auto;
+  }
+  .mini {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .mini.zone {
+    color: var(--text-accent);
+  }
+  .bascule {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    min-height: 36px;
+    padding: 0 var(--spacing-3);
+    background: transparent;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-link);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+  }
+  .bascule:hover {
+    border-color: var(--color-secondary-active);
+  }
+  .bascule svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: rotate(180deg);
+  }
+  .bascule[aria-expanded='false'] svg {
+    transform: none;
   }
   .intro {
     margin: 0;
