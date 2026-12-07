@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { BoutonGrand } from '@/shared/ui'
   import { ref, watch } from 'vue'
+  import { useStorage } from '@vueuse/core'
   import { RouterLink, useRouter } from 'vue-router'
   import { toast } from 'vue3-toastify'
   import PRETIRES from '@/data/guide/pretires.json'
@@ -26,6 +27,8 @@
 
   const router = useRouter()
   const { liste, creer, dupliquer, supprimer } = useAventuriers()
+  // L'accordéon des fiches d'origine reste comme le joueur l'a laissé
+  const fichesOuvertes = useStorage('asun-aventuriers-fiches-ouvertes', true)
   const { compte } = useCompte()
 
   /* ---------- Mes copies dans les campagnes (seulement celles où je suis joueur) ---------- */
@@ -154,7 +157,8 @@
 
     <details
       class="accordeon"
-      open
+      :open="fichesOuvertes"
+      @toggle="fichesOuvertes = ($event.target as HTMLDetailsElement).open"
     >
       <summary>
         <h2 class="orn-title">

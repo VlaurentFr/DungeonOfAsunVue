@@ -3,6 +3,7 @@
   import CREATION from '@/data/rules/creation.json'
   import {
     LIBELLES,
+    attributsEnCombat,
     attributsFinaux,
     maitrisesActives,
     paMax,
@@ -16,7 +17,9 @@
 
   const f = computed(() => attributsFinaux(props.aventurier))
   const ATTR_MAITRISE = CREATION.maitrises.attribut as Record<string, Cle>
-  const esquive = computed(() => CREATION.esquive.find((e) => f.value.agi >= e.dex_min)?.malus ?? 0)
+  // L’armure du set choisi alourdit la DEX en combat (esquive, jets de DEX), pas les PV
+  const c = computed(() => attributsEnCombat(props.aventurier))
+  const esquive = computed(() => CREATION.esquive.find((e) => c.value.agi >= e.dex_min)?.malus ?? 0)
 </script>
 
 <template>
@@ -51,7 +54,10 @@
       <dt>Esquive</dt>
       <dd>
         <strong>{{ esquive }}</strong>
-        <small>au seuil de vos attaquants (DEX {{ f.agi }})</small>
+        <small
+          >au seuil de vos attaquants (DEX {{ c.agi
+          }}<template v-if="c.agi !== f.agi"> avec l’armure</template>)</small
+        >
       </dd>
     </div>
     <div
@@ -60,9 +66,9 @@
     >
       <dt>{{ m.nom }} · rang {{ m.rang }}</dt>
       <dd>
-        <strong>d20 ≤ {{ f[ATTR_MAITRISE[m.nom] ?? 'for'] + m.touche }}</strong>
+        <strong>d20 ≤ {{ c[ATTR_MAITRISE[m.nom] ?? 'for'] + m.touche }}</strong>
         <small
-          >{{ LIBELLES[ATTR_MAITRISE[m.nom] ?? 'for'] }} {{ f[ATTR_MAITRISE[m.nom] ?? 'for'] }} +
+          >{{ LIBELLES[ATTR_MAITRISE[m.nom] ?? 'for'] }} {{ c[ATTR_MAITRISE[m.nom] ?? 'for'] }} +
           {{ m.touche }} de maîtrise<template v-if="m.de"> · dégâts +{{ m.de }}</template></small
         >
       </dd>

@@ -1,6 +1,7 @@
 import CREATION from '@/data/rules/creation.json'
 import PRETIRES from '@/data/guide/pretires.json'
 import { nouvelAventurier } from '../lib/normaliser'
+import { objetDeDepart } from '../lib/equipement'
 import type { Attributs, Aventurier, Cle } from '../model/types'
 
 /** Un prétiré du guide devient un aventurier complet, prêt à jouer */
@@ -24,6 +25,6 @@ export function depuisPretire(pretireId: string): Aventurier | null {
     metier: p.metier.nom,
     // Équipement propre au prétiré, pas l'un des sets de départ
     set: 'pretire',
-    equipement: p.equipement.map((e) => ({ nom: e.nom, detail: e.detail, qte: 1 }))
+    equipement: p.equipement.map((e) => objetDeDepart(e.nom, e.detail))
   }
 }

@@ -7,6 +7,7 @@
     maitrisePrincipale,
     pointsCapacites,
     rangPourXp,
+    objetDeDepart,
     xpTotale,
     type Aventurier,
     type Cle
@@ -62,11 +63,7 @@
     const s = CREATION.sets_depart.find((x) => x.id === id)
     if (!s) return
     props.aventurier.set = id
-    props.aventurier.equipement = s.objets.map((o) => ({
-      nom: o.nom,
-      detail: o.detail,
-      qte: o.qte
-    }))
+    props.aventurier.equipement = s.objets.map((o) => objetDeDepart(o.nom, o.detail, o.qte))
   }
   // Tant que le joueur n'a rien choisi, le set suit sa maîtrise principale
   // Choix explicite du joueur : le set cesse de suivre la maîtrise principale

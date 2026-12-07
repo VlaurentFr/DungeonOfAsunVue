@@ -1,5 +1,14 @@
 import CREATION from '@/data/rules/creation.json'
-import { ACTES, CLES, SCHEMA, zero, type Attributs, type Aventurier } from '../model/types'
+import {
+  ACTES,
+  CLES,
+  SCHEMA,
+  TYPES_OBJET,
+  zero,
+  type Attributs,
+  type Aventurier
+} from '../model/types'
+import { objetDeDepart } from './equipement'
 
 const maintenant = () => new Date().toISOString()
 const nouvelId = () =>
@@ -108,11 +117,25 @@ export function normaliser(brut: unknown): Aventurier | null {
       ? brut.equipement
           .filter(estObjet)
           .slice(0, 200)
-          .map((e) => ({
-            nom: texte(e.nom, 120),
-            detail: texte(e.detail, 200),
-            qte: entier(e.qte, 1, 999, 1)
-          }))
+          .map((e) => {
+            // Objet d'une ancienne fiche : type déduit, armes et armures considérées comme portées
+            const o = objetDeDepart(
+              texte(e.nom, 120),
+              texte(e.detail, 200),
+              entier(e.qte, 1, 999, 1)
+            )
+            if (TYPES_OBJET.includes(e.type)) o.type = e.type
+            o.equipe = typeof e.equipe === 'boolean' ? e.equipe : o.type !== 'objet'
+            // Objet déjà découpé en champs : on garde ses champs, sans relire le détail
+            if (typeof e.degats === 'string') {
+              o.detail = texte(e.detail, 200)
+              o.degats = texte(e.degats, 20)
+              o.attribut = texte(e.attribut, 10)
+              o.pr = entier(e.pr, -20, 20, 0)
+              o.malusDex = entier(e.malusDex, -20, 0, 0)
+            }
+            return o
+          })
           .filter((e) => e.nom)
       : [],
     ec: entier(brut.ec, 0, 10_000_000, 0),

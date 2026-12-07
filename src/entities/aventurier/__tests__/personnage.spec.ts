@@ -1,18 +1,25 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
+  attributsEnCombat,
   attributsFinaux,
+  CATALOGUE,
   depuisPretire,
   manqueDon,
   normaliser,
   nouvelAventurier,
+  objetDeDepart,
   paMax,
   pointsCapacites,
+  protection,
+  protectionPortee,
   pvMax,
   rangPersonnage,
   rangPourXp,
   stadeCorruption,
+  typeObjet,
   useAventuriers,
-  versJson
+  versJson,
+  versObjet
 } from '..'
 import { erreursActe, sceller } from '@/features/creer-aventurier'
 import {
@@ -201,6 +208,61 @@ describe('données enregistrées', () => {
     expect(a.dons).toEqual(['Chanceux', 'Œil du faucon'])
     expect(a.handicaps).toEqual(['Peur du noir'])
     expect(a.textesPerso).toEqual({ 'Œil du faucon': 'Voit loin.', 'Peur du noir': 'Tremble.' })
+  })
+
+  it('range chaque objet en arme, armure ou autre, et reprend le catalogue du wiki', () => {
+    expect(depuisPretire('combattant')!.equipement.map((o) => o.type)).toContain('armure')
+    expect(typeObjet('Baguette en Bois-Fiel')).toBe('arme')
+    expect(typeObjet('Bandages', 'Soigne 1d4 PV')).toBe('objet')
+    expect(typeObjet('Brigandine', 'PR 3')).toBe('armure')
+    expect(CATALOGUE.find((o) => o.nom === 'Cotte de Mailles')).toMatchObject({
+      type: 'armure',
+      pr: 4,
+      malusDex: -1,
+      prix: '150 EC'
+    })
+    expect(CATALOGUE.find((o) => o.nom === 'Bouclier léger')).toMatchObject({ pr: 1 })
+    // Un détail d'un bloc (sets, anciennes fiches) est découpé en champs
+    expect(
+      objetDeDepart('Arc Composite Lythari', '1d8 · DEX · Portée 20 m, 2 mains')
+    ).toMatchObject({
+      degats: '1d8',
+      attribut: 'DEX',
+      detail: 'Portée 20 m, 2 mains',
+      equipe: true
+    })
+    expect(objetDeDepart('Brigandine', 'PR 3 · Malus DEX -1 · Bruyante')).toMatchObject({
+      type: 'armure',
+      pr: 3,
+      malusDex: -1,
+      detail: 'Bruyante'
+    })
+    const a = normaliser({
+      attributs: { for: 5, agi: 5, int: 5, cha: 5 },
+      equipement: [
+        { nom: 'Masse Brise-Os', detail: '1d6 · FOR' },
+        { nom: 'Lettre', detail: '', type: 'inconnu' },
+        { nom: 'Bâton gravé', detail: '', type: 'arme' }
+      ]
+    })!
+    expect(a.equipement.map((o) => o.type)).toEqual(['arme', 'objet', 'arme'])
+    // Ancienne fiche sans « équipé » : armes et armures sont portées, le reste au sac
+    expect(a.equipement.map((o) => o.equipe)).toEqual([true, false, true])
+  })
+
+  it('additionne la PR et le malus de DEX des seules armures équipées', () => {
+    const a = depuisPretire('soigneuse')!
+    expect(protectionPortee(a.equipement)).toEqual({ pr: 3, malusDex: 0 })
+    a.equipement.push({ ...versObjet(CATALOGUE.find((o) => o.nom === 'Cotte de Mailles')!) })
+    expect(protectionPortee(a.equipement).pr).toBe(3)
+    a.equipement.at(-1)!.equipe = true
+    expect(protectionPortee(a.equipement)).toEqual({ pr: 7, malusDex: -1 })
+    // Rang C : PR plafonnée à 3, le surplus ne protège pas
+    expect(protection(a)).toEqual({ portee: 7, max: 3, efficace: 3, malusDex: -1 })
+    // Le malus touche la DEX de combat, pas les PV
+    const pv = pvMax(a)
+    expect(attributsEnCombat(a).agi).toBe(attributsFinaux(a).agi - 1)
+    expect(pvMax(a)).toBe(pv)
   })
 
   it('l’export se relit à l’identique', () => {

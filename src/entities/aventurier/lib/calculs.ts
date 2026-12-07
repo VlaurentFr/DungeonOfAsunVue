@@ -3,6 +3,7 @@ import CREATION from '@/data/rules/creation.json'
 import SORTS from '@/data/rules/spellsAndAbilities.json'
 import { pvBase, paBase } from '@/entities/regle/@x/aventurier'
 import { CLES, LIBELLES, zero, type Attributs, type Aventurier, type Cle } from '../model/types'
+import { protectionPortee } from './equipement'
 
 type Rang = (typeof CREATION.rangs)[number]
 /** Le plus haut rang dont le seuil d'XP est atteint */
@@ -82,6 +83,19 @@ export const maitrisePrincipale = (a: Aventurier) =>
   maitrisesActives(a).sort((x, y) => y.xp - x.xp)[0]?.nom ?? ''
 
 export const prMax = (a: Aventurier) => rangPersonnage(a).pr_max
+
+/** PR des armures équipées, plafonnée par le Rang : au-delà, la protection est sans effet */
+export function protection(a: Aventurier) {
+  const { pr, malusDex } = protectionPortee(a.equipement)
+  const max = prMax(a)
+  return { portee: pr, max, efficace: Math.min(pr, max), malusDex }
+}
+
+/** Attributs en combat : la DEX subit le malus des armures portées (esquive, jets de DEX), pas les PV */
+export function attributsEnCombat(a: Aventurier): Attributs {
+  const f = attributsFinaux(a)
+  return { ...f, agi: Math.max(0, f.agi + protection(a).malusDex) }
+}
 
 export const stadeCorruption = (n: number) =>
   [...CREATION.corruption].reverse().find((s) => n >= s.min)!

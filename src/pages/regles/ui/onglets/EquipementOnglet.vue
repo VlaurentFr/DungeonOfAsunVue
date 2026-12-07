@@ -179,7 +179,7 @@
         <div class="card card-container">
           <div class="flex-between mb-2">
             <h4 class="title-md">Plates de Fer</h4>
-            <span class="text-primary font-bold text-xs">PR 7</span>
+            <span class="text-primary font-bold text-xs">PR 5</span>
           </div>
           <div class="text-xs text-outline">Malus DEX : -2 | Prix : 250 EC</div>
         </div>

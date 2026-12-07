@@ -123,7 +123,7 @@
       ["Cuir Souple", "1", "0", "20 EC"],
       ["Armure Matelassée", "2", "0", "45 EC"],
       ["Cotte de Mailles", "4", "-1", "150 EC"],
-      ["Plates de Fer", "7", "-2", "250 EC"],
+      ["Plates de Fer", "5", "-2", "250 EC"],
       ["Bouclier léger", "+1", "0", "35 EC"],
       ["Pavois (lourd)", "+3", "-1", "50 EC"]
     ]

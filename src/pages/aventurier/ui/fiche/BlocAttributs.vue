@@ -4,15 +4,17 @@
   import {
     CLES,
     LIBELLES,
+    attributsEnCombat,
     attributsFinaux,
     bonusSang,
-    maitrisesActives,
-    prMax,
+    protection,
     rangPersonnage,
+    rangPourXp,
     type Aventurier,
     type Cle
   } from '@/entities/aventurier'
   import { peutMonter } from '@/features/faire-evoluer-aventurier'
+  import { fr } from '../../lib/format-nombre'
 
   // Les champs écrivent directement dans l’aventurier : le conteneur sauvegarde ce même objet (voulu).
   const props = defineProps<{ aventurier: Aventurier }>()
@@ -27,7 +29,21 @@
     (props.aventurier.attributs[c] = Math.max(0, Math.min(20, props.aventurier.attributs[c] + pas)))
   const changerRang = (c: Cle, pas: number) =>
     (props.aventurier.pointsLibres[c] = Math.max(0, props.aventurier.pointsLibres[c] + pas))
-  const esquive = computed(() => CREATION.esquive.find((e) => f.value.agi >= e.dex_min)?.malus ?? 0)
+  const pr = computed(() => protection(props.aventurier))
+  // Toutes les maîtrises, les plus travaillées d’abord ; sans XP, elles restent au rang E
+  const maitrises = computed(() =>
+    CREATION.maitrises.liste
+      .map((nom) => {
+        const xp = props.aventurier.maitrises[nom] ?? 0
+        return { nom, ...rangPourXp(xp), xp }
+      })
+      .sort((a, b) => b.xp - a.xp)
+  )
+  // Esquive et jets de touche se font avec la DEX alourdie par l’armure portée
+  const combat = computed(() => attributsEnCombat(props.aventurier))
+  const esquive = computed(
+    () => CREATION.esquive.find((e) => combat.value.agi >= e.dex_min)?.malus ?? 0
+  )
 </script>
 
 <template>
@@ -75,7 +91,7 @@
         :key="c"
       >
         <dt>{{ LIBELLES[c] }}</dt>
-        <dd>{{ f[c] }}</dd>
+        <dd :class="{ alourdi: combat[c] !== f[c] }">{{ combat[c] }}</dd>
         <template v-if="edition">
           <span
             v-for="r in [
@@ -113,6 +129,11 @@
             +{{ aventurier.pointsLibres[c] }} rang</template
           ></small
         >
+        <small
+          v-if="combat[c] !== f[c]"
+          class="armure"
+          >{{ combat[c] - f[c] }} armure ({{ f[c] }} sans)</small
+        >
         <button
           v-if="!edition && peutMonter(aventurier, c)"
           type="button"
@@ -130,16 +151,40 @@
         <dd>{{ esquive }} au seuil des attaquants</dd>
       </div>
       <div>
-        <dt>PR maximale</dt>
-        <dd>{{ prMax(aventurier) }} (rang {{ rangPersonnage(aventurier).rang }})</dd>
+        <dt>Protection</dt>
+        <dd :class="{ depasse: pr.portee > pr.max }">
+          PR {{ pr.efficace }} / {{ pr.max }} max (rang
+          {{ rangPersonnage(aventurier).rang }})<template v-if="pr.portee > pr.max">
+            · {{ pr.portee }} portée, surplus sans effet</template
+          >
+        </dd>
       </div>
+      <div v-if="pr.malusDex">
+        <dt>Malus de DEX de l’armure</dt>
+        <dd class="depasse">{{ pr.malusDex }}</dd>
+      </div>
+    </dl>
+    <h3
+      id="t-maitrises"
+      class="sous-titre"
+    >
+      Maîtrises
+    </h3>
+    <dl
+      class="combat"
+      aria-labelledby="t-maitrises"
+    >
       <div
-        v-for="m in maitrisesActives(aventurier)"
+        v-for="m in maitrises"
         :key="m.nom"
+        :class="{ sans: !m.xp }"
       >
-        <dt>{{ m.nom }} {{ m.rang }}</dt>
+        <dt>
+          {{ m.nom }} {{ m.rang }}
+          <small>{{ LIBELLES[ATTR_MAITRISE[m.nom] ?? 'for'] }} · {{ fr(m.xp) }} XP</small>
+        </dt>
         <dd>
-          d20 ≤ {{ f[ATTR_MAITRISE[m.nom] ?? 'for'] + m.touche
+          d20 ≤ {{ combat[ATTR_MAITRISE[m.nom] ?? 'for'] + m.touche
           }}<template v-if="m.de"> · dégâts +{{ m.de }}</template>
         </dd>
       </div>
@@ -192,6 +237,10 @@
     color: var(--text-muted);
     font-size: var(--font-size-xs);
     text-align: center;
+  }
+  .attributs dd.alourdi,
+  .attributs small.armure {
+    color: var(--text-accent);
   }
   .entete {
     display: flex;
@@ -303,5 +352,22 @@
     margin: 0;
     color: var(--text-primary);
     text-align: right;
+  }
+  .combat dd.depasse {
+    color: var(--text-accent);
+  }
+  /* Collé à sa liste : la carte espace ses blocs, on reprend une partie de cet écart */
+  .sous-titre {
+    margin: 0 0 calc(-1 * var(--spacing-2));
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+  }
+  .combat dt small {
+    margin-left: var(--spacing-1);
+    color: var(--text-subtle);
+    font-size: var(--font-size-xs);
+  }
+  .combat > div.sans :is(dt, dd) {
+    color: var(--text-subtle);
   }
 </style>

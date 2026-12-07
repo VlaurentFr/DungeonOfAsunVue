@@ -4,6 +4,24 @@ export const CLES: Cle[] = ['for', 'agi', 'int', 'cha']
 export const LIBELLES: Record<Cle, string> = { for: 'FOR', agi: 'DEX', int: 'INT', cha: 'SAG' }
 export type Attributs = Record<Cle, number>
 
+export type TypeObjet = 'arme' | 'armure' | 'objet'
+export const TYPES_OBJET: TypeObjet[] = ['arme', 'armure', 'objet']
+export type Objet = {
+  nom: string
+  /** Propriétés ou effet, en texte libre */
+  detail: string
+  qte: number
+  type: TypeObjet
+  /** Porté ou en main ; sinon dans le sac */
+  equipe: boolean
+  /** Arme : dés de dégâts (« 1d8 ») et attribut de touche (« FOR ») */
+  degats: string
+  attribut: string
+  /** Armure ou bouclier : protection et malus de DEX (négatif ou 0) */
+  pr: number
+  malusDex: number
+}
+
 export const SCHEMA = 1
 // Ici et non dans la feature de création : normaliser en a besoin pour borner l'acte
 export const ACTES = ['Le Sang', "L'Âme", "L'Acier", 'Le Corps', 'La Vie', 'Le Passé'] as const
@@ -33,7 +51,7 @@ export type Aventurier = {
   /** Avantage d'un métier inventé (les métiers officiels ont le leur dans les règles) */
   metierTexte: string
   set: string
-  equipement: { nom: string; detail: string; qte: number }[]
+  equipement: Objet[]
   ec: number
   etat: {
     pv: number | null

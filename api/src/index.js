@@ -7,6 +7,20 @@ import { router as personnages } from './personnages.js';
 import { router as campagnes } from './campagnes.js';
 
 const app = express();
+app.disable('x-powered-by');
+
+// En-têtes de sécurité : l'API ne sert que du JSON, elle n'a rien à charger ni à afficher dans un cadre
+app.use((_req, res, next) => {
+  res.set({
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+  });
+  // HTTPS imposé au navigateur pour un an, seulement en production (en local, l'API tourne en HTTP)
+  if (process.env.NODE_ENV === 'production') res.set('Strict-Transport-Security', 'max-age=31536000');
+  next();
+});
 
 // Derrière le serveur de l'hébergeur, l'adresse du visiteur arrive dans X-Forwarded-For :
 // sans ce réglage, tous les visiteurs auraient l'IP du proxy et partageraient les mêmes limites.
