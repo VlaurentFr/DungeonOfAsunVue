@@ -37,8 +37,9 @@ const limiteInscription = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standa
 const limiteConnexion = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false });
 app.use('/auth/inscription', limiteInscription);
 app.use('/auth/connexion', limiteConnexion);
-// La suppression vérifie aussi un mot de passe : même limite contre le devinage
+// La suppression et le changement de mot de passe vérifient aussi un mot de passe : même limite contre le devinage
 app.use('/auth/compte', limiteConnexion);
+app.use('/auth/mot-de-passe', limiteConnexion);
 
 app.get('/health', (_req, res) => {
   res.json({ ok: true });

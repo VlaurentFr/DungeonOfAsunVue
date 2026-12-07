@@ -15,14 +15,18 @@ const HASH_FACTICE = bcrypt.hashSync('mot-de-passe-factice', COUT_BCRYPT);
 
 const hash = (jeton) => crypto.createHash('sha256').update(jeton).digest('hex');
 
-export function valideInscription({ pseudo, password }) {
-  if (typeof pseudo !== 'string' || !PSEUDO.test(pseudo)) {
-    return 'Pseudo invalide : 3 à 24 caractères (lettres, chiffres, _ ou -).';
-  }
+export function valideMotDePasse(password) {
   if (typeof password !== 'string' || password.length < 10 || password.length > 200) {
     return 'Mot de passe invalide : entre 10 et 200 caractères.';
   }
   return null;
+}
+
+export function valideInscription({ pseudo, password }) {
+  if (typeof pseudo !== 'string' || !PSEUDO.test(pseudo)) {
+    return 'Pseudo invalide : 3 à 24 caractères (lettres, chiffres, _ ou -).';
+  }
+  return valideMotDePasse(password);
 }
 
 async function creerSession(res, userId) {
@@ -119,6 +123,27 @@ router.post('/deconnexion', async (req, res, next) => {
 router.get('/moi', (req, res) => {
   if (!req.user) return res.status(401).json({ erreur: 'Connexion requise.' });
   res.json(req.user);
+});
+
+// Changement de mot de passe : l'actuel est exigé. Les autres appareils sont déconnectés,
+// celui-ci garde sa session (un mot de passe volé ne laisse pas de session ouverte ailleurs).
+router.put('/mot-de-passe', async (req, res, next) => {
+  try {
+    if (!req.user) return res.status(401).json({ erreur: 'Connexion requise.' });
+    const { actuel, nouveau } = req.body ?? {};
+    const erreur = valideMotDePasse(nouveau);
+    if (erreur) return res.status(400).json({ erreur: erreur.replace('Mot de passe', 'Nouveau mot de passe') });
+
+    const [rows] = await pool.query('SELECT password_hash FROM users WHERE id = ?', [req.user.id]);
+    const ok = await bcrypt.compare(String(actuel ?? ''), rows[0]?.password_hash ?? HASH_FACTICE);
+    if (!ok) return res.status(403).json({ erreur: 'Mot de passe actuel incorrect.' });
+
+    await pool.query('UPDATE users SET password_hash = ? WHERE id = ?', [await bcrypt.hash(nouveau, COUT_BCRYPT), req.user.id]);
+    await pool.query('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?', [req.user.id, hash(req.cookies[COOKIE])]);
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
 });
 
 // Suppression définitive : la base efface en cascade fiches, campagnes, invitations et sessions.

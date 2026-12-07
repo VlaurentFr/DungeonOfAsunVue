@@ -7,7 +7,31 @@
   import MesPersonnages from './MesPersonnages.vue'
   import MesCampagnes from './MesCampagnes.vue'
 
-  const { compte, inscrire, connecter } = useCompte()
+  const { compte, inscrire, connecter, changerMotDePasse } = useCompte()
+
+  // Changement de mot de passe, déplié dans la carte d'identité
+  const changement = ref(false)
+  const mdp = ref({ actuel: '', nouveau: '', confirmation: '' })
+  const erreurMdp = ref('')
+  function fermerChangement() {
+    changement.value = false
+    mdp.value = { actuel: '', nouveau: '', confirmation: '' }
+    erreurMdp.value = ''
+  }
+  async function changer() {
+    erreurMdp.value = ''
+    if (mdp.value.nouveau !== mdp.value.confirmation) {
+      erreurMdp.value = 'Les deux saisies du nouveau mot de passe ne correspondent pas.'
+      return
+    }
+    try {
+      await changerMotDePasse(mdp.value.actuel, mdp.value.nouveau)
+      fermerChangement()
+      toast.success('Mot de passe changé. Vos autres appareils ont été déconnectés.')
+    } catch (err) {
+      erreurMdp.value = err instanceof ApiError ? err.message : 'Impossible de joindre le serveur.'
+    }
+  }
 
   async function sortir() {
     try {
@@ -87,13 +111,88 @@
         <h2 class="pseudo">{{ compte.pseudo }}</h2>
         <p class="discret">Connecté sur cet appareil.</p>
       </div>
-      <button
-        type="button"
-        class="btn-sobre"
-        @click="sortir"
+      <div class="actions-ligne">
+        <button
+          v-if="!changement"
+          type="button"
+          class="btn-sobre"
+          @click="changement = true"
+        >
+          Changer le mot de passe
+        </button>
+        <button
+          type="button"
+          class="btn-sobre"
+          @click="sortir"
+        >
+          Se déconnecter
+        </button>
+      </div>
+
+      <form
+        v-if="changement"
+        class="formulaire changement"
+        @submit.prevent="changer"
       >
-        Se déconnecter
-      </button>
+        <label>
+          Mot de passe actuel
+          <input
+            v-model="mdp.actuel"
+            type="password"
+            required
+            autocomplete="current-password"
+          />
+        </label>
+        <label>
+          Nouveau mot de passe
+          <input
+            v-model="mdp.nouveau"
+            type="password"
+            required
+            minlength="10"
+            maxlength="200"
+            autocomplete="new-password"
+          />
+        </label>
+        <label>
+          Nouveau mot de passe, une seconde fois
+          <input
+            v-model="mdp.confirmation"
+            type="password"
+            required
+            minlength="10"
+            maxlength="200"
+            autocomplete="new-password"
+          />
+        </label>
+        <p class="avertissement">
+          Notez-le bien : sans adresse e-mail, un mot de passe oublié ne peut pas être récupéré. Vos
+          autres appareils seront déconnectés.
+        </p>
+        <p
+          v-if="erreurMdp"
+          class="erreur"
+          role="alert"
+        >
+          {{ erreurMdp }}
+        </p>
+        <div class="actions-ligne">
+          <button
+            type="submit"
+            class="btn-sobre"
+            :disabled="!mdp.actuel || !mdp.nouveau || !mdp.confirmation"
+          >
+            Enregistrer le mot de passe
+          </button>
+          <button
+            type="button"
+            class="btn-sobre"
+            @click="fermerChangement"
+          >
+            Annuler
+          </button>
+        </div>
+      </form>
     </section>
 
     <template v-if="compte">
@@ -201,6 +300,15 @@
           :autocomplete="mode === 'inscription' ? 'new-password' : 'current-password'"
         />
       </label>
+
+      <p
+        v-if="mode === 'inscription'"
+        class="avertissement"
+      >
+        Notez bien votre mot de passe : le site ne demande pas d’adresse e-mail, il n’existe donc
+        aucun moyen de le récupérer s’il est oublié. Vous pourrez le changer ensuite depuis Mon
+        compte.
+      </p>
 
       <input
         v-model="sitWeb"
@@ -317,6 +425,25 @@
     margin: 0;
     color: var(--color-danger-text);
   }
+  /* Ce qui demande l'attention sans être une erreur : filet cuivré à gauche */
+  .avertissement {
+    margin: 0;
+    padding: var(--spacing-2) var(--spacing-3);
+    border-left: 2px solid var(--color-secondary);
+    background: var(--bg-surface-container);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+  }
+  /* Changement de mot de passe : sous l'identité, sur toute la largeur de la carte */
+  .changement {
+    flex-basis: 100%;
+    max-width: none;
+    padding-top: var(--spacing-5);
+    border-top: 1px solid var(--divider-color);
+  }
+  .changement > * {
+    max-width: 28rem;
+  }
   .piege {
     position: absolute;
     left: -9999px;
@@ -367,6 +494,7 @@
   /* Connecté : carte d'identité */
   .identite {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-5);
     padding: var(--spacing-5);
@@ -401,11 +529,11 @@
   }
 
   @media (max-width: 600px) {
-    .identite {
-      flex-wrap: wrap;
-    }
-    .identite .btn-sobre {
+    .identite > .actions-ligne {
       flex: 1 1 100%;
+    }
+    .identite > .actions-ligne .btn-sobre {
+      flex: 1 1 auto;
     }
   }
 </style>

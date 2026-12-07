@@ -42,10 +42,24 @@ export function useCompte() {
     compte.value = null
   }
 
+  // Les autres appareils sont déconnectés par le serveur ; celui-ci reste connecté
+  async function changerMotDePasse(actuel: string, nouveau: string) {
+    await api('/auth/mot-de-passe', { method: 'PUT', body: { actuel, nouveau } })
+  }
+
   // Session expirée côté serveur : on quitte l'état connecté, sans appel réseau
   const oublierSession = () => {
     compte.value = null
   }
 
-  return { compte, chargerSession, inscrire, connecter, deconnecter, supprimerCompte, oublierSession }
+  return {
+    compte,
+    chargerSession,
+    inscrire,
+    connecter,
+    deconnecter,
+    supprimerCompte,
+    changerMotDePasse,
+    oublierSession
+  }
 }

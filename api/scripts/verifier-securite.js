@@ -91,6 +91,18 @@ check('Ses copies sont parties avec', (await appel(mj, 'GET', `/campagnes/${jeta
 check('Brom n’a plus accès', (await appel(brom, 'GET', `/campagnes/${jetable}/fiches`)).status, 404);
 check('Quitter deux fois', (await appel(brom, 'DELETE', `/campagnes/${jetable}/membres/${idBrom}`)).status, 404);
 
+// 8. Changement de mot de passe (Brom change puis remet le mot de passe de test)
+const brom2 = await connecter('Joueur_Brom'); // deuxième appareil
+const changer = (qui, actuel, nouveau) => appel(qui, 'PUT', '/auth/mot-de-passe', { actuel, nouveau }, nouvelleIp());
+check('Sans connexion', (await changer(null, MDP, 'nouveau-mot-de-passe-1')).status, 401);
+check('Mot de passe actuel faux', (await changer(brom, 'faux', 'nouveau-mot-de-passe-1')).status, 403);
+check('Nouveau trop court', (await changer(brom, MDP, 'court')).status, 400);
+check('Changement accepté', (await changer(brom, MDP, 'nouveau-mot-de-passe-1')).status, 200);
+check('Cet appareil reste connecté', (await appel(brom, 'GET', '/auth/moi')).status, 200);
+check('L’autre appareil est déconnecté', (await appel(brom2, 'GET', '/auth/moi')).status, 401);
+check('Ancien mot de passe refusé', (await appel(null, 'POST', '/auth/connexion', { pseudo: 'Joueur_Brom', password: MDP }, nouvelleIp())).status, 401);
+check('Remise du mot de passe de test', (await changer(brom, 'nouveau-mot-de-passe-1', MDP)).status, 200);
+
 for (const id of creees) await appel(mj, 'DELETE', `/campagnes/${id}`);
 const [[{ n: restantes }]] = await pool.query("SELECT COUNT(*) AS n FROM campaigns WHERE nom LIKE 'Jetable %'");
 check('Campagnes jetables nettoyées', restantes, 0);
