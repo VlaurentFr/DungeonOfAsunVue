@@ -117,5 +117,33 @@ export function normaliserSeance(brut: unknown): Seance {
   }
 }
 
+const ORDRE_RANGS = ['E', 'D', 'C', 'B', 'A', 'S', 'M', 'H']
+
+/**
+ * Nouvelle séance préparée pour un groupe (fiches d'une campagne) : nombre et noms des PJ,
+ * rang du groupe = rang médian des PJ (bas en cas d'égalité), E à C comptant comme « débutants ».
+ */
+export function seancePourGroupe(pjs: { nom: string; rang: string | null }[]): Seance {
+  const s = nouvelleSeance()
+  if (!pjs.length) return s
+  const groupe = pjs.slice(0, 8)
+  const rangs = groupe
+    .map((p) => ORDRE_RANGS.indexOf(p.rang ?? ''))
+    .filter((i) => i >= 0)
+    .sort((a, b) => a - b)
+  const median = rangs.length ? ORDRE_RANGS[rangs[Math.floor((rangs.length - 1) / 2)]] : null
+  const rangId =
+    median && ['E', 'D', 'C'].includes(median) ? 'debutant' : parmi(median, B.rangs, s.rangId)
+  return {
+    ...s,
+    nbPj: groupe.length,
+    nomsPj: ajusterNoms(
+      groupe.map((p) => p.nom),
+      groupe.length
+    ),
+    rangId
+  }
+}
+
 /** Rang des récompenses (C, B, A, S) correspondant au rang de budget de la séance */
 export const rangRecompenses = (rangId: string) => (rangId === 'debutant' ? 'C' : rangId)

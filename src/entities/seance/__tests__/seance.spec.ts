@@ -1,6 +1,36 @@
 import { describe, expect, it } from 'vitest'
 import { MONSTRES } from '@/entities/monstre'
-import { normaliserSeance, nouvelleSeance, rangRecompenses } from '../lib/seance'
+import { normaliserSeance, nouvelleSeance, rangRecompenses, seancePourGroupe } from '../lib/seance'
+
+describe('séance préparée pour un groupe de campagne', () => {
+  it('reprend le nombre et les noms des PJ, et le rang médian du groupe', () => {
+    const s = seancePourGroupe([
+      { nom: 'Aelys', rang: 'H' },
+      { nom: 'Brom', rang: 'E' },
+      { nom: '', rang: 'B' }
+    ])
+    expect(s.nbPj).toBe(3)
+    expect(s.nomsPj).toEqual(['Aelys', 'Brom', 'PJ 3'])
+    expect(s.rangId).toBe('B')
+  })
+
+  it('compte E à C comme débutants, prend le rang bas en cas d’égalité et plafonne à 8 PJ', () => {
+    expect(
+      seancePourGroupe([
+        { nom: 'A', rang: 'D' },
+        { nom: 'B', rang: 'A' }
+      ]).rangId
+    ).toBe('debutant')
+    const dix = Array.from({ length: 10 }, (_, i) => ({ nom: `P${i}`, rang: null }))
+    const s = seancePourGroupe(dix)
+    expect(s.nbPj).toBe(8)
+    expect(s.rangId).toBe(nouvelleSeance().rangId)
+  })
+
+  it('sans fiche, repart d’une séance neuve', () => {
+    expect(seancePourGroupe([])).toEqual(nouvelleSeance())
+  })
+})
 
 describe('séance des outils du MJ', () => {
   it('repart des défauts quand la donnée enregistrée est absente ou abîmée', () => {

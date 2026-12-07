@@ -3,6 +3,7 @@ export {
   nouvelleSeance,
   normaliserSeance,
   rangRecompenses,
+  seancePourGroupe,
   type RencontreSeance,
   type Seance
 } from './lib/seance'

@@ -4,6 +4,7 @@
   import { toast } from 'vue3-toastify'
   import { ApiError } from '@/shared/api'
   import { useCompte } from '@/entities/compte'
+  import { seancePourGroupe, useSeance } from '@/entities/seance'
   import { normaliser, resume, synchroniser } from '@/entities/aventurier'
   import {
     accepterInvitation,
@@ -141,6 +142,27 @@
     } catch (err) {
       toast.error(messageErreur(err))
     }
+  }
+
+  // MJ : nouvelle séance des outils du MJ, préremplie avec les fiches de la table.
+  // Une séance déjà entamée (rencontre, combat) n'est remplacée qu'après confirmation.
+  const { seance } = useSeance()
+  const aRemplacer = ref(false)
+  function preparer(confirme = false) {
+    const s = seance.value
+    const entamee =
+      s.rencontre.creatures.length > 0 ||
+      s.rencontre.surMesure.length > 0 ||
+      s.combat.individus.length > 0
+    if (entamee && !confirme) {
+      aRemplacer.value = true
+      return
+    }
+    seance.value = seancePourGroupe(
+      fiches.value.map((f) => ({ nom: f.nom, rang: chiffres(f)?.rang ?? null }))
+    )
+    // Première étape de la préparation : la situation
+    router.push('/outils-mj?outil=situation')
   }
 
   // MJ : exclure un joueur ou annuler une invitation (confirmation dans la ligne)
@@ -289,6 +311,59 @@
     </section>
 
     <template v-if="campagne && campagne.role !== 'invitation'">
+      <!-- MJ : ouvrir les outils du MJ avec les fiches de la table -->
+      <section
+        v-if="estMj"
+        class="preparer framed"
+      >
+        <template v-if="!aRemplacer">
+          <p>
+            <strong>Préparer ma séance</strong>
+            <span>
+              {{
+                fiches.length
+                  ? `Les outils du MJ s’ouvrent avec les ${Math.min(fiches.length, 8)} fiche${
+                      fiches.length > 1 ? 's' : ''
+                    } de la table : noms des PJ et rang du groupe.`
+                  : 'Aucune fiche sur la table : les outils du MJ s’ouvriront avec une séance vide.'
+              }}
+            </span>
+          </p>
+          <button
+            type="button"
+            class="btn-grand primaire orn-aucun"
+            @click="preparer()"
+          >
+            Préparer ma séance
+          </button>
+        </template>
+        <template v-else>
+          <p>
+            <strong>Une séance est déjà en cours dans les outils du MJ.</strong>
+            <span
+              >La remplacer par une séance neuve pour cette table ? Sa rencontre et son combat
+              seront effacés.</span
+            >
+          </p>
+          <div class="actions-ligne">
+            <button
+              type="button"
+              class="btn-sobre danger"
+              @click="preparer(true)"
+            >
+              Oui, remplacer
+            </button>
+            <button
+              type="button"
+              class="btn-sobre"
+              @click="aRemplacer = false"
+            >
+              Annuler
+            </button>
+          </div>
+        </template>
+      </section>
+
       <section
         v-if="estMj"
         class="bloc"
@@ -1121,6 +1196,32 @@
     border-top: 1px solid var(--divider-color);
     color: var(--text-primary);
     font-size: var(--font-size-sm);
+  }
+  /* Préparer ma séance : bandeau du MJ en tête de page */
+  .preparer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    padding: var(--spacing-5);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+  }
+  .preparer p {
+    flex: 1 1 22rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    margin: 0;
+    color: var(--text-secondary);
+  }
+  .preparer strong {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    font-weight: normal;
+    color: var(--text-primary);
   }
   .zone-danger {
     margin-top: var(--spacing-4);
