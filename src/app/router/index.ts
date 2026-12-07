@@ -267,6 +267,7 @@ const router = createRouter({
     {
       path: '/compte/campagnes/:id',
       name: 'campagne',
+      meta: { recharger: true },
       component: () => import('@/pages/campagne').then((m) => m.CampagnePage)
     },
     {
@@ -290,6 +291,7 @@ const router = createRouter({
     {
       path: '/compte/campagnes/:id/fiches/:fid',
       name: 'fiche-campagne',
+      meta: { recharger: true },
       component: () => import('@/pages/campagne').then((m) => m.FicheCampagnePage)
     }
   ]

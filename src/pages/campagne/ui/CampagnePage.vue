@@ -13,13 +13,18 @@
     inviter,
     listerCampagnes,
     listerFiches,
+    listerMembres,
     listerPersonnages,
+    memeResume,
+    modifierFiche,
+    retirerMembre,
     reporterFiche,
     refuserInvitation,
     retirerFiche,
     supprimerCampagne,
     type Campagne,
     type FicheCampagne,
+    type Membre,
     type PersonnageCompte
   } from '@/entities/campagne'
 
@@ -29,6 +34,7 @@
 
   const campagne = ref<Campagne | null>(null)
   const fiches = ref<FicheCampagne[]>([])
+  const membres = ref<Membre[]>([])
   const mesPersonnages = ref<PersonnageCompte[]>([])
   const choix = ref<number | null>(null)
   const pseudoInvite = ref('')
@@ -60,17 +66,31 @@
         })
       )
   )
-  const meta = (f: FicheCampagne) => {
-    const r = resumes.value.get(f.id)
-    return r ? [r.peuple, `Rang ${r.rang}`, r.principale].filter(Boolean).join(' · ') : ''
+  const meta = (f: FicheCampagne) => resumes.value.get(f.id)?.peuple ?? ''
+  // Rang, PV max, PA max : calculés quand on a la fiche, sinon le résumé publié par son joueur
+  const chiffres = (f: FicheCampagne) => resumes.value.get(f.id) ?? f.resume
+
+  // Mes copies dont le résumé public est absent ou périmé (copie neuve, reprise de l'origine) : on le republie.
+  // shortcut: rafraîchi quand le joueur ouvre la campagne ou modifie sa copie, pas depuis Mes aventuriers
+  async function publierResumes() {
+    for (const f of fiches.value) {
+      const r = resumes.value.get(f.id)
+      if (!estMienne(f) || !f.data || !r) continue
+      const pub = { rang: r.rang, pv: r.pv, pa: r.pa }
+      if (memeResume(f.resume, pub)) continue
+      await modifierFiche(id, f.id, f.data, pub).catch(() => {})
+    }
   }
 
   async function charger() {
     try {
       campagne.value = (await listerCampagnes()).find((c) => c.id === id) ?? null
       if (!campagne.value || campagne.value.role === 'invitation') return
-      fiches.value = await listerFiches(id)
-      if (estMembre.value) mesPersonnages.value = await listerPersonnages()
+      ;[fiches.value, membres.value] = await Promise.all([listerFiches(id), listerMembres(id)])
+      if (estMembre.value) {
+        mesPersonnages.value = await listerPersonnages()
+        publierResumes()
+      }
     } catch (err) {
       toast.error(messageErreur(err))
     }
@@ -108,6 +128,35 @@
     }
   }
 
+  // MJ : exclure un joueur ou annuler une invitation (confirmation dans la ligne)
+  const aExclure = ref<number | null>(null)
+  async function exclure(m: Membre) {
+    try {
+      await retirerMembre(id, m.id)
+      aExclure.value = null
+      toast.info(
+        m.statut === 'invitation'
+          ? `Invitation de ${m.pseudo} annulée.`
+          : `${m.pseudo} a quitté la table.`
+      )
+      await charger()
+    } catch (err) {
+      toast.error(messageErreur(err))
+    }
+  }
+
+  // Joueur : quitter la campagne (ses copies partent avec)
+  async function quitter() {
+    if (!campagne.value || !compte.value) return
+    try {
+      await retirerMembre(id, compte.value.id)
+      toast.info(`Vous avez quitté ${campagne.value.nom}.`)
+      router.push('/compte')
+    } catch (err) {
+      toast.error(messageErreur(err))
+    }
+  }
+
   async function inviterJoueur() {
     const pseudo = pseudoInvite.value.trim()
     if (!pseudo) return
@@ -115,6 +164,7 @@
       await inviter(id, pseudo)
       pseudoInvite.value = ''
       toast.success(`${pseudo} est invité.`)
+      membres.value = await listerMembres(id)
     } catch (err) {
       toast.error(messageErreur(err))
     }
@@ -255,6 +305,82 @@
       </section>
 
       <section
+        class="bloc"
+        aria-labelledby="t-table"
+      >
+        <h2
+          id="t-table"
+          class="orn-title"
+        >
+          La table <span class="nb">{{ membres.filter((m) => m.statut === 'membre').length }}</span>
+        </h2>
+        <p
+          v-if="!membres.length"
+          class="discret"
+        >
+          {{
+            estMj
+              ? 'Personne pour le moment : invitez vos joueurs par leur pseudo.'
+              : 'Aucun joueur.'
+          }}
+        </p>
+        <ul
+          v-else
+          class="membres"
+        >
+          <li
+            v-for="m in membres"
+            :key="m.id"
+          >
+            <span class="pseudo">{{ m.pseudo }}</span>
+            <span
+              v-if="m.statut === 'invitation'"
+              class="attente"
+              >Invitation en attente</span
+            >
+            <template v-if="estMj">
+              <span
+                v-if="aExclure === m.id"
+                class="confirmer-ligne"
+                role="alert"
+              >
+                <span>{{
+                  m.statut === 'invitation'
+                    ? 'Annuler l’invitation ?'
+                    : 'Exclure ce joueur ? Ses copies de fiches dans la campagne seront effacées.'
+                }}</span>
+                <button
+                  type="button"
+                  class="btn-sobre danger"
+                  @click="exclure(m)"
+                >
+                  Oui
+                </button>
+                <button
+                  type="button"
+                  class="btn-sobre"
+                  @click="aExclure = null"
+                >
+                  Non
+                </button>
+              </span>
+              <button
+                v-else
+                type="button"
+                class="lien"
+                :aria-label="`${
+                  m.statut === 'invitation' ? 'Annuler l’invitation de' : 'Exclure'
+                } ${m.pseudo}`"
+                @click="aExclure = m.id"
+              >
+                {{ m.statut === 'invitation' ? 'Annuler' : 'Exclure' }}
+              </button>
+            </template>
+          </li>
+        </ul>
+      </section>
+
+      <section
         v-if="estMembre"
         class="bloc"
         aria-labelledby="t-ajouter"
@@ -337,17 +463,37 @@
                 :class="{ anonyme: !f.nom }"
                 >{{ f.nom || 'Sans nom' }}</span
               >
-              <template v-if="resumes.get(f.id)">
-                <span class="meta">{{ meta(f) }}</span>
-                <span class="jauges">
-                  <span><small>PV</small> {{ resumes.get(f.id)!.pv }}</span>
-                  <span><small>PA</small> {{ resumes.get(f.id)!.pa }}</span>
-                </span>
-              </template>
               <span
-                v-else
+                v-if="meta(f)"
+                class="meta"
+                >{{ meta(f) }}</span
+              >
+              <!-- Valeurs max seulement : les PV et PA courants restent entre le joueur et le MJ -->
+              <dl
+                v-if="chiffres(f)"
+                class="chiffres"
+              >
+                <div>
+                  <dt>Rang</dt>
+                  <dd>{{ chiffres(f)!.rang }}</dd>
+                </div>
+                <div>
+                  <dt>PV max</dt>
+                  <dd>{{ chiffres(f)!.pv }}</dd>
+                </div>
+                <div>
+                  <dt>PA max</dt>
+                  <dd>{{ chiffres(f)!.pa }}</dd>
+                </div>
+              </dl>
+              <span
+                v-if="!f.data"
                 class="reserve"
-                >Seuls son joueur et le MJ en voient le détail.</span
+                >{{
+                  chiffres(f)
+                    ? 'Le reste de la fiche est réservé à son joueur et au MJ.'
+                    : 'Rang et valeurs max apparaîtront quand son joueur ouvrira la campagne.'
+                }}</span
               >
             </component>
 
@@ -475,6 +621,44 @@
               @click="supprimer"
             >
               Oui, supprimer la campagne
+            </button>
+            <button
+              type="button"
+              class="btn-sobre"
+              @click="suppression = false"
+            >
+              Annuler
+            </button>
+          </div>
+        </template>
+      </section>
+
+      <!-- Joueur : quitter la table, à l'écart en bas, même cadre que la suppression du MJ -->
+      <section
+        v-if="estMembre"
+        class="zone-danger"
+        :class="{ ouverte: suppression }"
+      >
+        <button
+          v-if="!suppression"
+          type="button"
+          class="btn-sobre danger"
+          @click="suppression = true"
+        >
+          Quitter la campagne…
+        </button>
+        <template v-else>
+          <p>
+            Quitter {{ campagne.nom }} ? Vos copies de fiches dans cette campagne seront effacées ;
+            vos fiches d’origine ne changent pas. Pour revenir, le MJ devra vous réinviter.
+          </p>
+          <div class="actions-ligne">
+            <button
+              type="button"
+              class="btn-sobre danger"
+              @click="quitter"
+            >
+              Oui, quitter la campagne
             </button>
             <button
               type="button"
@@ -642,17 +826,35 @@
   .reserve {
     color: var(--text-muted);
   }
-  .jauges {
-    display: flex;
-    gap: var(--spacing-4);
-    margin: var(--spacing-1) 0;
-    font-family: var(--font-family-heading);
-    font-size: var(--font-size-lg);
-    color: var(--text-accent);
+  /* Trois cases réglées : rang, PV max, PA max */
+  .chiffres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: var(--spacing-2) 0 var(--spacing-1);
+    border: 1px solid var(--divider-color);
+    border-radius: var(--radius-sm);
   }
-  .jauges small {
+  .chiffres div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: var(--spacing-2) var(--spacing-1);
+  }
+  .chiffres div + div {
+    border-left: 1px solid var(--divider-color);
+  }
+  .chiffres dt {
     color: var(--text-muted);
     font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-spacing-wide);
+  }
+  .chiffres dd {
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-xl);
+    color: var(--text-accent);
+    font-variant-numeric: tabular-nums;
   }
   .outils,
   .confirmer > div {
@@ -703,6 +905,66 @@
   .discret {
     margin: 0;
     color: var(--text-secondary);
+  }
+  .nb {
+    color: var(--text-muted);
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-sm);
+  }
+  /* La table : lignes réglées, comme les panneaux du compte */
+  .membres {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .membres li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-3);
+    min-height: 52px;
+    padding: var(--spacing-1) var(--spacing-2);
+  }
+  .membres li + li {
+    border-top: 1px solid var(--divider-color);
+  }
+  .pseudo {
+    font-family: var(--font-family-decorative);
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+  .attente {
+    padding: 2px var(--spacing-2);
+    border: 1px dashed var(--color-secondary-active);
+    border-radius: var(--radius-xs);
+    color: var(--text-link);
+    font-size: var(--font-size-xs);
+  }
+  .lien {
+    margin-left: auto;
+    min-height: 44px;
+    padding: 0 var(--spacing-3);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-link);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+  }
+  .lien:hover {
+    background: var(--state-hover-overlay);
+    color: var(--text-link-hover);
+  }
+  .confirmer-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-left: auto;
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
   }
   .zone-danger {
     margin-top: var(--spacing-4);

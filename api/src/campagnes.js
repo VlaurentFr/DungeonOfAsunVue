@@ -16,9 +16,18 @@ const MAX_CAMPAGNES = 20; // campagnes menées par un même MJ
 const MAX_JOUEURS = 30; // joueurs et invitations en attente dans une campagne
 const MAX_COPIES = 10; // copies d'un même joueur dans une campagne
 
-// Vue d'une copie de fiche : complète pour le MJ et son propriétaire, réduite (pseudo + nom) pour les autres joueurs.
+// Résumé public envoyé par le propriétaire : rang (lettre) et deux entiers, rien d'autre de la fiche.
+export function valideResume(resume) {
+  const entier = (v) => Number.isInteger(v) && v >= -999 && v <= 9999;
+  if (!resume || typeof resume !== 'object' || Array.isArray(resume)) return null;
+  const { rang, pv, pa } = resume;
+  return typeof rang === 'string' && /^[A-Z]{1,3}$/.test(rang) && entier(pv) && entier(pa) ? { rang, pv, pa } : null;
+}
+
+// Vue d'une copie de fiche : complète pour le MJ et son propriétaire,
+// réduite (pseudo, nom, résumé public) pour les autres joueurs.
 export function vueFiche(copie, role, userId) {
-  const reduite = { id: copie.id, pseudo: copie.pseudo, nom: copie.nom };
+  const reduite = { id: copie.id, pseudo: copie.pseudo, nom: copie.nom, resume: lireData(copie.resume) ?? null };
   if (role !== 'mj' && copie.owner_id !== userId) return reduite;
   return { ...reduite, base_version: copie.base_version, data: lireData(copie.data) };
 }
@@ -139,6 +148,44 @@ router.post('/:id/refuser', async (req, res, next) => {
   }
 });
 
+// Joueurs de la table. Le MJ voit aussi les invitations en attente ; un joueur ne voit que les membres.
+router.get('/:id/membres', async (req, res, next) => {
+  try {
+    const role = await roleDans(req.params.id, req.user.id);
+    if (!role) return res.status(404).json({ erreur: 'Campagne introuvable.' });
+    const [membres] = await pool.query(
+      `SELECT u.id, u.pseudo, m.statut FROM campaign_members m JOIN users u ON u.id = m.user_id
+       WHERE m.campaign_id = ? AND (m.statut = 'membre' OR ?) ORDER BY m.joined_at`,
+      [req.params.id, role === 'mj'],
+    );
+    res.json(membres);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Un joueur quitte la table (uid = lui-même), ou le MJ exclut un joueur / annule une invitation.
+// Les copies de ce joueur dans la campagne partent avec ; ses fiches d'origine ne sont pas touchées.
+router.delete('/:id/membres/:uid', async (req, res, next) => {
+  try {
+    const role = await roleDans(req.params.id, req.user.id);
+    const uid = Number(req.params.uid);
+    const quitter = role === 'membre' && uid === req.user.id;
+    const exclure = role === 'mj' && uid !== req.user.id;
+    if (!quitter && !exclure) return res.status(404).json({ erreur: 'Campagne introuvable.' });
+
+    const [resultat] = await pool.query('DELETE FROM campaign_members WHERE campaign_id = ? AND user_id = ?', [
+      req.params.id,
+      uid,
+    ]);
+    if (!resultat.affectedRows) return res.status(404).json({ erreur: 'Joueur introuvable.' });
+    await pool.query('DELETE FROM campaign_characters WHERE campaign_id = ? AND owner_id = ?', [req.params.id, uid]);
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Copie de ma fiche d'origine dans la campagne. La copie est indépendante : aucune synchro automatique.
 router.post('/:id/fiches', async (req, res, next) => {
   try {
@@ -179,7 +226,7 @@ router.get('/:id/fiches', async (req, res, next) => {
     const role = await roleDans(req.params.id, req.user.id);
     if (!role) return res.status(404).json({ erreur: 'Campagne introuvable.' });
     const [copies] = await pool.query(
-      `SELECT cc.id, cc.owner_id, cc.nom, cc.base_version, cc.data, u.pseudo
+      `SELECT cc.id, cc.owner_id, cc.nom, cc.base_version, cc.data, cc.resume, u.pseudo
        FROM campaign_characters cc JOIN users u ON u.id = cc.owner_id
        WHERE cc.campaign_id = ?`,
       [req.params.id],
@@ -200,9 +247,13 @@ router.put('/:id/fiches/:fid', async (req, res, next) => {
     if (!copies.length) return res.status(404).json({ erreur: 'Fiche introuvable.' });
     const erreur = valideFiche({ nom: copies[0].nom, data: req.body?.data });
     if (erreur) return res.status(400).json({ erreur });
+    // Résumé public facultatif ; absent, l'ancien est gardé
+    const resume = req.body.resume === undefined ? undefined : valideResume(req.body.resume);
+    if (resume === null) return res.status(400).json({ erreur: 'Résumé invalide.' });
 
-    await pool.query('UPDATE campaign_characters SET data = ? WHERE id = ?', [
+    await pool.query('UPDATE campaign_characters SET data = ?, resume = COALESCE(?, resume) WHERE id = ?', [
       JSON.stringify(req.body.data),
+      resume ? JSON.stringify(resume) : null,
       req.params.fid,
     ]);
     res.json({ ok: true });

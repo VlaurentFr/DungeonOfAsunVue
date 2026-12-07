@@ -9,11 +9,19 @@ export interface Campagne {
   role: Role
 }
 
+/** Ce que tous les joueurs de la campagne voient d'une copie : valeurs max, pas les courantes */
+export interface ResumePublic {
+  rang: string
+  pv: number
+  pa: number
+}
+
 /** Copie d'une fiche dans une campagne. Les données complètes ne sont envoyées que pour le MJ et son propriétaire. */
 export interface FicheCampagne {
   id: number
   pseudo: string
   nom: string
+  resume: ResumePublic | null
   base_version?: number
   data?: Record<string, unknown>
 }
@@ -39,6 +47,19 @@ export const accepterInvitation = (id: number) =>
   api(`/campagnes/${id}/accepter`, { method: 'POST' })
 
 export const refuserInvitation = (id: number) => api(`/campagnes/${id}/refuser`, { method: 'POST' })
+
+export interface Membre {
+  id: number
+  pseudo: string
+  statut: 'invitation' | 'membre'
+}
+
+/** Joueurs de la table ; le MJ reçoit aussi les invitations en attente */
+export const listerMembres = (id: number) => api<Membre[]>(`/campagnes/${id}/membres`)
+
+/** Quitter la table (son propre id) ou, pour le MJ, exclure un joueur / annuler une invitation. Ses copies partent avec. */
+export const retirerMembre = (id: number, userId: number) =>
+  api(`/campagnes/${id}/membres/${userId}`, { method: 'DELETE' })
 
 export const listerFiches = (id: number) => api<FicheCampagne[]>(`/campagnes/${id}/fiches`)
 
@@ -68,9 +89,13 @@ export const actualiserFiche = (id: number, ficheId: number) =>
 export const retirerFiche = (id: number, ficheId: number) =>
   api(`/campagnes/${id}/fiches/${ficheId}`, { method: 'DELETE' })
 
-/** Enregistre les modifications faites sur ma copie */
-export const modifierFiche = (id: number, ficheId: number, data: unknown) =>
-  api(`/campagnes/${id}/fiches/${ficheId}`, { method: 'PUT', body: { data } })
+/** Enregistre les modifications faites sur ma copie, avec son résumé public à jour */
+export const modifierFiche = (id: number, ficheId: number, data: unknown, resume: ResumePublic) =>
+  api(`/campagnes/${id}/fiches/${ficheId}`, { method: 'PUT', body: { data, resume } })
+
+/** Le résumé publié est-il celui de la fiche actuelle ? */
+export const memeResume = (a: ResumePublic | null, b: ResumePublic) =>
+  !!a && a.rang === b.rang && a.pv === b.pv && a.pa === b.pa
 
 export const listerPersonnages = () => api<PersonnageCompte[]>('/personnages')
 

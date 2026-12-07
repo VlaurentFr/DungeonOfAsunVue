@@ -4,7 +4,7 @@
   import { toast } from 'vue3-toastify'
   import { ApiError } from '@/shared/api'
   import { useCompte } from '@/entities/compte'
-  import { normaliser, type Aventurier } from '@/entities/aventurier'
+  import { normaliser, resume, type Aventurier } from '@/entities/aventurier'
   import { listerFiches, modifierFiche } from '@/entities/campagne'
   import { FicheVivante } from '@/pages/aventurier'
 
@@ -51,7 +51,8 @@
     aEnvoyer = null
     if (!a) return
     try {
-      await modifierFiche(id, fid, a)
+      const { rang, pv, pa } = resume(a)
+      await modifierFiche(id, fid, a, { rang, pv, pa })
     } catch (err) {
       toast.error(`Modification non enregistrée. ${messageErreur(err)}`)
     }

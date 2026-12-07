@@ -37,7 +37,13 @@
     >Aller au contenu</a
   >
   <DefaultLayout>
-    <RouterView />
+    <!-- meta.recharger : pages qui lisent leur id une seule fois, recréées quand l'id de l'adresse change -->
+    <RouterView v-slot="{ Component, route: r }">
+      <component
+        :is="Component"
+        :key="r.meta.recharger ? r.path : undefined"
+      />
+    </RouterView>
   </DefaultLayout>
   <div
     v-if="intro"

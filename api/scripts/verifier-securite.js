@@ -74,6 +74,23 @@ const origine = (await appel(brom, 'GET', '/personnages')).donnees.find((p) => p
 check('Première copie', (await appel(brom, 'POST', `/campagnes/${jetable}/fiches`, { personnage_id: origine.id })).status, 201);
 check('Même fiche une deuxième fois', (await appel(brom, 'POST', `/campagnes/${jetable}/fiches`, { personnage_id: origine.id })).status, 409);
 
+// 7. Membres : qui voit quoi, quitter, exclure
+const aelys = await connecter('Joueur_Aelys');
+const membres = async (qui) => (await appel(qui, 'GET', `/campagnes/${jetable}/membres`)).donnees;
+const idDe = async (pseudo) => (await membres(mj)).find((m) => m.pseudo === pseudo).id;
+check('Un non-membre ne voit pas la table', (await appel(aelys, 'GET', `/campagnes/${jetable}/membres`)).status, 404);
+await appel(mj, 'POST', `/campagnes/${jetable}/invitations`, { pseudo: 'Joueur_Aelys' });
+check('Le MJ voit membres et invitations', (await membres(mj)).length, 2);
+check('Un joueur ne voit pas les invitations', (await membres(brom)).length, 1);
+check('Brom ne peut pas exclure Aelys', (await appel(brom, 'DELETE', `/campagnes/${jetable}/membres/${await idDe('Joueur_Aelys')}`)).status, 404);
+check('Aelys invitée ne peut pas « quitter »', (await appel(aelys, 'DELETE', `/campagnes/${jetable}/membres/${await idDe('Joueur_Aelys')}`)).status, 404);
+check('Le MJ annule l’invitation d’Aelys', (await appel(mj, 'DELETE', `/campagnes/${jetable}/membres/${await idDe('Joueur_Aelys')}`)).status, 200);
+const idBrom = await idDe('Joueur_Brom');
+check('Brom quitte la campagne', (await appel(brom, 'DELETE', `/campagnes/${jetable}/membres/${idBrom}`)).status, 200);
+check('Ses copies sont parties avec', (await appel(mj, 'GET', `/campagnes/${jetable}/fiches`)).donnees.length, 0);
+check('Brom n’a plus accès', (await appel(brom, 'GET', `/campagnes/${jetable}/fiches`)).status, 404);
+check('Quitter deux fois', (await appel(brom, 'DELETE', `/campagnes/${jetable}/membres/${idBrom}`)).status, 404);
+
 for (const id of creees) await appel(mj, 'DELETE', `/campagnes/${id}`);
 const [[{ n: restantes }]] = await pool.query("SELECT COUNT(*) AS n FROM campaigns WHERE nom LIKE 'Jetable %'");
 check('Campagnes jetables nettoyées', restantes, 0);
