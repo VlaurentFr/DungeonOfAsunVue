@@ -73,10 +73,14 @@
         v-for="m in CREATION.maitrises.liste"
         :key="m"
       >
-        <span class="m-nom"
-          ><strong>{{ m }}</strong
-          >{{ ' ' }}<span class="rang">{{ rangPourXp(aventurier.maitrises[m]).rang }}</span></span
-        >
+        <span class="m-nom">
+          <span
+            class="rang-losange"
+            :class="{ vierge: !aventurier.maitrises[m] }"
+            ><span class="sr-only">Rang </span>{{ rangPourXp(aventurier.maitrises[m]).rang }}</span
+          >
+          <strong>{{ m }}</strong>
+        </span>
         <label class="m-xp">
           <input
             :value="fr(aventurier.maitrises[m])"
@@ -189,10 +193,41 @@
   .m-nom strong {
     color: var(--text-primary);
   }
-  .rang {
-    margin-left: var(--spacing-1);
-    color: var(--text-link);
+  .m-nom {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+  /* Rang dans un losange de cuivre, comme celui du personnage dans l’en-tête */
+  .rang-losange {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--text-primary);
     font-family: var(--font-family-heading);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+  .rang-losange::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-secondary-container);
+    border: 1px solid var(--color-secondary);
+    transform: rotate(45deg) scale(0.74);
+  }
+  /* Maîtrise sans XP : losange éteint */
+  .rang-losange.vierge {
+    color: var(--text-muted);
+  }
+  .rang-losange.vierge::before {
+    background: var(--bg-surface-container-high);
+    border-color: var(--border-strong);
   }
   .m-xp {
     display: inline-flex;
