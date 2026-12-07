@@ -17,6 +17,7 @@
     listerPersonnages,
     memeResume,
     modifierFiche,
+    nbInvitations,
     retirerMembre,
     reporterFiche,
     refuserInvitation,
@@ -67,6 +68,13 @@
       )
   )
   const meta = (f: FicheCampagne) => resumes.value.get(f.id)?.peuple ?? ''
+  // Sous le pseudo : l'invitation en attente, sinon le nombre de fiches posées sur la table
+  const detailMembre = (m: Membre) => {
+    if (m.statut === 'invitation') return 'Invitation en attente'
+    const n = fiches.value.filter((f) => f.pseudo.toLowerCase() === m.pseudo.toLowerCase()).length
+    return n ? `${n} fiche${n > 1 ? 's' : ''}` : 'Aucune fiche pour l’instant'
+  }
+
   // Rang, PV max, PA max : calculés quand on a la fiche, sinon le résumé publié par son joueur
   const chiffres = (f: FicheCampagne) => resumes.value.get(f.id) ?? f.resume
 
@@ -84,7 +92,9 @@
 
   async function charger() {
     try {
-      campagne.value = (await listerCampagnes()).find((c) => c.id === id) ?? null
+      const toutes = await listerCampagnes()
+      campagne.value = toutes.find((c) => c.id === id) ?? null
+      nbInvitations.value = toutes.filter((c) => c.role === 'invitation').length
       if (!campagne.value || campagne.value.role === 'invitation') return
       ;[fiches.value, membres.value] = await Promise.all([listerFiches(id), listerMembres(id)])
       if (estMembre.value) {
@@ -279,7 +289,7 @@
       >
         <h2
           id="t-inviter"
-          class="orn-title"
+          class="titre-section"
         >
           Inviter un joueur
         </h2>
@@ -310,7 +320,7 @@
       >
         <h2
           id="t-table"
-          class="orn-title"
+          class="titre-section"
         >
           La table <span class="nb">{{ membres.filter((m) => m.statut === 'membre').length }}</span>
         </h2>
@@ -331,13 +341,25 @@
           <li
             v-for="m in membres"
             :key="m.id"
+            :class="{ invite: m.statut === 'invitation' }"
           >
-            <span class="pseudo">{{ m.pseudo }}</span>
             <span
-              v-if="m.statut === 'invitation'"
-              class="attente"
-              >Invitation en attente</span
+              class="medaillon"
+              aria-hidden="true"
+              >{{ m.pseudo.charAt(0).toUpperCase() }}</span
             >
+            <span class="texte">
+              <span class="pseudo"
+                >{{ m.pseudo
+                }}<span
+                  v-if="m.id === compte?.id"
+                  class="vous"
+                >
+                  · vous</span
+                ></span
+              >
+              <span class="meta">{{ detailMembre(m) }}</span>
+            </span>
             <template v-if="estMj">
               <span
                 v-if="aExclure === m.id"
@@ -387,7 +409,7 @@
       >
         <h2
           id="t-ajouter"
-          class="orn-title"
+          class="titre-section"
         >
           Ajouter une de mes fiches
         </h2>
@@ -429,7 +451,7 @@
       >
         <h2
           id="t-fiches"
-          class="orn-title"
+          class="titre-section"
         >
           Les fiches
         </h2>
@@ -718,9 +740,20 @@
     flex-direction: column;
     gap: var(--spacing-4);
   }
-  .bloc h2 {
+  /* Sections : sans flèche ornementale (réservée au nom de la campagne), un simple filet */
+  .titre-section {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-3);
     margin: 0;
+    font-family: var(--font-family-heading);
     font-size: var(--font-size-xl);
+  }
+  .titre-section::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--divider-color), transparent);
   }
   .invitation {
     align-items: flex-start;
@@ -911,8 +944,11 @@
     font-family: var(--font-family-body);
     font-size: var(--font-size-sm);
   }
-  /* La table : lignes réglées, comme les panneaux du compte */
+  /* La table : une place par joueur, médaillon à l'initiale comme sur Mon compte */
   .membres {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: var(--spacing-2);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -922,27 +958,61 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-3);
-    min-height: 52px;
-    padding: var(--spacing-1) var(--spacing-2);
+    min-height: 64px;
+    padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-3);
+    background: var(--bg-surface-container);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
   }
-  .membres li + li {
-    border-top: 1px solid var(--divider-color);
+  /* Invitation : place pas encore prise, en pointillés */
+  .membres li.invite {
+    background: transparent;
+    border-style: dashed;
+  }
+  .medaillon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-secondary-active);
+    border-radius: 50%;
+    background: var(--bg-surface-container-high);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-base);
+    color: var(--color-secondary);
+  }
+  .invite .medaillon {
+    border-style: dashed;
+    background: transparent;
+    color: var(--text-muted);
+  }
+  .membres .texte {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
   }
   .pseudo {
-    font-family: var(--font-family-decorative);
-    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
-  .attente {
-    padding: 2px var(--spacing-2);
-    border: 1px dashed var(--color-secondary-active);
-    border-radius: var(--radius-xs);
+  .confirmer-ligne > span {
+    flex-basis: 100%;
+  }
+  .vous {
     color: var(--text-link);
-    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+  }
+  .membres .meta {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+  }
+  .invite .meta {
+    color: var(--text-link);
   }
   .lien {
-    margin-left: auto;
     min-height: 44px;
     padding: 0 var(--spacing-3);
     background: transparent;
@@ -957,12 +1027,15 @@
     background: var(--state-hover-overlay);
     color: var(--text-link-hover);
   }
+  /* La confirmation passe sous le joueur, sur toute la largeur de sa place */
   .confirmer-ligne {
+    flex-basis: 100%;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-2);
-    margin-left: auto;
+    padding-top: var(--spacing-2);
+    border-top: 1px solid var(--divider-color);
     color: var(--text-primary);
     font-size: var(--font-size-sm);
   }

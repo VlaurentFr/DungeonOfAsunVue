@@ -7,6 +7,7 @@
     accepterInvitation,
     creerCampagne,
     listerCampagnes,
+    nbInvitations,
     refuserInvitation,
     type Campagne
   } from '@/entities/campagne'
@@ -22,6 +23,8 @@
 
   async function charger() {
     campagnes.value = await listerCampagnes().catch(() => [])
+    // La pastille de la navigation suit la liste qu'on vient de lire
+    nbInvitations.value = invitations.value.length
   }
   onMounted(charger)
 

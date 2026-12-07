@@ -5,8 +5,25 @@
   import { hasNavbar } from '@/shared/lib'
   import { RechercheArticle } from '@/features/rechercher-article'
   import { ListeMarquePages } from '@/features/marquer-article'
+  import { useCompte } from '@/entities/compte'
+  import { nbInvitations, rafraichirInvitations } from '@/entities/campagne'
 
   const route = useRoute()
+
+  // Pastille d'invitations : relue à la connexion et à chaque changement de page
+  const { compte } = useCompte()
+  watch(
+    [() => compte.value?.id, () => route.path],
+    ([id]) => (id ? rafraichirInvitations() : (nbInvitations.value = 0)),
+    { immediate: true }
+  )
+  const libelleCompte = computed(() =>
+    nbInvitations.value
+      ? `Mon compte, ${nbInvitations.value} invitation${
+          nbInvitations.value > 1 ? 's' : ''
+        } en attente`
+      : 'Mon compte'
+  )
 
   // Liens de lecture ; sous 768 px, tous passent dans le menu burger
   const LIENS = [
@@ -137,8 +154,8 @@
         <RouterLink
           to="/compte"
           class="compte-icone"
-          aria-label="Mon compte"
-          title="Mon compte"
+          :aria-label="libelleCompte"
+          :title="libelleCompte"
           :aria-current="actif('/compte') ? 'page' : undefined"
         >
           <svg
@@ -158,6 +175,12 @@
             />
             <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
           </svg>
+          <span
+            v-if="nbInvitations"
+            class="pastille"
+            aria-hidden="true"
+            >{{ nbInvitations > 9 ? '9+' : nbInvitations }}</span
+          >
         </RouterLink>
         <!-- Téléphone : tous les liens dans un menu burger -->
         <OnClickOutside
@@ -248,11 +271,31 @@
 
 <style scoped>
   .compte-icone {
+    position: relative;
     display: inline-grid;
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
     color: inherit;
+  }
+  /* Invitations en attente : pastille cuivrée, la couleur de ce qui attend une réponse */
+  .pastille {
+    position: absolute;
+    top: -2px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    background: var(--color-secondary);
+    border: 2px solid var(--bg-app);
+    border-radius: 999px;
+    color: var(--bg-app);
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
   }
   .compte-icone[aria-current='page'] {
     opacity: 1;
