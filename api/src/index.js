@@ -33,8 +33,18 @@ app.use(cookieParser());
 // Limitation par IP : création de comptes très lente, connexion limitée pour contrer le devinage.
 // Limite générale large (une synchro complète fait quelques dizaines d'appels) contre l'abus en rafale.
 app.use(rateLimit({ windowMs: 60 * 1000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false }));
-const limiteInscription = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: 'draft-7', legacyHeaders: false });
-const limiteConnexion = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false });
+const limiteInscription = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+});
+const limiteConnexion = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+});
 app.use('/auth/inscription', limiteInscription);
 app.use('/auth/connexion', limiteConnexion);
 // La suppression et le changement de mot de passe vérifient aussi un mot de passe : même limite contre le devinage

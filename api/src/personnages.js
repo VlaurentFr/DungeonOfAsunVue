@@ -41,7 +41,8 @@ router.post('/', async (req, res, next) => {
     if (erreur) return res.status(400).json({ erreur });
 
     const [[{ n }]] = await pool.query('SELECT COUNT(*) AS n FROM characters WHERE owner_id = ?', [req.user.id]);
-    if (n >= MAX_PERSONNAGES) return res.status(403).json({ erreur: `Limite de ${MAX_PERSONNAGES} personnages atteinte.` });
+    if (n >= MAX_PERSONNAGES)
+      return res.status(403).json({ erreur: `Limite de ${MAX_PERSONNAGES} personnages atteinte.` });
 
     const [resultat] = await pool.query('INSERT INTO characters (owner_id, nom, data) VALUES (?, ?, ?)', [
       req.user.id,

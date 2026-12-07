@@ -101,7 +101,8 @@ router.delete('/:id', async (req, res, next) => {
 router.post('/:id/invitations', async (req, res, next) => {
   try {
     const [campagne] = await pool.query('SELECT mj_id FROM campaigns WHERE id = ?', [req.params.id]);
-    if (!campagne.length || campagne[0].mj_id !== req.user.id) return res.status(404).json({ erreur: 'Campagne introuvable.' });
+    if (!campagne.length || campagne[0].mj_id !== req.user.id)
+      return res.status(404).json({ erreur: 'Campagne introuvable.' });
 
     const [joueurs] = await pool.query('SELECT id FROM users WHERE pseudo = ?', [String(req.body?.pseudo ?? '')]);
     if (!joueurs.length) return res.status(404).json({ erreur: 'Joueur introuvable.' });
@@ -113,7 +114,10 @@ router.post('/:id/invitations', async (req, res, next) => {
       return res.status(403).json({ erreur: `Limite de ${MAX_JOUEURS} joueurs et invitations atteinte.` });
     }
 
-    await pool.query('INSERT INTO campaign_members (campaign_id, user_id) VALUES (?, ?)', [req.params.id, joueurs[0].id]);
+    await pool.query('INSERT INTO campaign_members (campaign_id, user_id) VALUES (?, ?)', [
+      req.params.id,
+      joueurs[0].id,
+    ]);
     res.status(201).json({ ok: true });
   } catch (err) {
     if (err.code === 'ER_DUP_ENTRY') return res.status(409).json({ erreur: 'Ce joueur est déjà invité ou membre.' });
@@ -213,7 +217,14 @@ router.post('/:id/fiches', async (req, res, next) => {
     const [resultat] = await pool.query(
       `INSERT INTO campaign_characters (campaign_id, owner_id, source_character_id, base_version, nom, data)
        VALUES (?, ?, ?, ?, ?, ?)`,
-      [req.params.id, req.user.id, req.body.personnage_id, origine.version, origine.nom, JSON.stringify(lireData(origine.data))],
+      [
+        req.params.id,
+        req.user.id,
+        req.body.personnage_id,
+        origine.version,
+        origine.nom,
+        JSON.stringify(lireData(origine.data)),
+      ],
     );
     res.status(201).json({ id: resultat.insertId });
   } catch (err) {

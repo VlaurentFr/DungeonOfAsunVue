@@ -19,7 +19,10 @@ export const quandSessionExpire = (rappel: () => void) => {
   surSessionExpiree = rappel
 }
 
-export async function api<T>(chemin: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
+export async function api<T>(
+  chemin: string,
+  options: { method?: string; body?: unknown } = {}
+): Promise<T> {
   const reponse = await fetch(BASE + chemin, {
     method: options.method ?? 'GET',
     credentials: 'include',
@@ -27,10 +30,17 @@ export async function api<T>(chemin: string, options: { method?: string; body?: 
     body: options.body === undefined ? undefined : JSON.stringify(options.body)
   })
   // Une réponse non JSON (limitation de débit, par exemple) donne un message générique.
-  const json = (await reponse.json().catch(() => ({}))) as { erreur?: string } & Record<string, unknown>
+  const json = (await reponse.json().catch(() => ({}))) as { erreur?: string } & Record<
+    string,
+    unknown
+  >
   if (!reponse.ok) {
     if (reponse.status === 401 && !chemin.startsWith('/auth/')) surSessionExpiree?.()
-    throw new ApiError(reponse.status, json.erreur ?? 'Erreur de communication avec le serveur.', json)
+    throw new ApiError(
+      reponse.status,
+      json.erreur ?? 'Erreur de communication avec le serveur.',
+      json
+    )
   }
   return json as T
 }

@@ -16,7 +16,9 @@ describe('differences', () => {
   })
 
   it('compare les objets et tableaux par leur contenu', () => {
-    expect(differences({ equipement: [{ nom: 'épée' }] }, { equipement: [{ nom: 'épée' }] })).toEqual([])
+    expect(
+      differences({ equipement: [{ nom: 'épée' }] }, { equipement: [{ nom: 'épée' }] })
+    ).toEqual([])
     expect(differences({ equipement: [] }, { equipement: [{ nom: 'épée' }] })).toHaveLength(1)
   })
 })

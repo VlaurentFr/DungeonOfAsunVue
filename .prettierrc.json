@@ -6,5 +6,6 @@
   "printWidth": 100,
   "trailingComma": "none",
   "singleAttributePerLine": true,
-  "vueIndentScriptAndStyle": true
+  "vueIndentScriptAndStyle": true,
+  "endOfLine": "auto"
 }

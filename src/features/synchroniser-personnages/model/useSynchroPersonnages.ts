@@ -29,7 +29,9 @@ export function useSynchroPersonnages() {
 
   watch(etatSynchro, (etat) => {
     if (etat === 'supprime') {
-      toast.warning('Une fiche a été supprimée depuis un autre appareil. Elle a été retirée de ce navigateur.')
+      toast.warning(
+        'Une fiche a été supprimée depuis un autre appareil. Elle a été retirée de ce navigateur.'
+      )
     }
     if (etat === 'conflit') {
       toast.warning('Cette fiche a été modifiée depuis un autre appareil. Rien n’a été écrasé.')

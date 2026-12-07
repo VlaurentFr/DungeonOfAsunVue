@@ -78,8 +78,9 @@ for (const [p, nom] of Object.entries(PERSONNAGES)) {
   }
 
   // 2. Sa copie dans la campagne (créée, ou réparée si elle est incomplète)
-  const copie = verifier(await appel(mj, 'GET', `/campagnes/${id}/fiches`), 'Liste des fiches')
-    .find((f) => f.pseudo === p);
+  const copie = verifier(await appel(mj, 'GET', `/campagnes/${id}/fiches`), 'Liste des fiches').find(
+    (f) => f.pseudo === p,
+  );
   if (!copie) {
     verifier(
       await appel(cookie, 'POST', `/campagnes/${id}/fiches`, { personnage_id: origine.id }),

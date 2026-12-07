@@ -34,10 +34,10 @@ async function creerSession(res, userId) {
   await pool.query('DELETE FROM sessions WHERE expires_at <= NOW()');
   const jeton = crypto.randomBytes(32).toString('base64url');
   // Date d'expiration calculée par la base : pas de décalage de fuseau entre Node et MySQL.
-  await pool.query('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 30 DAY))', [
-    hash(jeton),
-    userId,
-  ]);
+  await pool.query(
+    'INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 30 DAY))',
+    [hash(jeton), userId],
+  );
   res.cookie(COOKIE, jeton, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
@@ -95,10 +95,7 @@ router.post('/connexion', async (req, res, next) => {
       String(pseudo ?? ''),
     ]);
     const utilisateur = rows[0];
-    const ok = await bcrypt.compare(
-      String(password ?? ''),
-      utilisateur ? utilisateur.password_hash : HASH_FACTICE,
-    );
+    const ok = await bcrypt.compare(String(password ?? ''), utilisateur ? utilisateur.password_hash : HASH_FACTICE);
     // Message identique dans les deux cas pour ne pas révéler les pseudos existants.
     if (!utilisateur || !ok) return res.status(401).json({ erreur: 'Pseudo ou mot de passe incorrect.' });
 
@@ -138,8 +135,14 @@ router.put('/mot-de-passe', async (req, res, next) => {
     const ok = await bcrypt.compare(String(actuel ?? ''), rows[0]?.password_hash ?? HASH_FACTICE);
     if (!ok) return res.status(403).json({ erreur: 'Mot de passe actuel incorrect.' });
 
-    await pool.query('UPDATE users SET password_hash = ? WHERE id = ?', [await bcrypt.hash(nouveau, COUT_BCRYPT), req.user.id]);
-    await pool.query('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?', [req.user.id, hash(req.cookies[COOKIE])]);
+    await pool.query('UPDATE users SET password_hash = ? WHERE id = ?', [
+      await bcrypt.hash(nouveau, COUT_BCRYPT),
+      req.user.id,
+    ]);
+    await pool.query('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?', [
+      req.user.id,
+      hash(req.cookies[COOKIE]),
+    ]);
     res.json({ ok: true });
   } catch (err) {
     next(err);

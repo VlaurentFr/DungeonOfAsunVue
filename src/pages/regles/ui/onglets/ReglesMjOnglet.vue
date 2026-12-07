@@ -143,8 +143,8 @@
           ×1,15, Costaud ×2,2, Gros Bonnet ×3, Barbouillé ×1,25).
         </p>
         <p class="text-sm text-outline">
-          Le budget repose sur des simulations sans capacités ni soins,
-          avec la PR plafonnée selon le rang : en jeu, il est juste à environ 15 % près.
+          Le budget repose sur des simulations sans capacités ni soins, avec la PR plafonnée selon
+          le rang : en jeu, il est juste à environ 15 % près.
         </p>
         <RouterLink
           :to="{ path: '/outils-mj', query: { outil: 'rencontre' } }"

@@ -6,7 +6,10 @@ let reponse: (chemin: string, method: string) => unknown = () => ({})
 
 vi.mock('@/shared/api', () => {
   class ApiError extends Error {
-    constructor(public status: number, message = '') {
+    constructor(
+      public status: number,
+      message = ''
+    ) {
       super(message)
     }
   }
@@ -72,7 +75,8 @@ describe('synchro des aventuriers', () => {
 
   it('une modification refusée (conflit) n’est pas écrasée par la fiche du serveur', async () => {
     const m = await charger()
-    reponse = (c, meth) => (meth === 'POST' ? { id: 3, version: 1 } : c === '/personnages' ? [] : {})
+    reponse = (c, meth) =>
+      meth === 'POST' ? { id: 3, version: 1 } : c === '/personnages' ? [] : {}
     m.activerSynchro(1)
     const { creer, enregistrer, trouver } = m.useAventuriers()
     const id = creer()

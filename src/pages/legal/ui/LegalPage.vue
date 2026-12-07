@@ -118,7 +118,9 @@
         },
         {
           titre: 'Droit applicable',
-          paragraphes: ['Les présentes conditions sont soumises au droit français. Dernière mise à jour : [date].']
+          paragraphes: [
+            'Les présentes conditions sont soumises au droit français. Dernière mise à jour : [date].'
+          ]
         }
       ]
     }
