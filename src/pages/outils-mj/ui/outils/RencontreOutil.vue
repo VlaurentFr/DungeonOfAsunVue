@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { Switch } from '@/shared/ui/switch'
   // Une seule liste de rencontre : créatures du bestiaire (générées ou ajoutées) et lignes sur mesure.
   // Elle vit dans la séance : elle survit au rechargement et suit « Nouvelle séance ».
   import { BoutonGrand, ListeDeroulante } from '@/shared/ui'
@@ -271,10 +272,7 @@
           </div>
 
           <label class="case">
-            <input
-              v-model="melange"
-              type="checkbox"
-            />
+            <Switch v-model="melange" />
             <span>Mélange libre (ignorer les groupes de créatures)</span>
           </label>
 
@@ -715,11 +713,6 @@
     color: var(--text-secondary);
     font-size: var(--font-size-sm);
     cursor: pointer;
-  }
-  .case input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--color-primary);
   }
 
   /* Situation de la séance : rappel, avec le chemin pour la changer */

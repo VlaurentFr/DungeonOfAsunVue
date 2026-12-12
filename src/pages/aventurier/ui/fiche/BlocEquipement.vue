@@ -1,4 +1,11 @@
 <script setup lang="ts">
+  import {
+    NumberField,
+    NumberFieldContent,
+    NumberFieldDecrement,
+    NumberFieldIncrement,
+    NumberFieldInput
+  } from '@/shared/ui/number-field'
   import { ListeDeroulante } from '@/shared/ui'
   import { computed, nextTick, ref } from 'vue'
   import {
@@ -90,10 +97,6 @@
     ouvert.value = null
   }
 
-  const changerQte = (i: number, delta: number) => {
-    const o = props.aventurier.equipement[i]
-    o.qte = Math.max(1, o.qte + delta)
-  }
   const retirerObjet = (i: number) => props.aventurier.equipement.splice(i, 1)
 </script>
 
@@ -199,22 +202,21 @@
             <small v-if="o.detail">{{ o.detail }}</small>
           </div>
           <div class="qte">
-            <button
-              type="button"
-              :aria-label="`Un ${o.nom} de moins`"
-              :disabled="o.qte <= 1"
-              @click="changerQte(i, -1)"
+            <NumberField
+              :model-value="o.qte"
+              :min="1"
+              :format-options="{ useGrouping: false }"
+              @update:model-value="(v) => v !== undefined && (o.qte = v)"
             >
-              −
-            </button>
-            <span>{{ o.qte }}</span>
-            <button
-              type="button"
-              :aria-label="`Un ${o.nom} de plus`"
-              @click="changerQte(i, 1)"
-            >
-              +
-            </button>
+              <NumberFieldContent class="tw:gap-1">
+                <NumberFieldDecrement :aria-label="`Un ${o.nom} de moins`" />
+                <NumberFieldInput
+                  class="tw:w-[3ch]"
+                  :aria-label="`Quantité de ${o.nom}`"
+                />
+                <NumberFieldIncrement :aria-label="`Un ${o.nom} de plus`" />
+              </NumberFieldContent>
+            </NumberField>
             <button
               type="button"
               class="retirer"
@@ -518,11 +520,6 @@
     flex: none;
     align-items: center;
     gap: var(--spacing-1);
-  }
-  .qte span {
-    min-width: 2ch;
-    text-align: center;
-    color: var(--text-primary);
   }
   .ajout,
   .ajout-objet {

@@ -18,9 +18,9 @@ for (const f of readdirSync('src/shared/ui', { recursive: true })) {
   const apres = avant
     .replaceAll('from "cn"', 'from "@/shared/lib/utils"')
     // La CLI oublie le préfixe tw: dans les classes entre accents graves…
-    .replace(/cn\(\s*`([^`]*)`/g, (_, classes) => {
+    .replace(/cn\((\s*)`([^`]*)`/g, (_, espace, classes) => {
       const prefixees = classes.replace(/(^|\s)(?!tw:)(\S+)/g, '$1tw:$2')
-      return 'cn(`' + prefixees + '`'
+      return 'cn(' + espace + '`' + prefixees + '`'
     })
     // … et le met à tort sur des valeurs comparées (position === 'tw:popper')
     .replace(/=== 'tw:/g, "=== '")

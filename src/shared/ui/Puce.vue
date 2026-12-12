@@ -1,15 +1,16 @@
 <script setup lang="ts">
   // Filtre à bascule (styles .chip dans app/styles/wiki.css) ; « mj » : losange cramoisi
+  // Bouton à bascule de reka (aria-pressed, data-state) : le parent gère le clic
+  import { Toggle } from 'reka-ui'
   defineProps<{ active: boolean; mj?: boolean }>()
 </script>
 
 <template>
-  <button
-    type="button"
+  <Toggle
     class="chip"
     :class="{ mj }"
-    :aria-pressed="active"
+    :model-value="active"
   >
     <slot />
-  </button>
+  </Toggle>
 </template>

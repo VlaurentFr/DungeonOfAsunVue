@@ -1,4 +1,11 @@
 <script setup lang="ts">
+  import {
+    NumberField,
+    NumberFieldContent,
+    NumberFieldDecrement,
+    NumberFieldIncrement,
+    NumberFieldInput
+  } from '@/shared/ui/number-field'
   import { ListeDeroulante } from '@/shared/ui'
   // En jeu : les monstres de la rencontre, un par un (PV, états, vaincu), et le butin à distribuer.
   // Tout vit dans la séance : le combat survit au rechargement et suit « Nouvelle séance ».
@@ -52,11 +59,6 @@
     // À 0 PV on est vaincu ; en remontant depuis 0, on se relève
     if (i.pv === 0) i.vaincu = true
     else if (avant === 0) i.vaincu = false
-  }
-  const saisiePv = (i: Individu, e: Event) => {
-    const champ = e.target as HTMLInputElement
-    fixerPv(i, champ.value)
-    champ.value = String(i.pv)
   }
   const basculerEtat = (i: Individu, etat: string) => {
     const k = i.etats.indexOf(etat)
@@ -239,33 +241,25 @@
               </span>
               <small v-if="i.etats.length">{{ i.etats.join(', ') }}</small>
             </div>
-            <div class="pv">
-              <button
-                type="button"
-                :aria-label="`Retirer 1 PV à ${i.nom}`"
-                :disabled="i.pv <= 0"
-                @click="fixerPv(i, i.pv - 1)"
-              >
-                −
-              </button>
-              <input
-                type="number"
-                min="0"
-                :max="i.pvMax"
-                :value="i.pv"
-                :aria-label="`PV actuels de ${i.nom}`"
-                @change="saisiePv(i, $event)"
-              />
-              <span class="max">/ {{ i.pvMax }}</span>
-              <button
-                type="button"
-                :aria-label="`Ajouter 1 PV à ${i.nom}`"
-                :disabled="i.pv >= i.pvMax"
-                @click="fixerPv(i, i.pv + 1)"
-              >
-                +
-              </button>
-            </div>
+            <NumberField
+              class="pv"
+              :model-value="i.pv"
+              :min="0"
+              :max="i.pvMax"
+              :format-options="{ useGrouping: false }"
+              @update:model-value="(v) => fixerPv(i, v)"
+            >
+              <NumberFieldContent>
+                <NumberFieldDecrement :aria-label="`Retirer 1 PV à ${i.nom}`" />
+                <NumberFieldInput :aria-label="`PV actuels de ${i.nom} (sur ${i.pvMax})`" />
+                <span
+                  class="max"
+                  aria-hidden="true"
+                  >/ {{ i.pvMax }}</span
+                >
+                <NumberFieldIncrement :aria-label="`Ajouter 1 PV à ${i.nom}`" />
+              </NumberFieldContent>
+            </NumberField>
             <button
               type="button"
               class="btn btn-surface btn-sm"
@@ -665,39 +659,13 @@
     transition: width var(--transition-normal);
   }
 
-  .pv {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-1);
-  }
-  .pv .max {
+  .pv :deep(.max) {
     color: var(--text-muted);
     min-width: 4ch;
   }
-  .pv button {
+  .pv :deep([data-slot='input']) {
     flex: none;
-    display: inline-grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    background: transparent;
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
-    color: var(--text-secondary);
-    cursor: pointer;
-  }
-  .pv button:hover:not(:disabled) {
-    background: var(--state-hover-overlay);
-    color: var(--text-primary);
-  }
-  .pv button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-  .pv input {
-    flex: none;
-    width: 4.5rem !important;
+    width: 4.5rem;
     min-height: 44px;
     padding: 0 var(--spacing-2);
     background: var(--input-bg);

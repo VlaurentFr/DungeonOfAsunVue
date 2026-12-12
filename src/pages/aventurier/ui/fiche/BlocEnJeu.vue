@@ -1,4 +1,11 @@
 <script setup lang="ts">
+  import {
+    NumberField,
+    NumberFieldContent,
+    NumberFieldDecrement,
+    NumberFieldIncrement,
+    NumberFieldInput
+  } from '@/shared/ui/number-field'
   import { computed } from 'vue'
   import CREATION from '@/data/rules/creation.json'
   import {
@@ -38,28 +45,20 @@
     <div class="jauges">
       <div class="jauge">
         <span class="j-nom">Points de Vie</span>
-        <div class="pas">
-          <button
-            type="button"
-            aria-label="Retirer 1 PV"
-            @click="changerPv(pvActuels(aventurier) - 1)"
-          >
-            −
-          </button>
-          <input
-            :value="pvActuels(aventurier)"
-            type="number"
-            aria-label="PV actuels"
-            @change="changerPv(Number(($event.target as HTMLInputElement).value))"
-          />
-          <button
-            type="button"
-            aria-label="Ajouter 1 PV"
-            @click="changerPv(pvActuels(aventurier) + 1)"
-          >
-            +
-          </button>
-        </div>
+        <NumberField
+          class="pas"
+          :model-value="pvActuels(aventurier)"
+          :min="-99"
+          :max="pvMax(aventurier)"
+          :format-options="{ useGrouping: false }"
+          @update:model-value="(v) => v !== undefined && changerPv(v)"
+        >
+          <NumberFieldContent>
+            <NumberFieldDecrement aria-label="Retirer 1 PV" />
+            <NumberFieldInput aria-label="PV actuels" />
+            <NumberFieldIncrement aria-label="Ajouter 1 PV" />
+          </NumberFieldContent>
+        </NumberField>
         <span class="j-max">sur {{ pvMax(aventurier) }}</span>
         <meter
           :value="Math.max(0, pvActuels(aventurier))"
@@ -71,28 +70,20 @@
       </div>
       <div class="jauge">
         <span class="j-nom">Points d’Alwu</span>
-        <div class="pas">
-          <button
-            type="button"
-            aria-label="Retirer 1 PA"
-            @click="changerPa(paActuels(aventurier) - 1)"
-          >
-            −
-          </button>
-          <input
-            :value="paActuels(aventurier)"
-            type="number"
-            aria-label="PA actuels"
-            @change="changerPa(Number(($event.target as HTMLInputElement).value))"
-          />
-          <button
-            type="button"
-            aria-label="Ajouter 1 PA"
-            @click="changerPa(paActuels(aventurier) + 1)"
-          >
-            +
-          </button>
-        </div>
+        <NumberField
+          class="pas"
+          :model-value="paActuels(aventurier)"
+          :min="0"
+          :max="paMax(aventurier)"
+          :format-options="{ useGrouping: false }"
+          @update:model-value="(v) => v !== undefined && changerPa(v)"
+        >
+          <NumberFieldContent>
+            <NumberFieldDecrement aria-label="Retirer 1 PA" />
+            <NumberFieldInput aria-label="PA actuels" />
+            <NumberFieldIncrement aria-label="Ajouter 1 PA" />
+          </NumberFieldContent>
+        </NumberField>
         <span class="j-max">sur {{ paMax(aventurier) }}</span>
         <meter
           class="pa"
@@ -102,28 +93,20 @@
       </div>
       <div class="jauge">
         <span class="j-nom">Corruption</span>
-        <div class="pas">
-          <button
-            type="button"
-            aria-label="Retirer 1 point de Corruption"
-            @click="changerCorruption(aventurier.etat.corruption - 1)"
-          >
-            −
-          </button>
-          <input
-            :value="aventurier.etat.corruption"
-            type="number"
-            aria-label="Corruption"
-            @change="changerCorruption(Number(($event.target as HTMLInputElement).value))"
-          />
-          <button
-            type="button"
-            aria-label="Ajouter 1 point de Corruption"
-            @click="changerCorruption(aventurier.etat.corruption + 1)"
-          >
-            +
-          </button>
-        </div>
+        <NumberField
+          class="pas"
+          :model-value="aventurier.etat.corruption"
+          :min="0"
+          :max="99"
+          :format-options="{ useGrouping: false }"
+          @update:model-value="(v) => v !== undefined && changerCorruption(v)"
+        >
+          <NumberFieldContent>
+            <NumberFieldDecrement aria-label="Retirer 1 point de Corruption" />
+            <NumberFieldInput aria-label="Corruption" />
+            <NumberFieldIncrement aria-label="Ajouter 1 point de Corruption" />
+          </NumberFieldContent>
+        </NumberField>
         <span
           class="stade"
           :class="stade.stade.toLowerCase()"
@@ -254,27 +237,7 @@
   meter.pa::-moz-meter-bar {
     background: var(--color-info);
   }
-  .pas {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-2);
-  }
-  .pas button {
-    display: inline-grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    background: transparent;
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
-    color: var(--text-primary);
-    font-size: var(--font-size-lg);
-    cursor: pointer;
-  }
-  .pas button:hover {
-    background: var(--state-hover-overlay);
-  }
-  .pas input {
+  .pas :deep(input) {
     width: 4ch;
     min-height: 44px;
     background: transparent;
@@ -283,10 +246,6 @@
     font-family: var(--font-family-heading);
     font-size: var(--font-size-2xl);
     text-align: center;
-    -moz-appearance: textfield;
-  }
-  .pas input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
   }
   .stade {
     font-family: var(--font-family-heading);
