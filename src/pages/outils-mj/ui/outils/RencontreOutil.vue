@@ -892,8 +892,9 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--spacing-2);
   }
-  .ligne :is(input, select),
-  .ajout select {
+  .ligne input,
+  .ligne :deep(.liste-deroulante),
+  .ajout :deep(.liste-deroulante) {
     width: 100%;
     min-height: 44px;
     padding: var(--spacing-2) var(--spacing-3);

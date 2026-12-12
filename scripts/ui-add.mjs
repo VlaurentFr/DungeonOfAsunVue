@@ -15,7 +15,15 @@ for (const f of readdirSync('src/shared/ui', { recursive: true })) {
   const chemin = join('src/shared/ui', f)
   if (!/\.(vue|ts)$/.test(chemin)) continue
   const avant = readFileSync(chemin, 'utf8')
-  const apres = avant.replaceAll('from "cn"', 'from "@/shared/lib/utils"')
+  const apres = avant
+    .replaceAll('from "cn"', 'from "@/shared/lib/utils"')
+    // La CLI oublie le préfixe tw: dans les classes entre accents graves…
+    .replace(/cn\(\s*`([^`]*)`/g, (_, classes) => {
+      const prefixees = classes.replace(/(^|\s)(?!tw:)(\S+)/g, '$1tw:$2')
+      return 'cn(`' + prefixees + '`'
+    })
+    // … et le met à tort sur des valeurs comparées (position === 'tw:popper')
+    .replace(/=== 'tw:/g, "=== '")
   if (apres !== avant) writeFileSync(chemin, apres)
 }
 

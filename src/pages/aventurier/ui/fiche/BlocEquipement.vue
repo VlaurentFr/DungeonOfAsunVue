@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { ListeDeroulante } from '@/shared/ui'
   import { computed, nextTick, ref } from 'vue'
   import {
     ATTRIBUTS_ARME,
@@ -52,10 +53,9 @@
 
   const protection = computed(() => protectionFiche(props.aventurier))
 
-  function prendre(type: TypeObjet, e: Event) {
-    const select = e.target as HTMLSelectElement
-    const c = CATALOGUE.find((x) => x.type === type && x.nom === select.value)
-    select.value = ''
+  // La liste reste sur « Ajouter depuis le wiki… » : chaque choix ajoute l'objet
+  function prendre(type: TypeObjet, nom: unknown) {
+    const c = CATALOGUE.find((x) => x.type === type && x.nom === nom)
     if (!c) return
     const deja = props.aventurier.equipement.find((o) => o.type === type && o.nom === c.nom)
     if (deja) deja.qte++
@@ -234,9 +234,10 @@
       </p>
 
       <div class="ajout">
-        <select
+        <ListeDeroulante
           :aria-label="`Ajouter depuis le wiki : ${SECTIONS[g.type].titre}`"
-          @change="prendre(g.type, $event)"
+          model-value=""
+          @update:model-value="(v: unknown) => prendre(g.type, v)"
         >
           <option value="">Ajouter depuis le wiki…</option>
           <option
@@ -247,7 +248,7 @@
             {{ c.nom }}{{ resumeObjet(c) ? ` — ${resumeObjet(c)}` : ''
             }}{{ c.prix ? ` (${c.prix})` : '' }}
           </option>
-        </select>
+        </ListeDeroulante>
         <button
           type="button"
           class="inventer"
@@ -284,7 +285,7 @@
           </label>
           <label class="champ court">
             Attribut
-            <select v-model="brouillon.attribut">
+            <ListeDeroulante v-model="brouillon.attribut">
               <option value="">—</option>
               <option
                 v-for="a in ATTRIBUTS_ARME"
@@ -293,7 +294,7 @@
               >
                 {{ a }}
               </option>
-            </select>
+            </ListeDeroulante>
           </label>
         </template>
         <template v-else-if="g.type === 'armure'">
@@ -528,11 +529,12 @@
     display: flex;
     gap: var(--spacing-1);
   }
-  .ajout select {
+  .ajout :deep(.liste-deroulante) {
     flex: 1 1 0;
     min-width: 0;
   }
-  :is(.ajout, .ajout-objet, .ec) :is(input, select) {
+  :is(.ajout, .ajout-objet, .ec) input,
+  :is(.ajout, .ajout-objet, .ec) :deep(.liste-deroulante) {
     min-height: 44px;
     padding: 0 var(--spacing-2);
     background: var(--input-bg);
@@ -597,7 +599,8 @@
     color: var(--text-muted);
     font-size: var(--font-size-xs);
   }
-  .champ :is(input, select) {
+  .champ input,
+  .champ :deep(.liste-deroulante) {
     width: 100%;
   }
   .nom-champ {

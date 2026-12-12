@@ -82,7 +82,8 @@
     color: var(--text-muted);
     font-size: var(--font-size-sm);
   }
-  .champ :is(input, select) {
+  .champ input,
+  .champ :deep(.liste-deroulante) {
     width: 100%;
     min-height: 44px;
     padding: 0 var(--spacing-3);
@@ -92,7 +93,8 @@
     border-radius: var(--input-radius);
     font-size: var(--font-size-sm);
   }
-  .champ :is(input, select):hover {
+  .champ input:hover,
+  .champ :deep(.liste-deroulante:hover) {
     border-color: var(--input-border-hover);
   }
   .recherche input {

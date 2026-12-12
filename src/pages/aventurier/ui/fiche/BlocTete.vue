@@ -10,6 +10,7 @@
     type Aventurier
   } from '@/entities/aventurier'
   import { fr } from '../../lib/format-nombre'
+  import { ListeDeroulante } from '@/shared/ui'
 
   // Les champs écrivent directement dans l’aventurier : le conteneur sauvegarde ce même objet (voulu).
   const props = defineProps<{ aventurier: Aventurier }>()
@@ -64,7 +65,7 @@
           for="tete-peuple"
           >Peuple</label
         >
-        <select
+        <ListeDeroulante
           id="tete-peuple"
           v-model="aventurier.peuple"
           class="valeur"
@@ -82,7 +83,7 @@
           >
             {{ p.nom }} ({{ p.espece }})
           </option>
-        </select>
+        </ListeDeroulante>
         <p
           v-if="peuple"
           class="atout"
@@ -94,7 +95,7 @@
           class="sous-champ"
         >
           Bonus de sang
-          <select v-model="aventurier.sangChoix">
+          <ListeDeroulante v-model="aventurier.sangChoix">
             <option :value="null">À choisir</option>
             <option
               v-for="c in CLES"
@@ -103,7 +104,7 @@
             >
               +1 {{ LIBELLES[c] }}
             </option>
-          </select>
+          </ListeDeroulante>
         </label>
       </section>
 
@@ -113,7 +114,7 @@
           for="tete-metier"
           >Métier</label
         >
-        <select
+        <ListeDeroulante
           id="tete-metier"
           v-model="choixMetier"
           class="valeur"
@@ -132,7 +133,7 @@
             {{ m.nom }}
           </option>
           <option :value="INVENTE">Inventer un métier…</option>
-        </select>
+        </ListeDeroulante>
         <template v-if="choixMetier === INVENTE">
           <label class="sous-champ">
             Nom du métier
@@ -260,8 +261,9 @@
     text-transform: uppercase;
   }
 
-  /* Le choix principal se lit comme un titre ; il redevient un champ au survol */
-  .valeur {
+  /* Le choix principal se lit comme un titre ; il redevient un champ au survol
+     (:deep : le bouton vient de ListeDeroulante) */
+  :deep(.valeur) {
     width: 100%;
     min-height: 44px;
     padding: 0 var(--spacing-2);
@@ -272,20 +274,13 @@
     border-radius: var(--input-radius);
     font-family: var(--font-family-heading);
     font-size: var(--font-size-xl);
-    /* les select du site sont en flex : sans ça, le texte colle en haut */
-    align-items: center;
     cursor: pointer;
   }
-  .valeur:hover,
-  .valeur:focus-visible {
+  :deep(.valeur:hover),
+  :deep(.valeur:focus-visible) {
     background: var(--input-bg);
     border-color: var(--input-border);
   }
-  .valeur option {
-    font-family: var(--font-family-body);
-    font-size: var(--font-size-sm);
-  }
-
   .atout {
     margin: 0;
     color: var(--text-secondary);
@@ -306,7 +301,8 @@
     color: var(--text-muted);
     font-size: var(--font-size-xs);
   }
-  .sous-champ :is(select, input) {
+  .sous-champ input,
+  .sous-champ :deep(.liste-deroulante) {
     width: 100%;
     min-height: 44px;
     padding: 0 var(--spacing-2);
@@ -318,7 +314,8 @@
     font-size: var(--font-size-sm);
     align-items: center;
   }
-  .sous-champ :is(select, input):hover {
+  .sous-champ input:hover,
+  .sous-champ :deep(.liste-deroulante:hover) {
     border-color: var(--color-secondary-active);
   }
 

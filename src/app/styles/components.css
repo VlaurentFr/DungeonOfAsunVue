@@ -265,7 +265,7 @@
     display: none;
   }
   .rules-ui .tabselect {
-    display: block;
+    display: flex;
   }
 }
 
@@ -274,7 +274,7 @@
 .rules-ui :is(.grid-2, .grid-3, .grid-4, .grid-5-sm) > * {
   min-width: 0;
 }
-.rules-ui :is(select, input) {
+.rules-ui :is(select, .liste-deroulante, input) {
   max-width: 100%;
 }
 /* Blocs de code (export JSON) : défilent au lieu d'élargir la page */
@@ -968,7 +968,9 @@
 
 /* Pas de contours doublés (DESIGN.md) : dans une carte, un élément se détache par sa surface,
    sans bordure. Les champs de formulaire et les lignes à filet (.flex-between) gardent la leur. */
-.rules-ui .card :is(.card, .sub-box:not(input, select, .flex-between), .tag-box, .tag-footer) {
+.rules-ui
+  .card
+  :is(.card, .sub-box:not(input, select, .liste-deroulante, .flex-between), .tag-box, .tag-footer) {
   border-color: transparent;
 }
 .rules-ui .card .card {
@@ -1066,8 +1068,8 @@
 .rules-ui .groupe-champs > legend {
   padding: 0;
 }
-.rules-ui
-  :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select).sub-box {
+.rules-ui :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select).sub-box,
+.rules-ui .liste-deroulante.sub-box {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -1078,8 +1080,12 @@
   border-radius: var(--input-radius);
   font-size: var(--font-size-sm);
 }
-.rules-ui :is(input, select).sub-box:hover {
+.rules-ui :is(input, select, .liste-deroulante).sub-box:hover {
   border-color: var(--input-border-hover);
+}
+/* Le bouton d'une liste reste en flex : chevron sur la même ligne, ellipse sur le choix */
+.rules-ui .liste-deroulante.sub-box {
+  display: flex;
 }
 .rules-ui .sub-box.flex-between input {
   width: 64px;
@@ -1151,7 +1157,9 @@
 }
 
 /* Tous les champs des onglets (hors Sorts, qui a son propre style) */
-.rules-ui .tab-pane:not(.abilities-layout) :is(select, input[type='number'], input[type='text']) {
+.rules-ui
+  .tab-pane:not(.abilities-layout)
+  :is(select, .liste-deroulante, input[type='number'], input[type='text']) {
   width: 100%;
   min-height: 44px;
   padding: var(--spacing-2) var(--spacing-3);
@@ -1161,7 +1169,7 @@
   border-radius: var(--input-radius);
   font-size: var(--font-size-sm);
 }
-.rules-ui .tab-pane:not(.abilities-layout) :is(select, input):hover {
+.rules-ui .tab-pane:not(.abilities-layout) :is(select, .liste-deroulante, input):hover {
   border-color: var(--input-border-hover);
 }
 .rules-ui .tab-pane:not(.abilities-layout) .sub-box.flex-between input {

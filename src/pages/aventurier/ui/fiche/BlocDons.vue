@@ -3,6 +3,7 @@
   import CREATION from '@/data/rules/creation.json'
   import { LIBELLES, manqueDon, type Aventurier, type Cle } from '@/entities/aventurier'
   import { donsPermis } from '@/features/faire-evoluer-aventurier'
+  import { ListeDeroulante } from '@/shared/ui'
 
   // Le joueur ajoute et retire lui-même dons et handicaps. Un don officiel exige ses prérequis
   // d’attributs ; le nombre de dons permis reste une indication. Il peut aussi en inventer.
@@ -72,7 +73,8 @@
     const surFiche = [...props.aventurier.dons, ...props.aventurier.handicaps].map((n) =>
       n.toLowerCase()
     )
-    if (PRIS.includes(nom.toLowerCase())) return 'Ce nom existe déjà dans les règles : choisissez-le dans la liste.'
+    if (PRIS.includes(nom.toLowerCase()))
+      return 'Ce nom existe déjà dans les règles : choisissez-le dans la liste.'
     if (surFiche.includes(nom.toLowerCase())) return 'Ce nom est déjà sur la fiche.'
     return ''
   }
@@ -154,7 +156,7 @@
         class="ajout"
         @submit.prevent="ajouterDon"
       >
-        <select
+        <ListeDeroulante
           v-model="don"
           aria-label="Don à ajouter"
         >
@@ -174,7 +176,7 @@
                   : ''
             }}
           </option>
-        </select>
+        </ListeDeroulante>
         <button
           type="submit"
           :disabled="!don"
@@ -272,7 +274,7 @@
         class="ajout"
         @submit.prevent="ajouterHandicap"
       >
-        <select
+        <ListeDeroulante
           v-model="handicap"
           aria-label="Handicap à ajouter"
         >
@@ -284,7 +286,7 @@
           >
             {{ h.nom }}
           </option>
-        </select>
+        </ListeDeroulante>
         <button
           type="submit"
           :disabled="!handicap"
@@ -452,7 +454,7 @@
     display: flex;
     gap: var(--spacing-1);
   }
-  .ajout select {
+  .ajout :deep(.liste-deroulante) {
     flex: 1 1 0;
     min-width: 0;
     min-height: 44px;
@@ -476,7 +478,8 @@
     white-space: nowrap;
     cursor: pointer;
   }
-  .ajout :is(select, button):hover:not(:disabled) {
+  .ajout button:hover:not(:disabled),
+  .ajout :deep(.liste-deroulante:hover:not(:disabled)) {
     border-color: var(--color-secondary-active);
   }
   .ajout button:disabled {
@@ -558,7 +561,7 @@
     .ajout {
       flex-wrap: wrap;
     }
-    .ajout select {
+    .ajout :deep(.liste-deroulante) {
       flex-basis: 100%;
     }
   }

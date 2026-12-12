@@ -41,12 +41,7 @@ const apiUrl = loadEnv('production', process.cwd(), 'VITE_').VITE_API_URL || 'ht
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  // <selectedcontent> (select personnalisable) est un élément natif, pas un composant
-  plugins: [
-    vue({ template: { compilerOptions: { isCustomElement: (t) => t === 'selectedcontent' } } }),
-    tailwindcss(),
-    securiteContenu(apiUrl)
-  ],
+  plugins: [vue(), tailwindcss(), securiteContenu(apiUrl)],
   base: '/DungeonOfAsunVue/',
   resolve: {
     alias: {

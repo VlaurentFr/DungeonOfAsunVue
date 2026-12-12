@@ -330,7 +330,8 @@
     color: var(--text-muted);
     font-size: var(--font-size-sm);
   }
-  .seance :is(input, select) {
+  .seance input,
+  .seance :deep(.liste-deroulante) {
     width: 100%;
     min-height: 44px;
     padding: var(--spacing-2) var(--spacing-3);

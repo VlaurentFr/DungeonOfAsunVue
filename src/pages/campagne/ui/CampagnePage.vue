@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { ListeDeroulante } from '@/shared/ui'
   import { computed, onMounted, ref } from 'vue'
   import { RouterLink, useRoute, useRouter } from 'vue-router'
   import { toast } from 'vue3-toastify'
@@ -501,7 +502,7 @@
         >
           <label>
             Personnage
-            <select v-model="choix">
+            <ListeDeroulante v-model="choix">
               <option
                 :value="null"
                 disabled
@@ -515,7 +516,7 @@
               >
                 {{ p.nom }}
               </option>
-            </select>
+            </ListeDeroulante>
           </label>
           <button
             type="submit"
@@ -919,7 +920,7 @@
     font-size: var(--font-size-sm);
   }
   .ligne input,
-  .ligne select {
+  .ligne :deep(.liste-deroulante) {
     min-height: 44px;
     padding: 0 var(--spacing-3);
     background: var(--input-bg);
@@ -928,11 +929,12 @@
     color: var(--input-text);
     font: inherit;
   }
-  .ligne :is(input, select):hover {
+  .ligne input:hover,
+  .ligne :deep(.liste-deroulante:hover) {
     border-color: var(--color-secondary-active);
   }
   /* Le select est une boîte flex : sans ça, le texte de l'option reste en haut */
-  .ligne select {
+  .ligne :deep(.liste-deroulante) {
     align-items: center;
   }
   /* Fiches de la table : mêmes cartes que Mes aventuriers */

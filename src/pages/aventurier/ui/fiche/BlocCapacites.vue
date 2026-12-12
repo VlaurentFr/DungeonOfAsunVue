@@ -16,7 +16,7 @@
     parents,
     type Sort
   } from '@/entities/sort'
-  import { Puce } from '@/shared/ui'
+  import { ListeDeroulante, Puce } from '@/shared/ui'
   import { pointsCapacitesRestants } from '@/features/faire-evoluer-aventurier'
 
   const props = defineProps<{
@@ -189,7 +189,7 @@
         </div>
       </template>
       <template v-else>
-        <select
+        <ListeDeroulante
           v-model="voie"
           class="choix-voie"
           aria-label="Voie à afficher"
@@ -207,7 +207,7 @@
               {{ v }}
             </option>
           </optgroup>
-        </select>
+        </ListeDeroulante>
         <ArbreVoie
           :key="voie"
           :voie="voie"
@@ -267,7 +267,7 @@
       class="ajout"
       @submit.prevent="ajouter"
     >
-      <select
+      <ListeDeroulante
         v-model="choix"
         aria-label="Sort ou compétence à apprendre"
       >
@@ -286,7 +286,7 @@
             {{ s.libelle }}
           </option>
         </optgroup>
-      </select>
+      </ListeDeroulante>
       <button
         type="submit"
         :disabled="!choix"
@@ -374,7 +374,7 @@
     color: var(--text-primary);
     text-align: center;
   }
-  .choix-voie {
+  :deep(.choix-voie) {
     align-self: flex-start;
     min-width: 16rem;
     min-height: 44px;
@@ -479,7 +479,7 @@
     display: flex;
     gap: var(--spacing-1);
   }
-  .ajout select {
+  .ajout :deep(.liste-deroulante) {
     flex: 1 1 0;
     min-width: 0;
     min-height: 44px;
@@ -503,7 +503,8 @@
     white-space: nowrap;
     cursor: pointer;
   }
-  .ajout :is(select, button):hover:not(:disabled) {
+  .ajout button:hover:not(:disabled),
+  .ajout :deep(.liste-deroulante:hover:not(:disabled)) {
     border-color: var(--color-secondary-active);
   }
   .ajout button:disabled {
@@ -514,7 +515,7 @@
     .ajout {
       flex-wrap: wrap;
     }
-    .ajout select {
+    .ajout :deep(.liste-deroulante) {
       flex-basis: 100%;
     }
   }
