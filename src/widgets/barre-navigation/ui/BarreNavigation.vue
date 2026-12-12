@@ -7,6 +7,7 @@
   import { ListeMarquePages } from '@/features/marquer-article'
   import { useCompte } from '@/entities/compte'
   import { nbInvitations, rafraichirInvitations } from '@/entities/campagne'
+  import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/shared/ui/sheet'
 
   const route = useRoute()
 
@@ -41,20 +42,22 @@
   const actif = (url: string) => route.path.startsWith(url)
   const outilsActif = computed(() => OUTILS.some((o) => !o.bientot && actif(o.url)))
 
-  // Un seul menu ouvert à la fois : « Outils » (ordinateur) ou le burger (téléphone)
+  // Menu « Outils » (ordinateur) ; le panneau burger (téléphone) gère seul Échap, focus et défilement
   const outilsOuvert = ref(false)
   const burgerOuvert = ref(false)
-  const fermer = () => {
-    outilsOuvert.value = false
-    burgerOuvert.value = false
-  }
-  watch(() => route.fullPath, fermer)
+  watch(
+    () => route.fullPath,
+    () => {
+      outilsOuvert.value = false
+      burgerOuvert.value = false
+    }
+  )
 
   const echap = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') fermer()
+    if (e.key === 'Escape') outilsOuvert.value = false
   }
-  watch([outilsOuvert, burgerOuvert], ([o, b]) => {
-    if (o || b) window.addEventListener('keydown', echap)
+  watch(outilsOuvert, (o) => {
+    if (o) window.addEventListener('keydown', echap)
     else window.removeEventListener('keydown', echap)
   })
   onBeforeUnmount(() => window.removeEventListener('keydown', echap))
@@ -183,45 +186,33 @@
             >{{ nbInvitations > 9 ? '9+' : nbInvitations }}</span
           >
         </RouterLink>
-        <!-- Téléphone : tous les liens dans un menu burger -->
-        <OnClickOutside
-          class="burger-zone"
-          @trigger="burgerOuvert = false"
-        >
-          <button
-            type="button"
-            class="burger"
-            :aria-expanded="burgerOuvert"
-            aria-controls="menu-mobile"
-            :aria-label="burgerOuvert ? 'Fermer le menu' : 'Ouvrir le menu'"
-            @click="burgerOuvert = !burgerOuvert"
-          >
-            <!-- SVG plutôt que Font Awesome : son script remplace l'icône une fois, Vue ne pourrait plus la changer -->
-            <svg
-              viewBox="0 0 24 24"
-              width="22"
-              height="22"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
+        <!-- Téléphone : tous les liens dans un panneau latéral -->
+        <Sheet v-model:open="burgerOuvert">
+          <SheetTrigger as-child>
+            <button
+              type="button"
+              class="burger"
+              aria-label="Ouvrir le menu"
             >
-              <path
-                v-if="burgerOuvert"
-                d="M6 6l12 12M18 6L6 18"
-              />
-              <path
-                v-else
-                d="M4 7h16M4 12h16M4 17h16"
-              />
-            </svg>
-          </button>
-          <div
-            v-show="burgerOuvert"
-            id="menu-mobile"
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </SheetTrigger>
+          <SheetContent
             class="panneau"
+            :aria-describedby="undefined"
           >
+            <SheetTitle class="panneau-entete">Menu</SheetTitle>
             <ul>
               <li
                 v-for="lien of LIENS"
@@ -263,8 +254,8 @@
                 </RouterLink>
               </li>
             </ul>
-          </div>
-        </OnClickOutside>
+          </SheetContent>
+        </Sheet>
       </div>
     </div>
   </nav>
@@ -404,8 +395,7 @@
   .chevron.ouvert {
     transform: translateY(2px) rotate(-135deg);
   }
-  .menu,
-  .panneau {
+  .menu {
     background: var(--bg-surface-container-high);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-sm);
@@ -447,9 +437,6 @@
   }
 
   /* Burger : téléphone seulement */
-  .burger-zone {
-    position: static;
-  }
   .burger {
     display: none;
     align-items: center;
@@ -463,13 +450,15 @@
     cursor: pointer;
   }
   .panneau {
-    position: absolute;
-    top: var(--header-height);
-    right: var(--spacing-2);
-    left: var(--spacing-2);
-    max-height: calc(100vh - var(--header-height) - var(--spacing-4));
-    overflow-y: auto;
-    padding: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-2) var(--spacing-6);
+    gap: 0;
+  }
+  .panneau-entete {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: var(--spacing-2);
+    padding: 0 var(--spacing-3);
   }
   .panneau-titre {
     margin: var(--spacing-3) var(--spacing-3) var(--spacing-1);
@@ -495,11 +484,6 @@
     }
     .nav-actions {
       margin-left: 0;
-    }
-  }
-  @media (min-width: 769px) {
-    .burger-zone {
-      display: none;
     }
   }
 </style>
