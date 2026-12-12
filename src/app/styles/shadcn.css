@@ -57,3 +57,39 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
 }
+
+/* Menus flottants (reka) : la transition globale « all 300ms » de base.css ferait glisser
+   leur position depuis le coin de la page à chaque ouverture */
+[data-reka-popper-content-wrapper],
+[data-reka-popper-content-wrapper] * {
+  transition: none;
+}
+
+/* Liste déroulante : le menu se déroule depuis le bouton (vers le bas, ou vers le haut
+   s'il s'ouvre au-dessus) et s'efface d'un coup à la fermeture */
+[data-slot='select-content'][data-state='open'] {
+  transform-origin: top;
+  animation: deroule 160ms ease-out;
+}
+[data-slot='select-content'][data-state='open'][data-side='top'] {
+  transform-origin: bottom;
+}
+[data-slot='select-content'][data-state='closed'] {
+  animation: efface 100ms ease-in forwards;
+}
+@keyframes efface {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes deroule {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='select-content'][data-state] {
+    animation: none;
+  }
+}
