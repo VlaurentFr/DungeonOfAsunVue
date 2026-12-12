@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { onBeforeUnmount, onMounted, ref } from 'vue'
   import { RouterLink, useRoute } from 'vue-router'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import { ApiError } from '@/shared/api'
   import { useCompte } from '@/entities/compte'
   import { normaliser, resume, type Aventurier } from '@/entities/aventurier'

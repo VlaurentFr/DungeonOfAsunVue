@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed, onMounted, ref } from 'vue'
   import { RouterLink } from 'vue-router'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import { ApiError } from '@/shared/api'
   import {
     accepterInvitation,

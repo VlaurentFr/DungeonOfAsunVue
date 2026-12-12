@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import { useCompte } from '@/entities/compte'
   import { seDeconnecter, supprimerCompteEtDonnees } from '@/features/synchroniser-personnages'
   import { ApiError } from '@/shared/api'

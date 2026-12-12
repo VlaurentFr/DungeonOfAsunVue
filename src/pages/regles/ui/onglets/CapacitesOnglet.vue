@@ -249,7 +249,7 @@
   import { Puce } from '@/shared/ui'
   // Même ancre que l'index des sections : sinon chaque rendu écrase l'id et casse le sommaire
   import { ancre } from '../../lib/sections'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import { ArbreVoie, FicheSort, ROUES, RoueVoies, dependants, parents } from '@/entities/sort'
 
   // Vue Liste, Roue ou Par voie, dans ?vue= ; le téléphone reste en liste

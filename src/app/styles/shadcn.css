@@ -93,3 +93,24 @@
     animation: none;
   }
 }
+
+/* Notifications (vue-sonner) : police du site et liseré gauche à la couleur du type */
+[data-sonner-toaster] {
+  font-family: var(--font-family-body);
+}
+[data-sonner-toast][data-styled='true'] {
+  border-left-width: 3px;
+  font-size: var(--font-size-sm);
+}
+[data-sonner-toast][data-type='success'] {
+  border-left-color: var(--color-success);
+}
+[data-sonner-toast][data-type='info'] {
+  border-left-color: var(--color-info);
+}
+[data-sonner-toast][data-type='warning'] {
+  border-left-color: var(--color-warning);
+}
+[data-sonner-toast][data-type='error'] {
+  border-left-color: var(--color-danger);
+}

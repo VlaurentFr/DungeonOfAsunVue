@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import CREATION from '@/data/rules/creation.json'
   import { rangPourXp, type Aventurier } from '@/entities/aventurier'
   import {

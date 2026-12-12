@@ -3,7 +3,7 @@
   import { ref, watch } from 'vue'
   import { useStorage } from '@vueuse/core'
   import { RouterLink, useRouter } from 'vue-router'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import PRETIRES from '@/data/guide/pretires.json'
   import { useCompte } from '@/entities/compte'
   import { ApiError } from '@/shared/api'

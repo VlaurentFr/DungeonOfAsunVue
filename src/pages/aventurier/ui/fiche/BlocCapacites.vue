@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useMediaQuery, useStorage } from '@vueuse/core'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import SORTS from '@/data/rules/spellsAndAbilities.json'
   import ECOLES from '@/data/rules/ecoles.json'
   import { LIBELLES, type Aventurier, type Cle } from '@/entities/aventurier'

@@ -1,5 +1,5 @@
 import { watch } from 'vue'
-import { toast } from 'vue3-toastify'
+import { toast } from 'vue-sonner'
 import { useCompte } from '@/entities/compte'
 import { quandSessionExpire } from '@/shared/api'
 import {

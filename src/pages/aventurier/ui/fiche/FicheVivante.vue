@@ -1,7 +1,7 @@
 <script setup lang="ts">
   // Fiche de suivi : tout se modifie au fil de la campagne, les règles calculent le reste.
   import { computed, nextTick, ref, watch } from 'vue'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import CREATION from '@/data/rules/creation.json'
   import { paMax, pvMax, useAventuriers, type Aventurier } from '@/entities/aventurier'
   import {

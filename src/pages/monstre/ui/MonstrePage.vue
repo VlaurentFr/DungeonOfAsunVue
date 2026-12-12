@@ -5,7 +5,7 @@
   import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { chargerArticle, trouverArticle } from '@/entities/article'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import { SectionsArticle } from '@/widgets/sections-article'
   import { BoutonMarquePage } from '@/features/marquer-article'
   import { useViewArticle } from '@/features/suivre-lecture'
@@ -57,9 +57,7 @@
 
   onBeforeUnmount(() => {
     if (errorDetect.value) {
-      toast.error("Cet article s'est perdu dans les archives.", {
-        theme: 'dark'
-      })
+      toast.error("Cet article s'est perdu dans les archives.")
     }
   })
 </script>

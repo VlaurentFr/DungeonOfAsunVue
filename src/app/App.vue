@@ -4,6 +4,7 @@
   import { ref, watch } from 'vue'
   import { useNavbar } from '@/shared/lib'
   import { useSynchroPersonnages } from '@/features/synchroniser-personnages'
+  import { Toaster } from '@/shared/ui/sonner'
 
   const route = useRoute()
   // Fondu du logo à l'arrivée sur l'accueil : décoratif, ne bloque pas le site
@@ -36,6 +37,8 @@
     @click.prevent="allerAuContenu"
     >Aller au contenu</a
   >
+  <!-- Avant le layout : il doit écouter dès la création des pages (erreurs au chargement) -->
+  <Toaster />
   <DefaultLayout>
     <!-- meta.recharger : pages qui lisent leur id une seule fois, recréées quand l'id de l'adresse change -->
     <RouterView v-slot="{ Component, route: r }">

@@ -2,7 +2,7 @@
   import { ListeDeroulante } from '@/shared/ui'
   import { computed, onMounted, ref } from 'vue'
   import { RouterLink, useRoute, useRouter } from 'vue-router'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import { ApiError } from '@/shared/api'
   import { useCompte } from '@/entities/compte'
   import { seancePourGroupe, useSeance } from '@/entities/seance'

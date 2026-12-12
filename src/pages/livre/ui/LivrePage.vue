@@ -3,7 +3,7 @@
   // précédé de la seule voix extérieure, celle du bibliothécaire.
   import { computed, onBeforeUnmount, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
-  import { toast } from 'vue3-toastify'
+  import { toast } from 'vue-sonner'
   import { lienArticle } from '@/entities/article'
   import { chargerLivre, type Livre } from '@/entities/livre'
   import { Fleuron } from '@/shared/ui'
@@ -30,7 +30,7 @@
   )
   onBeforeUnmount(() => {
     if (introuvable.value)
-      toast.error('Ce livre a été emprunté et jamais rendu.', { theme: 'dark' })
+      toast.error('Ce livre a été emprunté et jamais rendu.')
   })
 
   const auteur = computed(() =>
