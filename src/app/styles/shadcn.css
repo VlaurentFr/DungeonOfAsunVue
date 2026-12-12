@@ -65,16 +65,19 @@
   transition: none;
 }
 
-/* Liste déroulante : le menu se déroule depuis le bouton (vers le bas, ou vers le haut
-   s'il s'ouvre au-dessus) et s'efface d'un coup à la fermeture */
-[data-slot='select-content'][data-state='open'] {
+/* Liste déroulante et menu : ils se déroulent depuis le bouton (vers le bas, ou vers le haut
+   s'ils s'ouvrent au-dessus) et s'effacent d'un coup à la fermeture */
+:is([data-slot='select-content'], [data-slot='dropdown-menu-content'])[data-state='open'] {
   transform-origin: top;
   animation: deroule 160ms ease-out;
 }
-[data-slot='select-content'][data-state='open'][data-side='top'] {
+:is(
+    [data-slot='select-content'],
+    [data-slot='dropdown-menu-content']
+  )[data-state='open'][data-side='top'] {
   transform-origin: bottom;
 }
-[data-slot='select-content'][data-state='closed'] {
+:is([data-slot='select-content'], [data-slot='dropdown-menu-content'])[data-state='closed'] {
   animation: efface 100ms ease-in forwards;
 }
 @keyframes efface {
@@ -89,7 +92,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-slot='select-content'][data-state] {
+  :is([data-slot='select-content'], [data-slot='dropdown-menu-content'])[data-state] {
     animation: none;
   }
 }

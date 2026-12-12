@@ -1,13 +1,18 @@
 <script setup lang="ts">
-  import { computed, onBeforeUnmount, ref, watch } from 'vue'
+  import { computed, ref, watch } from 'vue'
   import { RouterLink, useRoute } from 'vue-router'
-  import { OnClickOutside } from '@vueuse/components'
   import { hasNavbar } from '@/shared/lib'
   import { RechercheArticle } from '@/features/rechercher-article'
   import { ListeMarquePages } from '@/features/marquer-article'
   import { useCompte } from '@/entities/compte'
   import { nbInvitations, rafraichirInvitations } from '@/entities/campagne'
   import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/shared/ui/sheet'
+  import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger
+  } from '@/shared/ui/dropdown-menu'
 
   const route = useRoute()
 
@@ -42,7 +47,7 @@
   const actif = (url: string) => route.path.startsWith(url)
   const outilsActif = computed(() => OUTILS.some((o) => !o.bientot && actif(o.url)))
 
-  // Menu « Outils » (ordinateur) ; le panneau burger (téléphone) gère seul Échap, focus et défilement
+  // Menu « Outils » (ordinateur) et panneau burger (téléphone) : reka gère Échap, focus et clic dehors
   const outilsOuvert = ref(false)
   const burgerOuvert = ref(false)
   watch(
@@ -52,15 +57,6 @@
       burgerOuvert.value = false
     }
   )
-
-  const echap = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') outilsOuvert.value = false
-  }
-  watch(outilsOuvert, (o) => {
-    if (o) window.addEventListener('keydown', echap)
-    else window.removeEventListener('keydown', echap)
-  })
-  onBeforeUnmount(() => window.removeEventListener('keydown', echap))
 </script>
 
 <template>
@@ -98,39 +94,40 @@
           </RouterLink>
         </li>
         <li class="outils">
-          <OnClickOutside @trigger="outilsOuvert = false">
-            <button
-              type="button"
-              class="nav-link"
-              :class="{ active: outilsActif }"
-              :aria-expanded="outilsOuvert"
-              aria-controls="menu-outils"
-              @click="outilsOuvert = !outilsOuvert"
-            >
-              <span
-                class="losange"
-                aria-hidden="true"
-              ></span>
-              Outils
-              <span
-                class="chevron"
-                :class="{ ouvert: outilsOuvert }"
-                aria-hidden="true"
-              ></span>
-            </button>
-            <ul
-              v-show="outilsOuvert"
-              id="menu-outils"
+          <DropdownMenu v-model:open="outilsOuvert">
+            <DropdownMenuTrigger as-child>
+              <button
+                type="button"
+                class="nav-link"
+                :class="{ active: outilsActif }"
+              >
+                <span
+                  class="losange"
+                  aria-hidden="true"
+                ></span>
+                Outils
+                <span
+                  class="chevron"
+                  :class="{ ouvert: outilsOuvert }"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              :side-offset="8"
               class="menu"
             >
-              <li
+              <DropdownMenuItem
                 v-for="o of OUTILS"
                 :key="o.url"
+                :disabled="o.bientot"
+                as-child
+                class="tw:items-stretch"
               >
                 <span
                   v-if="o.bientot"
                   class="menu-lien bientot"
-                  aria-disabled="true"
                 >
                   <span class="menu-nom">
                     {{ o.name }} <span class="bientot-badge">Bientôt</span>
@@ -146,9 +143,9 @@
                   <span class="menu-nom">{{ o.name }}</span>
                   <span class="menu-aide">{{ o.aide }}</span>
                 </RouterLink>
-              </li>
-            </ul>
-          </OnClickOutside>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </li>
       </ul>
 
@@ -381,9 +378,6 @@
   }
 
   /* Menu « Outils » : liste déroulante sous le bouton */
-  .outils {
-    position: relative;
-  }
   .chevron {
     width: 7px;
     height: 7px;
@@ -396,17 +390,7 @@
     transform: translateY(2px) rotate(-135deg);
   }
   .menu {
-    background: var(--bg-surface-container-high);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-lg);
-  }
-  .menu {
-    position: absolute;
-    top: calc(100% + var(--spacing-2));
-    right: 0;
     min-width: 260px;
-    padding: var(--spacing-1);
   }
   .menu-lien {
     display: flex;
@@ -418,7 +402,8 @@
     color: var(--text-primary);
     text-decoration: none;
   }
-  a.menu-lien:hover {
+  a.menu-lien:hover,
+  a.menu-lien[data-highlighted] {
     background: var(--state-hover-overlay);
   }
   .menu-lien[aria-current='page'] .menu-nom {
