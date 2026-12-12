@@ -4,6 +4,7 @@
   import { useCompte } from '@/entities/compte'
   import { seDeconnecter, supprimerCompteEtDonnees } from '@/features/synchroniser-personnages'
   import { ApiError } from '@/shared/api'
+  import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs'
   import MesPersonnages from './MesPersonnages.vue'
   import { MesCampagnes } from '@/widgets/mes-campagnes'
 
@@ -254,88 +255,82 @@
     <!-- Déconnecté : connexion et inscription -->
     <form
       v-else
-      class="formulaire"
+      class="connexion"
       @submit.prevent="soumettre"
     >
-      <div
-        class="onglets"
-        role="tablist"
+      <Tabs
+        v-model="mode"
+        class="tw:gap-5"
       >
-        <button
-          type="button"
-          role="tab"
-          :aria-selected="mode === 'connexion'"
-          @click="mode = 'connexion'"
+        <TabsList aria-label="Se connecter ou créer un compte">
+          <TabsTrigger value="connexion">Connexion</TabsTrigger>
+          <TabsTrigger value="inscription">Inscription</TabsTrigger>
+        </TabsList>
+        <!-- Un seul formulaire pour les deux onglets : le panneau prend la valeur de l’onglet actif -->
+        <TabsContent
+          :key="mode"
+          :value="mode"
+          class="formulaire"
         >
-          Connexion
-        </button>
-        <button
-          type="button"
-          role="tab"
-          :aria-selected="mode === 'inscription'"
-          @click="mode = 'inscription'"
-        >
-          Inscription
-        </button>
-      </div>
+          <label>
+            Pseudo
+            <input
+              v-model="pseudo"
+              required
+              minlength="3"
+              maxlength="24"
+              autocomplete="username"
+            />
+          </label>
+          <label>
+            Mot de passe
+            <input
+              v-model="motDePasse"
+              type="password"
+              required
+              minlength="10"
+              maxlength="200"
+              :autocomplete="mode === 'inscription' ? 'new-password' : 'current-password'"
+            />
+          </label>
 
-      <label>
-        Pseudo
-        <input
-          v-model="pseudo"
-          required
-          minlength="3"
-          maxlength="24"
-          autocomplete="username"
-        />
-      </label>
-      <label>
-        Mot de passe
-        <input
-          v-model="motDePasse"
-          type="password"
-          required
-          minlength="10"
-          maxlength="200"
-          :autocomplete="mode === 'inscription' ? 'new-password' : 'current-password'"
-        />
-      </label>
+          <p
+            v-if="mode === 'inscription'"
+            class="avertissement"
+          >
+            Notez bien votre mot de passe : le site ne demande pas d’adresse e-mail, il n’existe
+            donc aucun moyen de le récupérer s’il est oublié. Vous pourrez le changer ensuite depuis
+            Mon compte.
+          </p>
 
-      <p
-        v-if="mode === 'inscription'"
-        class="avertissement"
-      >
-        Notez bien votre mot de passe : le site ne demande pas d’adresse e-mail, il n’existe donc
-        aucun moyen de le récupérer s’il est oublié. Vous pourrez le changer ensuite depuis Mon
-        compte.
-      </p>
+          <input
+            v-model="sitWeb"
+            class="piege"
+            name="site_web"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
 
-      <input
-        v-model="sitWeb"
-        class="piege"
-        name="site_web"
-        tabindex="-1"
-        autocomplete="off"
-        aria-hidden="true"
-      />
+          <p
+            v-if="erreur"
+            class="erreur"
+            role="alert"
+          >
+            {{ erreur }}
+          </p>
 
-      <p
-        v-if="erreur"
-        class="erreur"
-        role="alert"
-      >
-        {{ erreur }}
-      </p>
-
-      <div class="actions">
-        <button
-          type="submit"
-          class="btn-grand primaire"
-          :disabled="envoi"
-        >
-          {{ mode === 'inscription' ? 'Créer le compte' : 'Se connecter' }}
-        </button>
-      </div>
+          <div class="actions">
+            <button
+              type="submit"
+              class="btn-grand primaire"
+              :disabled="envoi"
+            >
+              {{ mode === 'inscription' ? 'Créer le compte' : 'Se connecter' }}
+            </button>
+          </div>
+        </TabsContent>
+      </Tabs>
     </form>
   </article>
 </template>
@@ -375,31 +370,14 @@
   }
 
   /* Connexion et inscription */
-  .formulaire {
+  .connexion {
     width: 100%;
     max-width: 28rem;
+  }
+  .formulaire {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-5);
-  }
-  .onglets {
-    display: flex;
-    gap: var(--spacing-2);
-    border-bottom: 1px solid var(--border-default);
-  }
-  .onglets button {
-    min-height: 44px;
-    padding: var(--spacing-2) var(--spacing-4);
-    background: none;
-    border: 0;
-    color: var(--text-secondary);
-    font: inherit;
-    cursor: pointer;
-  }
-  .onglets button[aria-selected='true'] {
-    color: var(--text-primary);
-    font-weight: var(--font-weight-semibold);
-    box-shadow: inset 0 -2px 0 var(--color-secondary);
   }
   .formulaire label {
     display: flex;

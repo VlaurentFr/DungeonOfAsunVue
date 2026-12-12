@@ -1,6 +1,6 @@
 <script setup lang="ts">
   // Fiche de suivi : tout se modifie au fil de la campagne, les règles calculent le reste.
-  import { computed, ref, watch } from 'vue'
+  import { computed, nextTick, ref, watch } from 'vue'
   import { toast } from 'vue3-toastify'
   import CREATION from '@/data/rules/creation.json'
   import { paMax, pvMax, useAventuriers, type Aventurier } from '@/entities/aventurier'
@@ -11,6 +11,7 @@
     reposCourt,
     reposLong
   } from '@/features/faire-evoluer-aventurier'
+  import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs'
   import BlocAttributs from './BlocAttributs.vue'
   import BlocCapacites from './BlocCapacites.vue'
   import BlocCarnet from './BlocCarnet.vue'
@@ -72,16 +73,12 @@
     { id: 'carnet', nom: 'Carnet' }
   ]
   const onglet = ref<Onglet>('perso')
-  const boutons = ref<HTMLButtonElement[]>([])
-  // Le focus ne suit que la navigation au clavier (au clic, il est déjà sur l’onglet)
-  function choisir(id: Onglet, suivreFocus = false) {
+  const sections = ref<HTMLElement | null>(null)
+  // Depuis un lien de la Progression : on change d’onglet et le focus suit sur l’onglet
+  async function ouvrir(id: Onglet) {
     onglet.value = id
-    if (suivreFocus) boutons.value[ONGLETS.findIndex((o) => o.id === id)]?.focus()
-  }
-  // Flèches gauche et droite entre les onglets (motif ARIA des onglets)
-  function clavier(e: KeyboardEvent, i: number) {
-    const pas = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-    if (pas) choisir(ONGLETS[(i + pas + ONGLETS.length) % ONGLETS.length].id, true)
+    await nextTick()
+    sections.value?.querySelector<HTMLElement>('[role="tab"][data-state="active"]')?.focus()
   }
   // Ce qui reste à placer : la pastille de l’onglet concerné le signale où qu’on soit
   const somme = (...n: number[]) => n.reduce((t, x) => t + Math.max(0, x), 0)
@@ -112,89 +109,63 @@
       :changer-pression="changerPression"
     />
 
-    <section class="sections">
-      <div
-        class="onglets"
-        role="tablist"
-        aria-label="Sections de la fiche"
+    <!-- Panneaux gardés montés (unmount-on-hide) : un formulaire entamé survit au changement d’onglet -->
+    <section
+      ref="sections"
+      class="sections"
+    >
+      <Tabs
+        v-model="onglet"
+        :unmount-on-hide="false"
+        class="tw:gap-6"
       >
-        <button
-          v-for="(o, i) in ONGLETS"
-          :id="`onglet-${o.id}`"
-          :key="o.id"
-          ref="boutons"
-          type="button"
-          role="tab"
-          :aria-selected="onglet === o.id"
-          :aria-controls="`panneau-${o.id}`"
-          :tabindex="onglet === o.id ? 0 : -1"
-          @click="choisir(o.id)"
-          @keydown="clavier($event, i)"
-        >
-          {{ o.nom }}
-          <span
-            v-if="aPlacer[o.id]"
-            class="pastille"
-            :aria-label="`${aPlacer[o.id]} à placer`"
-            >{{ aPlacer[o.id] }}</span
+        <TabsList aria-label="Sections de la fiche">
+          <TabsTrigger
+            v-for="o in ONGLETS"
+            :key="o.id"
+            :value="o.id"
           >
-        </button>
-      </div>
+            {{ o.nom }}
+            <span
+              v-if="aPlacer[o.id]"
+              class="pastille"
+              :aria-label="`${aPlacer[o.id]} à placer`"
+              >{{ aPlacer[o.id] }}</span
+            >
+          </TabsTrigger>
+        </TabsList>
 
-      <div
-        v-show="onglet === 'perso'"
-        id="panneau-perso"
-        role="tabpanel"
-        aria-labelledby="onglet-perso"
-        class="colonnes"
-      >
-        <div class="col">
-          <BlocAttributs :aventurier="b" />
-        </div>
-        <div class="col">
-          <BlocDons :aventurier="b" />
-        </div>
-      </div>
-      <div
-        v-show="onglet === 'sorts'"
-        id="panneau-sorts"
-        role="tabpanel"
-        aria-labelledby="onglet-sorts"
-      >
-        <BlocCapacites
-          :aventurier="b"
-          :apprendre="apprendre"
-          :oublier="oublier"
-        />
-      </div>
-      <div
-        v-show="onglet === 'prog'"
-        id="panneau-prog"
-        role="tabpanel"
-        aria-labelledby="onglet-prog"
-      >
-        <BlocProgression
-          :aventurier="b"
-          :changer-xp="changerXp"
-          :ouvrir="(o) => choisir(o, true)"
-        />
-      </div>
-      <div
-        v-show="onglet === 'equip'"
-        id="panneau-equip"
-        role="tabpanel"
-        aria-labelledby="onglet-equip"
-      >
-        <BlocEquipement :aventurier="b" />
-      </div>
-      <div
-        v-show="onglet === 'carnet'"
-        id="panneau-carnet"
-        role="tabpanel"
-        aria-labelledby="onglet-carnet"
-      >
-        <BlocCarnet :aventurier="b" />
-      </div>
+        <TabsContent value="perso">
+          <div class="colonnes">
+            <div class="col">
+              <BlocAttributs :aventurier="b" />
+            </div>
+            <div class="col">
+              <BlocDons :aventurier="b" />
+            </div>
+          </div>
+        </TabsContent>
+        <TabsContent value="sorts">
+          <BlocCapacites
+            :aventurier="b"
+            :apprendre="apprendre"
+            :oublier="oublier"
+          />
+        </TabsContent>
+        <TabsContent value="prog">
+          <BlocProgression
+            :aventurier="b"
+            :changer-xp="changerXp"
+            :ouvrir="ouvrir"
+          />
+        </TabsContent>
+        <TabsContent value="equip">
+          <BlocEquipement :aventurier="b" />
+        </TabsContent>
+        <TabsContent value="carnet">
+          <BlocCarnet :aventurier="b" />
+        </TabsContent>
+      </Tabs>
     </section>
   </div>
 </template>
@@ -205,33 +176,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-6);
-  }
-  /* Onglets de la page de compte, en plus haut pour le doigt */
-  .onglets {
-    display: flex;
-    gap: var(--spacing-2);
-    overflow-x: auto;
-    border-bottom: 1px solid var(--border-default);
-    scrollbar-width: none;
-  }
-  .onglets button {
-    flex: none;
-    min-height: 44px;
-    padding: var(--spacing-2) var(--spacing-4);
-    background: none;
-    border: 0;
-    color: var(--text-secondary);
-    font: inherit;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .onglets button:hover {
-    color: var(--text-primary);
-  }
-  .onglets button[aria-selected='true'] {
-    color: var(--text-primary);
-    font-weight: var(--font-weight-semibold);
-    box-shadow: inset 0 -2px 0 var(--color-secondary);
   }
   .pastille {
     display: inline-grid;
