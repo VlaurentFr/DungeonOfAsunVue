@@ -228,17 +228,15 @@
     </div>
 
     <!-- Fiche détaillée -->
-    <transition name="fade">
-      <FicheSort
-        v-if="inspectorOpen"
-        :sort="currentSpell"
-        :appris="isLearned(currentSpell.id)"
-        :manquants="manquants"
-        bloquant
-        @fermer="closeInspector"
-        @basculer="toggleLearnSpell"
-      />
-    </transition>
+    <FicheSort
+      v-if="inspectorOpen"
+      :sort="currentSpell"
+      :appris="isLearned(currentSpell.id)"
+      :manquants="manquants"
+      bloquant
+      @fermer="closeInspector"
+      @basculer="toggleLearnSpell"
+    />
   </section>
 </template>
 
@@ -755,15 +753,6 @@
   }
   .ab-card:hover .ab-go::after {
     transform: translateX(3px);
-  }
-
-  .fade-enter-active,
-  .fade-leave-active {
-    transition: opacity var(--transition-normal);
-  }
-  .fade-enter-from,
-  .fade-leave-to {
-    opacity: 0;
   }
 
   /* Légende des vues Roue et Par voie */

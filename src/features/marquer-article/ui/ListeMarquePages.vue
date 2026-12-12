@@ -3,7 +3,7 @@
     <button
       type="button"
       aria-label="Articles sauvegardés"
-      @click="openList()"
+      @click="isOpen = true"
     >
       <i
         class="far fa-bookmark"
@@ -17,77 +17,58 @@
     </button>
   </div>
 
-  <!-- Rendue dans <body> : dans la barre de navigation (flou d'arrière-plan, translation),
-       le fond « plein écran » restait enfermé dans la barre -->
-  <Teleport to="body">
-    <transition name="fade">
-      <div
-        v-if="isOpen"
-        class="backdrop"
-      >
-        <OnClickOutside @trigger="closeList">
-          <dialog
-            open
-            class="dialog"
-            aria-modal="true"
-            aria-labelledby="bookmark-title"
+  <Dialog v-model:open="isOpen">
+    <DialogContent
+      class="tw:gap-3 tw:p-4 tw:sm:max-w-[520px]"
+      :aria-describedby="undefined"
+    >
+      <DialogTitle class="orn-title">Articles sauvegardés</DialogTitle>
+      <!-- Command sans champ : flèches pour parcourir, Entrée pour ouvrir -->
+      <Command v-if="articles.length">
+        <CommandList class="tw:max-h-[50vh]">
+          <CommandItem
+            v-for="article of articles"
+            :key="article.type + article.id"
+            :value="article.type + article.id"
+            class="resultat"
+            @select="router.push(article.url + '/' + article.id)"
           >
-            <p
-              id="bookmark-title"
-              class="dialog-title orn-title"
-            >
-              Articles sauvegardés
-            </p>
-            <ul
-              v-if="articles.length"
-              ref="listeRef"
-              class="list"
-            >
-              <li
-                v-for="article of articles"
-                :key="article.type + article.id"
-              >
-                <RouterLink :to="article.url + '/' + article.id">
-                  <span class="result-head">
-                    <strong>{{ article.title }}</strong>
-                    <span class="result-type">{{ article.type }}</span>
-                  </span>
-                  <span class="result-desc">
-                    {{ article.description.slice(0, 90)
-                    }}{{ article.description.length > 90 ? '…' : '' }}
-                  </span>
-                </RouterLink>
-              </li>
-            </ul>
-            <p
-              v-else
-              class="empty"
-            >
-              Aucun signet pour l'instant. Utilisez l'icône
-              <i
-                class="far fa-bookmark"
-                aria-hidden="true"
-              ></i>
-              d'un article pour le retrouver ici.
-            </p>
-          </dialog>
-        </OnClickOutside>
-      </div>
-    </transition>
-  </Teleport>
+            <span class="result-head">
+              <strong>{{ article.title }}</strong>
+              <span class="result-type">{{ article.type }}</span>
+            </span>
+            <span class="result-desc">
+              {{ article.description.slice(0, 90) }}{{ article.description.length > 90 ? '…' : '' }}
+            </span>
+          </CommandItem>
+        </CommandList>
+      </Command>
+      <p
+        v-else
+        class="empty"
+      >
+        Aucun signet pour l'instant. Utilisez l'icône
+        <i
+          class="far fa-bookmark"
+          aria-hidden="true"
+        ></i>
+        d'un article pour le retrouver ici.
+      </p>
+    </DialogContent>
+  </Dialog>
 </template>
 
 <script setup lang="ts">
-  import { computed, onBeforeUnmount, ref, watch } from 'vue'
-  import { useRoute } from 'vue-router'
-  import { OnClickOutside } from '@vueuse/components'
+  import { computed, ref, watch } from 'vue'
+  import { useRoute, useRouter } from 'vue-router'
   import { ARTICLES } from '@/entities/article'
+  import { Command, CommandItem, CommandList } from '@/shared/ui/command'
+  import { Dialog, DialogContent, DialogTitle } from '@/shared/ui/dialog'
   import { useMarkArticle } from '../api/marquePages'
 
   const route = useRoute()
+  const router = useRouter()
   const isOpen = ref(false)
-  const listeRef = ref<HTMLElement | null>(null)
-  const index = ref(-1)
   const { markedArticle } = useMarkArticle()
 
   // Signets résolus vers leur article (ignore ceux dont l'article n'existe plus)
@@ -97,31 +78,7 @@
       .filter((a): a is (typeof ARTICLES)[number] => !!a)
   )
 
-  const openList = () => (isOpen.value = true)
-  const closeList = () => (isOpen.value = false)
-
-  watch(route, closeList)
-
-  // Échap ferme ; flèches pour parcourir (Entrée ouvre nativement le lien focalisé)
-  function handleKeydown(event: KeyboardEvent): void {
-    const links = listeRef.value?.querySelectorAll('a')
-    if (event.key === 'Escape') {
-      closeList()
-    } else if (links?.length && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
-      event.preventDefault()
-      const step = event.key === 'ArrowDown' ? 1 : -1
-      index.value = (index.value + step + links.length) % links.length
-      links[index.value].focus()
-    }
-  }
-
-  watch(isOpen, (visible) => {
-    index.value = -1
-    if (visible) window.addEventListener('keydown', handleKeydown)
-    else window.removeEventListener('keydown', handleKeydown)
-  })
-
-  onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
+  watch(route, () => (isOpen.value = false))
 </script>
 
 <style lang="css" scoped>
@@ -156,54 +113,13 @@
     line-height: 16px;
   }
 
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 1500;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 15vh var(--spacing-4) 0;
-    background: var(--bg-overlay);
-  }
-  .dialog {
-    position: static;
-    width: 100%;
-    max-width: 520px;
-    margin: 0;
-    padding: var(--spacing-4);
-    background: var(--card-bg);
-    color: var(--text-primary);
-    border: 1px solid var(--card-border);
-    border-radius: var(--card-radius);
-    box-shadow: var(--shadow-xl);
-  }
-  .dialog-title {
-    font-family: var(--font-family-heading);
-    font-size: var(--font-size-lg);
-    margin: 0 0 var(--spacing-3);
-  }
-
-  .list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-height: 50vh;
-    overflow: auto;
-  }
-  .list a {
-    display: flex;
+  .resultat {
     flex-direction: column;
+    align-items: stretch;
     gap: var(--spacing-1);
     padding: var(--spacing-3);
-    border-radius: var(--radius-sm);
-    text-decoration: none;
     color: var(--text-secondary);
-  }
-  .list a:hover,
-  .list a:focus-visible {
-    background: var(--card-bg-hover);
-    color: var(--text-secondary);
+    cursor: pointer;
   }
   .result-head {
     display: flex;
@@ -228,14 +144,5 @@
     margin: 0;
     color: var(--text-muted);
     font-size: var(--font-size-sm);
-  }
-
-  .fade-enter-active,
-  .fade-leave-active {
-    transition: opacity var(--transition-normal);
-  }
-  .fade-enter-from,
-  .fade-leave-to {
-    opacity: 0;
   }
 </style>

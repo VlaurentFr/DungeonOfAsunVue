@@ -1,6 +1,6 @@
 <script setup lang="ts">
   // Fiche détaillée d'un sort, en fenêtre : règles et fiche d'aventurier.
-  import { onMounted, onUnmounted, ref } from 'vue'
+  import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui/dialog'
   import ECOLES from '@/data/rules/ecoles.json'
   import type { Sort } from '../lib/arbre-sorts'
 
@@ -20,40 +20,29 @@
     LIBELLES[
       props.sort.category === 'Compétence Martiale' ? MARTIAL[props.sort.subCategory] : ECOLES.sorts
     ] ?? '—'
-
-  // Focus sur Fermer à l'ouverture ; Échap ferme
-  const fermerBtn = ref<HTMLButtonElement | null>(null)
-  const clavier = (e: KeyboardEvent) => e.key === 'Escape' && emit('fermer')
-  onMounted(() => {
-    fermerBtn.value?.focus()
-    window.addEventListener('keydown', clavier)
-  })
-  onUnmounted(() => window.removeEventListener('keydown', clavier))
 </script>
 
 <template>
-  <div
-    class="fond"
-    @click.self="emit('fermer')"
+  <!-- Affichée par le parent (v-if) : Échap, clic au dehors et focus sont gérés par le Dialog -->
+  <Dialog
+    :open="true"
+    @update:open="(v) => v || emit('fermer')"
   >
-    <div
-      class="fenetre framed"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="fiche-sort-titre"
+    <DialogContent
+      class="framed tw:block tw:sm:max-w-[560px]"
+      :show-close-button="false"
     >
       <div class="tete">
         <div>
           <span class="eyebrow">{{ sort.subCategory }}</span>
-          <h3
-            id="fiche-sort-titre"
+          <DialogTitle
+            as="h3"
             class="titre"
           >
             {{ sort.name }}
-          </h3>
+          </DialogTitle>
         </div>
         <button
-          ref="fermerBtn"
           type="button"
           class="fermer"
           aria-label="Fermer la fiche"
@@ -87,7 +76,11 @@
       </dl>
 
       <h4 class="orn-title effets">Effets</h4>
-      <p class="desc">{{ sort.desc }}</p>
+      <DialogDescription
+        as="p"
+        class="desc"
+        >{{ sort.desc }}</DialogDescription
+      >
 
       <div class="pied">
         <span
@@ -114,30 +107,11 @@
           {{ appris ? 'Oublier' : 'Mémoriser' }}
         </button>
       </div>
-    </div>
-  </div>
+    </DialogContent>
+  </Dialog>
 </template>
 
 <style scoped>
-  .fond {
-    position: fixed;
-    inset: 0;
-    z-index: 1500;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 12vh var(--spacing-4) 0;
-    background: var(--bg-overlay);
-  }
-  .fenetre {
-    width: 100%;
-    max-width: 560px;
-    padding: var(--spacing-6);
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: var(--card-radius);
-    box-shadow: var(--shadow-xl);
-  }
   .tete {
     display: flex;
     justify-content: space-between;
