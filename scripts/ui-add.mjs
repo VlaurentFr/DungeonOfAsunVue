@@ -1,0 +1,23 @@
+/* eslint-env node */
+// npm run ui:add -- dialog tabs … : ajoute des composants shadcn-vue dans src/shared/ui.
+// La CLI réécrit l'import de cn en « from "cn" » et installe le paquet npm « cn » (sans rapport) :
+// on corrige l'import et on retire ce paquet après chaque ajout.
+import { execSync } from 'node:child_process'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const composants = process.argv.slice(2)
+if (!composants.length) throw new Error('Usage : npm run ui:add -- <composant> [...]')
+
+execSync(`npx --yes shadcn-vue@2 add ${composants.join(' ')} --yes`, { stdio: 'inherit' })
+
+for (const f of readdirSync('src/shared/ui', { recursive: true })) {
+  const chemin = join('src/shared/ui', f)
+  if (!/\.(vue|ts)$/.test(chemin)) continue
+  const avant = readFileSync(chemin, 'utf8')
+  const apres = avant.replaceAll('from "cn"', 'from "@/shared/lib/utils"')
+  if (apres !== avant) writeFileSync(chemin, apres)
+}
+
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+if (pkg.dependencies?.cn) execSync('npm uninstall cn', { stdio: 'inherit' })

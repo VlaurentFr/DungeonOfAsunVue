@@ -11,5 +11,9 @@ module.exports = {
   ],
   parserOptions: {
     ecmaVersion: 'latest'
-  }
+  },
+  overrides: [
+    // Composants de base nommés comme dans shadcn-vue (Button, Dialog…)
+    { files: ['src/shared/ui/**/*.vue'], rules: { 'vue/multi-word-component-names': 'off' } }
+  ]
 }

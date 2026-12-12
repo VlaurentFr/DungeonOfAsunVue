@@ -1,0 +1,58 @@
+/* Tailwind pour les composants shadcn-vue (src/shared/ui) : préfixe tw: (les classes maison text-sm,
+   text-primary… gardent leur sens) et pas de preflight (base.css fait déjà le reset).
+   Utilitaires hors @layer : ils suivent la spécificité comme le reste du CSS du site ; dans une couche,
+   le moindre « button {} » global l'emporterait sur eux. Importé en dernier (app/main.ts). */
+@import 'tailwindcss/theme.css' prefix(tw);
+@import 'tailwindcss/utilities.css' prefix(tw);
+@import 'tw-animate-css';
+
+/* Site toujours sombre : les variantes dark: des composants s'appliquent en permanence */
+@custom-variant dark (&);
+
+/* Le strict nécessaire du preflight, limité aux composants shadcn (data-slot) et en spécificité nulle :
+   sans lui, les boutons gardent le fond natif du navigateur et les bordures n'ont pas de style */
+:where([data-slot]),
+:where([data-slot])::before,
+:where([data-slot])::after {
+  border: 0 solid;
+}
+:where(button[data-slot]) {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* Vocabulaire shadcn → tokens Cendres & Sang (tokens.css) : un seul thème, sombre */
+@theme inline {
+  --color-background: var(--bg-app);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-surface-container-low);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-surface-container);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-on-secondary);
+  --color-muted: var(--bg-surface-container-high);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--bg-surface-container-highest);
+  --color-accent-foreground: var(--text-primary);
+  --color-destructive: var(--color-danger);
+  --color-border: var(--border-default);
+  --color-input: var(--border-interactive);
+  --color-ring: var(--state-focus-ring);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --font-sans: var(--font-family-body);
+  --font-serif: var(--font-family-heading);
+  --font-mono: var(--font-family-mono);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}

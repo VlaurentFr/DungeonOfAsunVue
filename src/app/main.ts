@@ -1,4 +1,5 @@
 import './styles/main.css'
+import './styles/shadcn.css'
 
 import { createApp } from 'vue'
 

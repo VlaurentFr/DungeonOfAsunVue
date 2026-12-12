@@ -2,7 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import vueJsx from '@vitejs/plugin-vue-jsx'
+import tailwindcss from '@tailwindcss/vite'
 
 // Politique de sécurité du contenu, posée dans la page au build : GitHub Pages ne permet pas d'envoyer
 // d'en-têtes HTTP. Elle n'autorise que le site, l'API, les polices Google et Font Awesome ;
@@ -44,7 +44,7 @@ export default defineConfig({
   // <selectedcontent> (select personnalisable) est un élément natif, pas un composant
   plugins: [
     vue({ template: { compilerOptions: { isCustomElement: (t) => t === 'selectedcontent' } } }),
-    vueJsx(),
+    tailwindcss(),
     securiteContenu(apiUrl)
   ],
   base: '/DungeonOfAsunVue/',
