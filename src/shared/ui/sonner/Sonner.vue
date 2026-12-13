@@ -12,8 +12,11 @@
       '--normal-bg': 'var(--bg-surface-container-low)',
       '--normal-text': 'var(--text-primary)',
       '--normal-border': 'var(--border-interactive)',
+      '--normal-bg-hover': 'var(--bg-surface-container-high)',
+      '--normal-border-hover': 'var(--border-strong)',
       '--border-radius': 'var(--card-radius)'
     }"
+    theme="dark"
     position="top-right"
     close-button
     :duration="5000"
