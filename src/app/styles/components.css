@@ -105,18 +105,6 @@
   padding-inline-start: 0;
 }
 
-/* En-tête */
-.rules-ui .hero-main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-6);
-}
-.rules-ui .action-buttons {
-  display: flex;
-  gap: var(--spacing-3);
-  flex-wrap: wrap;
-}
-
 /* Barre des chapitres : une rangée collée sous la navigation, groupes séparés par un filet ;
    l'actif seul porte le nœud plein et la surface claire */
 .rules-ui .tabbar-colle {
@@ -251,11 +239,6 @@
   grid-template-columns: repeat(2, 1fr);
   gap: var(--spacing-3);
 }
-.rules-ui .grid-6 {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: var(--spacing-2);
-}
 .rules-ui .grid-tags {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -285,11 +268,6 @@
   }
 }
 @media (min-width: 1024px) {
-  .rules-ui .hero-main {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
   .rules-ui .grid-4 {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -308,9 +286,6 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-}
-.rules-ui .card-lowest {
-  background-color: var(--bg-surface-container-lowest);
 }
 .rules-ui .sub-box,
 .rules-ui .code-box {
@@ -760,8 +735,7 @@
 
 /* Cartes : surface unique, bordure fine, padding régulier */
 .rules-ui .card-container,
-.rules-ui .card-low,
-.rules-ui .card-lowest {
+.rules-ui .card-low {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
 }
@@ -930,10 +904,6 @@
   font-size: var(--font-size-sm);
   text-transform: none;
   letter-spacing: var(--letter-spacing-wide);
-}
-.rules-ui .action-buttons .btn {
-  white-space: nowrap;
-  min-height: 44px;
 }
 
 /* ==========================================================

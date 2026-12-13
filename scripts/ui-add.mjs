@@ -9,7 +9,13 @@ import { join } from 'node:path'
 const composants = process.argv.slice(2)
 if (!composants.length) throw new Error('Usage : npm run ui:add -- <composant> [...]')
 
-execSync(`npx --yes shadcn-vue@2 add ${composants.join(' ')} --yes`, { stdio: 'inherit' })
+// La CLI sort souvent en erreur après avoir écrit les fichiers (son npm install bute sur la
+// politique des scripts d'installation) : on poursuit pour corriger et retirer « cn » quand même
+try {
+  execSync(`npx --yes shadcn-vue@2 add ${composants.join(' ')} --yes`, { stdio: 'inherit' })
+} catch {
+  console.warn('\nshadcn-vue a signalé une erreur : vérifiez les fichiers générés.\n')
+}
 
 for (const f of readdirSync('src/shared/ui', { recursive: true })) {
   const chemin = join('src/shared/ui', f)
