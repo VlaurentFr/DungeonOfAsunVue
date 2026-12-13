@@ -7,6 +7,7 @@
   import { useCompte } from '@/entities/compte'
   import { seancePourGroupe, useSeance } from '@/entities/seance'
   import { normaliser, resume, synchroniser } from '@/entities/aventurier'
+  import { Button } from '@/shared/ui/button'
   import {
     accepterInvitation,
     actualiserFiche,
@@ -301,13 +302,12 @@
         >
           Accepter l’invitation
         </button>
-        <button
+        <Button
           type="button"
-          class="btn-sobre"
           @click="refuser"
         >
           Refuser
-        </button>
+        </Button>
       </div>
     </section>
 
@@ -347,20 +347,19 @@
             >
           </p>
           <div class="actions-ligne">
-            <button
+            <Button
               type="button"
-              class="btn-sobre danger"
+              variant="destructive"
               @click="preparer(true)"
             >
               Oui, remplacer
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              class="btn-sobre"
               @click="aRemplacer = false"
             >
               Annuler
-            </button>
+            </Button>
           </div>
         </template>
       </section>
@@ -387,13 +386,12 @@
               maxlength="24"
             />
           </label>
-          <button
+          <Button
             type="submit"
-            class="btn-sobre"
             :disabled="!pseudoInvite.trim()"
           >
             Inviter
-          </button>
+          </Button>
         </form>
       </section>
 
@@ -454,20 +452,19 @@
                     ? 'Annuler l’invitation ?'
                     : 'Exclure ce joueur ? Ses copies de fiches dans la campagne seront effacées.'
                 }}</span>
-                <button
+                <Button
                   type="button"
-                  class="btn-sobre danger"
+                  variant="destructive"
                   @click="exclure(m)"
                 >
                   Oui
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
-                  class="btn-sobre"
                   @click="aExclure = null"
                 >
                   Non
-                </button>
+                </Button>
               </span>
               <button
                 v-else
@@ -518,13 +515,12 @@
               </option>
             </ListeDeroulante>
           </label>
-          <button
+          <Button
             type="submit"
-            class="btn-sobre"
             :disabled="choix === null"
           >
             Ajouter à la campagne
-          </button>
+          </Button>
         </form>
       </section>
 
@@ -762,14 +758,14 @@
         class="zone-danger"
         :class="{ ouverte: suppression }"
       >
-        <button
+        <Button
           v-if="!suppression"
           type="button"
-          class="btn-sobre danger"
+          variant="destructive"
           @click="suppression = true"
         >
           Supprimer la campagne…
-        </button>
+        </Button>
         <template v-else>
           <p>
             Supprimer {{ campagne.nom }} ? C’est définitif : les invitations, les membres et toutes
@@ -777,20 +773,19 @@
             ne changent pas.
           </p>
           <div class="actions-ligne">
-            <button
+            <Button
               type="button"
-              class="btn-sobre danger"
+              variant="destructive"
               @click="supprimer"
             >
               Oui, supprimer la campagne
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              class="btn-sobre"
               @click="suppression = false"
             >
               Annuler
-            </button>
+            </Button>
           </div>
         </template>
       </section>
@@ -801,34 +796,33 @@
         class="zone-danger"
         :class="{ ouverte: suppression }"
       >
-        <button
+        <Button
           v-if="!suppression"
           type="button"
-          class="btn-sobre danger"
+          variant="destructive"
           @click="suppression = true"
         >
           Quitter la campagne…
-        </button>
+        </Button>
         <template v-else>
           <p>
             Quitter {{ campagne.nom }} ? Vos copies de fiches dans cette campagne seront effacées ;
             vos fiches d’origine ne changent pas. Pour revenir, le MJ devra vous réinviter.
           </p>
           <div class="actions-ligne">
-            <button
+            <Button
               type="button"
-              class="btn-sobre danger"
+              variant="destructive"
               @click="quitter"
             >
               Oui, quitter la campagne
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              class="btn-sobre"
               @click="suppression = false"
             >
               Annuler
-            </button>
+            </Button>
           </div>
         </template>
       </section>

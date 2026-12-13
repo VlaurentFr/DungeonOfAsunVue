@@ -27,7 +27,7 @@
       v-if="showCloseButton"
       as-child
     >
-      <Button variant="outline"> Close </Button>
+      <Button> Fermer </Button>
     </DialogClose>
   </div>
 </template>

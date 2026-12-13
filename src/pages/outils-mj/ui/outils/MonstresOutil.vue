@@ -5,6 +5,7 @@
   import { useRouter } from 'vue-router'
   import { buildMonster } from '@/entities/monstre'
   import { useSeance } from '@/entities/seance'
+  import { Button } from '@/shared/ui/button'
 
   const nom = ref('')
   const menace = ref(3)
@@ -159,13 +160,13 @@
               <strong class="text-primary">{{ monstre.cout }}</strong>
             </div>
           </div>
-          <button
+          <Button
             type="button"
-            class="btn btn-surface"
+            variant="secondary"
             @click="ajouterALaRencontre"
           >
             Ajouter à la rencontre
-          </button>
+          </Button>
         </div>
       </div>
     </div>

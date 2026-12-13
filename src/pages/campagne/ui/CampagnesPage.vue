@@ -3,6 +3,7 @@
   import { RouterLink } from 'vue-router'
   import { useCompte } from '@/entities/compte'
   import { MesCampagnes } from '@/widgets/mes-campagnes'
+  import { Button } from '@/shared/ui/button'
 
   const { compte } = useCompte()
 </script>
@@ -31,11 +32,9 @@
         Les campagnes sont liées à votre compte : il permet au MJ de vous inviter par votre pseudo
         et de retrouver la table sur tous vos appareils.
       </p>
-      <RouterLink
-        to="/compte"
-        class="btn-sobre"
-        >Se connecter ou créer un compte</RouterLink
-      >
+      <Button as-child>
+        <RouterLink to="/compte">Se connecter ou créer un compte</RouterLink>
+      </Button>
     </section>
   </article>
 </template>
@@ -80,10 +79,5 @@
     margin: 0;
     max-width: 62ch;
     color: var(--text-secondary);
-  }
-  .hors-ligne .btn-sobre {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
   }
 </style>

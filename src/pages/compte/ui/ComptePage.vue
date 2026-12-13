@@ -7,6 +7,7 @@
   import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs'
   import MesPersonnages from './MesPersonnages.vue'
   import { MesCampagnes } from '@/widgets/mes-campagnes'
+  import { Button } from '@/shared/ui/button'
 
   const { compte, inscrire, connecter, changerMotDePasse } = useCompte()
 
@@ -113,21 +114,19 @@
         <p class="discret">Connecté sur cet appareil.</p>
       </div>
       <div class="actions-ligne">
-        <button
+        <Button
           v-if="!changement"
           type="button"
-          class="btn-sobre"
           @click="changement = true"
         >
           Changer le mot de passe
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          class="btn-sobre"
           @click="sortir"
         >
           Se déconnecter
-        </button>
+        </Button>
       </div>
 
       <form
@@ -178,20 +177,18 @@
           {{ erreurMdp }}
         </p>
         <div class="actions-ligne">
-          <button
+          <Button
             type="submit"
-            class="btn-sobre"
             :disabled="!mdp.actuel || !mdp.nouveau || !mdp.confirmation"
           >
             Enregistrer le mot de passe
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            class="btn-sobre"
             @click="fermerChangement"
           >
             Annuler
-          </button>
+          </Button>
         </div>
       </form>
     </section>
@@ -206,14 +203,14 @@
         class="zone-danger"
         :class="{ ouverte: suppression }"
       >
-        <button
+        <Button
           v-if="!suppression"
           type="button"
-          class="btn-sobre danger"
+          variant="destructive"
           @click="suppression = true"
         >
           Supprimer mon compte…
-        </button>
+        </Button>
         <form
           v-else
           class="formulaire"
@@ -233,20 +230,19 @@
             />
           </label>
           <div class="actions-ligne">
-            <button
+            <Button
               type="submit"
-              class="btn-sobre danger"
+              variant="destructive"
               :disabled="!motDePasseSuppression"
             >
               Supprimer définitivement
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              class="btn-sobre"
               @click="annulerSuppression"
             >
               Annuler
-            </button>
+            </Button>
           </div>
         </form>
       </section>
@@ -510,7 +506,7 @@
     .identite > .actions-ligne {
       flex: 1 1 100%;
     }
-    .identite > .actions-ligne .btn-sobre {
+    .identite > .actions-ligne [data-slot='button'] {
       flex: 1 1 auto;
     }
   }

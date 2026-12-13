@@ -11,6 +11,7 @@
   import { MONSTRES, trie, chargerSections, buildMonster } from '@/entities/monstre'
   import { useSeance } from '@/entities/seance'
   import { arrondi, monstreDe, useRencontreSeance } from '../../model/rencontre'
+  import { Button } from '@/shared/ui/button'
   import {
     prixRevente,
     composer,
@@ -408,13 +409,14 @@
               </option>
             </ListeDeroulante>
           </label>
-          <button
+          <Button
             type="button"
-            class="btn btn-surface btn-sm"
+            variant="secondary"
+            size="sm"
             @click="ajouterSurMesure"
           >
             Ajouter une ligne sur mesure
-          </button>
+          </Button>
         </div>
 
         <p
@@ -620,13 +622,14 @@
         >
           <template v-if="retiree">
             Ligne retirée.
-            <button
+            <Button
               type="button"
-              class="btn btn-surface btn-sm"
+              variant="secondary"
+              size="sm"
               @click="annulerRetrait"
             >
               Annuler
-            </button>
+            </Button>
           </template>
         </p>
 

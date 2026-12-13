@@ -24,6 +24,7 @@
   } from '@/entities/seance'
   import { useRencontreSeance } from '../../model/rencontre'
   import BlocDepliable from '../BlocDepliable.vue'
+  import { Button } from '@/shared/ui/button'
 
   const { seance, reglages } = useSeance()
   const { lignes, vide } = useRencontreSeance()
@@ -178,14 +179,15 @@
             Monstres
             <small v-if="individus.length">{{ debout }} / {{ individus.length }} debout</small>
           </h3>
-          <button
+          <Button
             type="button"
-            class="btn btn-surface btn-sm"
+            variant="secondary"
+            size="sm"
             :disabled="vide"
             @click="reprendre"
           >
             Reprendre la rencontre
-          </button>
+          </Button>
         </div>
         <p
           class="annulation"
@@ -193,13 +195,14 @@
         >
           <template v-if="ancien">
             Combat reconstruit depuis la rencontre.
-            <button
+            <Button
               type="button"
-              class="btn btn-surface btn-sm"
+              variant="secondary"
+              size="sm"
               @click="annuler"
             >
               Annuler
-            </button>
+            </Button>
           </template>
         </p>
 
@@ -260,15 +263,16 @@
                 <NumberFieldIncrement :aria-label="`Ajouter 1 PV à ${i.nom}`" />
               </NumberFieldContent>
             </NumberField>
-            <button
+            <Button
               type="button"
-              class="btn btn-surface btn-sm"
+              variant="secondary"
+              size="sm"
               :aria-pressed="i.vaincu"
               :aria-label="`${i.nom} : vaincu`"
               @click="i.vaincu = !i.vaincu"
             >
               Vaincu
-            </button>
+            </Button>
             <BlocDepliable
               class="etats"
               :libelle="`États de ${i.nom}`"
@@ -300,12 +304,13 @@
                     placeholder="Ex. : Terrifié"
                   />
                 </label>
-                <button
+                <Button
                   type="submit"
-                  class="btn btn-surface btn-sm"
+                  variant="secondary"
+                  size="sm"
                 >
                   Ajouter
-                </button>
+                </Button>
               </form>
             </BlocDepliable>
           </li>
@@ -366,13 +371,14 @@
                   </option>
                 </ListeDeroulante>
               </label>
-              <button
+              <Button
                 type="submit"
-                class="btn btn-surface btn-sm"
+                variant="secondary"
+                size="sm"
                 :aria-label="`Donner ${p.nom}`"
               >
                 Donner
-              </button>
+              </Button>
             </form>
           </li>
         </ul>
@@ -462,13 +468,14 @@
                 </option>
               </ListeDeroulante>
             </label>
-            <button
+            <Button
               type="submit"
-              class="btn btn-surface btn-sm"
+              variant="secondary"
+              size="sm"
               :disabled="!entree"
             >
               Donner
-            </button>
+            </Button>
           </form>
         </BlocDepliable>
 
@@ -529,12 +536,13 @@
                 </option>
               </ListeDeroulante>
             </label>
-            <button
+            <Button
               type="submit"
-              class="btn btn-surface btn-sm"
+              variant="secondary"
+              size="sm"
             >
               Donner
-            </button>
+            </Button>
           </form>
         </BlocDepliable>
 
@@ -553,14 +561,15 @@
               <small>{{ d.rarete }} · {{ d.origine }}</small>
             </div>
             <span class="destinataire">→ {{ nomPj(nomsPj, d.pj) }}</span>
-            <button
+            <Button
               type="button"
-              class="btn btn-surface btn-sm"
+              variant="secondary"
+              size="sm"
               :aria-label="`Annuler le don de ${d.nom}`"
               @click="retirerDon(k)"
             >
               Annuler le don
-            </button>
+            </Button>
           </li>
         </ul>
         <p
@@ -675,7 +684,7 @@
     font-size: var(--font-size-base);
     text-align: center;
   }
-  .btn[aria-pressed='true'] {
+  [data-slot='button'][aria-pressed='true'] {
     background: var(--bg-surface-container-high);
     color: var(--text-link);
   }

@@ -3,29 +3,25 @@ import { cva } from 'class-variance-authority'
 
 export { default as Button } from './Button.vue'
 
+// Boutons courants de la charte (l'apparat reste à BoutonGrand) :
+// default = bouton sobre des petites actions, destructive = sa version danger,
+// secondary = bouton au trait des calculateurs MJ
 export const buttonVariants = cva(
-  "tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:whitespace-nowrap tw:rounded-md tw:text-sm tw:font-medium tw:transition-all tw:disabled:pointer-events-none tw:disabled:opacity-50 tw:[&_svg]:pointer-events-none tw:[&_svg:not([class*='size-'])]:size-4 tw:shrink-0 tw:[&_svg]:shrink-0 tw:outline-none tw:focus-visible:border-ring tw:focus-visible:ring-ring/50 tw:focus-visible:ring-3 tw:aria-invalid:ring-destructive/20 tw:dark:aria-invalid:ring-destructive/40 tw:aria-invalid:border-destructive",
+  "tw:inline-flex tw:items-center tw:justify-center tw:gap-2 tw:shrink-0 tw:min-h-11 tw:whitespace-nowrap tw:rounded-sm tw:border tw:font-(family-name:--font-family-body) tw:text-sm tw:no-underline tw:cursor-pointer tw:disabled:cursor-not-allowed tw:disabled:opacity-50 tw:[&_svg]:pointer-events-none tw:[&_svg]:shrink-0 tw:[&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: 'tw:bg-primary tw:text-primary-foreground tw:hover:bg-primary/90',
+        default:
+          'tw:bg-(--bg-surface-container) tw:border-(--border-default) tw:text-(--text-link) tw:hover:not-disabled:bg-(--bg-surface-container-high) tw:hover:not-disabled:border-(--color-secondary-active) tw:hover:not-disabled:text-(--text-link-hover)',
         destructive:
-          'tw:bg-destructive tw:text-white tw:hover:bg-destructive/90 tw:focus-visible:ring-destructive/20 tw:dark:focus-visible:ring-destructive/40 tw:dark:bg-destructive/60',
-        outline:
-          'tw:border tw:bg-background tw:shadow-xs tw:hover:bg-accent tw:hover:text-accent-foreground tw:dark:bg-input/30 tw:dark:border-input tw:dark:hover:bg-input/50',
-        secondary: 'tw:bg-secondary tw:text-secondary-foreground tw:hover:bg-secondary/80',
-        ghost: 'tw:hover:bg-accent tw:hover:text-accent-foreground tw:dark:hover:bg-accent/50',
-        link: 'tw:text-primary tw:underline-offset-4 tw:hover:underline'
+          'tw:bg-(--bg-surface-container) tw:border-(--color-primary) tw:text-(--color-danger-text) tw:hover:not-disabled:bg-(--color-danger-container) tw:hover:not-disabled:text-(--text-primary)',
+        secondary:
+          'tw:bg-transparent tw:border-(--border-default) tw:text-(--text-secondary) tw:font-semibold tw:hover:not-disabled:bg-(--state-hover-overlay) tw:hover:not-disabled:border-(--border-strong) tw:hover:not-disabled:text-(--text-primary)'
       },
       size: {
-        default: 'tw:h-9 tw:px-4 tw:py-2 tw:has-[>svg]:px-3',
-        xs: "tw:h-6 tw:gap-1 tw:rounded-md tw:px-2 tw:text-xs tw:has-[>svg]:px-1.5 tw:[&_svg:not([class*='size-'])]:size-3",
-        sm: 'tw:h-8 tw:rounded-md tw:gap-1.5 tw:px-3 tw:has-[>svg]:px-2.5',
-        lg: 'tw:h-10 tw:rounded-md tw:px-6 tw:has-[>svg]:px-4',
-        icon: 'tw:size-9',
-        'icon-xs': "tw:size-6 tw:rounded-md tw:[&_svg:not([class*='size-'])]:size-3",
-        'icon-sm': 'tw:size-8',
-        'icon-lg': 'tw:size-10'
+        default: 'tw:px-4',
+        sm: 'tw:px-3',
+        icon: 'tw:size-11'
       }
     },
     defaultVariants: {

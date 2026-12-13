@@ -3,6 +3,7 @@
   import { ref } from 'vue'
   import SITREPS from '@/data/rules/sitreps.json'
   import { useRencontreSeance } from '../../model/rencontre'
+  import { Button } from '@/shared/ui/button'
 
   const { sitrep } = useRencontreSeance()
 
@@ -42,12 +43,13 @@
         <div class="stack-y">
           <div class="flex-between">
             <span class="label text-secondary">Condition de terrain (d6)</span>
-            <button
-              class="btn btn-surface btn-sm"
+            <Button
+              variant="secondary"
+              size="sm"
               @click="terrainTire = d6(SITREPS.terrain)"
             >
               Lancer le d6
-            </button>
+            </Button>
           </div>
           <div
             v-if="terrainTire"
@@ -71,12 +73,13 @@
         <div class="stack-y">
           <div class="flex-between">
             <span class="label text-secondary">Coup du sort (d6)</span>
-            <button
-              class="btn btn-surface btn-sm"
+            <Button
+              variant="secondary"
+              size="sm"
               @click="twistTire = d6(SITREPS.twists)"
             >
               Lancer le d6
-            </button>
+            </Button>
           </div>
           <p class="text-sm">À lancer au début des tours 3 et 5, ou quand le combat s'enlise.</p>
           <div

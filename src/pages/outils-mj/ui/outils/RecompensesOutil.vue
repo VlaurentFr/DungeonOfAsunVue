@@ -3,6 +3,7 @@
   import { ref, computed, watch } from 'vue'
   import R from '@/data/rules/rewards.json'
   import { nomPj, rangRecompenses, useSeance } from '@/entities/seance'
+  import { Button } from '@/shared/ui/button'
 
   // PJ et rang viennent de la séance ; le rang reste modifiable ici (un PJ peut être en avance)
   const { reglages } = useSeance()
@@ -124,13 +125,14 @@
           <fieldset class="groupe-champs">
             <legend>Défis relevés (nombre de chaque difficulté)</legend>
             <div class="flex-between">
-              <button
+              <Button
                 type="button"
-                class="btn btn-surface btn-sm"
+                variant="secondary"
+                size="sm"
                 @click="reprendreRencontre"
               >
                 Reprendre la rencontre
-              </button>
+              </Button>
             </div>
             <p class="text-xs">
               « Reprendre la rencontre » remplace les défis ci-dessous par un défi de la difficulté
@@ -166,14 +168,15 @@
           <fieldset class="groupe-champs">
             <legend>Butin trouvé (nombre d'objets par rareté)</legend>
             <div class="flex-between">
-              <button
+              <Button
                 type="button"
-                class="btn btn-surface btn-sm"
+                variant="secondary"
+                size="sm"
                 :disabled="!donne.length"
                 @click="reprendreButin"
               >
                 Reprendre le butin donné
-              </button>
+              </Button>
             </div>
             <p class="text-xs">
               {{

@@ -3,6 +3,7 @@
   import { RouterLink } from 'vue-router'
   import { toast } from 'vue-sonner'
   import { ApiError } from '@/shared/api'
+  import { Button } from '@/shared/ui/button'
   import {
     accepterInvitation,
     creerCampagne,
@@ -90,20 +91,18 @@
           <span class="meta">Un MJ vous invite à sa table.</span>
         </span>
         <span class="choix">
-          <button
+          <Button
             type="button"
-            class="btn-sobre"
             @click="accepter(c)"
           >
             Accepter
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            class="btn-sobre"
             @click="refuser(c)"
           >
             Refuser
-          </button>
+          </Button>
         </span>
       </li>
     </ul>
@@ -154,13 +153,12 @@
           placeholder="Les Rats de Tirwar"
         />
       </label>
-      <button
+      <Button
         type="submit"
-        class="btn-sobre"
         :disabled="!nouveauNom.trim()"
       >
         Créer
-      </button>
+      </Button>
     </form>
   </section>
 </template>
