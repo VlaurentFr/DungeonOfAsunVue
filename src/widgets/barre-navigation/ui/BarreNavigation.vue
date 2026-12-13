@@ -266,15 +266,22 @@
     position: relative;
     display: inline-grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    color: inherit;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    color: var(--navigation-text);
+    text-decoration: none;
+  }
+  /* Même survol que la recherche et les marque-pages */
+  .compte-icone:hover {
+    background: var(--state-hover-overlay);
+    color: var(--navigation-text-hover);
   }
   /* Invitations en attente : pastille cuivrée, la couleur de ce qui attend une réponse */
   .pastille {
     position: absolute;
-    top: -2px;
-    right: -4px;
+    top: 2px;
+    right: 0;
     min-width: 20px;
     height: 20px;
     padding: 0 4px;
