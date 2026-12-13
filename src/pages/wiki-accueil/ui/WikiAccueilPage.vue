@@ -190,6 +190,17 @@
     border-radius: var(--radius-full);
     color: var(--color-secondary);
   }
+  /* Icône de police : centrée dans le médaillon, à la taille qu'avait le SVG */
+  .cat-card > i,
+  .bibliotheque > i {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-size: 18px;
+  }
+  .bibliotheque > i {
+    font-size: 22px;
+  }
   /* « Pour jouer » : cercle et icône cramoisis (le cramoisi agit, le cuivre orne) */
   .groupe-jeu .cat-card > svg,
   .groupe-jeu .cat-card > i {

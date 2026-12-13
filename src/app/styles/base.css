@@ -8,6 +8,10 @@
   font-weight: normal;
   transition: all 300ms ease-in-out;
 }
+/* Les icônes Font Awesome tiennent leur style (plein 900, contour 400) de la graisse de l'élément */
+[class*='fa-']::before {
+  font-weight: inherit;
+}
 
 html {
   scroll-behavior: smooth;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  // Textes légaux. Les [crochets] sont à compléter avant la mise en ligne.
+  // Textes légaux. Éditeur particulier non professionnel : identité confiée à l'hébergeur (LCEN art. 6-III-2).
   import { computed } from 'vue'
   type Section = { titre: string; paragraphes: string[] }
   type Document = { sur: string; titre: string; intro: string; sections: Section[] }
@@ -13,20 +13,22 @@
         {
           titre: 'Éditeur du site',
           paragraphes: [
-            '[Nom ou raison sociale], [forme juridique], [adresse postale], [adresse électronique de contact].',
-            'Directeur de la publication : [nom].'
+            'Dungeon of Asun est un site personnel et non commercial, édité par l’auteur de Dungeon of Asun, à titre de particulier.',
+            'Conformément à l’article 6, III, 2 de la loi du 21 juin 2004 pour la confiance dans l’économie numérique, l’éditeur a choisi de rester anonyme : son identité a été communiquée à l’hébergeur.',
+            'Contact : contact@dungeonofasun.fr.'
           ]
         },
         {
           titre: 'Hébergement',
           paragraphes: [
-            'Le site et l’API du compte joueur sont hébergés par O2switch, [adresse de l’hébergeur].'
+            'Le site et l’API du compte joueur sont hébergés en France par O2switch, SARL, Chemin des Pardiaux, 63000 Clermont-Ferrand. Téléphone : 04 44 44 60 40. Site : o2switch.fr.'
           ]
         },
         {
           titre: 'Contenus',
           paragraphes: [
-            'Les textes, règles et illustrations de Dungeon of Asun sont protégés. Toute reproduction sans accord de l’auteur est interdite.'
+            'Les textes, règles et illustrations de Dungeon of Asun sont protégés par le droit d’auteur. Toute reproduction sans accord de l’auteur est interdite.',
+            'Les polices Cinzel et Inter sont distribuées sous licence SIL Open Font License ; les icônes Font Awesome Free sous licence CC BY 4.0.'
           ]
         }
       ]
@@ -38,14 +40,17 @@
       sections: [
         {
           titre: 'Responsable du traitement',
-          paragraphes: ['[Nom ou raison sociale], joignable à [adresse électronique de contact].']
+          paragraphes: [
+            'L’auteur de Dungeon of Asun, éditeur du site, joignable à contact@dungeonofasun.fr.'
+          ]
         },
         {
           titre: 'Données recueillies',
           paragraphes: [
             'Votre pseudo, la date de création de votre compte, et votre mot de passe. Le mot de passe n’est jamais conservé en clair : seul un hachage irréversible est stocké.',
             'Les fiches de personnages et les campagnes que vous créez ou rejoignez.',
-            'Une session de connexion, le temps de rester connecté, pour garder votre accès.'
+            'Une session de connexion, le temps de rester connecté, pour garder votre accès.',
+            'Votre adresse IP, le temps d’une requête, pour limiter les tentatives répétées de connexion ou d’inscription. Elle n’est pas enregistrée en base.'
           ]
         },
         {
@@ -57,14 +62,16 @@
         {
           titre: 'Cookies',
           paragraphes: [
-            'Un seul cookie est utilisé : celui de la session de connexion, indispensable au fonctionnement du compte. Il n’y a ni cookie publicitaire, ni outil de mesure d’audience.'
+            'Un seul cookie est utilisé : celui de la session de connexion, indispensable au fonctionnement du compte. Il n’y a ni cookie publicitaire, ni outil de mesure d’audience : aucun bandeau de consentement n’est donc nécessaire.',
+            'Le site garde aussi dans votre navigateur (stockage local) vos marque-pages, votre progression de lecture, les secrets révélés, la séance de maître de jeu en cours et vos fiches de personnages. Ces données restent sur votre appareil, sauf vos fiches, envoyées sur votre compte si vous vous connectez. Vider les données du site dans votre navigateur les efface.',
+            'Polices et icônes sont servies par le site lui-même : aucune requête n’est envoyée à un service tiers pendant votre visite.'
           ]
         },
         {
           titre: 'Qui voit quoi',
           paragraphes: [
             'Vos fiches restent privées. Dans une campagne, le maître de jeu voit la fiche complète de chaque joueur ; les autres joueurs ne voient que le nom du personnage et son propriétaire.',
-            'Aucune donnée n’est vendue ni transmise à des tiers.'
+            'Aucune donnée n’est vendue ni transmise à des tiers. Les données sont stockées en France, chez l’hébergeur O2switch.'
           ]
         },
         {
@@ -76,7 +83,7 @@
         {
           titre: 'Vos droits',
           paragraphes: [
-            'Vous pouvez demander l’accès à vos données, leur rectification, leur effacement ou leur copie, et vous opposer à leur traitement, en écrivant à [adresse électronique de contact]. Vous pouvez aussi saisir la CNIL.'
+            'Vous pouvez demander l’accès à vos données, leur rectification, leur effacement ou leur copie, et vous opposer à leur traitement, en écrivant à contact@dungeonofasun.fr. Vous pouvez aussi saisir la CNIL (cnil.fr).'
           ]
         }
       ]
@@ -119,7 +126,7 @@
         {
           titre: 'Droit applicable',
           paragraphes: [
-            'Les présentes conditions sont soumises au droit français. Dernière mise à jour : [date].'
+            'Les présentes conditions sont soumises au droit français. Dernière mise à jour : 13 décembre 2026.'
           ]
         }
       ]
