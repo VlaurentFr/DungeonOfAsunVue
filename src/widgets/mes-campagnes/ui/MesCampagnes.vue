@@ -12,6 +12,7 @@
     refuserInvitation,
     type Campagne
   } from '@/entities/campagne'
+  import { Input } from '@/shared/ui/input'
 
   // Titre du panneau : la page Mes campagnes en prend un autre pour ne pas se répéter
   withDefaults(defineProps<{ titre?: string }>(), { titre: 'Mes campagnes' })
@@ -147,7 +148,7 @@
     >
       <label>
         Mener une nouvelle campagne
-        <input
+        <Input
           v-model="nouveauNom"
           maxlength="100"
           placeholder="Les Rats de Tirwar"
@@ -280,18 +281,6 @@
     gap: var(--spacing-1);
     color: var(--text-muted);
     font-size: var(--font-size-sm);
-  }
-  .nouvelle input {
-    min-height: 44px;
-    padding: 0 var(--spacing-3);
-    background: var(--input-bg);
-    border: 1px solid var(--input-border);
-    border-radius: var(--input-radius);
-    color: var(--input-text);
-    font: inherit;
-  }
-  .nouvelle input:hover {
-    border-color: var(--color-secondary-active);
   }
   .discret {
     margin: 0;

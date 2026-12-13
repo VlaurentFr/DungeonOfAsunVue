@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import type { Aventurier } from '@/entities/aventurier'
+  import { Textarea } from '@/shared/ui/textarea'
 
   // Les champs écrivent directement dans l’aventurier : le conteneur sauvegarde ce même objet (voulu).
   defineProps<{ aventurier: Aventurier }>()
@@ -23,20 +24,20 @@
         class="champ"
       >
         <span>{{ q }}</span>
-        <textarea
+        <Textarea
           v-model="aventurier.reponses[q]"
           rows="2"
           maxlength="2000"
-        ></textarea>
+        />
       </label>
       <label class="champ">
         <span>Notes de campagne</span>
-        <textarea
+        <Textarea
           v-model="aventurier.notes"
           rows="6"
           maxlength="20000"
           placeholder="PNJ croisés, dettes, rumeurs, rancunes…"
-        ></textarea>
+        />
       </label>
     </div>
   </section>
@@ -61,16 +62,6 @@
     flex-direction: column;
     gap: var(--spacing-3);
   }
-  .champ textarea {
-    min-height: 44px;
-    padding: 0 var(--spacing-2);
-    background: var(--input-bg);
-    color: var(--input-text);
-    border: 1px solid var(--input-border);
-    border-radius: var(--input-radius);
-    font: inherit;
-    font-size: var(--font-size-sm);
-  }
   .champ {
     display: flex;
     flex-direction: column;
@@ -78,11 +69,5 @@
     margin: 0;
     color: var(--text-muted);
     font-size: var(--font-size-sm);
-  }
-  .champ textarea {
-    width: 100%;
-    padding: var(--spacing-2) var(--spacing-3);
-    font-size: var(--font-size-base);
-    resize: vertical;
   }
 </style>

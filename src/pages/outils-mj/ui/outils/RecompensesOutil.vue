@@ -4,6 +4,7 @@
   import R from '@/data/rules/rewards.json'
   import { nomPj, rangRecompenses, useSeance } from '@/entities/seance'
   import { Button } from '@/shared/ui/button'
+  import { Input } from '@/shared/ui/input'
 
   // PJ et rang viennent de la séance ; le rang reste modifiable ici (un PJ peut être en avance)
   const { reglages } = useSeance()
@@ -145,7 +146,7 @@
                 class="sub-box flex-between ligne-nombre"
               >
                 <span>{{ d.label }}</span>
-                <input
+                <Input
                   v-model="defis[d.id]"
                   type="number"
                   min="0"
@@ -157,10 +158,9 @@
 
           <label class="champ-saisie">
             <span>Coups d'éclat (résultats des D6, séparés par un espace)</span>
-            <input
+            <Input
               v-model="eclatsTexte"
               type="text"
-              class="sub-box"
               placeholder="Ex. : 4 2"
             />
           </label>
@@ -192,7 +192,7 @@
                 class="sub-box flex-between ligne-nombre"
               >
                 <span>{{ b.rarete }} ({{ b.valeur ? b.valeur + ' EC' : 'non vendable' }})</span>
-                <input
+                <Input
                   v-model="butin[b.rarete]"
                   type="number"
                   min="0"

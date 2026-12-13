@@ -8,6 +8,7 @@
   import MesPersonnages from './MesPersonnages.vue'
   import { MesCampagnes } from '@/widgets/mes-campagnes'
   import { Button } from '@/shared/ui/button'
+  import { Input } from '@/shared/ui/input'
 
   const { compte, inscrire, connecter, changerMotDePasse } = useCompte()
 
@@ -136,7 +137,7 @@
       >
         <label>
           Mot de passe actuel
-          <input
+          <Input
             v-model="mdp.actuel"
             type="password"
             required
@@ -145,7 +146,7 @@
         </label>
         <label>
           Nouveau mot de passe
-          <input
+          <Input
             v-model="mdp.nouveau"
             type="password"
             required
@@ -156,7 +157,7 @@
         </label>
         <label>
           Nouveau mot de passe, une seconde fois
-          <input
+          <Input
             v-model="mdp.confirmation"
             type="password"
             required
@@ -222,7 +223,7 @@
           </p>
           <label>
             Mot de passe
-            <input
+            <Input
               v-model="motDePasseSuppression"
               type="password"
               required
@@ -270,7 +271,7 @@
         >
           <label>
             Pseudo
-            <input
+            <Input
               v-model="pseudo"
               required
               minlength="3"
@@ -280,7 +281,7 @@
           </label>
           <label>
             Mot de passe
-            <input
+            <Input
               v-model="motDePasse"
               type="password"
               required
@@ -381,19 +382,6 @@
     gap: var(--spacing-1);
     color: var(--text-muted);
     font-size: var(--font-size-sm);
-  }
-  .formulaire input {
-    min-height: 44px;
-    padding: 0 var(--spacing-3);
-    background: var(--input-bg);
-    border: 1px solid var(--input-border);
-    border-radius: var(--input-radius);
-    color: var(--input-text);
-    font: inherit;
-    font-size: var(--font-size-base);
-  }
-  .formulaire input:hover {
-    border-color: var(--color-secondary-active);
   }
   .erreur {
     margin: 0;

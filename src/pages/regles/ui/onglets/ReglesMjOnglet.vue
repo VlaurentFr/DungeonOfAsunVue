@@ -3,6 +3,7 @@
   import { ref, computed } from 'vue'
   import BUILDER from '@/data/rules/monsterBuilder.json'
   import R from '@/data/rules/rewards.json'
+  import { Input } from '@/shared/ui/input'
 
   const xpTotale = ref(40000)
 
@@ -253,12 +254,11 @@
             campagne démarre au rang C ({{ fmt(R.xp.depart) }} XP).
           </p>
           <label class="text-xs">XP totale du personnage (toutes ses maîtrises)</label>
-          <input
+          <Input
             v-model="xpTotale"
             type="number"
             min="0"
             step="500"
-            class="sub-box"
           />
           <div class="sub-box text-sm">
             Rang du personnage : <strong class="text-primary">{{ rangDeXp.courant.rang }}</strong>

@@ -6,6 +6,7 @@
   import { buildMonster } from '@/entities/monstre'
   import { useSeance } from '@/entities/seance'
   import { Button } from '@/shared/ui/button'
+  import { Input } from '@/shared/ui/input'
 
   const nom = ref('')
   const menace = ref(3)
@@ -53,10 +54,9 @@
 
           <label class="champ-saisie">
             <span>Nom (facultatif)</span>
-            <input
+            <Input
               v-model="nom"
               type="text"
-              class="sub-box"
               placeholder="Ex. : Rôdeur des galeries"
             />
           </label>

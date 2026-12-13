@@ -25,6 +25,7 @@
   import { useRencontreSeance } from '../../model/rencontre'
   import BlocDepliable from '../BlocDepliable.vue'
   import { Button } from '@/shared/ui/button'
+  import { Input } from '@/shared/ui/input'
 
   const { seance, reglages } = useSeance()
   const { lignes, vide } = useRencontreSeance()
@@ -296,10 +297,9 @@
               >
                 <label class="champ-saisie">
                   <span>Autre état</span>
-                  <input
+                  <Input
                     v-model="etatLibre[i.id]"
                     type="text"
-                    class="sub-box"
                     maxlength="30"
                     placeholder="Ex. : Terrifié"
                   />
@@ -348,10 +348,9 @@
             >
               <label class="champ-saisie">
                 <span>Quantité</span>
-                <input
+                <Input
                   v-model.number="saisieDe(p.cle).qte"
                   type="number"
-                  class="sub-box"
                   min="1"
                   :max="MAX_QTE"
                 />
@@ -445,10 +444,9 @@
             </label>
             <label class="champ-saisie">
               <span>Quantité</span>
-              <input
+              <Input
                 v-model.number="qteCatalogue"
                 type="number"
-                class="sub-box"
                 min="1"
                 :max="MAX_QTE"
               />
@@ -489,10 +487,9 @@
           >
             <label class="champ-saisie">
               <span>Nom de l'objet</span>
-              <input
+              <Input
                 v-model="nomLibre"
                 type="text"
-                class="sub-box"
                 maxlength="80"
                 required
               />
@@ -513,10 +510,9 @@
             </label>
             <label class="champ-saisie">
               <span>Quantité</span>
-              <input
+              <Input
                 v-model.number="qteLibre"
                 type="number"
-                class="sub-box"
                 min="1"
                 :max="MAX_QTE"
               />

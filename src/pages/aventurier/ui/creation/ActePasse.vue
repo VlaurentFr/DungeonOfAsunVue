@@ -2,6 +2,8 @@
   import { computed } from 'vue'
   import CREATION from '@/data/rules/creation.json'
   import type { Aventurier } from '@/entities/aventurier'
+  import { Input } from '@/shared/ui/input'
+  import { Textarea } from '@/shared/ui/textarea'
 
   // L'acte édite l'aventurier en place, exprès : c'est le même objet que le conteneur enregistre
   const props = defineProps<{ aventurier: Aventurier; metierLibre: string }>()
@@ -45,7 +47,7 @@
   </div>
   <label class="champ">
     <span>Un autre métier, à négocier avec votre MJ</span>
-    <input
+    <Input
       v-model="libre"
       type="text"
       maxlength="80"
@@ -57,7 +59,7 @@
     class="champ"
   >
     <span>Son avantage : le type de jet où il donne l’Avantage</span>
-    <input
+    <Input
       v-model="aventurier.metierTexte"
       type="text"
       maxlength="200"
@@ -67,7 +69,7 @@
 
   <label class="champ nom">
     <span>Son nom</span>
-    <input
+    <Input
       v-model="aventurier.nom"
       type="text"
       maxlength="80"
@@ -83,11 +85,11 @@
       class="champ"
     >
       <span>{{ q }}</span>
-      <textarea
+      <Textarea
         v-model="aventurier.reponses[q]"
         rows="2"
         maxlength="2000"
-      ></textarea>
+      />
     </label>
   </div>
 </template>
@@ -183,17 +185,6 @@
     margin: 0;
     color: var(--text-muted);
     font-size: var(--font-size-sm);
-  }
-  .champ :is(input, textarea) {
-    width: 100%;
-    min-height: 44px;
-    padding: var(--spacing-2) var(--spacing-3);
-    background: var(--input-bg);
-    color: var(--input-text);
-    border: 1px solid var(--input-border);
-    border-radius: var(--input-radius);
-    font: inherit;
-    font-size: var(--font-size-base);
   }
   .champ.nom input {
     font-family: var(--font-family-decorative);

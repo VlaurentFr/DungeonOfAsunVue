@@ -4,6 +4,8 @@
   import { LIBELLES, manqueDon, type Aventurier, type Cle } from '@/entities/aventurier'
   import { donsPermis } from '@/features/faire-evoluer-aventurier'
   import { ListeDeroulante } from '@/shared/ui'
+  import { Input } from '@/shared/ui/input'
+  import { Textarea } from '@/shared/ui/textarea'
 
   // Le joueur ajoute et retire lui-même dons et handicaps. Un don officiel exige ses prérequis
   // d’attributs ; le nombre de dons permis reste une indication. Il peut aussi en inventer.
@@ -197,7 +199,7 @@
         class="perso"
         @submit.prevent="creer('don')"
       >
-        <input
+        <Input
           v-model="nouveau.don.nom"
           type="text"
           maxlength="80"
@@ -205,13 +207,13 @@
           aria-label="Nom du don inventé"
           required
         />
-        <textarea
+        <Textarea
           v-model="nouveau.don.texte"
           rows="2"
           maxlength="1000"
           placeholder="Effet (facultatif)"
           aria-label="Effet du don inventé"
-        ></textarea>
+        />
         <p
           v-if="erreurNom('don')"
           class="ecart"
@@ -307,7 +309,7 @@
         class="perso"
         @submit.prevent="creer('handicap')"
       >
-        <input
+        <Input
           v-model="nouveau.handicap.nom"
           type="text"
           maxlength="80"
@@ -315,13 +317,13 @@
           aria-label="Nom du handicap inventé"
           required
         />
-        <textarea
+        <Textarea
           v-model="nouveau.handicap.texte"
           rows="2"
           maxlength="1000"
           placeholder="Effet (facultatif)"
           aria-label="Effet du handicap inventé"
-        ></textarea>
+        />
         <p
           v-if="erreurNom('handicap')"
           class="ecart"
@@ -519,18 +521,8 @@
     border-radius: var(--radius-sm);
   }
   .perso :is(input, textarea) {
-    min-height: 44px;
     padding: var(--spacing-2);
-    background: var(--input-bg);
-    color: var(--input-text);
-    border: 1px solid var(--input-border);
-    border-radius: var(--input-radius);
-    font: inherit;
     font-size: var(--font-size-sm);
-    resize: vertical;
-  }
-  .perso :is(input, textarea)::placeholder {
-    color: var(--input-placeholder);
   }
   .perso .ecart {
     margin: 0;
