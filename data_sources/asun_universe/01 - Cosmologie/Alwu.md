@@ -60,9 +60,6 @@ La possibilité que certaines canalisations laissent des structures durables (en
 > - La nature exacte des traces ou structures persistantes, si la piste est conservée.
 > - Le rapport entre l’Alwu et les [[Les Aelys|Aelys]].
 
-> [!attention] Hors lore : les PA
-> Les **PA (Points d’Alwu)** sont une ressource du système de jeu, qui remplace les PE. Ce n’est pas une propriété cosmologique de l’Alwu.
-
 ## Articles liés
 - [[Asun - L'univers]]
 - [[Mort et cycle des âmes]]
