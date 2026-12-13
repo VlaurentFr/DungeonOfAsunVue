@@ -3,6 +3,12 @@
   import { useRoute } from 'vue-router'
   import { MenuWiki, FilAriane } from '@/widgets/cadre-wiki'
   import { OBJETS, TableObjets, filtrer, idSection, plat, raretesPresentes } from '@/entities/objet'
+  import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger
+  } from '@/shared/ui/accordion'
 
   const route = useRoute()
 
@@ -21,66 +27,13 @@
   const total = computed(() => sections.value.reduce((n, s) => n + s.lignes.length, 0))
 
   // Première section ouverte au départ ; une recherche ouvre celles qui ont des résultats
-  const ouvertes = ref(new Set<string>([sections.value[0].id]))
-  const toutOuvert = computed(() => ouvertes.value.size === sections.value.length)
-  const basculer = (id: string, ouvert: boolean) => {
-    const s = new Set(ouvertes.value)
-    if (ouvert) s.add(id)
-    else s.delete(id)
-    ouvertes.value = s
-  }
+  const ouvertes = ref<string[]>([sections.value[0].id])
+  const toutOuvert = computed(() => ouvertes.value.length === sections.value.length)
   const toutBasculer = () => {
-    const ouvrir = !toutOuvert.value
-    sections.value.forEach((s) => {
-      if (ouvertes.value.has(s.id) !== ouvrir) deplier(s.id, ouvrir)
-    })
+    ouvertes.value = toutOuvert.value ? [] : sections.value.map((s) => s.id)
   }
 
-  /* ---------- Mouvement : ouverture animée et défilement doux ---------- */
   const reduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const DUREE = 280
-  const animations = new Map<string, Animation>()
-
-  // Anime la hauteur et l'opacité du contenu (API d'animation du navigateur : partout, Safari compris)
-  async function deplier(id: string, ouvrir: boolean) {
-    const contenu = document.querySelector<HTMLElement>(`#${id} > .contenu`)
-    if (!contenu || reduit()) return basculer(id, ouvrir)
-    animations.get(id)?.cancel()
-    if (ouvrir) {
-      basculer(id, true)
-      await nextTick()
-      const h = contenu.scrollHeight
-      animations.set(
-        id,
-        contenu.animate(
-          [
-            { height: '0px', opacity: 0 },
-            { height: `${h}px`, opacity: 1 }
-          ],
-          { duration: DUREE, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
-        )
-      )
-    } else {
-      const animation = contenu.animate(
-        [
-          { height: `${contenu.offsetHeight}px`, opacity: 1 },
-          { height: '0px', opacity: 0 }
-        ],
-        { duration: DUREE * 0.8, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
-      )
-      animations.set(id, animation)
-      try {
-        await animation.finished
-        basculer(id, false)
-        // On attend que la section soit vraiment fermée avant de retirer l'animation (sinon éclair)
-        await nextTick()
-        animation.cancel()
-      } catch {
-        // Animation annulée par un nouveau clic : l'état reste ouvert
-      }
-    }
-  }
-
   // Défilement doux jusqu'au titre ; en remontant, la navigation réapparaît : on garde sa place
   const defilerVers = (el: HTMLElement) => {
     const haut = el.getBoundingClientRect().top
@@ -94,7 +47,7 @@
   }
   watch([requete, raretes], () => {
     if (filtreActif.value)
-      ouvertes.value = new Set(sections.value.filter((s) => s.lignes.length).map((s) => s.id))
+      ouvertes.value = sections.value.filter((s) => s.lignes.length).map((s) => s.id)
   })
 
   const basculerRarete = (r: string) => {
@@ -115,7 +68,7 @@
   const viser = async () => {
     const id = route.query.section
     if (typeof id !== 'string' || !sections.value.some((s) => s.id === id)) return
-    if (!ouvertes.value.has(id)) deplier(id, true)
+    if (!ouvertes.value.includes(id)) ouvertes.value = [...ouvertes.value, id]
     await nextTick()
     const titre = document.getElementById(id)
     if (titre) defilerVers(titre)
@@ -250,19 +203,26 @@
       </button>
     </div>
 
-    <template
-      v-for="s in sections"
-      :key="s.id"
+    <!-- Tables gardées dans la page (cachées « until-found ») : Ctrl+F trouve et déplie -->
+    <Accordion
+      v-model="ouvertes"
+      type="multiple"
+      :unmount-on-hide="false"
+      class="sections"
     >
-      <details
+      <AccordionItem
+        v-for="s in sections"
         v-show="!filtreActif || s.lignes.length"
         :id="s.id"
+        :key="s.id"
+        :value="s.id"
         class="section"
-        :open="ouvertes.has(s.id)"
-        @toggle="basculer(s.id, ($event.target as HTMLDetailsElement).open)"
       >
-        <summary @click.prevent="deplier(s.id, !ouvertes.has(s.id))">
-          <h2 class="titre">
+        <AccordionTrigger
+          header-as="h2"
+          class="declencheur"
+        >
+          <span class="titre">
             {{ s.table.titre }}
             <span class="nb"
               >·
@@ -272,23 +232,25 @@
                   : s.table.lignes.length
               }}</span
             >
-          </h2>
+          </span>
           <span
             class="filet"
             aria-hidden="true"
           ></span>
-          <span class="action">
-            <span class="s-show">Déplier</span><span class="s-hide">Replier</span>
-          </span>
-        </summary>
-        <div class="contenu">
+          <template #icon>
+            <span class="action">
+              <span class="s-show">Déplier</span><span class="s-hide">Replier</span>
+            </span>
+          </template>
+        </AccordionTrigger>
+        <AccordionContent>
           <TableObjets
             :table="s.table"
             :lignes="s.lignes"
           />
-        </div>
-      </details>
-    </template>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
 
     <p class="voir-aussi">
       <span>Voir aussi :</span>
@@ -419,7 +381,7 @@
   }
   .pastille-filtre:focus-visible,
   .lien-bouton:focus-visible,
-  summary:focus-visible,
+  :deep(.declencheur:focus-visible),
   .ancre:focus-visible {
     outline: var(--state-focus-ring-width) solid var(--state-focus-ring);
     outline-offset: 2px;
@@ -461,24 +423,22 @@
     font-style: italic;
   }
 
+  .sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+  }
   /* Section repliable : titre + filet cuivré + verbe et chevron, sans cadre */
   .section {
     scroll-margin-top: var(--spacing-4);
   }
-  summary {
-    display: flex;
-    align-items: center;
+  .section :deep(.declencheur) {
     gap: var(--spacing-4);
     min-height: 56px;
-    list-style: none;
-    cursor: pointer;
-  }
-  summary::-webkit-details-marker {
-    display: none;
   }
   .titre {
     flex: none;
-    margin: 0;
+    font-family: var(--font-family-heading);
     font-size: var(--font-size-xl);
   }
   .nb {
@@ -512,16 +472,16 @@
     transition: transform var(--transition-normal);
   }
   .s-hide,
-  .section[open] .s-show {
+  .section[data-state='open'] .s-show {
     display: none;
   }
-  .section[open] .s-hide {
+  .section[data-state='open'] .s-hide {
     display: inline;
   }
-  .section[open] .action::after {
+  .section[data-state='open'] .action::after {
     transform: translateY(2px) rotate(-135deg);
   }
-  summary:hover .action {
+  .section :deep(.declencheur:hover) .action {
     color: var(--text-link-hover);
   }
 
@@ -551,9 +511,5 @@
     .pastilles .lien-bouton {
       margin-left: 0;
     }
-  }
-  /* Le contenu se replie dans sa propre boîte pendant l'animation */
-  .contenu {
-    overflow: clip;
   }
 </style>

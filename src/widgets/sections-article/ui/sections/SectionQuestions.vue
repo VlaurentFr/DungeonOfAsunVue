@@ -1,5 +1,11 @@
 <script setup lang="ts">
   import { paragraphes } from '../../lib/paragraphes'
+  import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger
+  } from '@/shared/ui/accordion'
 
   defineProps<{
     section: any
@@ -7,24 +13,35 @@
 </script>
 
 <template>
-  <details
-    v-for="(q, i) in section.content"
-    :key="i"
-    class="question"
+  <!-- Contenu gardé dans la page (caché « until-found ») : Ctrl+F trouve et déplie les réponses -->
+  <Accordion
+    type="multiple"
+    :unmount-on-hide="false"
   >
-    <summary>
-      <span class="q">{{ q.q }}</span
-      ><span class="q-action"
-        ><span class="s-show">Afficher</span><span class="s-hide">Masquer</span></span
-      >
-    </summary>
-    <p
-      v-for="(paragraph, j) in paragraphes(q.a)"
-      :key="j"
+    <AccordionItem
+      v-for="(q, i) in section.content"
+      :key="i"
+      :value="String(i)"
+      class="question"
     >
-      {{ paragraph }}
-    </p>
-  </details>
+      <AccordionTrigger class="declencheur">
+        <span class="q">{{ q.q }}</span>
+        <template #icon>
+          <span class="q-action"
+            ><span class="s-show">Afficher</span><span class="s-hide">Masquer</span></span
+          >
+        </template>
+      </AccordionTrigger>
+      <AccordionContent>
+        <p
+          v-for="(paragraph, j) in paragraphes(q.a)"
+          :key="j"
+        >
+          {{ paragraph }}
+        </p>
+      </AccordionContent>
+    </AccordionItem>
+  </Accordion>
 </template>
 
 <style scoped>
@@ -35,18 +52,11 @@
   .question:first-of-type {
     border-top: 1px solid var(--divider-color);
   }
-  .question summary {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-3);
+  .question :deep(.declencheur) {
     min-height: 48px;
-    list-style: none;
-    cursor: pointer;
     font-family: var(--font-family-heading);
+    font-size: inherit;
     color: var(--text-primary);
-  }
-  .question summary::-webkit-details-marker {
-    display: none;
   }
   .question .q {
     flex: 1;
@@ -68,20 +78,20 @@
     transform: translateY(-2px) rotate(45deg);
     transition: transform var(--transition-normal);
   }
-  .question[open] .q-action::after {
+  .question[data-state='open'] .q-action::after {
     transform: translateY(1px) rotate(-135deg);
   }
   .question .s-hide,
-  .question[open] .s-show {
+  .question[data-state='open'] .s-show {
     display: none;
   }
-  .question[open] .s-hide {
+  .question[data-state='open'] .s-hide {
     display: inline;
   }
-  .question summary:hover .q-action {
+  .question :deep(.declencheur:hover) .q-action {
     color: var(--text-link-hover);
   }
-  .question > p {
+  .question p {
     margin: 0 0 var(--spacing-3) var(--spacing-5);
     max-width: 75ch;
     color: var(--text-secondary);
