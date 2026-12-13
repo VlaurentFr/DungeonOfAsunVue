@@ -115,10 +115,9 @@
     ;(sorte === 'creature' ? creatures.value : surMesure.value).splice(i, 0, ligne)
     retiree.value = null
   }
-  function ajouterCreature(e: Event) {
-    const select = e.target as HTMLSelectElement
-    const id = Number(select.value)
-    select.value = ''
+  // La liste reste sur « Choisir… » (model-value fixe) : chaque choix ajoute une créature
+  function ajouterCreature(valeur: unknown) {
+    const id = Number(valeur)
     if (!monstreDe(id)) return
     retiree.value = null
     const libre = creatures.value.find((c) => c.id === id && !c.verrou)
@@ -398,7 +397,7 @@
             <span>Ajouter une créature du bestiaire</span>
             <ListeDeroulante
               model-value=""
-              @change="ajouterCreature"
+              @update:model-value="ajouterCreature"
             >
               <option value="">Choisir…</option>
               <option
