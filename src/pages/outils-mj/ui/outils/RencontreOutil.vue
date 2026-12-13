@@ -23,6 +23,7 @@
     EFFECTIF_MAX,
     type LigneSurMesure
   } from '@/entities/rencontre'
+  import { Infobulle } from '@/shared/ui/tooltip'
 
   const B = BUILDER.budget
   const HABITATS = trie(MONSTRES.flatMap((m) => m.habitats))
@@ -477,48 +478,48 @@
             </div>
             <span class="cout">{{ arrondi(cout(monstreDe(c.id)!) * c.qte) }}</span>
             <div class="outils">
-              <button
-                type="button"
-                :aria-pressed="c.verrou"
-                :title="c.verrou ? 'Déverrouiller' : 'Garder à la relance'"
-                :aria-label="`${c.verrou ? 'Déverrouiller' : 'Verrouiller'} ${
-                  monstreDe(c.id)?.title
-                }`"
-                @click="verrouiller(c)"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
+              <Infobulle :texte="c.verrou ? 'Déverrouiller' : 'Garder à la relance'"
+                ><button
+                  type="button"
+                  :aria-pressed="c.verrou"
+                  :aria-label="`${c.verrou ? 'Déverrouiller' : 'Verrouiller'} ${
+                    monstreDe(c.id)?.title
+                  }`"
+                  @click="verrouiller(c)"
                 >
-                  <rect
-                    x="5"
-                    y="11"
-                    width="14"
-                    height="10"
-                    rx="1"
-                  />
-                  <path :d="c.verrou ? 'M8 11V7a4 4 0 0 1 8 0v4' : 'M8 11V7a4 4 0 0 1 7.5-2'" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                title="Retirer de la rencontre"
-                :aria-label="`Retirer ${monstreDe(c.id)?.title} de la rencontre`"
-                @click="retirer('creature', i)"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <rect
+                      x="5"
+                      y="11"
+                      width="14"
+                      height="10"
+                      rx="1"
+                    />
+                    <path :d="c.verrou ? 'M8 11V7a4 4 0 0 1 8 0v4' : 'M8 11V7a4 4 0 0 1 7.5-2'" />
+                  </svg></button
+              ></Infobulle>
+              <Infobulle texte="Retirer de la rencontre"
+                ><button
+                  type="button"
+                  :aria-label="`Retirer ${monstreDe(c.id)?.title} de la rencontre`"
+                  @click="retirer('creature', i)"
                 >
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-              </button>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg></button
+              ></Infobulle>
             </div>
           </li>
 
@@ -558,22 +559,22 @@
             </div>
             <span class="cout">{{ arrondi(coutSurMesure(l)) }}</span>
             <div class="outils">
-              <button
-                type="button"
-                title="Retirer de la rencontre"
-                :aria-label="`Retirer la ligne sur mesure ${l.nom || i + 1} de la rencontre`"
-                @click="retirer('surMesure', i)"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
+              <Infobulle texte="Retirer de la rencontre"
+                ><button
+                  type="button"
+                  :aria-label="`Retirer la ligne sur mesure ${l.nom || i + 1} de la rencontre`"
+                  @click="retirer('surMesure', i)"
                 >
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-              </button>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg></button
+              ></Infobulle>
             </div>
             <div class="profil-menus">
               <ListeDeroulante

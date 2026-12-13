@@ -15,6 +15,7 @@
   } from '@/entities/aventurier'
   import { peutMonter } from '@/features/faire-evoluer-aventurier'
   import { fr } from '../../lib/format-nombre'
+  import { Infobulle } from '@/shared/ui/tooltip'
 
   // Les champs écrivent directement dans l’aventurier : le conteneur sauvegarde ce même objet (voulu).
   const props = defineProps<{ aventurier: Aventurier }>()
@@ -58,22 +59,24 @@
       >
         Attributs
       </h2>
-      <button
-        type="button"
-        class="crayon"
-        :aria-pressed="edition"
-        :title="edition ? 'Terminer la correction' : 'Corriger la base ou les points de rang'"
-        @click="edition = !edition"
-      >
-        <svg
-          v-if="!edition"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
+      <Infobulle
+        :texte="edition ? 'Terminer la correction' : 'Corriger la base ou les points de rang'"
+        ><button
+          type="button"
+          class="crayon"
+          :aria-pressed="edition"
+          @click="edition = !edition"
         >
-          <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
-        </svg>
-        {{ edition ? 'Terminer' : 'Corriger' }}
-      </button>
+          <svg
+            v-if="!edition"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+          </svg>
+          {{ edition ? 'Terminer' : 'Corriger' }}
+        </button></Infobulle
+      >
     </div>
     <p
       v-if="edition"

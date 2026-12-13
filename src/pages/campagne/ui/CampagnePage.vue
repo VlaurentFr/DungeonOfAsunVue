@@ -31,6 +31,7 @@
     type Membre,
     type PersonnageCompte
   } from '@/entities/campagne'
+  import { Infobulle } from '@/shared/ui/tooltip'
 
   const route = useRoute()
   const id = Number(route.params.id)
@@ -704,49 +705,54 @@
               class="outils"
             >
               <!-- La carte entière ouvre aussi l'éditeur, mais ce lien le rend visible -->
-              <!-- Un mot et une icône ; la phrase complète en infobulle (title) -->
-              <RouterLink
+              <!-- Un mot et une icône ; la phrase complète en infobulle -->
+              <Infobulle
                 v-if="f.data && estMienne(f)"
-                :to="`/compte/campagnes/${id}/fiches/${f.id}`"
-                class="ouvrir-fiche"
-                title="Modifier ma copie dans cette campagne"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
+                texte="Modifier ma copie dans cette campagne"
+                ><RouterLink
+                  :to="`/compte/campagnes/${id}/fiches/${f.id}`"
+                  class="ouvrir-fiche"
                 >
-                  <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
-                </svg>
-                Modifier
-              </RouterLink>
-              <button
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+                  </svg>
+                  Modifier
+                </RouterLink></Infobulle
+              >
+              <Infobulle
                 v-if="f.data && estMienne(f)"
-                type="button"
-                title="Reporter cette copie sur ma fiche d’origine"
-                @click="aReporter = f.id"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
+                texte="Reporter cette copie sur ma fiche d’origine"
+                ><button
+                  type="button"
+                  @click="aReporter = f.id"
                 >
-                  <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
-                </svg>
-                Reporter
-              </button>
-              <button
-                type="button"
-                :title="`Retirer ${f.nom || 'cette fiche'} de la campagne`"
-                :aria-label="`Retirer ${f.nom || 'cette fiche'} de la campagne`"
-                @click="aRetirer = f.id"
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
+                  </svg>
+                  Reporter
+                </button></Infobulle
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
+              <Infobulle :texte="`Retirer ${f.nom || 'cette fiche'} de la campagne`"
+                ><button
+                  type="button"
+                  :aria-label="`Retirer ${f.nom || 'cette fiche'} de la campagne`"
+                  @click="aRetirer = f.id"
                 >
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-                Retirer
-              </button>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                  Retirer
+                </button></Infobulle
+              >
             </div>
           </li>
         </ul>

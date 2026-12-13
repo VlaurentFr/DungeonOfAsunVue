@@ -5,6 +5,7 @@
   import { useNavbar } from '@/shared/lib'
   import { useSynchroPersonnages } from '@/features/synchroniser-personnages'
   import { Toaster } from '@/shared/ui/sonner'
+  import { TooltipProvider } from '@/shared/ui/tooltip'
 
   const route = useRoute()
   // Fondu du logo à l'arrivée sur l'accueil : décoratif, ne bloque pas le site
@@ -39,15 +40,18 @@
   >
   <!-- Avant le layout : il doit écouter dès la création des pages (erreurs au chargement) -->
   <Toaster />
-  <DefaultLayout>
-    <!-- meta.recharger : pages qui lisent leur id une seule fois, recréées quand l'id de l'adresse change -->
-    <RouterView v-slot="{ Component, route: r }">
-      <component
-        :is="Component"
-        :key="r.meta.recharger ? r.path : undefined"
-      />
-    </RouterView>
-  </DefaultLayout>
+  <!-- Délai commun des infobulles : passer d'un bouton à l'autre les montre sans attendre -->
+  <TooltipProvider>
+    <DefaultLayout>
+      <!-- meta.recharger : pages qui lisent leur id une seule fois, recréées quand l'id de l'adresse change -->
+      <RouterView v-slot="{ Component, route: r }">
+        <component
+          :is="Component"
+          :key="r.meta.recharger ? r.path : undefined"
+        />
+      </RouterView>
+    </DefaultLayout>
+  </TooltipProvider>
   <div
     v-if="intro"
     class="intro"

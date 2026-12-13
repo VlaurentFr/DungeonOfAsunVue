@@ -19,6 +19,7 @@
     type Aventurier,
     type TypeObjet
   } from '@/entities/aventurier'
+  import { Infobulle } from '@/shared/ui/tooltip'
 
   // Les champs écrivent directement dans l’aventurier : le conteneur sauvegarde ce même objet (voulu).
   const props = defineProps<{ aventurier: Aventurier }>()
@@ -158,19 +159,21 @@
           :key="i"
           :class="{ equipe: o.equipe }"
         >
-          <button
-            type="button"
-            class="equiper"
-            :class="{ on: o.equipe }"
-            :title="
+          <Infobulle
+            :texte="
               o.equipe
                 ? 'Équipé : cliquer pour le ranger dans le sac'
                 : 'Dans le sac : cliquer pour l’équiper'
             "
-            @click="o.equipe = !o.equipe"
+            ><button
+              type="button"
+              class="equiper"
+              :class="{ on: o.equipe }"
+              @click="o.equipe = !o.equipe"
+            >
+              <span class="sr-only">{{ o.nom }} : </span>{{ o.equipe ? 'Équipé' : 'Sac' }}
+            </button></Infobulle
           >
-            <span class="sr-only">{{ o.nom }} : </span>{{ o.equipe ? 'Équipé' : 'Sac' }}
-          </button>
           <div class="nom-objet">
             <strong>{{ o.nom }}</strong>
             <span

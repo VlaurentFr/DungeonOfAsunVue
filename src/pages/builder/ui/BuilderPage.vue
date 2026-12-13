@@ -24,6 +24,7 @@
     type Campagne,
     type FicheCampagne
   } from '@/entities/campagne'
+  import { Infobulle } from '@/shared/ui/tooltip'
 
   const router = useRouter()
   const { liste, creer, dupliquer, supprimer } = useAventuriers()
@@ -235,46 +236,49 @@
             v-else
             class="outils"
           >
-            <!-- Un mot et une icône ; la phrase complète en infobulle (title) -->
-            <RouterLink
-              :to="`/builder/${a.id}`"
-              class="principal"
-              :title="`Modifier ${a.nom || 'cet aventurier'}`"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+            <!-- Un mot et une icône ; la phrase complète en infobulle -->
+            <Infobulle :texte="`Modifier ${a.nom || 'cet aventurier'}`"
+              ><RouterLink
+                :to="`/builder/${a.id}`"
+                class="principal"
               >
-                <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
-              </svg>
-              Modifier
-            </RouterLink>
-            <button
-              type="button"
-              :title="`Dupliquer ${a.nom || 'cet aventurier'} dans le registre`"
-              @click="dupliquer(a.id)"
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+                </svg>
+                Modifier
+              </RouterLink></Infobulle
             >
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+            <Infobulle :texte="`Dupliquer ${a.nom || 'cet aventurier'} dans le registre`"
+              ><button
+                type="button"
+                @click="dupliquer(a.id)"
               >
-                <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
-              </svg>
-              Dupliquer
-            </button>
-            <button
-              type="button"
-              :title="`Supprimer ${a.nom || 'cet aventurier'} du registre`"
-              @click="aSupprimer = a.id"
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
+                </svg>
+                Dupliquer
+              </button></Infobulle
             >
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+            <Infobulle :texte="`Supprimer ${a.nom || 'cet aventurier'} du registre`"
+              ><button
+                type="button"
+                @click="aSupprimer = a.id"
               >
-                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
-              </svg>
-              Supprimer
-            </button>
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+                </svg>
+                Supprimer
+              </button></Infobulle
+            >
           </div>
         </li>
       </ul>
@@ -423,47 +427,52 @@
               v-else
               class="outils"
             >
-              <RouterLink
+              <Infobulle
                 v-if="f.data"
-                :to="`/compte/campagnes/${campagne.id}/fiches/${f.id}`"
-                class="principal"
-                :title="`Modifier la copie de ${campagne.nom}`"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
+                :texte="`Modifier la copie de ${campagne.nom}`"
+                ><RouterLink
+                  :to="`/compte/campagnes/${campagne.id}/fiches/${f.id}`"
+                  class="principal"
                 >
-                  <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
-                </svg>
-                Modifier
-              </RouterLink>
-              <button
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+                  </svg>
+                  Modifier
+                </RouterLink></Infobulle
+              >
+              <Infobulle
                 v-if="f.data"
-                type="button"
-                title="Reporter cette copie sur ma fiche d’origine"
-                @click="aReporter = f.id"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
+                texte="Reporter cette copie sur ma fiche d’origine"
+                ><button
+                  type="button"
+                  @click="aReporter = f.id"
                 >
-                  <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
-                </svg>
-                Reporter
-              </button>
-              <button
-                type="button"
-                :title="`Retirer ${f.nom || 'cette fiche'} de ${campagne.nom}`"
-                @click="aRetirer = f.id"
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
+                  </svg>
+                  Reporter
+                </button></Infobulle
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
+              <Infobulle :texte="`Retirer ${f.nom || 'cette fiche'} de ${campagne.nom}`"
+                ><button
+                  type="button"
+                  @click="aRetirer = f.id"
                 >
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-                Retirer
-              </button>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                  Retirer
+                </button></Infobulle
+              >
             </div>
           </li>
 

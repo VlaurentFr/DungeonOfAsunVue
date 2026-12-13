@@ -14,6 +14,7 @@
     DropdownMenuTrigger
   } from '@/shared/ui/dropdown-menu'
   import { Badge } from '@/shared/ui/badge'
+  import { Infobulle } from '@/shared/ui/tooltip'
 
   const route = useRoute()
 
@@ -153,37 +154,38 @@
       <div class="nav-actions">
         <RechercheArticle icon-only></RechercheArticle>
         <ListeMarquePages></ListeMarquePages>
-        <RouterLink
-          to="/compte"
-          class="compte-icone"
-          :aria-label="libelleCompte"
-          :title="libelleCompte"
-          :aria-current="actif('/compte') ? 'page' : undefined"
+        <Infobulle :texte="libelleCompte"
+          ><RouterLink
+            to="/compte"
+            class="compte-icone"
+            :aria-label="libelleCompte"
+            :aria-current="actif('/compte') ? 'page' : undefined"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle
+                cx="12"
+                cy="8"
+                r="4"
+              />
+              <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+            <span
+              v-if="nbInvitations"
+              class="pastille"
+              aria-hidden="true"
+              >{{ nbInvitations > 9 ? '9+' : nbInvitations }}</span
+            >
+          </RouterLink></Infobulle
         >
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-            <circle
-              cx="12"
-              cy="8"
-              r="4"
-            />
-            <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
-          </svg>
-          <span
-            v-if="nbInvitations"
-            class="pastille"
-            aria-hidden="true"
-            >{{ nbInvitations > 9 ? '9+' : nbInvitations }}</span
-          >
-        </RouterLink>
         <!-- Téléphone : tous les liens dans un panneau latéral -->
         <Sheet v-model:open="burgerOuvert">
           <SheetTrigger as-child>

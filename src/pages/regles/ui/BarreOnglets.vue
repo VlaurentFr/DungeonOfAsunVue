@@ -5,6 +5,7 @@
   import { nextTick, onMounted, ref, watch } from 'vue'
   import { hasNavbar } from '@/shared/lib'
   import type { Groupe } from '../config/onglets'
+  import { Infobulle } from '@/shared/ui/tooltip'
 
   const props = defineProps<{ groupes: Groupe[]; actif: string }>()
   const emit = defineEmits<{ changer: [id: string] }>()
@@ -41,17 +42,19 @@
         :class="{ mj: groupe.nom === 'MJ', memo: groupe.nom === 'Mémo' }"
       >
         <span class="tabgroup-name">{{ groupe.nom }}</span>
-        <button
+        <Infobulle
           v-for="onglet in groupe.onglets"
           :key="onglet.id"
-          type="button"
-          class="tab"
-          :aria-current="actif === onglet.id ? 'page' : undefined"
-          :title="onglet.long"
-          @click="emit('changer', onglet.id)"
+          :texte="onglet.long"
+          ><button
+            type="button"
+            class="tab"
+            :aria-current="actif === onglet.id ? 'page' : undefined"
+            @click="emit('changer', onglet.id)"
+          >
+            {{ onglet.court }}
+          </button></Infobulle
         >
-          {{ onglet.court }}
-        </button>
       </div>
     </nav>
     <label
