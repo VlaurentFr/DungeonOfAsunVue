@@ -37,9 +37,7 @@ _archives
 *.tsbuildinfo
 
 # Outils : réglages personnels et caches
-.claude/settings.local.json
-.claude/launch.json
-.impeccable/hook.cache.json
+.claude/
 
 # impeccable-ignore-start
 # Ephemeral output, runtime state, and per-dev overrides.
@@ -63,4 +61,5 @@ _archives
 **/.impeccable/live/pending-manual-edits.json
 **/.impeccable/live/deferred-svelte-component-accepts.json
 **/.impeccable/live/*.png
+**/.impeccable/mockups
 # impeccable-ignore-end
