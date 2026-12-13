@@ -4,6 +4,7 @@
   import SORTS from '@/data/rules/spellsAndAbilities.json'
   import { paBase, pvBase } from '@/entities/regle'
   import { REGLES, SOMMAIRE } from '../config/guide'
+  import { Badge } from '@/shared/ui/badge'
 
   type Cle = 'for' | 'agi' | 'int' | 'cha'
   const ATTRIBUTS: { cle: Cle; nom: string }[] = [
@@ -252,7 +253,7 @@
     >
       <p class="sur-titre">la première descente</p>
       <h2 class="orn-title section-title">
-        L’aventure d’initiation <span class="bientot-badge">Bientôt</span>
+        L’aventure d’initiation <Badge variant="bientot">Bientôt</Badge>
       </h2>
       <p class="vide">
         Une aventure d’une heure et demie, prête à jouer avec les quatre personnages ci-dessus. Elle
@@ -295,7 +296,7 @@
           class="suite framed bientot"
           aria-disabled="true"
         >
-          <h3>Le Builder <span class="bientot-badge">Bientôt</span></h3>
+          <h3>Le Builder <Badge variant="bientot">Bientôt</Badge></h3>
           <p>Créer votre propre personnage, étape par étape.</p>
         </div>
       </div>

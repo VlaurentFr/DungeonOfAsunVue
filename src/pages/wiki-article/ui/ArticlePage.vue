@@ -11,6 +11,7 @@
   import { SectionsArticle } from '@/widgets/sections-article'
   import { BoutonMarquePage } from '@/features/marquer-article'
   import { useViewArticle } from '@/features/suivre-lecture'
+  import { Badge } from '@/shared/ui/badge'
 
   const route = useRoute()
   const router = useRouter()
@@ -72,11 +73,12 @@
     <FilAriane></FilAriane>
     <header class="article-head">
       <div class="tags">
-        <span
-          v-for="value in ARTICLE.tags"
+        <Badge
+          v-for="(value, i) in ARTICLE.tags"
           :key="value"
-          class="tag"
-          >{{ value }}</span
+          :variant="i === 0 ? 'destructive' : 'default'"
+          class="tw:uppercase tw:tracking-(--letter-spacing-wide)"
+          >{{ value }}</Badge
         >
       </div>
       <h1 class="article-title">{{ ARTICLE_BASE.title }}</h1>

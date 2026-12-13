@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import TablePR from '../TablePR.vue'
+  import { Badge } from '@/shared/ui/badge'
 </script>
 
 <template>
@@ -284,7 +285,7 @@
         <div class="card card-container">
           <div class="flex-between mb-2">
             <span class="stat-value text-sm">0 – 5 pts</span>
-            <span class="badge-sm">PUR</span>
+            <Badge>PUR</Badge>
           </div>
           <h4 class="title-md mb-2">Aura Intacte</h4>
           <p class="text-sm">
@@ -295,7 +296,7 @@
         <div class="card card-container">
           <div class="flex-between mb-2">
             <span class="stat-value text-secondary text-sm">6 – 15 pts</span>
-            <span class="badge-sm secondary">ENTACHÉ</span>
+            <Badge variant="secondary">ENTACHÉ</Badge>
           </div>
           <h4 class="title-md text-secondary mb-2">Marques Noires</h4>
           <p class="text-sm">
@@ -306,7 +307,7 @@
         <div class="card card-container">
           <div class="flex-between mb-2">
             <span class="stat-value text-error text-sm">16 – 19 pts</span>
-            <span class="badge-sm error">SOMBRE</span>
+            <Badge variant="destructive">SOMBRE</Badge>
           </div>
           <h4 class="title-md text-error mb-2">Agonie Psychique</h4>
           <p class="text-sm">
@@ -319,7 +320,11 @@
         <div class="card card-container">
           <div class="flex-between mb-2">
             <span class="stat-value text-primary font-bold text-sm">20+ pts</span>
-            <span class="badge-sm primary font-bold">PERDU</span>
+            <Badge
+              variant="destructive"
+              class="tw:font-bold"
+              >PERDU</Badge
+            >
           </div>
           <h4 class="title-md text-primary mb-2">Damnation</h4>
           <p class="text-sm">

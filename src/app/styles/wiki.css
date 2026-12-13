@@ -182,19 +182,6 @@
   gap: var(--spacing-1);
   margin-bottom: var(--spacing-3);
 }
-.wiki-article .tag {
-  padding: 0 var(--spacing-2);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-size: var(--font-size-xs);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-}
-.wiki-article .tag:first-child {
-  border-color: var(--color-primary);
-  color: var(--text-accent);
-}
 .wiki-article .article-title {
   margin: 0;
   font-size: clamp(2rem, 5vw, 2.75rem);

@@ -13,6 +13,7 @@
     DropdownMenuItem,
     DropdownMenuTrigger
   } from '@/shared/ui/dropdown-menu'
+  import { Badge } from '@/shared/ui/badge'
 
   const route = useRoute()
 
@@ -130,7 +131,7 @@
                   class="menu-lien bientot"
                 >
                   <span class="menu-nom">
-                    {{ o.name }} <span class="bientot-badge">Bientôt</span>
+                    {{ o.name }} <Badge variant="bientot">Bientôt</Badge>
                   </span>
                   <span class="menu-aide">{{ o.aide }}</span>
                 </span>
@@ -236,7 +237,7 @@
                   aria-disabled="true"
                 >
                   <span class="menu-nom">
-                    {{ o.name }} <span class="bientot-badge">Bientôt</span>
+                    {{ o.name }} <Badge variant="bientot">Bientôt</Badge>
                   </span>
                   <span class="menu-aide">{{ o.aide }}</span>
                 </span>

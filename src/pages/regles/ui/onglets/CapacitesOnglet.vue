@@ -179,11 +179,7 @@
           <div class="ab-voie-head">
             <span class="ab-eyebrow">{{ subCat.label }}</span>
             <h4 class="ab-voie-title">{{ subCat.name }}</h4>
-            <span
-              v-if="subCat.badge"
-              class="ab-badge"
-              >{{ subCat.badge }}</span
-            >
+            <Badge v-if="subCat.badge">{{ subCat.badge }}</Badge>
             <span class="ab-voie-count"
               >{{ subCat.spells.length }} formule{{ subCat.spells.length > 1 ? 's' : '' }}</span
             >
@@ -251,6 +247,7 @@
   import { ancre } from '../../lib/sections'
   import { toast } from 'vue-sonner'
   import { ArbreVoie, FicheSort, ROUES, RoueVoies, dependants, parents } from '@/entities/sort'
+  import { Badge } from '@/shared/ui/badge'
 
   // Vue Liste, Roue ou Par voie, dans ?vue= ; le téléphone reste en liste
   const VUES = [
@@ -634,7 +631,6 @@
     font-size: var(--font-size-lg);
     color: var(--text-primary);
   }
-  .ab-badge,
   .ab-tier {
     padding: 0 var(--spacing-2);
     border: 1px solid var(--border-default);

@@ -106,30 +106,6 @@
 }
 
 /* En-tête */
-.rules-ui .badge-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2);
-  margin-bottom: var(--spacing-6);
-}
-.rules-ui .badge {
-  padding: var(--spacing-1) 0.625rem;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-wide);
-  border-radius: var(--radius-xs);
-}
-.rules-ui .primary-badge {
-  background: var(--badge-primary-bg);
-  color: var(--badge-primary-text);
-}
-.rules-ui .surface-badge {
-  background-color: var(--bg-surface-container);
-}
-.rules-ui .secondary-badge {
-  background-color: var(--badge-danger-bg);
-  color: var(--badge-danger-text);
-}
 .rules-ui .hero-main {
   display: flex;
   flex-direction: column;
@@ -382,24 +358,6 @@
   font-size: var(--font-size-xs);
   color: var(--text-secondary);
   font-style: italic;
-}
-.rules-ui .badge-sm {
-  padding: 0.125rem var(--spacing-2);
-  background-color: var(--bg-surface-container-highest);
-  color: var(--text-accent);
-  font-size: var(--font-size-xs);
-  border-radius: var(--radius-xs);
-}
-.rules-ui .badge-sm.secondary {
-  color: var(--color-secondary);
-}
-.rules-ui .badge-sm.error {
-  background-color: var(--badge-danger-bg);
-  color: var(--badge-danger-text);
-}
-.rules-ui .badge-sm.primary {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
 }
 
 /* Tableaux */
@@ -755,18 +713,6 @@
   color: var(--text-disabled) !important;
   cursor: not-allowed;
 }
-.bientot-badge {
-  font-family: var(--font-family-body);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: normal;
-  font-size: var(--font-size-xs);
-  font-style: italic;
-  color: var(--text-subtle);
-  border: 1px dashed var(--border-default);
-  border-radius: var(--radius-sm);
-  padding: 0 var(--spacing-1);
-  line-height: 1.4;
-}
 
 /* Texte réservé aux lecteurs d'écran */
 .sr-only {
@@ -810,24 +756,6 @@
 }
 .rules-ui .card strong {
   color: var(--text-primary);
-}
-
-/* Étiquettes d'en-tête : au trait, la première en cramoisi (comme les tags d'article) */
-.rules-ui .badge,
-.rules-ui .primary-badge,
-.rules-ui .surface-badge,
-.rules-ui .secondary-badge {
-  padding: 0 var(--spacing-2);
-  background: transparent;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-size: var(--font-size-xs);
-  letter-spacing: var(--letter-spacing-wide);
-}
-.rules-ui .primary-badge {
-  border-color: var(--color-primary);
-  color: var(--text-accent);
 }
 
 /* Cartes : surface unique, bordure fine, padding régulier */
@@ -936,27 +864,6 @@
   font-family: var(--font-family-heading);
 }
 
-/* Petites pastilles (+1 FOR, rang…) : au trait */
-.rules-ui .badge-sm,
-.rules-ui .badge-sm.secondary,
-.rules-ui .badge-sm.error,
-.rules-ui .badge-sm.primary {
-  padding: 0 var(--spacing-2);
-  background: transparent;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-.rules-ui .badge-sm.primary,
-.rules-ui .badge-sm.error {
-  border-color: var(--color-primary);
-  color: var(--text-accent);
-}
-.rules-ui .badge-sm.secondary {
-  border-color: var(--color-secondary-active);
-  color: var(--text-link);
-}
 
 /* Formulaires des calculateurs : libellé au-dessus, champ pleine largeur */
 .rules-ui label {

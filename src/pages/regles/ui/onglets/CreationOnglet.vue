@@ -1,6 +1,7 @@
 <script setup>
   // Textes et valeurs : data/rules/creation.json, source partagée avec le Builder
   import CREATION from '@/data/rules/creation.json'
+  import { Badge } from '@/shared/ui/badge'
 
   const {
     peuples,
@@ -50,11 +51,9 @@
         >
           <div class="flex-between">
             <h4 class="title-md">{{ p.nom }}</h4>
-            <span
-              class="badge-sm"
-              :class="{ secondary: pastilleSecondaire(p) }"
-              >{{ bonusSang(p) }}</span
-            >
+            <Badge :variant="pastilleSecondaire(p) ? 'secondary' : 'default'">{{
+              bonusSang(p)
+            }}</Badge>
           </div>
           <span class="italic-subtitle">« {{ p.devise }} » <br />({{ p.espece }})</span>
           <div class="sub-box mt-3">
@@ -165,7 +164,7 @@
         >
           <div class="flex-between">
             <strong class="text-sm">{{ s.nom }}</strong>
-            <span class="badge-sm">{{ s.maitrise }}</span>
+            <Badge>{{ s.maitrise }}</Badge>
           </div>
           <ul class="set-objets text-xs">
             <li

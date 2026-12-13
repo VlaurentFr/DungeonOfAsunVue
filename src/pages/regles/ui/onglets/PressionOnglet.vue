@@ -1,5 +1,6 @@
 <script setup>
   import PRESSION from '@/data/rules/pressure.json'
+  import { Badge } from '@/shared/ui/badge'
 </script>
 
 <template>
@@ -131,7 +132,7 @@
       <span
         class="renvoi bientot"
         aria-disabled="true"
-        >Mes aventuriers <span class="bientot-badge">Bientôt</span></span
+        >Mes aventuriers <Badge variant="bientot">Bientôt</Badge></span
       >
     </div>
   </section>

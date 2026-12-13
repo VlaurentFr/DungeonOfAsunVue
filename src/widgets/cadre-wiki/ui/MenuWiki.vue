@@ -65,7 +65,7 @@
                 ></i
                 >{{ cat.label }}
               </span>
-              <span class="bientot-badge">Bientôt</span>
+              <Badge variant="bientot">Bientôt</Badge>
             </span>
             <RouterLink
               v-else
@@ -106,6 +106,7 @@
   import { BIBLIOTHEQUE, GROUPES, type Categorie } from '../config/categories'
   import { hasNavbar } from '@/shared/lib'
   import { RechercheArticle } from '@/features/rechercher-article'
+  import { Badge } from '@/shared/ui/badge'
 
   const route = useRoute()
   const dansBibliotheque = computed(() => route.name === 'bibliotheque' || route.name === 'livre')

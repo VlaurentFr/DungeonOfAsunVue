@@ -11,6 +11,7 @@
   import { useViewArticle } from '@/features/suivre-lecture'
   import { getImageUrl } from '@/shared/lib'
   import { BlocStats } from '@/entities/monstre'
+  import { Badge } from '@/shared/ui/badge'
 
   const ARTICLE_TYPE = 'monstre'
 
@@ -75,11 +76,12 @@
     <header class="beast-head">
       <div>
         <div class="tags">
-          <span
-            v-for="value in ARTICLE.tags"
+          <Badge
+            v-for="(value, i) in ARTICLE.tags"
             :key="value"
-            class="tag"
-            >{{ value }}</span
+            :variant="i === 0 ? 'destructive' : 'default'"
+            class="tw:uppercase tw:tracking-(--letter-spacing-wide)"
+            >{{ value }}</Badge
           >
         </div>
         <h1 class="beast-name">{{ ARTICLE_BASE.title }}</h1>

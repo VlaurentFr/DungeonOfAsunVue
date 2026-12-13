@@ -1,6 +1,7 @@
 <script lang="ts" setup>
   // Sommaire du wiki : même découpage que le menu latéral (catégories partagées)
   import { BIBLIOTHEQUE, GROUPES, MenuWiki } from '@/widgets/cadre-wiki'
+  import { Badge } from '@/shared/ui/badge'
 
   const INTROS: Record<string, string> = {
     jeu: 'Le matériel de la table : à garder ouvert pendant la partie.'
@@ -82,7 +83,7 @@
               aria-hidden="true"
             ></i>
             <div class="cat-body">
-              <h3>{{ cat.label }} <span class="bientot-badge">Bientôt</span></h3>
+              <h3>{{ cat.label }} <Badge variant="bientot">Bientôt</Badge></h3>
               <p>{{ cat.texte }}</p>
             </div>
           </div>
